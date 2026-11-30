@@ -2877,3 +2877,66 @@
 2026-11-30T20:17:52Z	container	2.5	0	8	9c1e24b	pnpm --dir frontend test
 2026-11-30T20:17:52Z	container	12.0	0	8	9c1e24b	./dev/check.sh frontend
 2026-11-30T20:17:56Z	container	16.3	0	8	9c1e24b	./dev/check.sh index
+2026-11-30T14:23:21Z	container	1.7	0	8	a7f746a	./dev/check.sh stamps
+2026-11-30T14:23:21Z	container	2.4	0	8	a7f746a	./dev/check.sh docs
+2026-11-30T14:23:23Z	container	4.2	0	8	a7f746a	./dev/check.sh openapi
+2026-11-30T14:23:26Z	container	7.3	0	8	a7f746a	./dev/check.sh pending
+2026-11-30T14:23:27Z	container	7.8	0	8	a7f746a	./dev/check.sh locale
+2026-11-30T14:23:32Z	container	12.5	0	8	a7f746a	./dev/check.sh format
+2026-11-30T14:23:38Z	container	3.8	0	8	a7f746a	pnpm --dir frontend test
+2026-11-30T14:23:38Z	container	18.9	0	8	a7f746a	./dev/check.sh frontend
+2026-11-30T14:23:42Z	container	23.0	0	8	a7f746a	./dev/check.sh index
+2026-11-30T14:23:49Z	container	29.4	0	8	a7f746a	./dev/check.sh python-lint
+2026-11-30T21:05:00Z	container	2.4	0	8	7ab4ce7	./dev/check.sh openapi
+2026-11-30T21:05:00Z	container	3.1	0	8	7ab4ce7	./dev/check.sh stamps
+2026-11-30T21:05:00Z	container	3.2	0	8	7ab4ce7	./dev/check.sh docs
+2026-11-30T21:05:01Z	container	4.2	0	8	7ab4ce7	./dev/check.sh locale
+2026-11-30T21:05:02Z	container	5.4	0	8	7ab4ce7	./dev/check.sh pending
+2026-11-30T21:05:10Z	container	12.7	0	8	7ab4ce7	./dev/check.sh format
+2026-11-30T21:05:15Z	container	3.2	0	8	7ab4ce7	pnpm --dir frontend test
+2026-11-30T21:05:15Z	container	18.0	0	8	7ab4ce7	./dev/check.sh frontend
+2026-11-30T21:05:18Z	container	20.5	0	8	7ab4ce7	./dev/check.sh index
+2026-11-30T21:05:30Z	container	32.9	0	8	7ab4ce7	./dev/check.sh python-lint
+2026-11-30T21:17:00Z	container	0.4	5	0	7ab4ce7	pytest -m browser src/chatddx/portal/test/test_browser.py -k one_page_both_ways -x
+2026-11-30T21:17:32Z	container	22.9	1	0	7ab4ce7	pytest -m browser src/chatddx/portal/test/test_browser.py -k one_page_both_ways -x
+2026-11-30T21:18:00Z	container	19.9	1	0	7ab4ce7	pytest -m browser src/chatddx/portal/test/test_browser.py -k one_page_both_ways -x
+2026-11-30T21:19:06Z	container	57.0	1	0	7ab4ce7	pytest -m browser src/chatddx/portal/test/test_browser.py -k 'one_page_both_ways or review or compose or measur or Measur'
+2026-11-30T21:19:19Z	container	0.1	1	0	7ab4ce7	pytest -m browser -s src/chatddx/portal/test/test_zz_debug.py
+2026-11-30T21:19:31Z	container	4.5	0	0	7ab4ce7	pytest -m browser -s src/chatddx/portal/test/test_browser.py -k zz_debug
+2026-11-30T21:19:48Z	container	4.5	0	0	7ab4ce7	pytest -m browser -s src/chatddx/portal/test/test_browser.py -k zz_debug
+2026-11-30T21:20:50Z	container	43.5	0	0	7ab4ce7	pytest -m browser -n 4 src/chatddx/portal/test/test_browser.py
+2026-11-30T21:21:10Z	container	10.4	0	0	7ab4ce7	pytest -m browser -s src/chatddx/portal/test/test_browser.py -k zz_debug
+2026-11-30T21:21:48Z	container	5.0	1	0	7ab4ce7	pytest -m browser -s src/chatddx/portal/test/test_browser.py -k zz_debug
+2026-11-30T21:22:01Z	container	6.3	0	0	7ab4ce7	pytest -m browser -s src/chatddx/portal/test/test_browser.py -k zz_debug
+2026-11-30T21:22:34Z	container	1.0	0	5	7ab4ce7	./dev/check.sh docs
+2026-11-30T21:22:34Z	container	1.0	0	5	7ab4ce7	./dev/check.sh stamps
+2026-11-30T21:22:37Z	container	4.0	0	5	7ab4ce7	./dev/check.sh locale
+2026-11-30T21:22:41Z	container	8.3	0	5	7ab4ce7	./dev/check.sh format
+2026-11-30T21:22:45Z	container	2.6	0	5	7ab4ce7	pnpm --dir frontend test
+2026-11-30T21:22:45Z	container	12.1	0	5	7ab4ce7	./dev/check.sh frontend
+2026-11-30T21:22:49Z	container	15.9	0	5	7ab4ce7	./dev/check.sh index
+2026-11-30T21:23:18Z	container	23.3	0	1	7ab4ce7	./dev/check.sh python-lint
+2026-11-30T21:25:17Z	container	137.6	1	1	7ab4ce7	pytest -m browser
+2026-11-30T21:25:18Z	container	143.3	1	1	7ab4ce7	./dev/check.sh browser
+2026-11-30T21:26:02Z	container	22.0	1	0	7ab4ce7	pytest -m browser src/chatddx/portal/test/test_browser.py -k one_page_both_ways
+2026-11-30T21:26:24Z	container	20.7	1	0	7ab4ce7	pytest -m browser src/chatddx/portal/test/test_browser.py -k one_page_both_ways
+2026-11-30T21:26:31Z	container	5.3	0	0	7ab4ce7	pytest -m browser src/chatddx/portal/test/test_browser.py -k one_page_both_ways
+2026-11-30T21:26:42Z	container	83.1	0	0	7ab4ce7	pytest -n 4 src/chatddx/portal
+2026-11-30T21:26:55Z	container	20.3	1	0	7ab4ce7	pytest -m browser src/chatddx/portal/test/test_browser.py -k one_page_both_ways
+2026-11-30T21:27:02Z	container	4.8	0	0	7ab4ce7	pytest -m browser src/chatddx/portal/test/test_browser.py -k one_page_both_ways
+2026-11-30T21:27:16Z	container	4.6	0	0	7ab4ce7	pytest -m browser src/chatddx/portal/test/test_browser.py -k one_page_both_ways
+2026-11-30T21:27:23Z	container	4.5	0	0	7ab4ce7	pytest -m browser src/chatddx/portal/test/test_browser.py -k one_page_both_ways
+2026-11-30T21:27:29Z	container	4.6	0	0	7ab4ce7	pytest -m browser src/chatddx/portal/test/test_browser.py -k one_page_both_ways
+2026-11-30T21:27:35Z	container	4.4	0	0	7ab4ce7	pytest -m browser src/chatddx/portal/test/test_browser.py -k one_page_both_ways
+2026-11-30T21:27:41Z	container	4.7	0	0	7ab4ce7	pytest -m browser src/chatddx/portal/test/test_browser.py -k one_page_both_ways
+2026-11-30T21:27:47Z	container	4.5	0	0	7ab4ce7	pytest -m browser src/chatddx/portal/test/test_browser.py -k one_page_both_ways
+2026-11-30T21:28:17Z	container	19.7	1	0	7ab4ce7	pytest -m browser src/chatddx/portal/test/test_browser.py -k one_page_both_ways
+2026-11-30T21:28:21Z	container	0.8	0	5	7ab4ce7	./dev/check.sh docs
+2026-11-30T21:28:25Z	container	4.9	0	5	7ab4ce7	./dev/check.sh locale
+2026-11-30T21:28:31Z	container	10.8	0	5	7ab4ce7	./dev/check.sh format
+2026-11-30T21:28:36Z	container	3.0	0	5	7ab4ce7	pnpm --dir frontend test
+2026-11-30T21:28:36Z	container	15.2	0	5	7ab4ce7	./dev/check.sh frontend
+2026-11-30T21:28:40Z	container	20.0	0	5	7ab4ce7	./dev/check.sh index
+2026-11-30T21:28:49Z	container	28.4	0	5	7ab4ce7	./dev/check.sh python-lint
+2026-11-30T21:30:38Z	container	116.8	0	5	7ab4ce7	pytest -m browser
+2026-11-30T21:30:39Z	container	122.9	0	5	7ab4ce7	./dev/check.sh browser

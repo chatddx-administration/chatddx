@@ -45,7 +45,12 @@ query (`schemas.Varying`, its parts, `head`, `under`, `tag`).
 
   - **What it sends**: a column of its own (`frontend/src/lib/compose/Preview.svelte`), brought in by **What it sends**
     as Review's Measuring is, the configurations sliding out to the left and it in from the right, and after the rest
+<<<<<<< signed
     below `xl`; `frontend/src/portal.css`'s `[data-slides]` moves both pages' columns. It is compiled as it is first
+=======
+    below `xl`; `frontend/src/portal.css`'s `[data-slides]` moves both pages' columns, and `[data-sticky]` keeps them in view as the
+    page scrolls. It is compiled as it is first
+>>>>>>> @stamp
     shown, as it shows another language's tab than it was compiled in and as **Update** is pressed, which is enabled
     once what it would compile has changed. As read: the messages, each run of text that was put in from another part
     tinted and named on hover, a text not yet translated being the text as it was, marked so; a slot as its chip and the

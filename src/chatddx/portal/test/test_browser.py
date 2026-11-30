@@ -515,13 +515,6 @@ def test_a_clinician_reviews_a_case_writing_what_is_expected_and_its_appendices(
     page.set_viewport_size({"width": 1440, "height": 900})
     expect(page.locator("details[data-drawer]")).to_have_count(0)
     expect(page.get_by_role("region", name="Cases")).to_be_visible()
-    below = (
-        "document.querySelector('#review-faring > .pane').getBoundingClientRect().top"
-    )
-    assert page.evaluate(below) == 900
-    page.set_viewport_size({"width": 1440, "height": 360})
-    assert page.evaluate(below) == 360
-    page.set_viewport_size({"width": 1440, "height": 900})
     expected = page.locator("#review-expected")
 
     def section(name: str) -> Locator:
@@ -1304,6 +1297,26 @@ def test_a_press_shows_until_the_next_page_comes_and_sends_its_form_once(
     lines.click()
     expect(lines).to_have_attribute("data-pressed", "")
     expect(page.locator("html")).to_have_attribute("data-leaving", "")
+
+
+def test_review_scrolls_as_one_page_both_ways_from_within_a_pane(page: Page) -> None:
+    noted = page.request.get("/api/families", params={"name": "noted"}).json()[0]
+    page.set_viewport_size({"width": 1440, "height": 420})
+    _ = page.goto(f"/review/{noted['id']}")
+    expectation = page.get_by_role("region", name="Expectation")
+    expect(expectation.locator("details").first).to_be_visible()
+    expectation.get_by_role("heading", name="Expectation").click()
+    faring = page.locator("#review-faring")
+    for _ in range(20):
+        if faring.evaluate("at => at.getBoundingClientRect().top < innerHeight"):
+            break
+        down = page.evaluate("scrollY")
+        page.keyboard.press("PageDown")
+        _ = page.wait_for_function(f"scrollY > {down}")
+    expect(page.get_by_role("group", name="Saving")).to_be_in_viewport()
+    down = page.evaluate("scrollY")
+    page.keyboard.press("PageUp")
+    _ = page.wait_for_function(f"scrollY < {down}")
 
 
 def test_the_library_s_kinds_scroll_on_their_own_beside_a_long_page(

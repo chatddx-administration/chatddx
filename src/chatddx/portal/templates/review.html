@@ -42,10 +42,10 @@
 </div>
 {% else %}
 {% set here = "/review/" ~ family.id %}
-<div data-slides data-review{% if measuring %} data-slid{% endif %} class="grid gap-4 max-xl:grid-cols-[minmax(0,1fr)] px-4 pb-4 sm:px-6 xl:h-[calc(100dvh-5rem)] xl:grid-rows-[minmax(0,1fr)_auto] xl:overflow-x-clip">
+<div data-slides data-review{% if measuring %} data-slid{% endif %} class="grid gap-4 max-xl:grid-cols-[minmax(0,1fr)] px-4 pb-4 sm:px-6 xl:pb-0 xl:overflow-x-clip">
 
   {% set filtered = query(case=case.case, schema=keep.schema) %}
-  <section aria-label="{{ _('cases') | upfirst }}" data-cases data-slide-out class="pane relative min-h-0 overflow-y-auto rounded-2xl p-3 max-xl:max-h-[45dvh] xl:row-span-2 xl:w-60">
+  <section aria-label="{{ _('cases') | upfirst }}" data-cases data-slide-out class="pane max-xl:relative min-h-0 overflow-y-auto rounded-2xl p-3 max-xl:max-h-[45dvh] xl:row-span-2 xl:w-60">
     {% if tags or languages %}
     <nav data-filters class="mb-3 space-y-1.5 text-xs" aria-label="{{ _('Filters') }}">
       <p class="flex flex-wrap gap-x-2.5 gap-y-1"><a href="{{ here }}{{ filtered }}" data-all{% if not keep.tag and not keep.language %} aria-current="true"{% endif %} class="view">{{ _("all") }}</a></p>
@@ -85,7 +85,8 @@
     </nav>
   </section>
 
-  {% call pane(_("Case")) %}
+  <div class="contents xl:col-span-2 xl:grid xl:grid-cols-subgrid">
+  {% call pane(_("Case"), sticky=True) %}
   <header class="mb-3 flex flex-wrap items-baseline justify-between gap-x-2">
     <h1 class="text-xl font-bold tracking-tight">{{ family.name }}</h1>
     <a href="/cases/{{ family.id }}" class="text-xs">{{ _("Show in the Library") }}</a>
@@ -103,7 +104,7 @@
   </div>
   {% endcall %}
 
-  {% call pane(_("Expectation")) %}
+  {% call pane(_("Expectation"), sticky=True) %}
   <header class="mb-3 flex flex-wrap items-baseline justify-between gap-2">
     <h2 class="text-base font-semibold">{{ _("Expectation") }}</h2>
     {% if visible | length > 1 %}
@@ -148,8 +149,9 @@
     {% endif %}
   </div>
   {% endcall %}
+  </div>
 
-  <div aria-label="{{ _('Saving') }}" role="group" class="flex flex-wrap items-center gap-x-4 gap-y-2 border-t border-border pt-3 xl:col-span-2">
+  <div aria-label="{{ _('Saving') }}" role="group" data-sticky-foot class="flex flex-wrap items-center gap-x-4 gap-y-2 border-t border-border pt-3 xl:col-span-2 xl:pane xl:rounded-2xl xl:px-4 xl:py-3">
     <div id="review-about" class="flex min-w-0 grow basis-72 flex-wrap items-center gap-1.5 text-xs text-muted-foreground">
       {% for t in family.tags %}{{ chip(t) }}{% endfor %}
       {% if family.language %}<span class="ml-auto">{{ family.language | language }}</span>{% endif %}
@@ -169,7 +171,7 @@
     </div>
   </div>
 
-  <section id="review-measure" data-slide-in aria-label="{{ _('Measuring') }}" class="pane relative min-h-0 overflow-hidden rounded-2xl xl:col-start-4 xl:row-span-2 xl:row-start-1"{% if not measuring %} inert{% endif %}>
+  <section id="review-measure" data-slide-in data-sticky aria-label="{{ _('Measuring') }}" class="pane max-xl:relative min-h-0 overflow-x-clip rounded-2xl xl:col-start-4 xl:row-span-2 xl:row-start-1"{% if not measuring %} inert{% endif %}>
   </section>
 </div>
 {% if schema %}

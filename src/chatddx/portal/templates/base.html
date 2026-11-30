@@ -60,6 +60,19 @@
     }
   </script>
   <script>
+    {
+      const sized = new ResizeObserver((resized) => {
+        for (const { target, borderBoxSize } of resized) {
+          const foot = target.hasAttribute("data-sticky-foot");
+          (foot ? target.parentElement : target).style.setProperty(foot ? "--sticky-foot" : "--sticky-height", `${borderBoxSize[0].blockSize}px`);
+        }
+      });
+      addEventListener("DOMContentLoaded", () => {
+        for (const at of document.querySelectorAll("[data-sticky], [data-sticky-foot]")) sized.observe(at);
+      });
+    }
+  </script>
+  <script>
     // Policy: a list marked paged shows a page of its rows at a time, and its search keeps the
     // rows that say every word typed; the page a row is on is shown when it is jumped to, or is
     // the current one. Without scripts, every row shows.

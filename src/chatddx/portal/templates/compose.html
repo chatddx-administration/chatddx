@@ -17,9 +17,9 @@
 </div>
 {% else %}
 {% set here = "/compose/" ~ configuration.id %}
-<div data-slides data-compose class="grid gap-4 px-4 pb-4 max-xl:grid-cols-[minmax(0,1fr)] sm:px-6 xl:h-[calc(100dvh-5rem)] xl:grid-rows-[minmax(0,1fr)] xl:overflow-x-clip">
+<div data-slides data-compose class="grid gap-4 px-4 pb-4 max-xl:grid-cols-[minmax(0,1fr)] sm:px-6 xl:overflow-x-clip">
 
-  <section aria-label="{{ _('Configurations') }}" data-slide-out class="pane relative min-h-0 rounded-2xl p-4 max-xl:max-h-[45dvh] max-xl:overflow-y-auto xl:overflow-y-auto">
+  <section aria-label="{{ _('Configurations') }}" data-slide-out class="pane max-xl:relative min-h-0 overflow-y-auto rounded-2xl p-4 max-xl:max-h-[45dvh]">
   <nav aria-label="{{ _('Configurations') }}">
     <ul class="space-y-0.5 text-sm">
       {{ forks(configurations) }}
@@ -27,7 +27,7 @@
   </nav>
   </section>
 
-  {% call pane(_("Configuration")) %}
+  {% call pane(_("Configuration"), sticky=True) %}
   <header class="mb-4">
     <div class="flex flex-wrap items-baseline justify-between gap-x-2">
       <h1 class="text-xl font-bold tracking-tight">{{ named(configuration) }}</h1>
@@ -61,7 +61,7 @@
 
   {% endcall %}
 
-  <section id="compose-preview" data-slide-in aria-label="{{ _('Request') }}" class="pane relative min-h-0 overflow-hidden rounded-2xl xl:col-start-3 xl:row-start-1" inert>
+  <section id="compose-preview" data-slide-in data-sticky aria-label="{{ _('Request') }}" class="pane max-xl:relative min-h-0 overflow-x-clip rounded-2xl xl:col-start-3 xl:row-start-1" inert>
   </section>
 </div>
 {% if baseline %}

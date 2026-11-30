@@ -146,8 +146,8 @@
 {#snippet piece(p: Piece)}{#if p.added}<ins class="bg-success/15 text-success no-underline">{p.value}</ins
     >{:else if p.removed}<del class="bg-destructive/10 text-destructive">{p.value}</del>{:else}{p.value}{/if}{/snippet}
 
-<div class="flex h-full flex-col">
-  <header class="border-b border-border/60 px-4 pt-3 pb-2">
+<div>
+  <header class="sticky top-0 z-10 rounded-t-2xl border-b border-border/60 bg-card px-4 pt-3 pb-2">
     <div class="flex items-start justify-between gap-3">
       <div class="min-w-0">
         <h2 class="text-base font-semibold">{t("Request")}</h2>
@@ -189,7 +189,7 @@
     {/if}
   </header>
 
-  <div class="min-h-0 flex-1 overflow-y-auto px-4 py-3 text-sm">
+  <div class="px-4 py-3 text-sm">
     {#if problem}<p role="alert" class="mb-3 text-destructive">{problem}</p>{/if}
     {#if got === null}
       {#if !problem}<p class="text-muted-foreground">
