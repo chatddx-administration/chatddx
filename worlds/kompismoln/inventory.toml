@@ -14,6 +14,7 @@ cleanup = ["newlines.lf@1", "unicode.nfc@1", "strip@1", "blank_lines.collapse@1"
 [cleared]
 "qwen3-8b@pelle" = ["sample", "typed"]
 "gpt-oss-20b@malborg" = ["sample", "typed"]
+"qwen38-27b@aquaman" = ["sample", "typed"]
 
 [judge]
 verdict = "gpt-oss-20b"

@@ -313,7 +313,7 @@
             shellHook = ''
               unset PYTHONPATH
               export REPO_ROOT=$(git rev-parse --show-toplevel)
-              export CHATDDX_STATE_HOME="$HOME/.local/state"
+              export CHATDDX_STATE_HOME="$HOME/.local/state/chatddx"
               set -a && source "$REPO_ROOT/.env" && set +a
               echo "• Flake version: ${version}"
               echo "• Nixpkgs:       ${nixpkgs.shortRev}"
