@@ -5,13 +5,9 @@ in `frontend/src/lib/review/`.
 
 Review is a family (vignette), appendices, expectations and Gatherings centered on case. Its purpose is to provide the
 means for the clinician to assess whether the expectation's intention and application align. The page consists of three
-<<<<<<< signed
-columns filling the viewport: Tree, Vignette and Expectations.
-=======
 columns, Tree, Vignette and Expectations, and the page is the one thing that scrolls: each column scrolls with it till
 its end is in view, then stays, above Run and Save, which stay at the bottom (`frontend/src/portal.css`'s
 `[data-sticky]`).
->>>>>>> @stamp
 
 The Tree lists each family, with its cases of appendices as branches under it filtered in place by tags and languages.
 
