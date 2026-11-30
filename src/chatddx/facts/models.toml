@@ -65,3 +65,42 @@ default = "native"
 native = { note = "harmony renders no response_format: the model reads the schema only if the guidance shows it" }
 tool = {}
 text = {}
+
+# Provenance: Qwen/Qwen3.8-27B's model card, its sampling, efforts and context, with
+# Inferact/Qwen3.8-27B-NVFP4's config.json and chat template at the revision aquaman serves.
+[model."Inferact/Qwen3.8-27B-NVFP4"]
+family = "qwen3.8"
+parameters_b = 27
+quantization = "nvfp4"
+context_length = 262144
+licence = "apache-2.0"
+
+# Non-evident: the chat template reads reasoning_effort itself, and refuses any but
+# xhigh, medium and low, so it is passed as a template argument rather than the field.
+[model."Inferact/Qwen3.8-27B-NVFP4".reasoning]
+default = "xhigh"
+off = { chat_template_kwargs = { enable_thinking = false } }
+on = "xhigh"
+minimal = { refused = "Qwen3.8 has no minimal effort, only low, medium and xhigh", nearest = "low" }
+low = { chat_template_kwargs = { enable_thinking = true, reasoning_effort = "low" } }
+medium = { chat_template_kwargs = { enable_thinking = true, reasoning_effort = "medium" } }
+high = { refused = "Qwen3.8 has no high effort, only low, medium and xhigh", nearest = "xhigh" }
+xhigh = { chat_template_kwargs = { enable_thinking = true, reasoning_effort = "xhigh" } }
+budget = "thinking_token_budget"
+
+[model."Inferact/Qwen3.8-27B-NVFP4".sampling.recommended]
+low = { temperature = 1.0, top_p = 0.95, top_k = 20 }
+medium = { temperature = 1.0, top_p = 0.95, top_k = 20 }
+xhigh = { temperature = 1.0, top_p = 0.95, top_k = 20 }
+off = { temperature = 0.7, top_p = 0.8, top_k = 20, presence_penalty = 1.5 }
+
+[model."Inferact/Qwen3.8-27B-NVFP4".sampling.generation_config]
+temperature = 1.0
+top_p = 0.95
+top_k = 20
+
+[model."Inferact/Qwen3.8-27B-NVFP4".output]
+default = "native"
+native = {}
+tool = { note = "it calls tools in XML, which vLLM reads with --tool-call-parser=qwen3_coder, not hermes" }
+text = {}
