@@ -253,6 +253,40 @@ def test_facts_check_pairs(facts: Facts) -> None:
         ("facts.output_refused", "no grammar")
     ]
 
+    served = Facts(
+        models={QWEN_MODEL: ModelFacts(model=QWEN_MODEL, context_length=16384)}
+    )
+
+    def told(**body: JsonValue) -> list[tuple[str, str]]:
+        trial = reg.add(
+            Trial(
+                skeleton=skeleton(CompiledText(), **body),
+                engine=qwen,
+                cases=(ids["case"],),
+                seeds=(1,),
+            )
+        )
+        return [(f.code, f.message) for f in check_pairs(reg, served, [trial])]
+
+    assert told(max_completion_tokens=11264, thinking_token_budget=8192) == []
+    assert told(max_tokens=20000) == [
+        (
+            "facts.output_over_context",
+            "max output tokens of 20000 are more than the 16384 tokens of the "
+            + "model's context, so every request is refused",
+        )
+    ]
+    assert told(max_completion_tokens=8192, thinking_token_budget=8192) == [
+        (
+            "facts.budget_over_room",
+            "a thinking budget of 8192 tokens leaves the answer none of the 8192 "
+            + "tokens a request has",
+        )
+    ]
+    assert [code for code, _ in told(thinking_token_budget=16384)] == [
+        "facts.budget_over_room"
+    ]
+
     unknown = engine("someone/unknown")
     assert findings(skeleton(CompiledText()), unknown) == {"facts.missing": "info"}
     remote = reg.add(remote_engine(reg, GPT_OSS_MODEL))

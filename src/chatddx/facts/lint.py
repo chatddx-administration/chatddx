@@ -55,6 +55,38 @@ def _model(subject: str, skeleton: Skeleton, model: ModelFacts) -> Iterable[Find
             )
         case _:
             pass
+    yield from _room(subject, skeleton, model)
+
+
+# Policy: a request has the model's context at most, less its prompt, which varies by
+# case, so what is told is what leaves no room whatever the prompt.
+def _room(subject: str, skeleton: Skeleton, model: ModelFacts) -> Iterable[Finding]:
+    context = model.context_length
+    if context is None:
+        return
+    body = skeleton.body
+    given = body.get("max_completion_tokens", body.get("max_tokens"))
+    tokens = given if isinstance(given, int) else None
+    if tokens is not None and tokens > context:
+        yield Finding.of(
+            "facts.output_over_context",
+            "max output tokens of %(tokens)s are more than the %(context)s tokens of "
+            + "the model's context, so every request is refused",
+            subject=subject,
+            tokens=tokens,
+            context=context,
+        )
+    room = context if tokens is None else min(tokens, context)
+    budget = body.get("thinking_token_budget")
+    if isinstance(budget, int) and budget >= room:
+        yield Finding.of(
+            "facts.budget_over_room",
+            "a thinking budget of %(budget)s tokens leaves the answer none of the "
+            + "%(room)s tokens a request has",
+            subject=subject,
+            budget=budget,
+            room=room,
+        )
 
 
 def _sampling(body: Mapping[str, JsonValue]) -> dict[str, JsonValue]:

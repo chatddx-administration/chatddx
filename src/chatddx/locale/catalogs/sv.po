@@ -3845,6 +3845,16 @@ msgstr "en rättare"
 msgid "a scorer grading against %(schema)s"
 msgstr "en rättare som rättar mot %(schema)s"
 
+#: src/chatddx/facts/lint.py
+#, python-format
+msgctxt "facts.budget_over_room"
+msgid ""
+"a thinking budget of %(budget)s tokens leaves the answer none of the "
+"%(room)s tokens a request has"
+msgstr ""
+"en tankebudget på %(budget)s tokens lämnar inget till svaret av de "
+"%(room)s tokens en förfrågan har"
+
 #: src/chatddx/factors/request.py
 #, python-format
 msgctxt "refusal"
@@ -4418,6 +4428,16 @@ msgstr "inloggningsnamn, kommaseparerade"
 #: frontend/src/lib/compose/Settings.svelte
 msgid "max output tokens"
 msgstr "högsta antal utdatatokens"
+
+#: src/chatddx/facts/lint.py
+#, python-format
+msgctxt "facts.output_over_context"
+msgid ""
+"max output tokens of %(tokens)s are more than the %(context)s tokens of "
+"the model's context, so every request is refused"
+msgstr ""
+"högsta antal utdatatokens, %(tokens)s, är fler än modellens kontext på "
+"%(context)s tokens, så varje förfrågan vägras"
 
 #: frontend/src/lib/compose/Settings.svelte
 msgid "min p"
