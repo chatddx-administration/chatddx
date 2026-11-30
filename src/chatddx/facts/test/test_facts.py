@@ -114,7 +114,7 @@ def test_the_engines_serving_a_model_narrow_its_facts_where_all_of_them_do(
     assert alone.context_length == 8192
     assert alone.reasoning.budget == Refusal(
         refused="pelle serves it without --reasoning-parser or --reasoning-config, and "
-        + "vLLM 0.24 refuses a thinking budget without one"
+        + "vLLM refuses a thinking budget without one"
     )
     parsing = given("--max_model_len=16384", "--reasoning-parser", "qwen3")
     both = served(QWEN_MODEL, pelle=bare, other=parsing)
@@ -126,6 +126,25 @@ def test_the_engines_serving_a_model_narrow_its_facts_where_all_of_them_do(
     assert served(QWEN_MODEL, auto=given("--max-model-len", "-1")).context_length == (
         qwen.context_length
     )
+    later = given("--max-model-len=16384", "--reasoning-parser=qwen3")
+    later = LocalEngine.model_validate(
+        {
+            **later.model_dump(),
+            "runtime": {**bare.runtime.model_dump(), "version": "0.34.0"},
+        }
+    )
+    on_034 = served(QWEN_MODEL, aquaman=later)
+    assert (on_034.context_length, on_034.reasoning.budget) == (
+        16384,
+        "thinking_token_budget",
+    )
+    unread = LocalEngine.model_validate(
+        {
+            **later.model_dump(),
+            "runtime": {**bare.runtime.model_dump(), "version": "0.30.0"},
+        }
+    )
+    assert served(QWEN_MODEL, aquaman=later, other=unread) is qwen
     harmony = served(GPT_OSS_MODEL, malborg=bare)
     assert (harmony.context_length, harmony.reasoning) == (8192, gpt_oss.reasoning)
     assert facts.served({}).models == facts.models

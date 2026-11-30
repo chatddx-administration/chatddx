@@ -74,6 +74,17 @@ Written by `chatddx-dev index` from the comments in `[parts.factors]`'s code in 
 ```
 # Accommodating for templates that insert the current date, which make the prompt depend
 # on when a run happens.
+<<<<<<< signed
+=======
+```
+
+## `src/chatddx/factors/engine.py:BOUNDED`
+
+```
+# Provenance: the vLLM releases whose source has --max-model-len bound a request and
+# thinking_token_budget refused without --reasoning-parser or --reasoning-config
+# (docs/vllm.md, "Bounds").
+>>>>>>> @stamp
 ```
 
 ## `src/chatddx/factors/engine.py:flag_value`
