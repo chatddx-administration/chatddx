@@ -13,11 +13,19 @@ Written by `chatddx-dev index` from the comments in `[parts.facts]`'s code in `s
 - A comment in or above no name is under its file alone, and comments on lines one after another are one.
 - A stamp pending is a git conflict, from `<<<<<<< signed` to `=======` as last stamped and on to the `>>>>>>>` closing it as written now, till it is stamped.
 
+## `src/chatddx/facts/lint.py:_room`
+
+```
+# Policy: a request has the model's context at most, less its prompt, which varies by
+# case, so what is told is what leaves no room whatever the prompt, and thinking with
+# no budget only where engines narrow the context, as elsewhere it rarely runs out.
+```
+
 ## `src/chatddx/facts/models.py:_narrowed`
 
 ```
 # Policy: facts are kept per model, so the engines serving one narrow them only where
-# every one of them does, each a vLLM 0.24 whose flags say so.
+# every one of them does, each a vLLM of `BOUNDED` whose flags say so.
 ```
 
 ## `src/chatddx/facts/models.py:Facts.load`
@@ -32,4 +40,14 @@ Written by `chatddx-dev index` from the comments in `[parts.facts]`'s code in `s
 ```
 # Provenance: the first two models' facts were the old inventory's llm facts (chatddx 7893656,
 # src/chatddx/data/inventory/llms.toml), ported by hand.
+```
+
+```
+# Provenance: Qwen/Qwen3.8-27B's model card, its sampling, efforts and context, with
+# Inferact/Qwen3.8-27B-NVFP4's config.json and chat template at the revision aquaman serves.
+```
+
+```
+# Non-evident: the chat template reads reasoning_effort itself, and refuses any but
+# xhigh, medium and low, so it is passed as a template argument rather than the field.
 ```

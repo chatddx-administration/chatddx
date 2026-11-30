@@ -194,7 +194,9 @@ def _choice(choice: JsonValue) -> str:
             return "auto"
 
 
-def _asks_to_reason(body: dict[str, JsonValue]) -> bool | None:
+def asks_to_reason(body: Mapping[str, JsonValue]) -> bool | None:
+    """Whether the request asks the model to reason, None where it leaves that to the
+    model's default."""
     kwargs = body.get("chat_template_kwargs")
     thinking = kwargs.get("enable_thinking") if isinstance(kwargs, dict) else None
     effort = body.get("reasoning_effort")
@@ -264,7 +266,7 @@ def _runtime(
             subject=subject,
         )
     if constrained and "--reasoning-parser" not in flags:
-        reasons = _asks_to_reason(skeleton.body)
+        reasons = asks_to_reason(skeleton.body)
         if reasons is None and "--default-chat-template-kwargs" not in flags:
             reasons = by_default
         if reasons is not False:

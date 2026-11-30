@@ -74,11 +74,13 @@ class Peer:
 class Breakdown:
     """How a configuration fared on the baseline cases: the views its skeleton offers,
     its baseline gatherings in the order they ran, a version once for each time it
-    ran, and its peers among the configurations given."""
+    ran, its peers among the configurations given, and the runs of them all that
+    aren't scored as things are now, with the scorers each is left to be scored by."""
 
     views: tuple[View, ...]
     timeline: tuple[Gathered, ...]
     peers: tuple[Peer, ...]
+    left: dict[UUID, frozenset[str]]
 
 
 def breakdown(
@@ -98,6 +100,7 @@ def breakdown(
         key=lambda s: s.point.at,
     )
     timeline: list[Gathered] = []
+    left = {r: by for s in mine for r, by in s.left.items()}
     for s in mine:
         digest = s.ran[0].digest
         assert digest is not None
@@ -129,7 +132,8 @@ def breakdown(
         if theirs and shared:
             latest = max(theirs, key=lambda s: s.ran[0].at)
             found.append(Peer(other, latest.point, shared))
-    return Breakdown(views, tuple(timeline), tuple(found))
+            left |= latest.left
+    return Breakdown(views, tuple(timeline), tuple(found), left)
 
 
 @dataclass(frozen=True)
@@ -246,6 +250,7 @@ class _Start:
     replicates: tuple[Observed, ...]
     repeats: dict[UUID, Observed]
     point: Point
+    left: dict[UUID, frozenset[str]]
 
 
 def _head(seen: Seen, thread: int) -> Skeleton:
@@ -305,6 +310,7 @@ def _baselines(seen: Seen, found: Sequence[Observed], within: set[str]) -> list[
                 replicates,
                 repeats,
                 _point(each, replicates, repeats, within),
+                {o.ran.run: o.unscored for o in each if o.unscored},
             )
         )
     return made

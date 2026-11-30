@@ -299,6 +299,10 @@ def test_it_refuses_what_an_engine_can_t_record() -> None:
             "no Hugging Face repo at a revision",
         ),
         ({"chat_template": {"error": "OSError: gone"}}, "no chat_template: OSError"),
+        (
+            {"chat_template": template() | {"model_template": {"matches": False}}},
+            "isn't its model's own at this revision",
+        ),
         ({"extra_args": ["--port", "1"]}, r"may not set \['--port'\]"),
         ({"extra_args": ["--served-model-name", "x"]}, "may not set"),
         ({"extra_args": ["--config", "x.yaml"]}, "may not use"),
@@ -326,10 +330,8 @@ def test_it_reports_what_doesn_t_hold() -> None:
     unread = template()
     del unread["text"]
     assert codes({"chat_template": unread}) == ["engine.chat_template_unread"]
-    own = template()
-    own["model_template"] |= {"matches": False}
-    assert codes({"chat_template": own}) == ["engine.chat_template_not_the_model_s"]
     harmony = template("null\n", used=False)
+    harmony["model_template"] |= {"matches": False}
     assert codes({"chat_template": harmony}) == [
         "engine.chat_template_unused",
         "engine.harmony_date",

@@ -76,6 +76,14 @@ Written by `chatddx-dev index` from the comments in `[parts.factors]`'s code in 
 # on when a run happens.
 ```
 
+## `src/chatddx/factors/engine.py:BOUNDED`
+
+```
+# Provenance: the vLLM releases whose source has --max-model-len bound a request and
+# thinking_token_budget refused without --reasoning-parser or --reasoning-config
+# (docs/vllm.md, "Bounds").
+```
+
 ## `src/chatddx/factors/engine.py:flag_value`
 
 ```
@@ -86,6 +94,13 @@ Written by `chatddx-dev index` from the comments in `[parts.factors]`'s code in 
 
 ```
 # Dependency: facts are keyed by it, as by a remote model's.
+```
+
+## `src/chatddx/factors/facts.py:ModelFacts._narrowed_context`
+
+```
+# Policy: the model's own context is kept only where its engines serve a shorter
+# one, so that a thinking budget is asked for where the context is narrowed.
 ```
 
 ## `src/chatddx/factors/gatherer.py:gather`

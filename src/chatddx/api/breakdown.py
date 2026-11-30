@@ -1,4 +1,5 @@
 from collections.abc import Mapping
+from contextlib import suppress
 from uuid import UUID
 
 from fastapi import APIRouter, Depends
@@ -8,11 +9,12 @@ from chatddx.bench.breakdown import Estimate, Gathered, Point, Scored, View
 from chatddx.factors.base import resolve
 from chatddx.factors.scoring import Scorer
 from chatddx.factors.select import field as field_of
+from chatddx.store import UnderWay
 
 from . import schemas
 from .people import BenchDep
 from .standing import baseline_cases
-from .state import no_store
+from .state import no_store, refused
 from .threads import edits, thread as threads_detail, threads
 
 router = APIRouter(tags=["threads"])
@@ -32,11 +34,7 @@ def breakdown(bench: BenchDep, thread: int) -> schemas.Broken:
     if tag is None or not cases:
         raise NotFound("this World names no baseline cases")
     numbered = {e.id: e.version for e in edits(bench, thread)}
-    login = bench.person.login
-    owned = {
-        t.id: t
-        for t in threads(bench, "configuration", purpose="generation", owner=login)
-    }
+    owned = _owned(bench)
     held = bench.breakdown(thread, cases, list(owned))
     views = list(held.views)
 
@@ -60,6 +58,36 @@ def breakdown(bench: BenchDep, thread: int) -> schemas.Broken:
             for p in held.peers
         ],
     )
+
+
+@router.post(
+    "/threads/{thread}/breakdown/scores",
+    status_code=202,
+    responses={202: {"description": "The runs queued to be scored again"}},
+)
+def scoring_again(bench: BenchDep, thread: int) -> list[UUID]:
+    """Scores again each run of the configuration's breakdown that isn't scored as
+    things are now, its baseline gatherings' and its peers', by the scorers it is left
+    to be scored by, a run already queued or under way left as it is. Costs what the
+    breakdown costs and a queueing of each run."""
+    cases = baseline_cases(bench)
+    if bench.inventory.baseline is None or not cases:
+        raise NotFound("this World names no baseline cases")
+    held = bench.breakdown(thread, cases, list(_owned(bench)))
+    queued: list[UUID] = []
+    for run, scorers in held.left.items():
+        with refused(), suppress(UnderWay):
+            _ = bench.queue_scoring(bench.run(run), scorers)
+            queued.append(run)
+    return queued
+
+
+def _owned(bench: Bench) -> dict[int, schemas.Thread]:
+    login = bench.person.login
+    return {
+        t.id: t
+        for t in threads(bench, "configuration", purpose="generation", owner=login)
+    }
 
 
 @router.get("/gatherings/{started}", tags=["runs"], dependencies=[Depends(no_store)])

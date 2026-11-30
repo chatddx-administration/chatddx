@@ -189,6 +189,29 @@ def test_a_run_whose_scoring_is_queued_is_not_scored_again_by_another_press(
 
 @pytest.mark.usefixtures("fake")
 @pytest.mark.slow
+def test_the_runs_left_to_score_are_scored_again_by_one_press(
+    signed: TestClient,
+) -> None:
+    first, second = started(signed, score=False), started(signed, score=False)
+    for run in (first, second):
+        _ = settled(signed, run)
+    assert 'action="/runs/scores"' in shown(signed, "/runs?left=true")
+    got = signed.post("/runs/scores")
+    assert (got.status_code, got.headers["location"]) == (303, "/runs?page=1&left=true")
+    deadline = time.monotonic() + 30
+    while time.monotonic() < deadline and left_to_score(signed):
+        time.sleep(0.2)
+    assert not left_to_score(signed)
+    assert 'action="/runs/scores"' not in shown(signed, "/runs?left=true")
+
+
+def left_to_score(signed: TestClient) -> set[str]:
+    found = signed.get("/api/runs", params={"unscored": True, "limit": 200}).json()
+    return {r["id"] for r in found}
+
+
+@pytest.mark.usefixtures("fake")
+@pytest.mark.slow
 def test_a_case_is_run_from_its_review_under_each_configuration_that_runs(
     signed: TestClient,
 ) -> None:
@@ -561,7 +584,6 @@ def test_a_review_and_a_baseline_over_the_same_case_stand_apart(
 def test_a_baseline_falls_behind_as_an_expectation_changes_and_is_scored_again(
     signed: TestClient,
 ) -> None:
-    [crlf] = signed.get("/api/families", params={"name": "crlf"}).json()
     lines = thread(signed, "configuration", LINES)
     compose = f"/compose/{lines['id']}"
     assert signed.post(f"{compose}/runs").status_code == 303
@@ -570,23 +592,7 @@ def test_a_baseline_falls_behind_as_an_expectation_changes_and_is_scored_again(
     assert based(signed, compose) == WHOLE
     runs = signed.get("/api/runs", params={"limit": 200}).json()
 
-    [case] = signed.get(f"/api/families/{crlf['id']}").json()["cases"]
-    [expected] = [e for e in case["expectations"] if e["expectation"]]
-    query = {"kind": "expectation", "owner": "alice"}
-    [mine] = [
-        t
-        for t in signed.get("/api/threads", params=query).json()
-        if t["head"]["digest"] == expected["expectation"]
-    ]
-    held = signed.get(f"/api/components/{mine['head']['digest']}").json()["body"]
-    diagnosis = {**held["data"]["diagnosis"]}
-    diagnosis["pattern"] = diagnosis["pattern"] + " | apixaban"
-    changed = {**held, "data": {**held["data"], "diagnosis": diagnosis}}
-    got = signed.post(
-        f"/api/threads/{mine['id']}/edits",
-        json={"head": mine["head"]["id"], "component": changed},
-    )
-    assert got.status_code == 201
+    widen_crlf_s_diagnosis(signed)
     assert based(signed, compose) == BEHIND
 
     assert signed.post(f"{compose}/runs").status_code == 303
@@ -595,6 +601,50 @@ def test_a_baseline_falls_behind_as_an_expectation_changes_and_is_scored_again(
     deadline = time.monotonic() + 30
     while time.monotonic() < deadline and based(signed, compose) != WHOLE:
         time.sleep(0.2)
+    assert based(signed, compose) == WHOLE
+
+
+@pytest.mark.usefixtures("fake")
+@pytest.mark.slow
+def test_each_baseline_in_the_breakdown_is_scored_again_as_an_expectation_changes(
+    signed: TestClient,
+) -> None:
+    lines = thread(signed, "configuration", LINES)
+    compose = f"/compose/{lines['id']}"
+    for _ in range(2):
+        assert signed.post(f"{compose}/runs").status_code == 303
+        for r in signed.get("/api/runs", params={"limit": 200}).json():
+            _ = settled(signed, r["id"])
+    runs = {r["id"] for r in signed.get("/api/runs", params={"limit": 200}).json()}
+    breakdown = f"/api/threads/{lines['id']}/breakdown"
+    assert [
+        g["point"]["stale"] for g in signed.get(breakdown).json()["gatherings"]
+    ] == [
+        False,
+        False,
+    ]
+
+    widen_crlf_s_diagnosis(signed)
+    assert [
+        g["point"]["stale"] for g in signed.get(breakdown).json()["gatherings"]
+    ] == [
+        True,
+        True,
+    ]
+    assert signed.post("/queue/pause").status_code == 303
+    got = signed.post(f"{breakdown}/scores")
+    assert got.status_code == 202
+    assert set(got.json()) == runs
+    assert signed.post(f"{breakdown}/scores").json() == []
+    assert signed.post("/queue/resume").status_code == 303
+    deadline = time.monotonic() + 30
+    while time.monotonic() < deadline and any(
+        g["point"]["stale"] for g in signed.get(breakdown).json()["gatherings"]
+    ):
+        time.sleep(0.2)
+    assert not any(
+        g["point"]["stale"] for g in signed.get(breakdown).json()["gatherings"]
+    )
     assert based(signed, compose) == WHOLE
 
 
@@ -620,6 +670,27 @@ def test_an_earlier_version_s_baseline_is_run_from_compose(signed: TestClient) -
         _ = settled(signed, r["id"])
     assert based(signed, f"{compose}?head={first}") == WHOLE
     assert based(signed, compose) == NO_RUNS
+
+
+def widen_crlf_s_diagnosis(signed: TestClient) -> None:
+    [crlf] = signed.get("/api/families", params={"name": "crlf"}).json()
+    [case] = signed.get(f"/api/families/{crlf['id']}").json()["cases"]
+    [expected] = [e for e in case["expectations"] if e["expectation"]]
+    query = {"kind": "expectation", "owner": "alice"}
+    [mine] = [
+        t
+        for t in signed.get("/api/threads", params=query).json()
+        if t["head"]["digest"] == expected["expectation"]
+    ]
+    held = signed.get(f"/api/components/{mine['head']['digest']}").json()["body"]
+    diagnosis = {**held["data"]["diagnosis"]}
+    diagnosis["pattern"] = diagnosis["pattern"] + " | apixaban"
+    changed = {**held, "data": {**held["data"], "diagnosis": diagnosis}}
+    got = signed.post(
+        f"/api/threads/{mine['id']}/edits",
+        json={"head": mine["head"]["id"], "component": changed},
+    )
+    assert got.status_code == 201
 
 
 NO_RUNS = BEHIND = {"running": False, "behind": True, "whole": False}

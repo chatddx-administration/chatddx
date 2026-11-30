@@ -146,10 +146,22 @@ class ModelFacts(Component):
     active_parameters_b: float | None = None
     quantization: str | None = None
     context_length: int | None = None
+    own_context_length: int | None = None
     licence: str | None = None
     reasoning: ReasoningFacts = ReasoningFacts()
     sampling: SamplingFacts = SamplingFacts()
     output: OutputFacts = OutputFacts()
+
+    # Policy: the model's own context is kept only where its engines serve a shorter
+    # one, so that a thinking budget is asked for where the context is narrowed.
+    @model_validator(mode="after")
+    def _narrowed_context(self) -> Self:
+        own, served = self.own_context_length, self.context_length
+        if own is not None and (served is None or own <= served):
+            raise ValueError(
+                f"own_context_length {own} is kept only above context_length {served}"
+            )
+        return self
 
     def check_budget(self) -> None:
         match self.reasoning.budget:

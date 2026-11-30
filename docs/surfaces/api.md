@@ -1880,6 +1880,21 @@ expectation schema.
 * `score: UUID`
 * `labels: list[str]`
 
+## `scoring_again` `@router.post("/threads/{thread}/breakdown/scores", …)`
+`src/chatddx/api/breakdown.py:scoring_again`
+
+Scores again each run of the configuration's breakdown that isn't scored as
+things are now, its baseline gatherings' and its peers', by the scorers it is left
+to be scored by, a run already queued or under way left as it is. Costs what the
+breakdown costs and a queueing of each run.
+
+* `bench: BenchDep`
+* `thread: int`
+* ∟`list[UUID]`
+
+Raises:
+1. `NotFound`: `"this World names no baseline cases"`
+
 ## `scoring_of`
 `src/chatddx/api/events.py:scoring_of`
 

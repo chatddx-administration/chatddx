@@ -12,7 +12,7 @@ from chatddx.factors.engine import (
     flag_names,
     flag_value,
     model_of,
-    vllm_024,
+    vllm_bounded,
 )
 from chatddx.factors.facts import ModelFacts
 
@@ -57,23 +57,25 @@ class Facts(Frozen):
 
 
 # Policy: facts are kept per model, so the engines serving one narrow them only where
-# every one of them does, each a vLLM 0.24 whose flags say so.
+# every one of them does, each a vLLM of `BOUNDED` whose flags say so.
 def _narrowed(about: ModelFacts, engines: Mapping[str, Component]) -> ModelFacts:
-    local = [e for e in map(vllm_024, engines.values()) if e is not None]
+    local = [e for e in map(vllm_bounded, engines.values()) if e is not None]
     if not engines or len(local) < len(engines):
         return about
     doc = about.model_dump()
     lengths = [_length(e) for e in local]
     if all(n is not None for n in lengths):
         served = max(n for n in lengths if n is not None)
-        doc["context_length"] = min(served, about.context_length or served)
+        own = about.own_context_length or about.context_length
+        doc["context_length"] = min(served, own or served)
+        doc["own_context_length"] = own if own and own > served else None
     if about.reasoning.budget == "thinking_token_budget" and not any(
         flag_names(e.argv) & REASONING_FLAGS for e in local
     ):
         names = sorted(engines)
         doc["reasoning"]["budget"] = {
             "refused": f"{', '.join(names)} serve{'s' if len(names) == 1 else ''} it "
-            + "without --reasoning-parser or --reasoning-config, and vLLM 0.24 "
+            + "without --reasoning-parser or --reasoning-config, and vLLM "
             + "refuses a thinking budget without one"
         }
     narrowed = ModelFacts.model_validate(doc)

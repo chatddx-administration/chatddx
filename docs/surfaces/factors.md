@@ -60,10 +60,24 @@ Finds:
 * `values: tuple[str, ...]`
 * ∟`tuple[str, ...]`
 
+## `asks_to_reason`
+`src/chatddx/factors/lint.py:asks_to_reason`
+
+Whether the request asks the model to reason, None where it leaves that to the
+model's default.
+
+* `body: Mapping[str, JsonValue]`
+* ∟`bool | None`
+
 ## `BASELINE`
 `src/chatddx/factors/gathering.py:BASELINE`
 
 `BASELINE: tuple[Seeding, ...] = (…)`
+
+## `BOUNDED`
+`src/chatddx/factors/engine.py:BOUNDED`
+
+`BOUNDED = ("0.24.", "0.34.")`
 
 ## `Bundle` `(Frozen)`
 `src/chatddx/factors/bundle.py:Bundle`
@@ -845,10 +859,14 @@ Raises:
 * `active_parameters_b: float | None = None`
 * `quantization: str | None = None`
 * `context_length: int | None = None`
+* `own_context_length: int | None = None`
 * `licence: str | None = None`
 * `reasoning: ReasoningFacts = ReasoningFacts()`
 * `sampling: SamplingFacts = SamplingFacts()`
 * `output: OutputFacts = OutputFacts()`
+
+Raises:
+1. `ValueError`: `"own_context_length {own} is kept only above context_length {served}"` (through `ModelFacts._narrowed_context`, in a `ValidationError`)
 
 ## `ModelFacts.check_budget`
 `src/chatddx/factors/facts.py:ModelFacts.check_budget`
@@ -1877,6 +1895,12 @@ Raises:
 
 ## `vllm_024`
 `src/chatddx/factors/engine.py:vllm_024`
+
+* `engine: Component`
+* ∟`LocalEngine | None`
+
+## `vllm_bounded`
+`src/chatddx/factors/engine.py:vllm_bounded`
 
 * `engine: Component`
 * ∟`LocalEngine | None`

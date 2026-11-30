@@ -789,6 +789,14 @@ judge)
 :facts.sampling_unmatched — The sampling is what the facts recommend for other models, not this one. (warning; trial,
 judge)
 
+:facts.output_over_context — Max output tokens beyond the model's context, which vLLM refuses. (warning; trial, judge)
+
+:facts.thinking_unbounded — Thinking with no budget on a model whose engines serve it a shorter context than its own, so
+its thinking may leave no answer. (warning; trial, judge)
+
+:facts.budget_over_room — A thinking budget that takes all of the tokens a request has, max output tokens or the model's
+context, so no answer follows. (warning; trial, judge)
+
 ### Looking at translations
 
 Raised by a look (`src/chatddx/bench/seen.py:missing`).
@@ -831,8 +839,6 @@ engine)
 local engine)
 
 :engine.chat_template_unread — The report has no template text. (info; local engine)
-
-:engine.chat_template_not_the_model_s — The chat template isn't the model's own at this revision. (info; local engine)
 
 :endpoint.process — The server's process wasn't seen. (warning; local engine)
 

@@ -122,14 +122,18 @@ def _template(engine: LocalEngine, template: dict[str, Any]) -> Iterable[Finding
         )
     else:
         yield from check_chat_template(engine, cast(str, text).encode())
+
+
+def _own(template: dict[str, Any]) -> None:
     own = template.get("model_template")
-    if isinstance(own, dict) and cast(dict[str, Any], own).get("matches") is False:
-        yield Finding(
-            level="info",
-            code="engine.chat_template_not_the_model_s",
-            message="the chat template isn't the model's own at this revision ("
-            + f"{cast(dict[str, Any], own).get('path')})",
-            subject=engine.digest,
+    if (
+        template.get("used", True)
+        and isinstance(own, dict)
+        and cast(dict[str, Any], own).get("matches") is False
+    ):
+        raise ValueError(
+            f"its chat template {template.get('path')} isn't its model's own at this "
+            + f"revision, its {cast(dict[str, Any], own).get('path')}"
         )
 
 
@@ -205,6 +209,7 @@ def imported(
                 f"its model {found.get('id')} is no Hugging Face repo at a revision"
             )
         template = cast(dict[str, Any], _section(s, "chat_template"))
+        _own(template)
         model = LocalModel(
             repo=found["id"],
             revision=found["revision"],

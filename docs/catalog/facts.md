@@ -21,6 +21,24 @@ Written by `chatddx-dev index` from the messages said in `[parts.facts]`'s code 
 
 ## `src/chatddx/facts/lint.py`
 
+`facts.budget_over_room`
+
+```
+a thinking budget of %(budget)s tokens leaves the answer none of the %(room)s tokens a request has
+```
+
+`facts.thinking_unbounded`
+
+```
+its engines serve the model a shorter context than its own, and with no thinking budget its thinking may take all of the %(room)s tokens a request has and leave no answer
+```
+
+`facts.output_over_context`
+
+```
+max output tokens of %(tokens)s are more than the %(context)s tokens of the model's context, so every request is refused
+```
+
 `facts.missing`
 
 ```

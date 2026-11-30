@@ -2940,8 +2940,9 @@ msgstr "Scheman och verktyg"
 msgid "Score"
 msgstr "Rättning"
 
+#: frontend/src/lib/compose/Breakdown.svelte
 #: src/chatddx/portal/templates/macros.html
-#: src/chatddx/portal/templates/run.html
+#: src/chatddx/portal/templates/run.html src/chatddx/portal/templates/runs.html
 msgid "Score again"
 msgstr "Rätta igen"
 
@@ -3844,6 +3845,16 @@ msgstr "en rättare"
 msgid "a scorer grading against %(schema)s"
 msgstr "en rättare som rättar mot %(schema)s"
 
+#: src/chatddx/facts/lint.py
+#, python-format
+msgctxt "facts.budget_over_room"
+msgid ""
+"a thinking budget of %(budget)s tokens leaves the answer none of the "
+"%(room)s tokens a request has"
+msgstr ""
+"en tankebudget på %(budget)s tokens lämnar inget till svaret av de "
+"%(room)s tokens en förfrågan har"
+
 #: src/chatddx/factors/request.py
 #, python-format
 msgctxt "refusal"
@@ -4312,6 +4323,18 @@ msgstr "dess konfiguration: %(problem)s"
 msgid "its directory can't be read: %(why)s"
 msgstr "dess katalog kan inte läsas: %(why)s"
 
+#: src/chatddx/facts/lint.py
+#, python-format
+msgctxt "facts.thinking_unbounded"
+msgid ""
+"its engines serve the model a shorter context than its own, and with no "
+"thinking budget its thinking may take all of the %(room)s tokens a "
+"request has and leave no answer"
+msgstr ""
+"dess motorer ger modellen en kortare kontext än dess egen, och utan "
+"tankebudget kan tänkandet ta alla %(room)s tokens en förfrågan har och "
+"inte lämna något svar"
+
 #: frontend/src/lib/scorer/JudgeTexts.svelte
 msgid "its instructions"
 msgstr "dess instruktioner"
@@ -4417,6 +4440,16 @@ msgstr "inloggningsnamn, kommaseparerade"
 #: frontend/src/lib/compose/Settings.svelte
 msgid "max output tokens"
 msgstr "högsta antal utdatatokens"
+
+#: src/chatddx/facts/lint.py
+#, python-format
+msgctxt "facts.output_over_context"
+msgid ""
+"max output tokens of %(tokens)s are more than the %(context)s tokens of "
+"the model's context, so every request is refused"
+msgstr ""
+"högsta antal utdatatokens, %(tokens)s, är fler än modellens kontext på "
+"%(context)s tokens, så varje förfrågan vägras"
 
 #: frontend/src/lib/compose/Settings.svelte
 msgid "min p"

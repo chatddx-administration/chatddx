@@ -225,6 +225,17 @@ def stopping(bench: BenchDep, now: Annotated[bool, Form()] = False) -> Response:
     return RedirectResponse("/runs", 303)
 
 
+@router.post("/runs/scores")
+def scoring_left(bench: BenchDep, q: Annotated[str, Form()] = "") -> Response:
+    found = api.runs(bench, limit=len(bench.runs()), unscored=True, q=q)
+    for r in found:
+        with pressed():
+            _ = bench.queue_scoring(
+                bench.run(r.id), [s.scorer for s in r.unscored or []]
+            )
+    return RedirectResponse(_paged(1, True, q), 303)
+
+
 @router.post("/runs/{run}/scores")
 def scoring(bench: BenchDep, run: UUID) -> Response:
     started = bench.run(run)

@@ -5,7 +5,7 @@
   import { t, tn, tp, upFirst } from "$lib/locale";
   import { fieldName } from "$lib/schema/form";
   import { differs, estimated, grouped, languages, mean, named, scattered, unanswered } from "./breakdown";
-  import type { Following } from "./following.svelte";
+  import { Following } from "./following.svelte";
 
   let { thread, version, following }: { thread: number; version: number; following: Following } = $props();
 
@@ -53,6 +53,31 @@
     was = now;
   });
 
+  let rescoring = $state<Following | null>(null);
+  let pressed = $state(false);
+
+  async function rescore(): Promise<void> {
+    pressed = true;
+    const res = await api.POST("/api/threads/{thread}/breakdown/scores", { params: { path: { thread } } });
+    pressed = false;
+    if (!res.data) {
+      problem = why(res.error);
+      return;
+    }
+    if (res.data.length) rescoring = new Following(res.data, true, false);
+    else void read();
+  }
+
+  // Policy: read once more as the runs scored again end, as once the baseline's runs end.
+  $effect(() => {
+    if (rescoring === null || (rescoring.running && rescoring.problem === null)) return;
+    untrack(() => {
+      if (rescoring?.problem) problem = rescoring.problem;
+      rescoring = null;
+      void read();
+    });
+  });
+
   const HIGH = 150;
   const LEFT = 28;
   const RIGHT = 8;
@@ -65,6 +90,7 @@
   const groups = $derived(got === null ? [] : grouped(got));
   const latest = $derived<Point | null>(got?.gatherings.at(-1)?.point ?? null);
   const stale = $derived(got?.gatherings.some((g) => g.point.stale) ?? false);
+  const rescorable = $derived(stale || (got?.peers.some((p) => p.point.stale) ?? false));
   const incomplete = $derived(got?.gatherings.some((g) => g.point.missing) ?? false);
 
   const STRIP = 22;
@@ -127,6 +153,16 @@
         </li>
       {/if}
     </ul>
+    {#if rescorable || rescoring}
+      <button
+        type="button"
+        disabled={pressed || rescoring !== null || following.running}
+        onclick={() => void rescore()}
+      >
+        {#if pressed || rescoring}<LoaderCircleIcon class="size-4 animate-spin" />{/if}
+        {t("Score again")}
+      </button>
+    {/if}
   </header>
 
   {#if problem}

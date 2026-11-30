@@ -39,7 +39,8 @@ Take, the moves it asks for:
    Scoring, which links to Compose.
 3. **The code a scorer pins**, its metrics and what each measures and takes, is shipped, so it is the World's to show,
    as models are, and Scoring links to it.
-4. **Scoring again** stays on Runs, and Scoring links to what is left to score.
+4. **Scoring again** stays on Runs, a run at a time or all that is left to score at once
+   (`src/chatddx/portal/runs.py:scoring_left`), and Scoring links to what is left to score.
 5. **The navigation** reads Review, Compose, Scoring, Runs, Library, World: the three benches by who works at them, then
    what runs, the data model and the World. Built.
 6. **The name** Scoring, over Judging or Scorers: a run's scoring is what its scorer and judges make of it. Decided, as

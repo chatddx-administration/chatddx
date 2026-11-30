@@ -1308,6 +1308,62 @@
         }
       }
     },
+    "/api/threads/{thread}/breakdown/scores": {
+      "post": {
+        "tags": [
+          "threads"
+        ],
+        "summary": "Scoring Again",
+        "description": "Scores again each run of the configuration's breakdown that isn't scored as\nthings are now, its baseline gatherings' and its peers', by the scorers it is left\nto be scored by, a run already queued or under way left as it is. Costs what the\nbreakdown costs and a queueing of each run.",
+        "operationId": "scoring_again_api_threads__thread__breakdown_scores_post",
+        "security": [
+          {
+            "HTTPBearer": []
+          },
+          {
+            "APIKeyCookie": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "thread",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "title": "Thread"
+            }
+          }
+        ],
+        "responses": {
+          "202": {
+            "description": "The runs queued to be scored again",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "format": "uuid"
+                  },
+                  "title": "Response Scoring Again Api Threads  Thread  Breakdown Scores Post"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/gatherings/{started}": {
       "get": {
         "tags": [
