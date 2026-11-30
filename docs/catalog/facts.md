@@ -25,15 +25,12 @@ Written by `chatddx-dev index` from the messages said in `[parts.facts]`'s code 
 
 ```
 a thinking budget of %(budget)s tokens leaves the answer none of the %(room)s tokens a request has
-<<<<<<< signed
-=======
 ```
 
 `facts.thinking_unbounded`
 
 ```
 its engines serve the model a shorter context than its own, and with no thinking budget its thinking may take all of the %(room)s tokens a request has and leave no answer
->>>>>>> @stamp
 ```
 
 `facts.output_over_context`

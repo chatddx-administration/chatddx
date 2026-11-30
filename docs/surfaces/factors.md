@@ -59,8 +59,6 @@ Finds:
 
 * `values: tuple[str, ...]`
 * ∟`tuple[str, ...]`
-<<<<<<< signed
-=======
 
 ## `asks_to_reason`
 `src/chatddx/factors/lint.py:asks_to_reason`
@@ -70,7 +68,6 @@ model's default.
 
 * `body: Mapping[str, JsonValue]`
 * ∟`bool | None`
->>>>>>> @stamp
 
 ## `BASELINE`
 `src/chatddx/factors/gathering.py:BASELINE`
@@ -862,20 +859,14 @@ Raises:
 * `active_parameters_b: float | None = None`
 * `quantization: str | None = None`
 * `context_length: int | None = None`
-<<<<<<< signed
-=======
 * `own_context_length: int | None = None`
->>>>>>> @stamp
 * `licence: str | None = None`
 * `reasoning: ReasoningFacts = ReasoningFacts()`
 * `sampling: SamplingFacts = SamplingFacts()`
 * `output: OutputFacts = OutputFacts()`
-<<<<<<< signed
-=======
 
 Raises:
 1. `ValueError`: `"own_context_length {own} is kept only above context_length {served}"` (through `ModelFacts._narrowed_context`, in a `ValidationError`)
->>>>>>> @stamp
 
 ## `ModelFacts.check_budget`
 `src/chatddx/factors/facts.py:ModelFacts.check_budget`

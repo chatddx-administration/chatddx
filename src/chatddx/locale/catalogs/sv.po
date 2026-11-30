@@ -4331,12 +4331,9 @@ msgid ""
 "thinking budget its thinking may take all of the %(room)s tokens a "
 "request has and leave no answer"
 msgstr ""
-<<<<<<< signed
-=======
 "dess motorer ger modellen en kortare kontext än dess egen, och utan "
 "tankebudget kan tänkandet ta alla %(room)s tokens en förfrågan har och "
 "inte lämna något svar"
->>>>>>> @stamp
 
 #: frontend/src/lib/scorer/JudgeTexts.svelte
 msgid "its instructions"

@@ -45,12 +45,8 @@ Finds:
 5. `facts.output_note`: `note` (`info`, through `_pair`)
 6. `facts.output_over_context`: `"max output tokens of %(tokens)s are more than the %(context)s tokens of the model's context, so every request is refused"` (through `_pair`)
 7. `facts.budget_over_room`: `"a thinking budget of %(budget)s tokens leaves the answer none of the %(room)s tokens a request has"` (through `_pair`)
-<<<<<<< signed
-8. `facts.sampling_unmatched`: `"the configuration's sampling is what the facts recommend for %(others)s, not for %(name)s"` (through `_pair`)
-=======
 8. `facts.thinking_unbounded`: `"its engines serve the model a shorter context than its own, and with no thinking budget its thinking may take all of the %(room)s tokens a request has and leave no answer"` (through `_pair`)
 9. `facts.sampling_unmatched`: `"the configuration's sampling is what the facts recommend for %(others)s, not for %(name)s"` (through `_pair`)
->>>>>>> @stamp
 
 ## `Facts` `(Frozen)`
 `src/chatddx/facts/models.py:Facts`

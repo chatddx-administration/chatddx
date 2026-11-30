@@ -17,12 +17,8 @@ Written by `chatddx-dev index` from the comments in `[parts.facts]`'s code in `s
 
 ```
 # Policy: a request has the model's context at most, less its prompt, which varies by
-<<<<<<< signed
-# case, so what is told is what leaves no room whatever the prompt.
-=======
 # case, so what is told is what leaves no room whatever the prompt, and thinking with
 # no budget only where engines narrow the context, as elsewhere it rarely runs out.
->>>>>>> @stamp
 ```
 
 ## `src/chatddx/facts/models.py:_narrowed`
