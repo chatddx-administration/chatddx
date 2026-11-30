@@ -2787,3 +2787,7 @@
 2026-11-30T12:58:46Z	container	7.4	0	0	04babc8	pytest src/chatddx/facts src/chatddx/test/test_sample.py src/chatddx/test/test_worlds.py src/chatddx/factors
 2026-11-30T12:58:57Z	container	0.6	0	1	04babc8	./dev/check.sh docs
 2026-11-30T12:59:02Z	container	5.7	0	1	04babc8	./dev/check.sh format
+2026-11-30T13:23:21Z	container	0.5	0	0	59d870b	pytest src/chatddx/importers
+2026-11-30T13:23:53Z	container	0.8	0	2	59d870b	./dev/check.sh docs
+2026-11-30T13:24:01Z	container	8.4	0	2	59d870b	./dev/check.sh format
+2026-11-30T13:24:22Z	container	29.7	0	2	59d870b	./dev/check.sh python-lint
