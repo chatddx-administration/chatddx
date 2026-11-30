@@ -241,6 +241,16 @@ Written by `chatddx-dev index` from the comments in `[parts.portal]`'s code in `
 # Accommodating for pytest, as src/chatddx/test/helpers.py:curated_template does.
 ```
 
+<<<<<<< signed
+=======
+## `src/chatddx/portal/test/helpers.py:settled`
+
+```
+# Non-evident: a run is finished once sent, while its job may still be
+# scoring it.
+```
+
+>>>>>>> @stamp
 ## `src/chatddx/portal/test/test_browser.py:portal`
 
 ```

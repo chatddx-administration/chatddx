@@ -13,6 +13,7 @@ from httpx2 import Response
 from psycopg.conninfo import make_conninfo
 
 from chatddx import settings
+from chatddx.api.standing import OPEN
 from chatddx.inventory import Inventory, World
 from chatddx.locale import display_language
 from chatddx.portal.app import app
@@ -177,7 +178,10 @@ def settled(signed: TestClient, run: str) -> dict[str, Any]:
     for _ in range(500):
         if "under way" not in shown(signed, f"/runs/{run}"):
             found = signed.get(f"/api/runs/{run}").json()
-            if found["finished"]:
+            job = found["job"]
+            # Non-evident: a run is finished once sent, while its job may still be
+            # scoring it.
+            if found["finished"] and (job is None or job["status"] not in OPEN):
                 return found
         time.sleep(0.02)
     raise AssertionError(f"run {run} is still under way")
