@@ -1,4 +1,4 @@
-2026-11-30T11:24:57Z a7f746a ./dev/check.sh python-tests
+2026-11-30T14:54:05Z 378d9f1 ./dev/check.sh python-tests
 • python-tests
 ============================= test session starts ==============================
 platform linux -- Python 3.13.18, pytest-9.1.1, pluggy-1.6.0
@@ -11,7 +11,7 @@ created: 4/4 workers
 
 ........................................................................ [  5%]
 ........................................................................ [ 11%]
-........................................................................ [ 17%]
+.......................................F................................ [ 17%]
 ........................................................................ [ 23%]
 ........................................................................ [ 29%]
 .........sssssssssssssssssssssssssssssssss.............................. [ 35%]
@@ -27,14 +27,33 @@ created: 4/4 workers
 ........................................................................ [ 93%]
 ........................................................................ [ 99%]
 ..                                                                       [100%]
+=================================== FAILURES ===================================
+_______________ test_each_surface_is_as_chatddx_stamp_writes_it ________________
+[gw1] linux -- Python 3.13.18 /home/user/chatddx/.venv/bin/python
+
+    @pytest.mark.slow
+    def test_each_surface_is_as_chatddx_stamp_writes_it() -> None:
+        for s in proofs():
+>           assert not s.behind, "chatddx-dev index"
+E           AssertionError: chatddx-dev index
+E           assert not True
+E            +  where True = Proof(path=PosixPath('/home/user/chatddx/docs/surfaces/factors.md'), current='# `factors`\n\nWritten by `chatddx-dev i...minimal", "low", "medium", "high"] | None = None`\n* `chat_template_kwargs: Settings = Field(default_factory=dict)`\n').behind
+
+dev/src/chatddx_dev/index/test/test_index.py:1084: AssertionError
 ================================= slow budget ==================================
-470.6 s in 1193 tests; slow from 0.405 s on
-the quick run takes 37.7 s of it, 8%
-set up once for many tests: tmp_path_factory 0.0 s, cheap_hashing 0.0 s, shipped_test_tools 0.0 s, unsynced_commits 0.0 s, copies 0.0 s, plan 1.1 s, migrated 1.0 s, curated 4.0 s, described 1.1 s, loaded 1.7 s, ran 5.0 s, sampled 8.5 s, pytestconfig 0.0 s, parsed 1.6 s, each 0.2 s
-waited for, made ahead: db 32.0 s
-mark slow: src/chatddx/portal/test/test_running.py::test_a_baseline_with_texts_left_to_translate_runs_nothing_and_says_nothing_above (1.260 s)
-unmark: dev/src/chatddx_dev/stamp/test/test_stamp.py::test_docs_stamps_a_catalog_s_translations_since_the_commit_alone (0.131 s)
-unmark: src/chatddx/api/test/test_world.py::test_endpoints_say_what_they_serve_and_what_they_re_cleared_for (0.129 s)
-unmark: src/chatddx/bench/test/test_seen.py::test_a_judged_scorer_applies_where_the_world_lets_its_judges_run (0.110 s)
-unmark: src/chatddx/bench/test/test_writes.py::test_a_person_writes_expectations_and_hears_what_the_lints_say (0.105 s)
-================= 1193 passed, 33 skipped in 163.91s (0:02:43) =================
+530.5 s in 1193 tests; slow from 0.460 s on
+the quick run takes 42.3 s of it, 8%
+set up once for many tests: tmp_path_factory 0.0 s, cheap_hashing 0.0 s, shipped_test_tools 0.0 s, unsynced_commits 0.0 s, copies 0.0 s, plan 1.1 s, migrated 1.0 s, curated 3.7 s, described 1.0 s, loaded 1.8 s, ran 6.0 s, sampled 9.3 s, pytestconfig 0.0 s, parsed 2.1 s, each 0.2 s
+waited for, made ahead: db 38.1 s
+mark slow: src/chatddx/portal/test/test_running.py::test_a_baseline_with_texts_left_to_translate_runs_nothing_and_says_nothing_above (1.603 s)
+unmark: src/chatddx/api/test/test_people.py::test_a_cookie_s_unsafe_requests_must_come_from_this_site (0.126 s)
+unmark: src/chatddx/api/test/test_variations.py::test_a_judge_configuration_is_looked_at_as_a_judge (0.142 s)
+unmark: src/chatddx/bench/test/test_seen.py::test_a_fork_is_a_new_configuration_and_an_edit_a_new_version_of_one_s_own (0.150 s)
+unmark: src/chatddx/bench/test/test_seen.py::test_a_judged_scorer_applies_where_the_world_lets_its_judges_run (0.141 s)
+unmark: src/chatddx/bench/test/test_writes.py::test_a_person_writes_expectations_and_hears_what_the_lints_say (0.124 s)
+unmark: src/chatddx/repl/test/test_choosing.py::test_set_model_swaps_the_model_keeping_every_pick_and_runs_under_its_handle (0.124 s)
+unmark: src/chatddx/repl/test/test_listing.py::test_judge_configurations_are_listed_apart (0.117 s)
+unmark: src/chatddx/repl/test/test_scoring.py::test_take_names_the_cases_shared_by_several_owners (0.112 s)
+=========================== short test summary info ============================
+FAILED dev/src/chatddx_dev/index/test/test_index.py::test_each_surface_is_as_chatddx_stamp_writes_it
+============ 1 failed, 1192 passed, 33 skipped in 173.54s (0:02:53) ============

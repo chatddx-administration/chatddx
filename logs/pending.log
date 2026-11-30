@@ -1,9 +1,4 @@
-2026-11-30T12:51:09Z 02fb686 ./dev/check.sh pending
+2026-11-30T20:17:40Z 9c1e24b ./dev/check.sh pending
 • pending
-flag: docs/catalog/compose.md: 1 stamp pending
-flag: docs/catalog/portal.md: 1 stamp pending
-flag: docs/comments/compose.md: 1 stamp pending
-flag: docs/parts/compose.md: 2 stamps pending
-flag: docs/parts/portal.md: 1 stamp pending
-flag: docs/surfaces/api.md: 1 stamp pending
-flag: docs/surfaces/bench.md: 2 stamps pending
+ok
+ok
