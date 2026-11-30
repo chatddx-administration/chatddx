@@ -412,8 +412,8 @@ msgstr[1] "%(num)s ogiltiga"
 msgctxt "attestation.prompt_tokens"
 msgid "%(num)s item has no prompt token fingerprint"
 msgid_plural "%(num)s items have no prompt token fingerprint"
-msgstr[0] "%(num)s post har inget fingeravtryck av promptens token"
-msgstr[1] "%(num)s poster har inget fingeravtryck av promptens token"
+msgstr[0] "%(num)s post har inget systemsignatur av promptens token"
+msgstr[1] "%(num)s poster har inget systemsignatur av promptens token"
 
 #: src/chatddx/ledger/run.py
 #, python-format
@@ -1111,7 +1111,7 @@ msgstr "Ett värde leder till sin rättning, där svaret läses mot facit."
 
 #: frontend/src/lib/compose/Settings.svelte
 msgid "A value left out is the engine's."
-msgstr "Ett värde som utelämnas blir motorns."
+msgstr "Ett värde som utelämnas blir inferensserverns."
 
 #: src/chatddx/portal/templates/scoring.html
 msgid ""
@@ -1391,7 +1391,7 @@ msgid ""
 msgstr ""
 "Fall kommer avidentifierade, från en känd källa eller inskrivna av en "
 "kliniker, som avidentifierar dem. En vinjett skickas bara till ändpunkter"
-" som är godkända för den, och loggen sparar den som ett fingeravtryck."
+" som är godkända för den, och loggen sparar den som ett systemsignatur."
 
 #: frontend/src/lib/review/Appendices.svelte
 #: src/chatddx/portal/templates/review.html
@@ -1923,7 +1923,7 @@ msgstr "Bara hos några"
 
 #: frontend/src/lib/compose/Settings.svelte
 msgid "Held to its schema by the engine, as response_format."
-msgstr "Hålls till sitt schema av motorn, som response_format."
+msgstr "Hålls till sitt schema av inferensservern, som response_format."
 
 #: frontend/src/lib/plan/DiagnosisCard.svelte
 msgctxt "probability"
@@ -2410,7 +2410,7 @@ msgstr ""
 
 #: src/chatddx/portal/templates/macros.html
 msgid "No endpoint here serves its engine."
-msgstr "Ingen ändpunkt här tillhandahåller dess inferensserver."
+msgstr "Ingen ändpunkt har sin inferensserver."
 
 #: src/chatddx/portal/templates/scoring.html
 #, python-format
@@ -3266,7 +3266,7 @@ msgstr "Modellen saknar alias och går inte att använda."
 
 #: frontend/src/lib/compose/Settings.svelte
 msgid "The one the engine's API takes."
-msgstr "Den som motorns API tar emot."
+msgstr "Den som inferensserverns API tar emot."
 
 #: src/chatddx/portal/templates/score.html
 msgid ""
@@ -4032,7 +4032,7 @@ msgstr "fall du har tillgång till är på det"
 #, python-format
 msgctxt "engine.closure"
 msgid "closure %(closure)s is not a Nix store path"
-msgstr "closure %(closure)s är ingen sökväg i Nix-förrådet"
+msgstr "closure %(closure)s är ingen sökväg i Nix store"
 
 #: src/chatddx/portal/templates/case.html
 #: src/chatddx/portal/templates/thread.html
@@ -4192,7 +4192,7 @@ msgstr "exempel"
 
 #: src/chatddx/portal/templates/case.html
 msgid "fingerprint"
-msgstr "fingeravtryck"
+msgstr "systemsignatur"
 
 #: frontend/src/islands/RunLive.svelte frontend/src/lib/compose/baseline.ts
 #: src/chatddx/portal/templates/macros.html
@@ -4331,9 +4331,9 @@ msgid ""
 "thinking budget its thinking may take all of the %(room)s tokens a "
 "request has and leave no answer"
 msgstr ""
-"dess motorer ger modellen en kortare kontext än dess egen, och utan "
-"tankebudget kan tänkandet ta alla %(room)s tokens en förfrågan har och "
-"inte lämna något svar"
+"dess inferensserver ger modellen en kortare kontext än dess egen, och "
+"utan tankebudget kan tänkandet ta alla %(room)s tokens en förfrågan har "
+"och inte lämna något svar"
 
 #: frontend/src/lib/scorer/JudgeTexts.svelte
 msgid "its instructions"
@@ -5166,7 +5166,7 @@ msgstr ""
 #, python-format
 msgctxt "engine.system_drift"
 msgid "the engine said %(ways)s system fingerprints"
-msgstr "motorn angav %(ways)s systemfingeravtryck"
+msgstr "inferensservern angav %(ways)s systemsignatur"
 
 #: src/chatddx/factors/lint.py
 #, python-format
@@ -5218,7 +5218,7 @@ msgid ""
 "to resolve"
 msgstr ""
 "parametrarna för verktyget %(tool)s har $ref, som den här inferensservern"
-" inte är känd för att lösa upp"
+" inte kan läsa"
 
 #: src/chatddx/factors/lint.py
 #, python-format
@@ -5252,7 +5252,7 @@ msgstr "körningen har inte avslutats"
 
 #: frontend/src/lib/runs/events.ts
 msgid "the run's events stopped coming"
-msgstr "körningens händelser slutade komma"
+msgstr "körningens händelser slutade sändas"
 
 #: src/chatddx/portal/templates/macros.html
 msgctxt "after the button Compare"
@@ -5265,8 +5265,8 @@ msgid ""
 "the schema has $ref, which this engine isn't known to resolve; "
 "inline_refs@1 removes them"
 msgstr ""
-"schemat har $ref, som den här inferensservern inte är känd för att lösa "
-"upp; inline_refs@1 tar bort dem"
+"schemat har $ref, som den här inferensservern inte kan läsa;  "
+"inline_refs@1 tar bort dem"
 
 #: src/chatddx/ledger/score.py
 msgctxt "score.run_unfinished"
@@ -5481,7 +5481,7 @@ msgstr "uppdaterad"
 
 #: frontend/src/lib/review/faring.ts src/chatddx/portal/templates/compose.html
 msgid "update it on its page"
-msgstr "uppdatera den på dess sida"
+msgstr "uppdatera den på sin sida"
 
 #: src/chatddx/portal/templates/world.html
 #, python-format
