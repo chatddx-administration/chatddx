@@ -839,15 +839,6 @@ msgstr ""
 
 #: src/chatddx/portal/templates/thread.html
 #, python-format
-msgid ""
-"<a class=\"bench\" href=\"/compose/%(thread)s\">Open it in Compose</a>, "
-"where its texts and settings are written and saved"
-msgstr ""
-"<a class=\"bench\" href=\"/compose/%(thread)s\">Öppna den i "
-"Sammansättningen</a>, där dess texter och inställningar skrivs och sparas"
-
-#: src/chatddx/portal/templates/thread.html
-#, python-format
 msgid "<a class=\"bench\" href=\"/lab/run?trial=%(thread)s\">Run it</a>"
 msgstr "<a class=\"bench\" href=\"/lab/run?trial=%(thread)s\">Kör det</a>"
 
@@ -859,11 +850,6 @@ msgid ""
 msgstr ""
 "<a class=\"bench\" href=\"/scoring/%(thread)s\">Väg den i Rättning</a>, "
 "bredvid rättarna och bedömarna den arbetar med och hur de rättade"
-
-#: src/chatddx/portal/templates/translations.html
-#, python-format
-msgid "<a href=\"%(tried)s\">try it with the latest in Compose</a>"
-msgstr "<a href=\"%(tried)s\">prova den med den senaste i Sammansättningen</a>"
 
 #: src/chatddx/portal/templates/world.html
 #, python-format
@@ -1043,7 +1029,6 @@ msgstr ""
 
 #: frontend/src/lib/scorer/JudgeEditor.svelte
 #: frontend/src/lib/scorer/JudgeTexts.svelte
-#: src/chatddx/portal/templates/scoring.html
 msgid "A scorer asks the version of a judge it names until it follows another."
 msgstr ""
 "En rättare frågar den version av en bedömare som den namnger tills den "
@@ -1060,10 +1045,6 @@ msgstr ""
 #: src/chatddx/portal/templates/scoring.html
 msgid "A seed gave none"
 msgstr "Ett seed gav inget"
-
-#: src/chatddx/portal/templates/begun.html
-msgid "A thread of your own, from what is given here."
-msgstr "En egen tråd, utifrån det som visas här."
 
 #: src/chatddx/portal/templates/thread.html
 msgctxt "after the button Fork it as it is"
@@ -1085,19 +1066,6 @@ msgstr "En rundtur i portalen"
 #: src/chatddx/portal/templates/landing.html
 msgid "A tour, with fictional cases"
 msgstr "En rundtur, med fiktiva fall"
-
-#: src/chatddx/portal/templates/library.html
-msgid ""
-"A trial is begun of the cases picked on the <a "
-"href=\"/library?kind=case\">case shelf</a>, with <span class=\"font-"
-"medium\">Begin a trial of the picked</span>; or run a configuration on a "
-"case straight away in <a class=\"bench\" href=\"/review\">Review</a>."
-msgstr ""
-"Ett försök påbörjas av de fall som väljs på <a "
-"href=\"/library?kind=case\">hyllan för fall</a>, med <span class=\"font-"
-"medium\">Påbörja ett försök av de valda</span>; eller kör en "
-"konfiguration på ett fall direkt i <a class=\"bench\" "
-"href=\"/review\">Granskningen</a>."
 
 #: frontend/src/lib/compose/Settings.svelte
 msgid "A value given here is used in place of the one recommended."
@@ -1491,7 +1459,7 @@ msgstr "Blodstatus"
 #: src/chatddx/portal/templates/base.html
 #: src/chatddx/portal/templates/compose.html
 msgid "Compose"
-msgstr "Sammansättning"
+msgstr "Komponera"
 
 #: frontend/src/islands/Home.svelte frontend/src/lib/review/Faring.svelte
 #: src/chatddx/portal/templates/compose.html
@@ -1514,7 +1482,6 @@ msgstr "Konfigurationer som utelämnas"
 msgid "Configurations read"
 msgstr "Konfigurationer som läses"
 
-#: src/chatddx/portal/templates/begun.html
 #: src/chatddx/portal/templates/case.html
 #: src/chatddx/portal/templates/thread.html
 #: src/chatddx/portal/templates/world.html
@@ -1543,6 +1510,10 @@ msgstr ""
 #: src/chatddx/portal/templates/scoring.html
 msgid "Coverage"
 msgstr "Täckning"
+
+#: src/chatddx/portal/templates/library.html
+msgid "Create new"
+msgstr "Skapa ny"
 
 #: frontend/src/lib/plan/DiagnosisCard.svelte
 msgid "Critical"
@@ -1793,6 +1764,10 @@ msgstr "Fakta"
 msgid "Family"
 msgstr "Modellfamilj"
 
+#: src/chatddx/portal/templates/begun.html
+msgid "Fields"
+msgstr ""
+
 #: src/chatddx/portal/templates/world.html
 msgid "Files"
 msgstr "Filer"
@@ -1908,15 +1883,6 @@ msgstr "Alias"
 msgid "Hardware"
 msgstr "Hårdvara"
 
-#: src/chatddx/portal/templates/translations.html
-#, python-format
-msgid ""
-"Held by %(configurations)s: what they send that it doesn't translate yet "
-"comes first."
-msgstr ""
-"Hålls av %(configurations)s: det de skickar som den inte översätter än "
-"kommer först."
-
 #: src/chatddx/portal/templates/compare.html
 msgid "Held by only some"
 msgstr "Bara hos några"
@@ -2016,7 +1982,7 @@ msgstr "Den har inget recept, så dess delar kan inte ändras här."
 #: src/chatddx/portal/templates/case.html
 #: src/chatddx/portal/templates/thread.html
 msgid "It is the first."
-msgstr "Den är den första."
+msgstr "Detta är den första."
 
 #: frontend/src/lib/library/editors.ts
 #: frontend/src/lib/schema/SchemaField.svelte
@@ -2091,12 +2057,6 @@ msgid ""
 msgstr ""
 "Dess upprepningar: hur långt varje falls upprepning i snitt låg från sitt"
 " replikat, och %(alike)s av %(compared)s svarade ordagrant lika."
-
-#: src/chatddx/portal/templates/scoring.html
-msgid "Its request is a judge's configuration, written and saved in Compose."
-msgstr ""
-"Dess förfrågan är en bedömares konfiguration, skriven och sparad i "
-"Sammansättningen."
 
 #: frontend/src/islands/scoring.ts
 msgid ""
@@ -2401,12 +2361,6 @@ msgstr "Inget fall att granska taggat %(tags)s."
 #: src/chatddx/portal/templates/review.html
 msgid "No case to review."
 msgstr "Inget fall att granska."
-
-#: src/chatddx/portal/templates/translations.html
-msgid "No configuration you see holds it, so it is offered no text to translate."
-msgstr ""
-"Ingen konfiguration som du har tillgång till håller den, så den erbjuds "
-"ingen text att översätta."
 
 #: src/chatddx/portal/templates/macros.html
 msgid "No endpoint here serves its engine."
@@ -2855,7 +2809,9 @@ msgid "Runtime"
 msgstr "Körmiljö"
 
 #: frontend/src/islands/Compose.svelte frontend/src/lib/editors/Saving.svelte
-#: frontend/src/lib/review/Save.svelte
+#: frontend/src/lib/review/Save.svelte src/chatddx/portal/templates/begun.html
+#: src/chatddx/portal/templates/case.html
+#: src/chatddx/portal/templates/thread.html
 msgid "Save"
 msgstr "Spara"
 
@@ -2863,11 +2819,6 @@ msgstr "Spara"
 #: src/chatddx/portal/templates/translations.html
 msgid "Save it"
 msgstr "Spara"
-
-#: src/chatddx/portal/templates/case.html
-#: src/chatddx/portal/templates/thread.html
-msgid "Save what is said"
-msgstr "Spara vad som sägs"
 
 #: frontend/src/lib/scorer/JudgeTexts.svelte
 msgid "Save what it is asked"
@@ -3281,12 +3232,6 @@ msgid "The shape an answer must take, so that it can be read and graded."
 msgstr "Formen ett svar måste ha, så att det kan läsas och rättas."
 
 #: src/chatddx/portal/templates/begun.html
-#: src/chatddx/portal/templates/thread.html
-msgctxt "under the field language"
-msgid "The text's, kept with it."
-msgstr "Textens, sparad med den."
-
-#: src/chatddx/portal/templates/begun.html
 #, python-format
 msgid "The texts of %(configuration)s, into %(language)s."
 msgstr "Texterna i %(configuration)s, till %(language)s."
@@ -3415,15 +3360,6 @@ msgstr "Översätt den inte längre till %(language)s"
 #: src/chatddx/portal/templates/translations.html
 msgid "Translation"
 msgstr "Översättning"
-
-#: src/chatddx/portal/templates/begun.html
-msgid ""
-"Translations are begun of a configuration's texts, into a language; its "
-"recipe holds them once it picks them, in the Library or in Compose."
-msgstr ""
-"Översättningar påbörjas av en konfigurations texter, till ett språk; dess"
-" recept håller dem när det väljer dem, i Biblioteket eller i "
-"Sammansättningen."
 
 #: src/chatddx/portal/templates/run.html
 msgid "Trial"
@@ -3566,14 +3502,6 @@ msgstr ""
 msgid "What it was made from has moved on"
 msgstr "Det den gjordes av har gått vidare"
 
-#: src/chatddx/portal/templates/begun.html
-msgid ""
-"What its views and resources are called, by position, kept with its first"
-" version."
-msgstr ""
-"Vad dess vyer och resurser kallas, efter position, sparat med dess första"
-" version."
-
 #: src/chatddx/portal/templates/thread.html
 msgid "What its views and resources are called, by position, kept with this edit."
 msgstr ""
@@ -3680,27 +3608,9 @@ msgstr "Utredning"
 msgid "World"
 msgstr "Miljö"
 
-#: src/chatddx/portal/templates/library.html
-msgid "Write a new one"
-msgstr "Skriv en ny"
-
-#: src/chatddx/portal/templates/begun.html
-msgid "Write it"
-msgstr "Skriv"
-
 #: frontend/src/islands/library.ts
 msgid "Write it as JSON"
 msgstr "Skriv den som JSON"
-
-#: src/chatddx/portal/templates/begun.html
-msgctxt "after the button Write it"
-msgid "Writes a new thread of your own."
-msgstr "Skriver en ny egen tråd."
-
-#: src/chatddx/portal/templates/begun.html
-msgctxt "after the button Write it"
-msgid "Writes a new thread of your own; a translation left empty isn't kept."
-msgstr "Skriver en ny egen tråd; en översättning som lämnas tom sparas inte."
 
 #: frontend/src/lib/editors/writing.ts
 #, python-format
@@ -3891,7 +3801,6 @@ msgid "all"
 msgstr "alla"
 
 #: src/chatddx/portal/runs.py src/chatddx/portal/templates/scoring.html
-#: src/chatddx/portal/templates/translations.html
 msgid "an earlier version"
 msgstr "en tidigare version"
 

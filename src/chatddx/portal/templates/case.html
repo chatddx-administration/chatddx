@@ -118,7 +118,7 @@
     <label class="grid gap-1"><span class="font-medium">{{ _("language") | upfirst }}</span>
       <input name="language" pattern="{{ language_pattern }}" title="{{ _('a language tag, such as sv or pt-BR') }}" value="{{ case.language or '' }}" class="h-9 rounded-md border border-input bg-transparent px-2.5">
       <span class="text-xs text-muted-foreground">{{ pgettext("under the field Language", "Its vignette's: its cases are sent in it.") }}</span></label>
-    <div><button class="primary">{{ _("Save what is said") }}</button></div>
+    <div><button class="primary">{{ _("Save") }}</button></div>
   </form>
   <form method="post" action="/cases/{{ case.id }}/delete" class="mt-6 border-t border-border/60 pt-4 text-sm">
     <button class="danger">{{ _("Delete it") }}</button>

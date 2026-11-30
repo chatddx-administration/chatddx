@@ -12,10 +12,10 @@
 {% block main %}
 <div class="mx-auto max-w-5xl px-4 py-8">
   <nav aria-label="{{ _('Breadcrumb') }}" class="text-sm"><a href="/library?kind={{ word }}">← {{ word | kind }}</a></nav>
-  {{ heading(titled, _("A thread of your own, from what is given here.")) }}
+  {{ heading(titled) }}
   {{ refusal(typed, request) }}
   {% if word == "translations" %}
-  {% call section(_("Contents"), "holds") %}
+  {% call section(_("Fields"), "holds") %}
   {% if entries is none %}
   <form method="get" action="/library/new" class="flex flex-wrap items-end gap-3 text-sm">
     <input type="hidden" name="kind" value="translations">
@@ -26,7 +26,6 @@
     <label class="grid gap-1"><span class="text-muted-foreground">{{ pgettext("a language", "into") }}</span>
       <input name="into" required pattern="{{ language_pattern }}" title="{{ _('a language tag, such as sv or pt-BR') }}" value="{{ into or '' }}" placeholder="{{ _('such as sv') }}" class="h-9 w-36 rounded-md border border-input bg-transparent px-2.5"></label>
     <button>{{ _("Show") }}</button>
-    <span class="basis-full text-xs text-muted-foreground">{{ _("Translations are begun of a configuration's texts, into a language; its recipe holds them once it picks them, in the Library or in Compose.") }}</span>
   </form>
   {% else %}
   {% set of %}{% for id, named in configurations if id == configuration %}{{ named }}{% endfor %}{% endset %}
@@ -35,31 +34,29 @@
     {{ naming(typed) }}
     <div>{% for e in entries %}{{ entry(e, loop.index0, true, false) }}{% endfor %}</div>
     <div class="flex flex-wrap items-center gap-3 text-sm">
-      <button class="primary">{{ _("Write it") }}</button>
-      <span class="text-muted-foreground">{{ pgettext("after the button Write it", "Writes a new thread of your own; a translation left empty isn't kept.") }}</span>
+      <button class="primary">{{ _("Save") }}</button>
     </div>
   </form>
   {% endif %}
   {% endcall %}
   {% else %}
-  {% call section(_("Contents"), "holds") %}
+  {% call section(_("Fields"), "holds") %}
   <form method="post" action="{{ action }}" class="grid gap-4" data-checked>
     {{ naming(typed) }}
     {{ rows(fields, picked, titles, links) }}
     {% if languaged %}
     <label class="grid max-w-xs gap-1 text-sm"><span class="text-muted-foreground">{{ _("language") }}</span>
       <input name="language" pattern="{{ language_pattern }}" title="{{ _('a language tag, such as sv or pt-BR') }}" value="{{ typed.language or '' if typed else '' }}" class="h-9 rounded-md border border-input bg-transparent px-2.5" placeholder="—">
-      <span class="text-xs text-muted-foreground">{{ pgettext("under the field language", "The text's, kept with it.") }}</span></label>
+    </label>
     {% endif %}
     {% if labels is not none %}
     <label class="grid gap-1 text-sm"><span class="text-muted-foreground">{{ _("labels") }}</span>
       <textarea name="labels" rows="4" class="w-full rounded-md border border-input bg-transparent px-2.5 py-1.5 font-mono text-xs">
 {{ typed.labels if typed and typed.labels is not none else labels | pretty }}</textarea>
-      <span class="text-xs text-muted-foreground">{{ _("What its views and resources are called, by position, kept with its first version.") }}</span></label>
+      </label>
     {% endif %}
     <div class="flex flex-wrap items-center gap-3 text-sm">
-      <button class="primary">{{ _("Write it") }}</button>
-      <span class="text-muted-foreground">{{ pgettext("after the button Write it", "Writes a new thread of your own.") }}</span>
+      <button class="primary">{{ _("Save") }}</button>
     </div>
   </form>
   {% endcall %}

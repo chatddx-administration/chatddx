@@ -79,7 +79,7 @@
       {% if word == "case" %}
       <p class="mb-3 text-sm text-muted-foreground">{{ _("loaded with data sets, or typed on Home") | upfirst }}.</p>
       {% elif begun %}
-      <p class="mb-3 text-sm"><a class="begin" href="/library/new?kind={{ word }}">{{ _("Write a new one") }}</a></p>
+      <p class="mb-3 text-sm"><a class="begin" href="/library/new?kind={{ word }}">{{ _("Create new") }}</a></p>
       {% endif %}
       {% set shown = cases if word == "case" else threads %}
       {% set searched = of >= settings.ROWS_PER_PAGE %}
@@ -195,11 +195,8 @@
       </form>
       {% endif %}
       {% elif listing.q or listing.schema %}
-      <p class="text-sm text-muted-foreground">{{ _("none you see") | upfirst }}.</p>
-      {% elif word == "trial" %}
-      <p class="text-sm text-muted-foreground">{{ _("none you see") | upfirst }}. {% trans %}A trial is begun of the cases picked on the <a href="/library?kind=case">case shelf</a>, with <span class="font-medium">Begin a trial of the picked</span>; or run a configuration on a case straight away in <a class="bench" href="/review">Review</a>.{% endtrans %}</p>
-      {% else %}
-      <p class="text-sm text-muted-foreground">{{ _("none you see") | upfirst }}.</p>
+      <p class="text-sm text-muted-foreground">{{ upfirst }}.</p>
+      <p class="text-sm text-muted-foreground">{{ upfirst }}.</p>
       {% endif %}
       {% endif %}
       {% endcall %}

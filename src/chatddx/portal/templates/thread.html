@@ -29,7 +29,6 @@
     (_("Tags"), tagged),
     (_("Description"), thread.description or "—"),
   ]) }}
-  {% if thread.kind == "skeleton" and not thread.deleted %}<p class="mt-3 text-sm">{% trans thread=thread.id %}<a class="bench" href="/compose/{{ thread }}">Open it in Compose</a>, where its texts and settings are written and saved{% endtrans %}</p>{% endif %}
   {% if thread.kind in ("scorer", "judge") and not thread.deleted %}<p class="mt-3 text-sm">{% trans thread=thread.id %}<a class="bench" href="/scoring/{{ thread }}">Weigh it on Scoring</a>, beside the scorers and judges it works with and how they scored{% endtrans %}</p>{% endif %}
   {% endcall %}
 
@@ -75,7 +74,7 @@
     {% if languaged %}
     <label class="grid max-w-xs gap-1 text-sm"><span class="text-muted-foreground">{{ _("language") }}</span>
       <input name="language" pattern="{{ language_pattern }}" title="{{ _('a language tag, such as sv or pt-BR') }}" value="{{ typed.language or '' if typed else thread.language or '' }}" class="h-9 rounded-md border border-input bg-transparent px-2.5" placeholder="—">
-      <span class="text-xs text-muted-foreground">{{ pgettext("under the field language", "The text's, kept with it.") }}</span></label>
+    </label>
     {% endif %}
     {% if labels is not none %}
     <label class="grid gap-1 text-sm"><span class="text-muted-foreground">{{ _("labels") }}</span>
@@ -174,7 +173,7 @@
       <input name="tags" value="{{ about.tags }}" class="h-9 rounded-md border border-input bg-transparent px-2.5" placeholder="{{ _('comma separated') }}"></label>
     <label class="grid gap-1"><span class="font-medium">{{ _("Shared with") }}</span>
       <input name="shared" value="{{ about.shared }}" class="h-9 rounded-md border border-input bg-transparent px-2.5" placeholder="{{ _('logins, comma separated') }}"></label>
-    <div><button class="primary">{{ _("Save what is said") }}</button></div>
+    <div><button class="primary">{{ _("Save") }}</button></div>
   </form>
   <form method="post" action="/threads/{{ thread.id }}/delete" class="mt-6 border-t border-border/60 pt-4 text-sm">
     <button class="danger">{{ _("Delete it") }}</button>

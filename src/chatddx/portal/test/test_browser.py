@@ -1191,7 +1191,7 @@ def test_a_researcher_s_chunks_are_written_in_their_forms_and_made_into_a_config
     ]
 
     _ = page.goto("/library?kind=sampling")
-    page.get_by_role("link", name="Write a new one").click()
+    page.get_by_role("link", name="Create new").click()
     page.get_by_label("temperature", exact=True).fill("0.3")
     page.get_by_label("name", exact=True).fill("warm")
     page.get_by_role("button", name="Write it").click()
@@ -1202,7 +1202,7 @@ def test_a_researcher_s_chunks_are_written_in_their_forms_and_made_into_a_config
     )
 
     _ = page.goto("/library?kind=configuration")
-    page.get_by_role("link", name="Write a new one").click()
+    page.get_by_role("link", name="Create new one").click()
     _ = page.get_by_label("prompt", exact=True).select_option(prompt)
     _ = page.get_by_label("output", exact=True).select_option(label=LINES)
     _ = page.get_by_label("sampling", exact=True).select_option(warm)
