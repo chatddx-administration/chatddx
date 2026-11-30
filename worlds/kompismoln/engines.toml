@@ -95,6 +95,6 @@ tags = ["aquaman"]
 model = "qwen38-27b"
 hardware = { gpu = "NVIDIA GeForce RTX 5090", compute_capability = [12, 0], vram_mib = 32607, driver = "615.78.08" }
 runtime = { version = "0.34.0", closure = "/nix/store/dilsfs3dd19i5avskxnm9pyafpxwa41p-vllm-runtime" }
-chat_template = "5b40bc2e45824976e6bd0d057f5c1f2d6e9a939218a2af0de1b104111592e956"
-argv = ["--gpu-memory-utilization=0.88", "--kv-cache-memory=1715515904", "--max-model-len=16384", "--max-num-seqs=4", "--enable-prefix-caching", "--tool-call-parser=hermes", "--enable-auto-tool-choice", "--reasoning-parser=qwen3", "--no-enable-flashinfer-autotune", "--attention-backend=FLASHINFER", "--mm-encoder-attn-backend=TORCH_SDPA"]
+chat_template = "c3cf9e34abf4f9e36c2d72165aa9c132d3e2a725b6c2586aaa3a8af9d7a81041"
+argv = ["--gpu-memory-utilization=0.88", "--kv-cache-memory=1715515904", "--max-model-len=16384", "--max-num-seqs=4", "--enable-prefix-caching", "--tool-call-parser=qwen3_coder", "--enable-auto-tool-choice", "--reasoning-parser=qwen3", "--no-enable-flashinfer-autotune", "--attention-backend=FLASHINFER", "--mm-encoder-attn-backend=TORCH_SDPA"]
 env = { FLASHINFER_EXTRA_LDFLAGS = "-L$cuda_home/lib -L$cuda_home/lib/stubs", PYTHONPATH = "/nix/store/ciq7pbkqy1c8xj9rnqdr1z3bc0qzymmp-python3.14-quack-kernels-0.6.5/lib/python3.14/site-packages:/nix/store/mri2f3dzvsvg5s1kcrp8a3jhrnylrqyk-python3.14-torch-c-dlpack-ext-0.1.5/lib/python3.14/site-packages", VLLM_USE_FLASHINFER_SAMPLER = "0" }

@@ -16,7 +16,7 @@ host = "malborg"
 capacity = 4
 
 [endpoint."qwen38-27b@aquaman"]
-engine = "sha256:aca8b2cba337865bd8a9a44fe0bd9cb849b7392944796054976120cf1a6e5f51"
+engine = "sha256:1b16b39b39415741cf7d13385efc1a463035b5b948a47fb8f156d6223b273a77"
 url = "http://aquaman.via-pelle.int.kompismoln.se:12009/v1/"
 host = "aquaman"
 capacity = 4
@@ -46,4 +46,4 @@ bind = "127.0.0.1"
 "sha256:d23439a0afcbacbc060d483c774a17681a3f0e16e28bd02347306687b650e74f" = "/srv/models/huggingface/models--Inferact--Qwen3.8-27B-NVFP4/snapshots/6128240ebaf4eaa7bad2b3d1c72c37d677c5f462"
 
 [host.aquaman.templates]
-5b40bc2e45824976e6bd0d057f5c1f2d6e9a939218a2af0de1b104111592e956 = "/nix/store/73fbb6zdr9n3aqswswn8lf95h1qlk5wn-chat_template.jinja"
+c3cf9e34abf4f9e36c2d72165aa9c132d3e2a725b6c2586aaa3a8af9d7a81041 = "/nix/store/5cyijfkwb3866a6x765wvzdamgvk3vfy-chat_template.jinja"
