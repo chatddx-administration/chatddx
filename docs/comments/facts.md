@@ -13,8 +13,6 @@ Written by `chatddx-dev index` from the comments in `[parts.facts]`'s code in `s
 - A comment in or above no name is under its file alone, and comments on lines one after another are one.
 - A stamp pending is a git conflict, from `<<<<<<< signed` to `=======` as last stamped and on to the `>>>>>>>` closing it as written now, till it is stamped.
 
-<<<<<<< signed
-=======
 ## `src/chatddx/facts/lint.py:_room`
 
 ```
@@ -22,7 +20,6 @@ Written by `chatddx-dev index` from the comments in `[parts.facts]`'s code in `s
 # case, so what is told is what leaves no room whatever the prompt.
 ```
 
->>>>>>> @stamp
 ## `src/chatddx/facts/models.py:_narrowed`
 
 ```

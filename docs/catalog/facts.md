@@ -20,8 +20,6 @@ Written by `chatddx-dev index` from the messages said in `[parts.facts]`'s code 
 - A stamp pending is a git conflict, from `<<<<<<< signed` to `=======` as last stamped and on to the `>>>>>>>` closing it as written now, till it is stamped.
 
 ## `src/chatddx/facts/lint.py`
-<<<<<<< signed
-=======
 
 `facts.budget_over_room`
 
@@ -34,7 +32,6 @@ a thinking budget of %(budget)s tokens leaves the answer none of the %(room)s to
 ```
 max output tokens of %(tokens)s are more than the %(context)s tokens of the model's context, so every request is refused
 ```
->>>>>>> @stamp
 
 `facts.missing`
 
