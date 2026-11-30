@@ -97,8 +97,8 @@
   };
 </script>
 
-<div class="flex h-full flex-col">
-  <header class="border-b border-border/60 px-4 pt-4 pb-3">
+<div>
+  <header class="sticky top-0 z-10 rounded-t-2xl border-b border-border/60 bg-card px-4 pt-4 pb-3">
     <div class="flex items-start justify-between gap-3">
       <div class="min-w-0">
         <p class="text-[0.7rem] tracking-wide text-muted-foreground uppercase">{t("Measuring")}</p>
@@ -124,7 +124,7 @@
     {/if}
   </header>
 
-  <div class="min-h-0 flex-1 overflow-y-auto px-4 py-3" data-measured>
+  <div class="px-4 py-3" data-measured>
     {#if problem}
       <p role="alert" class="text-sm text-destructive">{problem}</p>
     {:else if got === null}

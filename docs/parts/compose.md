@@ -45,19 +45,19 @@ query (`schemas.Varying`, its parts, `head`, `under`, `tag`).
 
   - **What it sends**: a column of its own (`frontend/src/lib/compose/Preview.svelte`), brought in by **What it sends**
     as Review's Measuring is, the configurations sliding out to the left and it in from the right, and after the rest
-    below `xl`; `frontend/src/portal.css`'s `[data-slides]` moves both pages' columns. It is compiled as it is first
-    shown, as it shows another language's tab than it was compiled in and as **Update** is pressed, which is enabled
-    once what it would compile has changed. As read: the messages, each run of text that was put in from another part
-    tinted and named on hover, a text not yet translated being the text as it was, marked so; a slot as its chip and the
-    appendices as two placeholders laid out by the appendix layout; then the model, the rest of the body as it lands,
-    the tools offered and how the answer is held. As sent: the body, without a seed or `return_token_ids`, its texts'
-    line breaks breaking its lines. Both are marked against what the version drafted on sends in the same language, as
-    saved, once anything differs from it: a message changed word by word in its runs, one added or taken out whole, and
-    the body by line; saving makes the next to mark against (`frontend/src/lib/compose/diffing.ts`). What can't be
-    compiled says why above the last that could, dimmed. `POST /api/threads/{id}/previews`
-    (`src/chatddx/bench/composing.py:preview`) compiles the draft with `src/chatddx/factors/request.py:traced`, of which
-    `compile_request` is the skeleton alone. While it is open, the texts and their translations sit side by side only
-    where the column leaves room for it.
+    below `xl`; `frontend/src/portal.css`'s `[data-slides]` moves both pages' columns, and `[data-sticky]` keeps them in
+    view as the page scrolls. It is compiled as it is first shown, as it shows another language's tab than it was
+    compiled in and as **Update** is pressed, which is enabled once what it would compile has changed. As read: the
+    messages, each run of text that was put in from another part tinted and named on hover, a text not yet translated
+    being the text as it was, marked so; a slot as its chip and the appendices as two placeholders laid out by the
+    appendix layout; then the model, the rest of the body as it lands, the tools offered and how the answer is held. As
+    sent: the body, without a seed or `return_token_ids`, its texts' line breaks breaking its lines. Both are marked
+    against what the version drafted on sends in the same language, as saved, once anything differs from it: a message
+    changed word by word in its runs, one added or taken out whole, and the body by line; saving makes the next to mark
+    against (`frontend/src/lib/compose/diffing.ts`). What can't be compiled says why above the last that could, dimmed.
+    `POST /api/threads/{id}/previews` (`src/chatddx/bench/composing.py:preview`) compiles the draft with
+    `src/chatddx/factors/request.py:traced`, of which `compile_request` is the skeleton alone. While it is open, the
+    texts and their translations sit side by side only where the column leaves room for it.
 
   - **Save**: `POST /api/threads/{id}/saves` (`src/chatddx/bench/composing.py:compose`) writes, in one transaction, each
     chunk that changed to the thread its own came from, a version where that is the person's and else a fork under its

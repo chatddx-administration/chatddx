@@ -386,7 +386,7 @@
   [data-slides] {
     --slides-moving: 550ms cubic-bezier(0.32, 0.72, 0, 1);
     &:not([data-slid]) > [data-slide-in] {
-      @apply max-xl:hidden;
+      display: none;
     }
   }
   [data-review] {
@@ -409,16 +409,19 @@
         grid-template-columns var(--slides-moving),
         margin-left var(--slides-moving);
       & > [data-slide-out] {
+        position: sticky;
+        top: 1rem;
+        align-self: start;
+        max-height: calc(100dvh - 1rem - var(--sticky-below));
         transition:
           translate var(--slides-moving),
           opacity var(--slides-moving);
       }
       & > [data-slide-in] {
         opacity: 0;
-        visibility: hidden;
         transition:
           opacity var(--slides-moving),
-          visibility 0s 550ms;
+          display var(--slides-moving) allow-discrete;
         & > * {
           width: max(100%, var(--slides-in-width));
         }
@@ -432,10 +435,9 @@
         }
         & > [data-slide-in] {
           opacity: 1;
-          visibility: visible;
-          transition:
-            opacity var(--slides-moving),
-            visibility 0s;
+          @starting-style {
+            opacity: 0;
+          }
         }
       }
     }
@@ -444,6 +446,28 @@
     [data-slides],
     [data-slides] > * {
       transition: none !important;
+    }
+  }
+}
+
+/* Policy: the page is the one thing that scrolls, so that keys and the wheel move it wherever focus or the pointer is; a column marked sticky scrolls with it till its end is in view, then stays while the longer ones go on, above the foot that stays at the bottom, if any. base.html tells a sticky column its height and the grid its foot's, which CSS can't; without scripts, a column scrolls with the page. */
+@layer components {
+  @media (width >= 80rem) {
+    [data-slides] {
+      --sticky-below: 1rem;
+      &:has(> [data-sticky-foot]) {
+        --sticky-below: calc(var(--sticky-foot, 0px) + 2rem);
+      }
+    }
+    [data-sticky] {
+      position: sticky;
+      top: min(1rem, 100dvh - var(--sticky-below, 1rem) - var(--sticky-height, 100000vh));
+      align-self: start;
+    }
+    [data-sticky-foot] {
+      position: sticky;
+      bottom: 1rem;
+      z-index: 10;
     }
   }
 }
