@@ -2692,6 +2692,13 @@ runs
 ```
 
 ```
+<<<<<<< signed
+=======
+Score again
+```
+
+```
+>>>>>>> @stamp
 show every one
 ```
 

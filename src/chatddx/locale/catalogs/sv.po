@@ -2940,8 +2940,9 @@ msgstr "Scheman och verktyg"
 msgid "Score"
 msgstr "Rättning"
 
+#: frontend/src/lib/compose/Breakdown.svelte
 #: src/chatddx/portal/templates/macros.html
-#: src/chatddx/portal/templates/run.html
+#: src/chatddx/portal/templates/run.html src/chatddx/portal/templates/runs.html
 msgid "Score again"
 msgstr "Rätta igen"
 

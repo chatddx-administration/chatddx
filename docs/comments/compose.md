@@ -37,6 +37,13 @@ Written by `chatddx-dev index` from the comments in `[parts.compose]`'s code in 
 
 ```
 // Policy: read once the section is near view, as most visits to a configuration write it rather than weigh it.
+<<<<<<< signed
+=======
+```
+
+```
+// Policy: read once more as the runs scored again end, as once the baseline's runs end.
+>>>>>>> @stamp
 ```
 
 ## `frontend/src/lib/compose/Breakdown.svelte:AGAIN`

@@ -28,6 +28,12 @@
     {% if q %}<a class="view" href="/runs{{ '?left=true' if left else '' }}">{{ _("show every one") }}</a>{% endif %}
   </form>
   {% endif %}
+  {% if left and runs %}
+  <form method="post" action="/runs/scores" class="mb-4">
+    {% if q %}<input type="hidden" name="q" value="{{ q }}">{% endif %}
+    <button class="primary">{{ _("Score again") }}</button>
+  </form>
+  {% endif %}
   {{ runs_table(runs, tallies, left) }}
   {% if newer or older %}
   <nav aria-label="{{ pgettext('of a list', 'Pages') }}" class="mt-4 flex flex-wrap items-center gap-3 text-sm">

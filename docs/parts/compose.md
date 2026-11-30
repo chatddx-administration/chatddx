@@ -95,7 +95,12 @@ compile, keeps the whole baseline from running: Run is disabled, the language's 
 texts left to translate, the top of the configuration pane says which language to translate it into where it has none,
 and why its translation fails otherwise (`src/chatddx/api/standing.py:standing`). A change to an expectation or a scorer
 that a view reads puts it behind as not scored as things are now, which Run mends by scoring again alone
+<<<<<<< signed
 (`src/chatddx/portal/test/test_running.py`).
+=======
+(`src/chatddx/portal/test/test_running.py`); the baselines before it and its peers' are left to How it fared's **Score
+again**.
+>>>>>>> @stamp
 
 ## How it fared
 
@@ -114,6 +119,13 @@ on the baseline cases (`frontend/src/lib/compose/Breakdown.svelte`), from `GET /
 - **The numbers**, folded: each view's estimate and Δ by run; and by run, how far its repeat's values were from its
   replicate's and how many answered alike to the letter (≡), the exception rather than the norm, its failed items,
   tokens and time, the languages its cases went in, and how many baseline cases it left unanswered.
+<<<<<<< signed
+=======
+
+- **Score again**, where a column or a peer is ringed: `POST /api/threads/{id}/breakdown/scores`
+  (`src/chatddx/api/breakdown.py:scoring_again`) scores again each of their runs left to score, those already queued or
+  under way left as they are, and how it fared is read again once they end.
+>>>>>>> @stamp
 
 It says what it can in numbers, symbols and words the portal already has, so that it adds little to translate.
 
