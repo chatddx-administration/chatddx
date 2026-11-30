@@ -2774,3 +2774,5 @@
 2026-11-30T11:24:13Z	container	26.3	0	4	a7f746a	./dev/check.sh python-lint
 2026-11-30T11:24:35Z	container	3.6	0	1	a7f746a	./dev/check.sh locale
 2026-11-30T11:24:54Z	container	22.7	0	1	a7f746a	./dev/check.sh python-lint
+2026-11-30T11:27:41Z	container	164.0	0	0	584874d	pytest -n 4
+2026-11-30T11:27:41Z	container	164.5	0	0	584874d	./dev/check.sh python-tests
