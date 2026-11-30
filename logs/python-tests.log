@@ -1,4 +1,4 @@
-2026-11-30T14:54:05Z 378d9f1 ./dev/check.sh python-tests
+2026-11-30T20:18:46Z 24f5430 ./dev/check.sh python-tests
 • python-tests
 ============================= test session starts ==============================
 platform linux -- Python 3.13.18, pytest-9.1.1, pluggy-1.6.0
@@ -11,15 +11,15 @@ created: 4/4 workers
 
 ........................................................................ [  5%]
 ........................................................................ [ 11%]
-.......................................F................................ [ 17%]
+........................................................................ [ 17%]
 ........................................................................ [ 23%]
 ........................................................................ [ 29%]
-.........sssssssssssssssssssssssssssssssss.............................. [ 35%]
+........sssssssssssssssssssssssssssssssss............................... [ 35%]
 ........................................................................ [ 41%]
 ........................................................................ [ 46%]
 ........................................................................ [ 52%]
 ........................................................................ [ 58%]
-........................................................................ [ 64%]
+.............................F.......................................... [ 64%]
 ........................................................................ [ 70%]
 ........................................................................ [ 76%]
 ........................................................................ [ 82%]
@@ -28,32 +28,49 @@ created: 4/4 workers
 ........................................................................ [ 99%]
 ..                                                                       [100%]
 =================================== FAILURES ===================================
-_______________ test_each_surface_is_as_chatddx_stamp_writes_it ________________
-[gw1] linux -- Python 3.13.18 /home/user/chatddx/.venv/bin/python
+____________ test_a_run_is_scored_again_and_run_again_from_its_page ____________
+[gw3] linux -- Python 3.13.18 /home/user/chatddx/.venv/bin/python
 
+signed = <starlette.testclient.TestClient object at 0x7ff034d0a690>
+
+    @pytest.mark.usefixtures("fake")
     @pytest.mark.slow
-    def test_each_surface_is_as_chatddx_stamp_writes_it() -> None:
-        for s in proofs():
->           assert not s.behind, "chatddx-dev index"
-E           AssertionError: chatddx-dev index
-E           assert not True
-E            +  where True = Proof(path=PosixPath('/home/user/chatddx/docs/surfaces/factors.md'), current='# `factors`\n\nWritten by `chatddx-dev i...minimal", "low", "medium", "high"] | None = None`\n* `chat_template_kwargs: Settings = Field(default_factory=dict)`\n').behind
+    def test_a_run_is_scored_again_and_run_again_from_its_page(signed: TestClient) -> None:
+        run = started(signed, score=False)
+        _ = settled(signed, run)
+        assert "Left to score:" in shown(signed, f"/runs/{run}")
+    
+        got = signed.post(f"/runs/{run}/scores")
+        assert (got.status_code, got.headers["location"]) == (303, f"/runs/{run}")
+        scored = settled(signed, run)
+        assert scored["scores"] and "Left to score:" not in shown(signed, f"/runs/{run}")
+        stale = signed.post(f"/runs/{run}/scores")
+        assert (stale.status_code, stale.headers["location"]) == (303, f"/runs/{run}")
+>       assert signed.get(f"/api/runs/{run}").json()["job"] == scored["job"]
+E       AssertionError: assert {'status': 'f...d': None, ...} == {'status': 'u...d': None, ...}
+E         
+E         Omitting 4 identical items, use -vv to show
+E         Differing items:
+E         {'ended': '2026-11-30T20:19:56.890880Z'} != {'ended': None}
+E         {'status': 'finished'} != {'status': 'under way'}
+E         Use -v to get more diff
 
-dev/src/chatddx_dev/index/test/test_index.py:1084: AssertionError
+src/chatddx/portal/test/test_running.py:68: AssertionError
 ================================= slow budget ==================================
-530.5 s in 1193 tests; slow from 0.460 s on
-the quick run takes 42.3 s of it, 8%
-set up once for many tests: tmp_path_factory 0.0 s, cheap_hashing 0.0 s, shipped_test_tools 0.0 s, unsynced_commits 0.0 s, copies 0.0 s, plan 1.1 s, migrated 1.0 s, curated 3.7 s, described 1.0 s, loaded 1.8 s, ran 6.0 s, sampled 9.3 s, pytestconfig 0.0 s, parsed 2.1 s, each 0.2 s
-waited for, made ahead: db 38.1 s
-mark slow: src/chatddx/portal/test/test_running.py::test_a_baseline_with_texts_left_to_translate_runs_nothing_and_says_nothing_above (1.603 s)
-unmark: src/chatddx/api/test/test_people.py::test_a_cookie_s_unsafe_requests_must_come_from_this_site (0.126 s)
-unmark: src/chatddx/api/test/test_variations.py::test_a_judge_configuration_is_looked_at_as_a_judge (0.142 s)
-unmark: src/chatddx/bench/test/test_seen.py::test_a_fork_is_a_new_configuration_and_an_edit_a_new_version_of_one_s_own (0.150 s)
-unmark: src/chatddx/bench/test/test_seen.py::test_a_judged_scorer_applies_where_the_world_lets_its_judges_run (0.141 s)
-unmark: src/chatddx/bench/test/test_writes.py::test_a_person_writes_expectations_and_hears_what_the_lints_say (0.124 s)
-unmark: src/chatddx/repl/test/test_choosing.py::test_set_model_swaps_the_model_keeping_every_pick_and_runs_under_its_handle (0.124 s)
-unmark: src/chatddx/repl/test/test_listing.py::test_judge_configurations_are_listed_apart (0.117 s)
-unmark: src/chatddx/repl/test/test_scoring.py::test_take_names_the_cases_shared_by_several_owners (0.112 s)
+428.3 s in 1193 tests; slow from 0.374 s on
+the quick run takes 34.9 s of it, 8%
+set up once for many tests: tmp_path_factory 0.0 s, cheap_hashing 0.0 s, shipped_test_tools 0.0 s, unsynced_commits 0.0 s, copies 0.0 s, migrated 0.9 s, curated 3.4 s, plan 0.8 s, described 0.8 s, loaded 1.4 s, ran 4.8 s, sampled 6.9 s, pytestconfig 0.0 s, parsed 1.7 s, each 0.2 s
+waited for, made ahead: db 29.8 s
+mark slow: src/chatddx/portal/test/test_running.py::test_a_baseline_with_texts_left_to_translate_runs_nothing_and_says_nothing_above (1.403 s)
+unmark: dev/src/chatddx_dev/stamp/test/test_stamp.py::test_docs_stamps_a_catalog_s_translations_since_the_commit_alone (0.112 s)
+unmark: src/chatddx/api/test/test_variations.py::test_a_judge_configuration_is_looked_at_as_a_judge (0.117 s)
+unmark: src/chatddx/api/test/test_world.py::test_endpoints_say_what_they_serve_and_what_they_re_cleared_for (0.124 s)
+unmark: src/chatddx/bench/test/test_seen.py::test_a_judged_scorer_applies_where_the_world_lets_its_judges_run (0.106 s)
+unmark: src/chatddx/bench/test/test_writes.py::test_a_person_writes_expectations_and_hears_what_the_lints_say (0.101 s)
+unmark: src/chatddx/repl/test/test_choosing.py::test_saving_again_is_a_new_version_or_nothing (0.117 s)
+unmark: src/chatddx/repl/test/test_listing.py::test_judge_configurations_are_listed_apart (0.076 s)
+unmark: src/chatddx/repl/test/test_scoring.py::test_take_names_the_cases_shared_by_several_owners (0.107 s)
+unmark: src/chatddx/runner/test/test_run.py::test_rounds_run_on_the_workers_above_concurrency_1 (0.102 s)
 =========================== short test summary info ============================
-FAILED dev/src/chatddx_dev/index/test/test_index.py::test_each_surface_is_as_chatddx_stamp_writes_it
-============ 1 failed, 1192 passed, 33 skipped in 173.54s (0:02:53) ============
+FAILED src/chatddx/portal/test/test_running.py::test_a_run_is_scored_again_and_run_again_from_its_page
+============ 1 failed, 1192 passed, 33 skipped in 144.76s (0:02:24) ============
