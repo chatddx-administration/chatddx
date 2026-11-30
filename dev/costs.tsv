@@ -2776,3 +2776,11 @@
 2026-11-30T11:24:54Z	container	22.7	0	1	a7f746a	./dev/check.sh python-lint
 2026-11-30T11:27:41Z	container	164.0	0	0	584874d	pytest -n 4
 2026-11-30T11:27:41Z	container	164.5	0	0	584874d	./dev/check.sh python-tests
+2026-11-30T12:51:10Z	container	0.8	1	6	02fb686	./dev/check.sh pending
+2026-11-30T12:51:11Z	container	2.9	0	6	02fb686	./dev/check.sh openapi
+2026-11-30T12:51:14Z	container	4.9	0	6	02fb686	./dev/check.sh locale
+2026-11-30T12:51:18Z	container	9.9	0	6	02fb686	./dev/check.sh format
+2026-11-30T12:51:27Z	container	18.5	0	6	02fb686	./dev/check.sh index
+2026-11-30T12:51:36Z	container	27.7	0	6	02fb686	./dev/check.sh python-lint
+2026-11-30T12:54:01Z	container	7.2	0	0	02fb686	pytest src/chatddx/test/test_sample.py src/chatddx/test/test_worlds.py
+2026-11-30T12:54:36Z	container	7.1	0	0	02fb686	pytest src/chatddx/test/test_sample.py src/chatddx/test/test_worlds.py src/chatddx/inventory
