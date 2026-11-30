@@ -64,14 +64,11 @@ Finds:
 `src/chatddx/factors/gathering.py:BASELINE`
 
 `BASELINE: tuple[Seeding, ...] = (…)`
-<<<<<<< signed
-=======
 
 ## `BOUNDED`
 `src/chatddx/factors/engine.py:BOUNDED`
 
 `BOUNDED = ("0.24.", "0.34.")`
->>>>>>> @stamp
 
 ## `Bundle` `(Frozen)`
 `src/chatddx/factors/bundle.py:Bundle`
@@ -1889,15 +1886,12 @@ Raises:
 * `engine: Component`
 * ∟`LocalEngine | None`
 
-<<<<<<< signed
-=======
 ## `vllm_bounded`
 `src/chatddx/factors/engine.py:vllm_bounded`
 
 * `engine: Component`
 * ∟`LocalEngine | None`
 
->>>>>>> @stamp
 ## `Wild` `@dataclass(frozen=True)`
 `src/chatddx/factors/select.py:Wild`
 

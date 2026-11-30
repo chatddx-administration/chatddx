@@ -17,11 +17,7 @@ Written by `chatddx-dev index` from the comments in `[parts.facts]`'s code in `s
 
 ```
 # Policy: facts are kept per model, so the engines serving one narrow them only where
-<<<<<<< signed
-# every one of them does, each a vLLM 0.24 whose flags say so.
-=======
 # every one of them does, each a vLLM of `BOUNDED` whose flags say so.
->>>>>>> @stamp
 ```
 
 ## `src/chatddx/facts/models.py:Facts.load`

@@ -168,8 +168,6 @@ prefixes of the flags it may not use (`src/chatddx/factors/engine.py:_abbreviati
     (`<repo>/trees/<commit>.json`), and offline it refuses a snapshot that lacks any listed file the call's patterns
     select, with `IncompleteSnapshotError` (huggingface_hub `_snapshot_download.py:_raise_if_incomplete_snapshot`). So a
     snapshot downloaded with `--exclude` doesn't start from its ID.
-<<<<<<< signed
-=======
 
 ## Bounds
 
@@ -179,16 +177,19 @@ serves are narrowed alike (docs/parts/facts.md). Its other items above are unrea
 
 1. A prompt longer than `--max-model-len` is refused, and `max_tokens` above it too; below it, `max_tokens` is cut to
    what the prompt leaves, so that an answer runs out with `length` rather than being refused
-   (https://github.com/vllm-project/vllm/blob/v0.34.0/vllm/entrypoints/serve/utils/api_utils.py#L234-L270, https://github.com/vllm-project/vllm/blob/v0.34.0/vllm/renderers/params.py#L271-L283).
+   (https://github.com/vllm-project/vllm/blob/v0.34.0/vllm/entrypoints/serve/utils/api_utils.py#L234-L270,
+   https://github.com/vllm-project/vllm/blob/v0.34.0/vllm/renderers/params.py#L271-L283).
 
 2. A request with `thinking_token_budget` is refused unless reasoning is set up
-   (https://github.com/vllm-project/vllm/blob/v0.34.0/vllm/v1/engine/input_processor.py#L191-L199), which `--reasoning-parser` alone does
-   (https://github.com/vllm-project/vllm/blob/v0.34.0/vllm/engine/arg_utils.py#L3148-L3153) with the parser's own start and end of thinking
-   (https://github.com/vllm-project/vllm/blob/v0.34.0/vllm/parser/engine/parser_engine.py#L205-L211). Spent, the budget forces the end of thinking, counted from its latest
-   start, a chat template's in the prompt included (https://github.com/vllm-project/vllm/blob/v0.34.0/vllm/v1/worker/gpu/sample/thinking_budget.py#L136-L260). Checked on
-   Qwen3.8-27B-NVFP4 with `--reasoning-parser=qwen3`: a budget of 64 ended its thinking at token 63, and the answer
+   (https://github.com/vllm-project/vllm/blob/v0.34.0/vllm/v1/engine/input_processor.py#L191-L199), which
+   `--reasoning-parser` alone does
+   (https://github.com/vllm-project/vllm/blob/v0.34.0/vllm/engine/arg_utils.py#L3148-L3153) with the parser's own start
+   and end of thinking
+   (https://github.com/vllm-project/vllm/blob/v0.34.0/vllm/parser/engine/parser_engine.py#L205-L211). Spent, the budget
+   forces the end of thinking, counted from its latest start, a chat template's in the prompt included
+   (https://github.com/vllm-project/vllm/blob/v0.34.0/vllm/v1/worker/gpu/sample/thinking_budget.py#L136-L260). Checked
+   on Qwen3.8-27B-NVFP4 with `--reasoning-parser=qwen3`: a budget of 64 ended its thinking at token 63, and the answer
    followed whole.
->>>>>>> @stamp
 
 ## The fake vLLM
 
