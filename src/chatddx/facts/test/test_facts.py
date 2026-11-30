@@ -111,7 +111,9 @@ def test_the_engines_serving_a_model_narrow_its_facts_where_all_of_them_do(
 
     qwen, gpt_oss = facts.models[QWEN_MODEL], facts.models[GPT_OSS_MODEL]
     alone = served(QWEN_MODEL, pelle=bare)
-    assert alone.context_length == 8192
+    assert (alone.context_length, alone.own_context_length) == (8192, 32768)
+    again = Facts.of([alone]).served({QWEN_MODEL: {"pelle": bare}}).models[QWEN_MODEL]
+    assert again == alone
     assert alone.reasoning.budget == Refusal(
         refused="pelle serves it without --reasoning-parser or --reasoning-config, and "
         + "vLLM refuses a thinking budget without one"
@@ -125,6 +127,10 @@ def test_the_engines_serving_a_model_narrow_its_facts_where_all_of_them_do(
     assert served(QWEN_MODEL, pelle=bare, remote=remote_engine(reg, QWEN_MODEL)) is qwen
     assert served(QWEN_MODEL, auto=given("--max-model-len", "-1")).context_length == (
         qwen.context_length
+    )
+    assert (
+        served(QWEN_MODEL, wide=given("--max-model-len=65536")).own_context_length
+        is None
     )
     later = given("--max-model-len=16384", "--reasoning-parser=qwen3")
     later = LocalEngine.model_validate(
@@ -286,6 +292,23 @@ def test_facts_check_pairs(facts: Facts) -> None:
     assert [code for code, _ in told(thinking_token_budget=16384)] == [
         "facts.budget_over_room"
     ]
+
+    narrowed = facts.models[QWEN_MODEL].model_copy(
+        update={"context_length": 16384, "own_context_length": 32768}
+    )
+    served = Facts.of([narrowed])
+    assert told() == [
+        (
+            "facts.thinking_unbounded",
+            "its engines serve the model a shorter context than its own, and with no "
+            + "thinking budget its thinking may take all of the 16384 tokens a "
+            + "request has and leave no answer",
+        )
+    ]
+    assert told(max_completion_tokens=11264, thinking_token_budget=8192) == []
+    assert told(chat_template_kwargs={"enable_thinking": False}) == []
+    with pytest.raises(ValidationError, match="kept only above"):
+        _ = narrowed.model_copy(update={"own_context_length": 16384})
 
     unknown = engine("someone/unknown")
     assert findings(skeleton(CompiledText()), unknown) == {"facts.missing": "info"}

@@ -66,7 +66,9 @@ def _narrowed(about: ModelFacts, engines: Mapping[str, Component]) -> ModelFacts
     lengths = [_length(e) for e in local]
     if all(n is not None for n in lengths):
         served = max(n for n in lengths if n is not None)
-        doc["context_length"] = min(served, about.context_length or served)
+        own = about.own_context_length or about.context_length
+        doc["context_length"] = min(served, own or served)
+        doc["own_context_length"] = own if own and own > served else None
     if about.reasoning.budget == "thinking_token_budget" and not any(
         flag_names(e.argv) & REASONING_FLAGS for e in local
     ):

@@ -94,6 +94,16 @@ Written by `chatddx-dev index` from the comments in `[parts.factors]`'s code in 
 
 ```
 # Dependency: facts are keyed by it, as by a remote model's.
+<<<<<<< signed
+=======
+```
+
+## `src/chatddx/factors/facts.py:ModelFacts._narrowed_context`
+
+```
+# Policy: the model's own context is kept only where its engines serve a shorter
+# one, so that a thinking budget is asked for where the context is narrowed.
+>>>>>>> @stamp
 ```
 
 ## `src/chatddx/factors/gatherer.py:gather`

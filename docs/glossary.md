@@ -791,6 +791,12 @@ judge)
 
 :facts.output_over_context — Max output tokens beyond the model's context, which vLLM refuses. (warning; trial, judge)
 
+<<<<<<< signed
+=======
+:facts.thinking_unbounded — Thinking with no budget on a model whose engines serve it a shorter context than its own,
+so its thinking may leave no answer. (warning; trial, judge)
+
+>>>>>>> @stamp
 :facts.budget_over_room — A thinking budget that takes all of the tokens a request has, max output tokens or the model's
 context, so no answer follows. (warning; trial, judge)
 

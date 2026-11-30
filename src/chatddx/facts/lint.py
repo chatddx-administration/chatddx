@@ -11,7 +11,7 @@ from chatddx.factors.facts import (
     Refusal,
     SamplingValues,
 )
-from chatddx.factors.lint import Languages, Reasons, lint
+from chatddx.factors.lint import Languages, Reasons, asks_to_reason, lint
 from chatddx.factors.request import Sampling, Skeleton
 from chatddx.factors.scoring import Judge
 from chatddx.factors.trial import Trial
@@ -59,7 +59,8 @@ def _model(subject: str, skeleton: Skeleton, model: ModelFacts) -> Iterable[Find
 
 
 # Policy: a request has the model's context at most, less its prompt, which varies by
-# case, so what is told is what leaves no room whatever the prompt.
+# case, so what is told is what leaves no room whatever the prompt, and thinking with
+# no budget only where engines narrow the context, as elsewhere it rarely runs out.
 def _room(subject: str, skeleton: Skeleton, model: ModelFacts) -> Iterable[Finding]:
     context = model.context_length
     if context is None:
@@ -85,6 +86,23 @@ def _room(subject: str, skeleton: Skeleton, model: ModelFacts) -> Iterable[Findi
             + "%(room)s tokens a request has",
             subject=subject,
             budget=budget,
+            room=room,
+        )
+    reasons = asks_to_reason(body)
+    if reasons is None:
+        reasons = model.reasons_by_default()
+    if (
+        budget is None
+        and reasons
+        and model.own_context_length is not None
+        and model.reasoning.budget == "thinking_token_budget"
+    ):
+        yield Finding.of(
+            "facts.thinking_unbounded",
+            "its engines serve the model a shorter context than its own, and with no "
+            + "thinking budget its thinking may take all of the %(room)s tokens a "
+            + "request has and leave no answer",
+            subject=subject,
             room=room,
         )
 
