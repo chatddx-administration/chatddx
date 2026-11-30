@@ -1880,8 +1880,6 @@ expectation schema.
 * `score: UUID`
 * `labels: list[str]`
 
-<<<<<<< signed
-=======
 ## `scoring_again` `@router.post("/threads/{thread}/breakdown/scores", …)`
 `src/chatddx/api/breakdown.py:scoring_again`
 
@@ -1897,7 +1895,6 @@ breakdown costs and a queueing of each run.
 Raises:
 1. `NotFound`: `"this World names no baseline cases"`
 
->>>>>>> @stamp
 ## `scoring_of`
 `src/chatddx/api/events.py:scoring_of`
 

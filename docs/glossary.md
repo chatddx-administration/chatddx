@@ -832,11 +832,6 @@ local engine)
 
 :engine.chat_template_unread — The report has no template text. (info; local engine)
 
-<<<<<<< signed
-:engine.chat_template_not_the_model_s — The chat template isn't the model's own at this revision. (info; local engine)
-
-=======
->>>>>>> @stamp
 :endpoint.process — The server's process wasn't seen. (warning; local engine)
 
 :endpoint.not_running — The server isn't running. (warning; local engine)

@@ -161,13 +161,10 @@ Repeats
 
 ```
 runs
-<<<<<<< signed
-=======
 ```
 
 ```
 Score again
->>>>>>> @stamp
 ```
 
 ```

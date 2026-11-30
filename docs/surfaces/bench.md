@@ -578,20 +578,13 @@ Raises:
 
 How a configuration fared on the baseline cases: the views its skeleton offers,
 its baseline gatherings in the order they ran, a version once for each time it
-<<<<<<< signed
-ran, and its peers among the configurations given.
-=======
 ran, its peers among the configurations given, and the runs of them all that
 aren't scored as things are now, with the scorers each is left to be scored by.
->>>>>>> @stamp
 
 * `views: tuple[View, ...]`
 * `timeline: tuple[Gathered, ...]`
 * `peers: tuple[Peer, ...]`
-<<<<<<< signed
-=======
 * `left: dict[UUID, frozenset[str]]`
->>>>>>> @stamp
 
 ## `broken`
 `src/chatddx/bench/handles.py:broken`
