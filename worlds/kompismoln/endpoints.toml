@@ -1,4 +1,4 @@
-# Written by `chatddx import-engine http://pelle.via-pelle.int.kompismoln.se:12008 http://malborg.via-pelle.int.kompismoln.se:12008`.
+# Written by `chatddx import-engine http://pelle.via-pelle.int.kompismoln.se:12008 http://malborg.via-pelle.int.kompismoln.se:12008 http://aquaman.via-pelle.int.kompismoln.se:12008`.
 # Where the engines in engines.toml are served, and where their hosts
 # keep what they pin; import again rather than edit. A World inventory
 # includes it.
@@ -13,6 +13,12 @@ capacity = 1
 engine = "sha256:389286f96e5ab0c3cdb4adcd9dde4718b1395064f5eaa02e5f2297de12a5f05c"
 url = "http://malborg.via-pelle.int.kompismoln.se:12009/v1/"
 host = "malborg"
+capacity = 4
+
+[endpoint."qwen38-27b@aquaman"]
+engine = "sha256:aca8b2cba337865bd8a9a44fe0bd9cb849b7392944796054976120cf1a6e5f51"
+url = "http://aquaman.via-pelle.int.kompismoln.se:12009/v1/"
+host = "aquaman"
 capacity = 4
 
 [host.pelle]
@@ -32,3 +38,12 @@ bind = "127.0.0.1"
 
 [host.malborg.templates]
 a4c9919cbbd4acdd51ccffe22da049264b1b73e59055fa58811a99efbd7c8146 = "/nix/store/b2wrirjmiw1zk4ciprdgpvjk12cximh9-chat_template.jinja"
+
+[host.aquaman]
+bind = "127.0.0.1"
+
+[host.aquaman.models]
+"sha256:d23439a0afcbacbc060d483c774a17681a3f0e16e28bd02347306687b650e74f" = "/srv/models/huggingface/models--Inferact--Qwen3.8-27B-NVFP4/snapshots/6128240ebaf4eaa7bad2b3d1c72c37d677c5f462"
+
+[host.aquaman.templates]
+5b40bc2e45824976e6bd0d057f5c1f2d6e9a939218a2af0de1b104111592e956 = "/nix/store/73fbb6zdr9n3aqswswn8lf95h1qlk5wn-chat_template.jinja"
