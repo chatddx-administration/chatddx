@@ -33,3 +33,16 @@ Written by `chatddx-dev index` from the comments in `[parts.facts]`'s code in `s
 # Provenance: the first two models' facts were the old inventory's llm facts (chatddx 7893656,
 # src/chatddx/data/inventory/llms.toml), ported by hand.
 ```
+<<<<<<< signed
+=======
+
+```
+# Provenance: Qwen/Qwen3.8-27B's model card, its sampling, efforts and context, with
+# Inferact/Qwen3.8-27B-NVFP4's config.json and chat template at the revision aquaman serves.
+```
+
+```
+# Non-evident: the chat template reads reasoning_effort itself, and refuses any but
+# xhigh, medium and low, so it is passed as a template argument rather than the field.
+```
+>>>>>>> @stamp
