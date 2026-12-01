@@ -145,13 +145,13 @@ def test_a_collaborator_leaves_a_share_until_it_is_shared_again(
     _ = bench.say(Subject(thread=mine), collaborators=["bob"])
     bobs = Bench(bench.conn, bob, bench.inventory)
     with pytest.raises(NotFound, match=f"no configuration {mine} shared with alice"):
-        _ = bench.leave(Subject(thread=mine))
+        _ = bench.leave(mine)
 
-    left = bobs.leave(Subject(thread=mine))
+    left = bobs.leave(mine)
     assert (left.owner, left.collaborators) == (bench.person.id, set())
     assert mine not in [e.thread for e, _ in bobs.threads("configuration")]
     with pytest.raises(NotFound, match=f"no configuration {mine} shared with bob"):
-        _ = bobs.leave(Subject(thread=mine))
+        _ = bobs.leave(mine)
 
     assert sees(bob.id, bench.say(Subject(thread=mine), collaborators=["bob"]))
 
@@ -177,7 +177,7 @@ def test_an_owner_corrects_a_case_s_language_and_deletes_it(bench: Bench) -> Non
         _ = bench.say(case, name="gone")
 
 
-def test_a_collaborator_says_a_case_s_tags_and_language_alone_and_leaves_it(
+def test_a_collaborator_says_a_case_s_tags_and_language_alone(
     bench: Bench,
 ) -> None:
     shared = bench.family("crlf")
@@ -196,10 +196,5 @@ def test_a_collaborator_says_a_case_s_tags_and_language_alone_and_leaves_it(
     for said_more in refused:
         with pytest.raises(NotFound, match=f"no case {shared.id} of yours"):
             _ = said_more()
-    left = bench.leave(Subject(family=shared.id))
-    assert not sees(bench.person.id, left)
-    assert shared.id not in [f.id for f in bench.families()]
-    with pytest.raises(NotFound, match=f"no case {shared.id} shared with alice"):
-        _ = bench.leave(Subject(family=shared.id))
     with pytest.raises(NotFound, match="no case 999999 of yours"):
         _ = bench.say(Subject(family=999999), name="nowhere")

@@ -1043,13 +1043,6 @@ Raises:
 * `thread: int`
 * ∟`Response`
 
-## `leave_family` `@router.post("/families/{family}/leave", status_code=204)`
-`src/chatddx/api/families.py:leave_family`
-
-* `bench: BenchDep`
-* `family: int`
-* ∟`Response`
-
 ## `LeftOut` `(_Schema)`
 `src/chatddx/api/schemas.py:LeftOut`
 

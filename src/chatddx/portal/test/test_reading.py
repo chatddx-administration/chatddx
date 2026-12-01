@@ -167,7 +167,6 @@ def test_cases_are_listed_by_tag_in_the_library_and_read_without_their_vignette(
 ) -> None:
     families = signed.get("/api/families").json()
     listed = shown(signed, "/library?kind=case")
-    assert "Loaded with data sets, or typed on Home." in listed
     for f in families:
         assert f'href="/cases/{f["id"]}"' in listed
     tagged = signed.get("/api/families", params={"tag": "swedish"}).json()
@@ -179,7 +178,7 @@ def test_cases_are_listed_by_tag_in_the_library_and_read_without_their_vignette(
     vignette = signed.get(f"/api/families/{noted['id']}/vignette").json()
     first = escape(vignette["text"].strip().splitlines()[0])
     page = shown(signed, f"/cases/{noted['id']}")
-    assert first not in page and f'href="/cases/{noted["id"]}/vignette"' in page
+    assert first not in page
     for case in signed.get(f"/api/families/{noted['id']}").json()["cases"]:
         for expected in case["expectations"]:
             assert escape(expected["title"]) in page

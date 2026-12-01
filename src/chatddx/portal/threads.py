@@ -723,7 +723,7 @@ def restoring(bench: BenchDep, thread: int) -> Response:
 def leaving(bench: BenchDep, thread: int) -> Response:
     word = word_of(api.thread(bench, thread).kind)
     with refused(NotFound):
-        _ = bench.leave(Subject(thread=thread))
+        _ = bench.leave(thread)
     return RedirectResponse(_home(word, thread), 303)
 
 

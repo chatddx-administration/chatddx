@@ -597,17 +597,6 @@ msgid "%(output)s: %(selected)s"
 msgstr "%(output)s: %(selected)s"
 
 #: src/chatddx/portal/templates/case.html
-#: src/chatddx/portal/templates/thread.html
-#, python-format
-msgid ""
-"%(owner)s shares it with you. Leaving takes it out of what you see, here "
-"and wherever it is offered, until %(owner)s shares it again."
-msgstr ""
-"%(owner)s delar detta med dig. Att lämna tar bort det ur det du har "
-"tillgång till, här och var det än erbjuds, tills %(owner)s delar det "
-"igen."
-
-#: src/chatddx/portal/templates/case.html
 #: src/chatddx/portal/templates/taken.html
 #, python-format
 msgid "%(owner)s's"
@@ -842,15 +831,6 @@ msgstr ""
 msgid "<a class=\"bench\" href=\"/lab/run?trial=%(thread)s\">Run it</a>"
 msgstr "<a class=\"bench\" href=\"/lab/run?trial=%(thread)s\">Kör det</a>"
 
-#: src/chatddx/portal/templates/thread.html
-#, python-format
-msgid ""
-"<a class=\"bench\" href=\"/scoring/%(thread)s\">Weigh it on Scoring</a>, "
-"beside the scorers and judges it works with and how they scored"
-msgstr ""
-"<a class=\"bench\" href=\"/scoring/%(thread)s\">Väg den i Rättning</a>, "
-"bredvid rättarna och bedömarna den arbetar med och hur de rättade"
-
 #: src/chatddx/portal/templates/world.html
 #, python-format
 msgid "<span class=\"font-medium\">%(judge)s</span> to %(handle)s"
@@ -1045,15 +1025,6 @@ msgstr ""
 #: src/chatddx/portal/templates/scoring.html
 msgid "A seed gave none"
 msgstr "Ett seed gav inget"
-
-#: src/chatddx/portal/templates/thread.html
-msgctxt "after the button Fork it as it is"
-msgid ""
-"A thread of your own, starting from its latest version, which follows "
-"this one's changes when you ask."
-msgstr ""
-"En egen tråd, som börjar från dess senaste version, och som uppdateras "
-"med den här trådens ändringar när du ber om det."
 
 #: frontend/src/lib/compose/Settings.svelte
 msgid "A tool call"
@@ -1721,14 +1692,6 @@ msgstr ""
 "sin kontrollsumma, hashen av det den innehåller, och som hänvisar till de"
 " faktorer den består av med deras."
 
-#: src/chatddx/portal/templates/library.html
-msgid ""
-"Everything you work with, kept with every version, so that nothing is "
-"lost and every run can be traced to what it ran. Your own first."
-msgstr ""
-"Allt du arbetar med, sparat med varje version, så att inget går förlorat "
-"och varje körning kan spåras till det den körde. Ditt eget först."
-
 #: src/chatddx/portal/templates/world.html
 msgid "Execution"
 msgstr "Exekvering"
@@ -1766,7 +1729,7 @@ msgstr "Modellfamilj"
 
 #: src/chatddx/portal/templates/begun.html
 msgid "Fields"
-msgstr ""
+msgstr "Fält"
 
 #: src/chatddx/portal/templates/world.html
 msgid "Files"
@@ -1990,16 +1953,6 @@ msgstr "Detta är den första."
 msgid "It isn't JSON yet: %(error)s"
 msgstr "Det är inte JSON än: %(error)s"
 
-#: src/chatddx/portal/templates/case.html
-#: src/chatddx/portal/templates/thread.html
-msgctxt "after the button Delete it"
-msgid ""
-"It stays in the runs that used it, and you can restore it from the "
-"Library."
-msgstr ""
-"Det finns kvar i de körningar som använde det, och du kan återställa det "
-"från Biblioteket."
-
 #: frontend/src/lib/compose/Said.svelte
 msgid "It still reads right"
 msgstr "Den stämmer fortfarande"
@@ -2021,11 +1974,6 @@ msgid ""
 "Its $refs replaced by what they point at before it is sent "
 "(inline_refs@1)."
 msgstr "Dess $refs ersätts med det de pekar på innan det skickas (inline_refs@1)."
-
-#: src/chatddx/portal/templates/library.html
-msgctxt "after the button Begin a trial of the picked"
-msgid "Its cases are the picked, and its language theirs."
-msgstr "Dess fall är de valda, och dess språk deras."
 
 #: src/chatddx/portal/templates/translations.html
 msgid "Its leading or trailing whitespace isn't its source's."
@@ -2065,11 +2013,6 @@ msgid ""
 msgstr ""
 "Dess förfrågan skrevs för hand, inte från ett recept: den ändras i "
 "Biblioteket."
-
-#: src/chatddx/portal/templates/case.html
-msgctxt "under the field Language"
-msgid "Its vignette's: its cases are sent in it."
-msgstr "Dess vinjetts: dess fall skickas på det."
 
 #: src/chatddx/portal/templates/vignette.html
 #, python-format
@@ -2126,7 +2069,6 @@ msgstr "Hamnar på %(level)s."
 msgid "Languages"
 msgstr "Språk"
 
-#: src/chatddx/portal/templates/case.html
 #: src/chatddx/portal/templates/thread.html
 msgid "Leave it"
 msgstr "Lämna"
@@ -2156,14 +2098,6 @@ msgid ""
 msgstr ""
 "Lämnat tomt, varje ändpunkts utförande; för en blandad ordning dras ett "
 "seed. Försöken körs som en start, köade som ditt jobb."
-
-#: src/chatddx/portal/templates/thread.html
-msgid "Left empty, it goes by its title."
-msgstr "Lämnat tomt går det under sin titel."
-
-#: src/chatddx/portal/templates/case.html
-msgid "Left empty, it goes by its vignette's place."
-msgstr "Lämnat tomt går det under sin vinjetts plats."
 
 #: src/chatddx/portal/templates/fields.html
 msgid "Left empty, it is none."
@@ -2741,10 +2675,6 @@ msgstr "Återuppta"
 msgid "Review"
 msgstr "Granskning"
 
-#: src/chatddx/portal/templates/case.html
-msgid "Review it"
-msgstr "Granska"
-
 #: src/chatddx/portal/templates/run.html
 #: src/chatddx/portal/templates/world.html
 msgid "Rig"
@@ -2846,18 +2776,6 @@ msgstr "Sparar en ny konfiguration av dina, ”%(name)s”, fristående från de
 #: frontend/src/lib/editors/writing.ts
 msgid "Saves a new version of it."
 msgstr "Sparar en ny version av den."
-
-#: src/chatddx/portal/templates/thread.html
-msgctxt "after the button Save it"
-msgid "Saves a new version of it."
-msgstr "Sparar en ny version av det."
-
-#: src/chatddx/portal/templates/translations.html
-msgctxt "after the button Save it"
-msgid "Saves a new version of it; a translation left empty or out isn't kept."
-msgstr ""
-"Sparar en ny version av den; en översättning som lämnas tom eller "
-"utelämnas sparas inte."
 
 #: frontend/src/lib/editors/writing.ts
 #, python-format
@@ -3101,15 +3019,6 @@ msgstr "Ta för de valda"
 msgctxt "expectations"
 msgid "Taken"
 msgstr "Tagna"
-
-#: src/chatddx/portal/templates/library.html
-msgctxt "after the button Take for the picked"
-msgid ""
-"Takes the expectation shared with you, under the schema, for each picked "
-"case: yours stay as they are."
-msgstr ""
-"Tar facit som delas med dig, under schemat, för varje valt fall: dina "
-"förblir som de är."
 
 #: src/chatddx/portal/templates/world.html
 msgid "Text cleanup"
@@ -3502,23 +3411,9 @@ msgstr ""
 msgid "What it was made from has moved on"
 msgstr "Det den gjordes av har gått vidare"
 
-#: src/chatddx/portal/templates/thread.html
-msgid "What its views and resources are called, by position, kept with this edit."
-msgstr ""
-"Vad dess vyer och resurser kallas, efter position, sparat med den här "
-"versionen."
-
 #: src/chatddx/portal/templates/landing.html
 msgid "What makes a result reproducible"
 msgstr "Vad som gör ett resultat reproducerbart"
-
-#: src/chatddx/portal/templates/updated.html
-msgid ""
-"What of yours was behind what it was made from, updated in this order so "
-"that what is read is updated before what reads it."
-msgstr ""
-"Det av ditt som låg efter det det gjordes av, uppdaterat i den här "
-"ordningen så att det som läses uppdateras före det som läser det."
 
 #: src/chatddx/portal/templates/world.html
 msgid ""
@@ -4277,10 +4172,6 @@ msgstr ""
 msgid "its tools' guidance"
 msgstr "dess verktygs vägledning"
 
-#: src/chatddx/portal/templates/case.html
-msgid "its vignette's text, on a page of its own"
-msgstr "dess vinjetts text, på en egen sida"
-
 #: frontend/src/lib/kinds.ts src/chatddx/portal/shelves.py
 msgctxt "kind"
 msgid "judge"
@@ -4336,10 +4227,6 @@ msgstr "rad för rad, som en lista"
 #, python-format
 msgid "listening on %(bind)s"
 msgstr "lyssnar på %(bind)s"
-
-#: src/chatddx/portal/templates/library.html
-msgid "loaded with data sets, or typed on Home"
-msgstr "laddade med datamängder, eller skrivna på Start"
 
 #: src/chatddx/portal/templates/case.html
 #: src/chatddx/portal/templates/thread.html
@@ -4920,7 +4807,6 @@ msgstr "tillhandahåller %(model)s"
 msgid "shared by several, to take from one: %(owners)s"
 msgstr "delad av flera, att ta från en: %(owners)s"
 
-#: src/chatddx/portal/templates/case.html
 #: src/chatddx/portal/templates/review.html
 #: src/chatddx/portal/templates/thread.html
 msgid "shared with you"
@@ -5264,11 +5150,6 @@ msgstr ""
 #: frontend/src/lib/review/Faring.svelte
 msgid "three replicates and a repeat, as things are now"
 msgstr "tre replikat och en upprepning, som det är nu"
-
-#: src/chatddx/portal/templates/library.html
-msgctxt "after the button Run the picked"
-msgid "together, as one start."
-msgstr "tillsammans, som en start."
 
 #: frontend/src/lib/kinds.ts src/chatddx/portal/shelves.py
 msgctxt "kind"

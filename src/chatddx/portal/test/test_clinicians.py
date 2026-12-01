@@ -159,7 +159,7 @@ def test_what_is_said_of_a_typed_case_is_changed_and_it_is_deleted_and_restored(
 
 
 @pytest.mark.slow
-def test_a_collaborator_leaves_a_case_shared_with_them(
+def test_a_case_shared_with_one_is_not_left(
     signed: TestClient, served: FastAPI, conn: Connection
 ) -> None:
     bob = People(conn).add("bob", "Bob")
@@ -167,16 +167,8 @@ def test_a_collaborator_leaves_a_case_shared_with_them(
     typed = bench.type_case(TYPED, language="en", name="bob's")
     _ = bench.say(Subject(family=typed.id), collaborators=["alice"])
     path = f"/cases/{typed.id}"
-    page = shown(signed, path)
-    assert "Shared with you" in page and f'action="{path}/leave"' in page
-    got = signed.post(f"{path}/leave")
-    assert (got.status_code, got.headers["location"]) == (303, "/library?kind=case")
-    assert f'href="{path}"' not in shown(signed, "/library?kind=case")
-    assert signed.get(path).status_code == 404
-
-    mine = signed.post("/api/families", json={"text": TYPED, "language": "en"}).json()
-    got = signed.post(f"/cases/{mine['id']}/leave")
-    assert got.status_code == 422 and "shared with alice" in got.text
+    assert "/leave" not in shown(signed, path)
+    assert signed.post(f"{path}/leave").status_code == 404
 
 
 @pytest.mark.slow
@@ -228,6 +220,6 @@ def test_expectations_shared_with_one_are_taken_for_the_picked_cases(
 @pytest.mark.slow
 def test_a_case_s_forms_from_another_site_write_nothing(signed: TestClient) -> None:
     elsewhere = {"Sec-Fetch-Site": "cross-site"}
-    for action in ("said", "delete", "restore", "leave", "replacement"):
+    for action in ("said", "delete", "restore", "replacement"):
         assert signed.post(f"/cases/1/{action}", headers=elsewhere).status_code == 403
     assert signed.post("/library/takes", headers=elsewhere).status_code == 403

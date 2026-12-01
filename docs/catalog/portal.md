@@ -946,15 +946,11 @@ a language tag, such as sv or pt-BR
 ```
 
 ```
-A thread of your own, from what is given here.
-```
-
-```
 Breadcrumb
 ```
 
 ```
-Contents
+Fields
 ```
 
 `a language`
@@ -980,6 +976,10 @@ Pick another
 ```
 
 ```
+Save
+```
+
+```
 Show
 ```
 
@@ -987,45 +987,11 @@ Show
 such as sv
 ```
 
-`under the field language`
-
-```
-The text's, kept with it.
-```
-
 ```
 The texts of %(configuration)s, into %(language)s.
 ```
 
-```
-Translations are begun of a configuration's texts, into a language; its recipe holds them once it picks them, in the Library or in Compose.
-```
-
-```
-What its views and resources are called, by position, kept with its first version.
-```
-
-```
-Write it
-```
-
-`after the button Write it`
-
-```
-Writes a new thread of your own.
-```
-
-`after the button Write it`
-
-```
-Writes a new thread of your own; a translation left empty isn't kept.
-```
-
 ## `src/chatddx/portal/templates/case.html`
-
-```
-%(owner)s shares it with you. Leaving takes it out of what you see, here and wherever it is offered, until %(owner)s shares it again.
-```
 
 ```
 %(owner)s's
@@ -1087,24 +1053,8 @@ id
 It is the first.
 ```
 
-`after the button Delete it`
-
-```
-It stays in the runs that used it, and you can restore it from the Library.
-```
-
 ```
 its replacement, at the current vignette: <span class="font-mono text-xs">%(replacement)s</span>
-```
-
-```
-its vignette's text, on a page of its own
-```
-
-`under the field Language`
-
-```
-Its vignette's: its cases are sent in it.
 ```
 
 ```
@@ -1113,14 +1063,6 @@ Kind
 
 ```
 language
-```
-
-```
-Leave it
-```
-
-```
-Left empty, it goes by its vignette's place.
 ```
 
 ```
@@ -1160,19 +1102,11 @@ Restore
 ```
 
 ```
-Review it
-```
-
-```
-Save what is said
+Save
 ```
 
 ```
 Shared with
-```
-
-```
-shared with you
 ```
 
 ```
@@ -1629,10 +1563,6 @@ Why measure
 , written in Review
 ```
 
-```
-A trial is begun of the cases picked on the <a href="/library?kind=case">case shelf</a>, with <span class="font-medium">Begin a trial of the picked</span>; or run a configuration on a case straight away in <a class="bench" href="/review">Review</a>.
-```
-
 `any owner`
 
 ```
@@ -1644,6 +1574,10 @@ Begin a trial of the picked
 ```
 
 ```
+Create new
+```
+
+```
 deleted
 ```
 
@@ -1651,10 +1585,6 @@ deleted
 
 ```
 each of them
-```
-
-```
-Everything you work with, kept with every version, so that nothing is lost and every run can be traced to what it ran. Your own first.
 ```
 
 ```
@@ -1671,12 +1601,6 @@ Find by name, owner, tag or description
 
 ```
 forked from %(origin)s
-```
-
-`after the button Begin a trial of the picked`
-
-```
-Its cases are the picked, and its language theirs.
 ```
 
 ```
@@ -1697,10 +1621,6 @@ latest version
 
 ```
 Library
-```
-
-```
-loaded with data sets, or typed on Home
 ```
 
 ```
@@ -1771,18 +1691,6 @@ Tags
 Take for the picked
 ```
 
-`after the button Take for the picked`
-
-```
-Takes the expectation shared with you, under the schema, for each picked case: yours stay as they are.
-```
-
-`after the button Run the picked`
-
-```
-together, as one start.
-```
-
 ```
 under %(schema)s
 ```
@@ -1793,10 +1701,6 @@ under any schema
 
 ```
 Update all
-```
-
-```
-Write a new one
 ```
 
 ```
@@ -2892,10 +2796,6 @@ a scorer
 ```
 
 ```
-A scorer asks the version of a judge it names until it follows another.
-```
-
-```
 a scorer grading against %(schema)s
 ```
 
@@ -3013,10 +2913,6 @@ Items judged
 
 ```
 its page in the Library
-```
-
-```
-Its request is a judge's configuration, written and saved in Compose.
 ```
 
 ```
@@ -3274,29 +3170,11 @@ yours
 ## `src/chatddx/portal/templates/thread.html`
 
 ```
-%(owner)s shares it with you. Leaving takes it out of what you see, here and wherever it is offered, until %(owner)s shares it again.
-```
-
-```
-<a class="bench" href="/compose/%(thread)s">Open it in Compose</a>, where its texts and settings are written and saved
-```
-
-```
 <a class="bench" href="/lab/run?trial=%(thread)s">Run it</a>
 ```
 
 ```
-<a class="bench" href="/scoring/%(thread)s">Weigh it on Scoring</a>, beside the scorers and judges it works with and how they scored
-```
-
-```
 a language tag, such as sv or pt-BR
-```
-
-`after the button Fork it as it is`
-
-```
-A thread of your own, starting from its latest version, which follows this one's changes when you ask.
 ```
 
 ```
@@ -3361,12 +3239,6 @@ Fork it as it is
 It is the first.
 ```
 
-`after the button Delete it`
-
-```
-It stays in the runs that used it, and you can restore it from the Library.
-```
-
 ```
 Kind
 ```
@@ -3381,10 +3253,6 @@ language
 
 ```
 Leave it
-```
-
-```
-Left empty, it goes by its title.
 ```
 
 ```
@@ -3458,21 +3326,15 @@ runs
 ```
 
 ```
+Save
+```
+
+```
 Save it
 ```
 
 ```
-Save what is said
-```
-
-```
 saved %(at)s by %(by)s
-```
-
-`after the button Save it`
-
-```
-Saves a new version of it.
 ```
 
 ```
@@ -3485,12 +3347,6 @@ shared with you
 
 ```
 Tags
-```
-
-`under the field language`
-
-```
-The text's, kept with it.
 ```
 
 ```
@@ -3510,10 +3366,6 @@ Versions
 ```
 
 ```
-What its views and resources are called, by position, kept with this edit.
-```
-
-```
 World
 ```
 
@@ -3524,15 +3376,7 @@ You deleted it: nobody else sees it, and it isn't offered anywhere.
 ## `src/chatddx/portal/templates/translations.html`
 
 ```
-<a href="%(tried)s">try it with the latest in Compose</a>
-```
-
-```
 a language tag, such as sv or pt-BR
-```
-
-```
-an earlier version
 ```
 
 ```
@@ -3545,10 +3389,6 @@ another, such as de
 
 ```
 cases you see are in it
-```
-
-```
-Held by %(configurations)s: what they send that it doesn't translate yet comes first.
 ```
 
 `languages`
@@ -3574,10 +3414,6 @@ Leave it out
 ```
 
 ```
-No configuration you see holds it, so it is offered no text to translate.
-```
-
-```
 none
 ```
 
@@ -3591,12 +3427,6 @@ not translated yet
 
 ```
 Save it
-```
-
-`after the button Save it`
-
-```
-Saves a new version of it; a translation left empty or out isn't kept.
 ```
 
 ```
@@ -3639,10 +3469,6 @@ now made for %(now)s, was %(was)s
 
 ```
 Updated
-```
-
-```
-What of yours was behind what it was made from, updated in this order so that what is read is updated before what reads it.
 ```
 
 ## `src/chatddx/portal/templates/vignette.html`

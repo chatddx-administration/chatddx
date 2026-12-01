@@ -55,10 +55,7 @@
 {% endif %}
   {% for e in t.entries %}{{ entry(e, loop.index0, editable) }}{% else %}<p class="text-sm text-muted-foreground">{{ _("none") | upfirst }}.</p>{% endfor %}
 {% if editable %}
-  <div class="mt-3 flex flex-wrap items-center gap-3 text-sm">
-    <button class="primary">{{ _("Save it") }}</button>
-    <span class="text-muted-foreground">{{ pgettext("after the button Save it", "Saves a new version of it; a translation left empty or out isn't kept.") }}</span>
-  </div>
+  <div class="mt-3 text-sm"><button class="primary">{{ _("Save it") }}</button></div>
 </form>
 {% endif %}
 {% endmacro %}

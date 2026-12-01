@@ -198,7 +198,6 @@ def test_a_thread_s_page_holds_its_versions_and_what_is_said(
     lines = thread(signed, "configuration", LINES)
     page = shown(signed, f"/threads/{lines['id']}")
     assert "<h2>Edit</h2>" in page
-    assert f'href="/compose/{lines["id"]}"' in page
 
 
 @pytest.mark.slow
@@ -443,7 +442,7 @@ def test_every_kind_a_person_writes_is_begun_from_the_library(
             signed, f"/library?kind={word}"
         )
         begun = signed.get(f"/library/new?kind={word}", follow_redirects=True).text
-        assert (">Show<" if word == "translations" else "Write it") in begun
+        assert (">Show<" if word == "translations" else ">Save<") in begun
         if word in ("instructions", "translations"):
             assert 'pattern="[a-z]{2,3}(-[A-Za-z0-9]{1,8})*"' in begun
     for word in ("tool", "expectation_schema", "canary_set"):

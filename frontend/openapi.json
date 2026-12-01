@@ -1670,49 +1670,6 @@
         }
       }
     },
-    "/api/families/{family}/leave": {
-      "post": {
-        "tags": [
-          "families"
-        ],
-        "summary": "Leave Family",
-        "operationId": "leave_family_api_families__family__leave_post",
-        "security": [
-          {
-            "HTTPBearer": []
-          },
-          {
-            "APIKeyCookie": []
-          }
-        ],
-        "parameters": [
-          {
-            "name": "family",
-            "in": "path",
-            "required": true,
-            "schema": {
-              "type": "integer",
-              "title": "Family"
-            }
-          }
-        ],
-        "responses": {
-          "204": {
-            "description": "Successful Response"
-          },
-          "422": {
-            "description": "Validation Error",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/HTTPValidationError"
-                }
-              }
-            }
-          }
-        }
-      }
-    },
     "/api/families/{family}/appendices": {
       "post": {
         "tags": [

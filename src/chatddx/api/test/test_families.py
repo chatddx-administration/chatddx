@@ -144,9 +144,7 @@ def test_an_owner_says_what_a_typed_case_is_and_a_collaborator_leaves_it(
         "sv",
     )
     assert signed.get(path, headers=bob).status_code == 200
-    got = signed.post(f"{path}/leave", headers=bob)
-    assert (got.status_code, got.content) == (204, b"")
-    assert signed.get(path, headers=bob).status_code == 404
+    assert signed.post(f"{path}/leave", headers=bob).status_code == 404
 
     assert signed.patch(path, json={"deleted": True}).json()["deleted"] is True
     assert typed["id"] not in [f["id"] for f in signed.get("/api/families").json()]

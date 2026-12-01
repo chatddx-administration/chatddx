@@ -23,9 +23,6 @@
     (_("Tags"), tagged),
     (_("Description"), case.description or "—"),
   ]) }}
-  {% if not case.deleted %}
-  <p class="mt-3 text-sm"><a class="bench" href="/review/{{ case.id }}">{{ _("Review it") }}</a> · <a href="/cases/{{ case.id }}/vignette">{{ _("its vignette's text, on a page of its own") }}</a></p>
-  {% endif %}
   {% endcall %}
 
   {% set last = bindings | length %}
@@ -106,8 +103,7 @@
   {% call section(_("Edit"), "said") %}
   <form method="post" action="/cases/{{ case.id }}/said" class="grid max-w-xl gap-3 text-sm">
     <label class="grid gap-1"><span class="font-medium">{{ _("name") | upfirst }}</span>
-      <input name="name" value="{{ named or '' }}" class="h-9 rounded-md border border-input bg-transparent px-2.5" placeholder="{{ bindings[-1].vignette.source }}/{{ bindings[-1].vignette.id }}">
-      <span class="text-xs text-muted-foreground">{{ _("Left empty, it goes by its vignette's place.") }}</span></label>
+      <input name="name" value="{{ named or '' }}" class="h-9 rounded-md border border-input bg-transparent px-2.5" placeholder="{{ bindings[-1].vignette.source }}/{{ bindings[-1].vignette.id }}"></label>
     <label class="grid gap-1"><span class="font-medium">{{ _("Description") }}</span>
       <textarea name="description" rows="3" class="rounded-md border border-input bg-transparent px-2.5 py-1.5">
 {{ case.description or '' }}</textarea></label>
@@ -116,22 +112,11 @@
     <label class="grid gap-1"><span class="font-medium">{{ _("Shared with") }}</span>
       <input name="shared" value="{{ case.collaborators | join(', ') }}" class="h-9 rounded-md border border-input bg-transparent px-2.5" placeholder="{{ _('logins, comma separated') }}"></label>
     <label class="grid gap-1"><span class="font-medium">{{ _("language") | upfirst }}</span>
-      <input name="language" pattern="{{ language_pattern }}" title="{{ _('a language tag, such as sv or pt-BR') }}" value="{{ case.language or '' }}" class="h-9 rounded-md border border-input bg-transparent px-2.5">
-      <span class="text-xs text-muted-foreground">{{ pgettext("under the field Language", "Its vignette's: its cases are sent in it.") }}</span></label>
+      <input name="language" pattern="{{ language_pattern }}" title="{{ _('a language tag, such as sv or pt-BR') }}" value="{{ case.language or '' }}" class="h-9 rounded-md border border-input bg-transparent px-2.5"></label>
     <div><button class="primary">{{ _("Save") }}</button></div>
   </form>
   <form method="post" action="/cases/{{ case.id }}/delete" class="mt-6 border-t border-border/60 pt-4 text-sm">
     <button class="danger">{{ _("Delete it") }}</button>
-    <span class="ml-2 text-muted-foreground">{{ pgettext("after the button Delete it", "It stays in the runs that used it, and you can restore it from the Library.") }}</span>
-  </form>
-  {% endcall %}
-  {% endif %}
-
-  {% if not mine and person.login in case.collaborators %}
-  {% call section((_("shared with you") | upfirst), "shared") %}
-  <form method="post" action="/cases/{{ case.id }}/leave" class="flex flex-wrap items-center gap-3 text-sm">
-    <button>{{ _("Leave it") }}</button>
-    <span class="text-muted-foreground">{{ _("%(owner)s shares it with you. Leaving takes it out of what you see, here and wherever it is offered, until %(owner)s shares it again.", owner=case.owner) }}</span>
   </form>
   {% endcall %}
   {% endif %}

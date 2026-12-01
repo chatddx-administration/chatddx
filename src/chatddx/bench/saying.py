@@ -100,12 +100,13 @@ def say(
     return read.about(seen.rows, subject)
 
 
-def leave(seen: Seen, subject: Subject) -> About:
-    """Takes the person out of what they see of a thread or a family shared with them,
-    by an entry of their own, until its owner shares it with them again.
+def leave(seen: Seen, thread: int) -> About:
+    """Takes the person out of what they see of a thread shared with them, by an entry
+    of their own, until its owner shares it with them again.
 
-    Reads the subject's entries before and after, and writes one entry.
+    Reads the thread's entries before and after, and writes one entry.
     """
+    subject = Subject(thread=thread)
     about = read.about(seen.rows, subject)
     if not collaborates(seen.person.id, about):
         raise NotFound(f"no {_what(seen, subject)} shared with {seen.person.login}")

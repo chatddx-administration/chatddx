@@ -260,13 +260,3 @@ def test_a_scorer_follows_a_judge_s_latest_version_from_the_judge_s_page(
     assert sum(v.get("judge") == mine["head"]["digest"] for v in views(followed)) == 2
     assert labels(followed) == labels(judged)
     assert signed.post(f"/scoring/{judged['id']}/follow", data=given).status_code == 404
-
-
-@pytest.mark.slow
-def test_a_scorer_and_a_judge_are_led_to_from_the_library(
-    signed: TestClient,
-) -> None:
-    judged = thread(signed, "scorer", "judged", "archive")
-    verdict = thread(signed, "judge", "verdict", "archive")
-    for t in (judged, verdict):
-        assert f'href="/scoring/{t["id"]}"' in shown(signed, f"/threads/{t['id']}")

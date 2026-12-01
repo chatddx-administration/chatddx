@@ -170,14 +170,6 @@ def restoring(bench: BenchDep, family: int) -> Response:
     return RedirectResponse(f"/cases/{family}", 303)
 
 
-@router.post("/cases/{family}/leave")
-def leaving(bench: BenchDep, family: int) -> Response:
-    _ = api.family(bench, family)
-    with refused(NotFound):
-        _ = bench.leave(Subject(family=family))
-    return RedirectResponse("/library?kind=case", 303)
-
-
 @router.post("/cases/{family}/replacement")
 def replacing(
     bench: BenchDep,

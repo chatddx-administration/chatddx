@@ -2940,3 +2940,79 @@
 2026-11-30T21:28:49Z	container	28.4	0	5	7ab4ce7	./dev/check.sh python-lint
 2026-11-30T21:30:38Z	container	116.8	0	5	7ab4ce7	pytest -m browser
 2026-11-30T21:30:39Z	container	122.9	0	5	7ab4ce7	./dev/check.sh browser
+2026-11-30T14:23:21Z	container	1.7	0	8	a7f746a	./dev/check.sh stamps
+2026-11-30T14:23:21Z	container	2.4	0	8	a7f746a	./dev/check.sh docs
+2026-11-30T14:23:23Z	container	4.2	0	8	a7f746a	./dev/check.sh openapi
+2026-11-30T14:23:26Z	container	7.3	0	8	a7f746a	./dev/check.sh pending
+2026-11-30T14:23:27Z	container	7.8	0	8	a7f746a	./dev/check.sh locale
+2026-11-30T14:23:32Z	container	12.5	0	8	a7f746a	./dev/check.sh format
+2026-11-30T14:23:38Z	container	3.8	0	8	a7f746a	pnpm --dir frontend test
+2026-11-30T14:23:38Z	container	18.9	0	8	a7f746a	./dev/check.sh frontend
+2026-11-30T14:23:42Z	container	23.0	0	8	a7f746a	./dev/check.sh index
+2026-11-30T14:23:49Z	container	29.4	0	8	a7f746a	./dev/check.sh python-lint
+2026-12-01T11:31:46Z	container	1.0	0	8	ee3a125	./dev/check.sh stamps
+2026-12-01T11:31:47Z	container	2.3	0	8	ee3a125	./dev/check.sh docs
+2026-12-01T11:31:48Z	container	3.1	0	8	ee3a125	./dev/check.sh openapi
+2026-12-01T11:31:50Z	container	4.6	1	8	ee3a125	./dev/check.sh pending
+2026-12-01T11:31:50Z	container	5.3	0	8	ee3a125	./dev/check.sh locale
+2026-12-01T11:31:58Z	container	13.0	0	8	ee3a125	./dev/check.sh format
+2026-12-01T11:32:04Z	container	3.9	0	8	ee3a125	pnpm --dir frontend test
+2026-12-01T11:32:04Z	container	19.0	0	8	ee3a125	./dev/check.sh frontend
+2026-12-01T11:32:07Z	container	22.6	1	8	ee3a125	./dev/check.sh index
+2026-12-01T11:32:22Z	container	37.0	0	8	ee3a125	./dev/check.sh python-lint
+2026-12-01T12:11:25Z	container	3.3	1	8	ee3a125	./dev/check.sh pending
+2026-12-01T12:11:38Z	container	16.7	1	8	ee3a125	./dev/check.sh index
+2026-12-01T12:12:15Z	container	0.4	1	2	ee3a125	./dev/check.sh pending
+2026-12-01T12:12:19Z	container	3.5	0	2	ee3a125	./dev/check.sh locale
+2026-12-01T12:12:32Z	container	17.0	0	2	ee3a125	./dev/check.sh index
+2026-12-01T12:12:36Z	container	0.3	1	0	ee3a125	./dev/check.sh pending
+2026-12-01T12:21:48Z	container	1.9	0	8	9a2751a	./dev/check.sh docs
+2026-12-01T12:21:48Z	container	2.2	0	8	9a2751a	./dev/check.sh stamps
+2026-12-01T12:21:49Z	container	3.2	0	8	9a2751a	./dev/check.sh openapi
+2026-12-01T12:21:52Z	container	6.0	0	8	9a2751a	./dev/check.sh pending
+2026-12-01T12:21:52Z	container	6.2	0	8	9a2751a	./dev/check.sh locale
+2026-12-01T12:21:55Z	container	9.8	0	8	9a2751a	./dev/check.sh format
+2026-12-01T12:22:05Z	container	19.3	0	8	9a2751a	./dev/check.sh index
+2026-12-01T12:22:15Z	container	29.6	0	8	9a2751a	./dev/check.sh python-lint
+2026-12-01T12:25:29Z	container	3.2	0	4	9a2751a	./dev/check.sh openapi
+2026-12-01T12:25:31Z	container	4.8	0	4	9a2751a	./dev/check.sh locale
+2026-12-01T12:25:34Z	container	8.2	0	4	9a2751a	./dev/check.sh format
+2026-12-01T12:25:44Z	container	18.0	0	4	9a2751a	./dev/check.sh index
+2026-12-01T12:25:54Z	container	28.2	0	4	9a2751a	./dev/check.sh python-lint
+2026-12-01T12:26:31Z	container	35.1	1	0	9a2751a	pytest -n 4 src/chatddx/bench/test/test_said.py src/chatddx/api/test/test_families.py src/chatddx/api/test/test_said.py src/chatddx/portal/test/test_clinicians.py src/chatddx/portal/test/test_reading.py src/chatddx/portal/test/test_trials.py src/chatddx/portal/test/test_library.py src/chatddx/portal/test/test_reviewing.py src/chatddx/locale
+2026-12-01T12:26:40Z	container	0.0	4	0	9a2751a	pytest --trace off src/chatddx/portal/test/test_browser.py -k 'appendix_case_and_expectation or reviews_a_case_writing or held_back_while or few_shot_messages or researcher_s_chunks or trial_is_begun or press_shows'
+2026-12-01T12:26:44Z	container	0.4	0	0	9a2751a	pytest src/chatddx/portal/test/test_browser.py -k 'appendix_case_and_expectation or reviews_a_case_writing or held_back_while or few_shot_messages or researcher_s_chunks or trial_is_begun or press_shows'
+2026-12-01T12:26:48Z	container	0.1	0	0	9a2751a	pytest -rs src/chatddx/portal/test/test_browser.py -k press_shows
+2026-12-01T12:29:30Z	container	154.5	1	0	9a2751a	pytest -m browser
+2026-12-01T12:29:31Z	container	160.4	1	0	9a2751a	./dev/check.sh browser
+2026-12-01T12:29:35Z	container	0.5	1	3	9a2751a	./dev/check.sh pending
+2026-12-01T12:29:38Z	container	2.6	0	3	9a2751a	./dev/check.sh stamps
+2026-12-01T12:29:53Z	container	4.2	0	3	9a2751a	pnpm --dir frontend test
+2026-12-01T12:29:53Z	container	18.5	0	3	9a2751a	./dev/check.sh frontend
+2026-12-01T12:32:31Z	container	176.1	1	3	9a2751a	pytest -n 4
+2026-12-01T12:32:31Z	container	176.7	1	3	9a2751a	./dev/check.sh python-tests
+2026-12-01T12:32:41Z	container	4.2	1	0	9a2751a	pytest src/chatddx/portal/test/test_translating.py src/chatddx/portal/test/test_library.py -k 'thread_s_page_holds or shows_its_entries or changed_and_one'
+2026-12-01T12:36:01Z	container	5.9	0	1	4e359d3	./dev/check.sh format
+2026-12-01T12:36:19Z	container	23.7	0	1	4e359d3	./dev/check.sh python-lint
+2026-12-01T12:39:23Z	container	173.2	0	1	4e359d3	pytest -m browser
+2026-12-01T12:39:24Z	container	183.1	0	1	4e359d3	./dev/check.sh browser
+2026-12-01T12:39:49Z	container	207.1	0	1	4e359d3	pytest -n 4
+2026-12-01T12:39:49Z	container	207.6	0	1	4e359d3	./dev/check.sh python-tests
+2026-12-01T12:47:55Z	container	3.2	0	6	8ca7894	./dev/check.sh openapi
+2026-12-01T12:47:56Z	container	4.5	0	6	8ca7894	./dev/check.sh pending
+2026-12-01T12:47:57Z	container	4.8	0	6	8ca7894	./dev/check.sh locale
+2026-12-01T12:48:01Z	container	8.8	0	6	8ca7894	./dev/check.sh format
+2026-12-01T12:48:09Z	container	17.5	0	6	8ca7894	./dev/check.sh index
+2026-12-01T12:48:19Z	container	27.1	0	6	8ca7894	./dev/check.sh python-lint
+2026-12-01T12:49:41Z	container	4.1	0	3	8ca7894	./dev/check.sh locale
+2026-12-01T12:49:44Z	container	7.8	0	3	8ca7894	./dev/check.sh format
+2026-12-01T12:49:53Z	container	16.5	0	3	8ca7894	./dev/check.sh index
+2026-12-01T12:50:02Z	container	25.4	0	3	8ca7894	./dev/check.sh python-lint
+2026-12-01T12:52:55Z	container	166.1	0	1	8ca7894	pytest -m browser
+2026-12-01T12:52:57Z	container	174.9	0	1	8ca7894	./dev/check.sh browser
+2026-12-01T12:53:41Z	container	218.1	1	1	8ca7894	pytest -n 4
+2026-12-01T12:53:41Z	container	218.6	1	1	8ca7894	./dev/check.sh python-tests
+2026-12-01T12:54:29Z	container	12.1	0	2	8ca7894	./dev/check.sh format
+2026-12-01T12:54:59Z	container	42.0	0	2	8ca7894	./dev/check.sh python-lint
+2026-12-01T12:57:21Z	container	183.5	0	2	8ca7894	pytest -n 4
+2026-12-01T12:57:21Z	container	184.1	0	2	8ca7894	./dev/check.sh python-tests

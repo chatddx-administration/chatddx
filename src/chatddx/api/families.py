@@ -106,12 +106,6 @@ def say_of_family(
     return _detail(bench, family)
 
 
-@router.post("/families/{family}/leave", status_code=204)
-def leave_family(bench: BenchDep, family: int) -> Response:
-    _ = bench.leave(Subject(family=family))
-    return Response(status_code=204)
-
-
 @router.post(
     "/families",
     status_code=201,

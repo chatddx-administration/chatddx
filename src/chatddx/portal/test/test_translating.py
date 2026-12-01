@@ -42,8 +42,6 @@ def test_a_translations_thread_s_page_shows_its_entries_by_language(
 
     assert given["into"] == ["sv"] and entries(given) == swedish
     assert "⏎\n⏎\nAppendices:⏎" in page
-    configuration = mine(signed, "configuration", LINES_GUIDED)
-    assert f'href="/threads/{configuration["id"]}">{LINES_GUIDED}</a>' in page
     assert "Not translated yet" not in page
 
 
@@ -69,8 +67,6 @@ def test_a_translation_is_changed_and_one_is_left_out(signed: TestClient) -> Non
 
     page = shown(signed, f"{path}?into=sv")
     assert "Not translated yet" in page and "Akut koronart syndrom" in page
-    latest = signed.get(f"/api/threads/{guided['id']}").json()["head"]["digest"]
-    assert f"?translations={latest.replace(':', '%3A')}" in page
     again = signed.post(f"{path}/edit", data=changed)
     assert again.status_code == 409
 

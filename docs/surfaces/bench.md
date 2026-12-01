@@ -273,12 +273,12 @@ first. Reads the person's runs, their catalog rows and each one's trial.
 ## `Bench.leave`
 `src/chatddx/bench/saying.py:leave`
 
-Takes the person out of what they see of a thread or a family shared with them,
-by an entry of their own, until its owner shares it with them again.
+Takes the person out of what they see of a thread shared with them, by an entry
+of their own, until its owner shares it with them again.
 
-Reads the subject's entries before and after, and writes one entry.
+Reads the thread's entries before and after, and writes one entry.
 
-* `subject: Subject`
+* `thread: int`
 * ∟`About`
 
 Raises:

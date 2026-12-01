@@ -6,6 +6,7 @@ import time
 from collections.abc import Iterator
 from pathlib import Path
 from typing import Any
+from urllib.parse import quote
 
 import pytest
 import uvicorn
@@ -492,7 +493,7 @@ def test_a_clinician_s_appendix_case_and_expectation_are_written_and_counted(
     page.get_by_label("name", exact=True).fill("mine again")
     page.get_by_role("button", name="Write it as JSON").click()
     page.get_by_label("data", exact=True).fill(json.dumps(expected["data"]))
-    page.get_by_role("button", name="Write it").click()
+    page.get_by_role("button", name="Save", exact=True).click()
     page.wait_for_url(re.compile(r"/threads/\d+$"))
     expect(page.get_by_role("button", name="Save it")).to_be_visible()
 
@@ -1012,8 +1013,8 @@ def test_a_translator_carries_an_edited_instruction_over_and_compose_takes_it(
         page.get_by_role("button", name="Save it").click()
     expect(page.get_by_text("Not translated yet")).to_have_count(0)
 
-    page.locator(f'a[href^="/compose/{guided["id"]}?translations="]').click()
-    page.wait_for_url(re.compile(rf"/compose/{guided['id']}\?translations="))
+    latest = page.request.get(f"/api/threads/{translations['id']}").json()["head"]
+    _ = page.goto(f"/compose/{guided['id']}?translations={quote(latest['digest'])}")
     expect(
         page.get_by_text(re.compile(r"^Saves version \d+ of this configuration"))
     ).to_be_visible()
@@ -1101,7 +1102,7 @@ def test_a_library_form_is_held_back_while_it_would_be_refused(page: Page) -> No
     page.on("pageerror", lambda e: errors.append(str(e)))
     _ = page.goto("/library/new?kind=passthrough")
     page.get_by_label("name", exact=True).fill("mine")
-    write = page.get_by_role("button", name="Write it")
+    write = page.get_by_role("button", name="Save", exact=True)
     body = page.get_by_label("body", exact=True)
     body.fill('"temperature": 1')
     expect(page.get_by_text("passthrough may not set")).to_be_visible()
@@ -1194,7 +1195,7 @@ def test_a_researcher_s_chunks_are_written_in_their_forms_and_made_into_a_config
     page.get_by_role("link", name="Create new").click()
     page.get_by_label("temperature", exact=True).fill("0.3")
     page.get_by_label("name", exact=True).fill("warm")
-    page.get_by_role("button", name="Write it").click()
+    page.get_by_role("button", name="Save", exact=True).click()
     page.wait_for_url(re.compile(r"/threads/\d+$"))
     warm = mine("sampling", "warm")["head"]["digest"]
     assert (
@@ -1202,14 +1203,14 @@ def test_a_researcher_s_chunks_are_written_in_their_forms_and_made_into_a_config
     )
 
     _ = page.goto("/library?kind=configuration")
-    page.get_by_role("link", name="Create new one").click()
+    page.get_by_role("link", name="Create new").click()
     _ = page.get_by_label("prompt", exact=True).select_option(prompt)
     _ = page.get_by_label("output", exact=True).select_option(label=LINES)
     _ = page.get_by_label("sampling", exact=True).select_option(warm)
     model = _weights(page, QWEN_ARTIFACT)
     _ = page.get_by_label("model", exact=True).select_option(model)
     page.get_by_label("name", exact=True).fill("lines-warm")
-    page.get_by_role("button", name="Write it").click()
+    page.get_by_role("button", name="Save", exact=True).click()
     page.wait_for_url(re.compile(r"/threads/\d+$"))
     configuration = mine("configuration", "lines-warm")
     recipe = page.request.get(f"/api/threads/{configuration['id']}").json()["recipe"]
@@ -1232,7 +1233,7 @@ def test_a_trial_is_begun_of_the_picked_cases_in_their_language_and_run(
     page.get_by_label("name", exact=True).fill("swedish")
     _ = page.get_by_label("skeleton").select_option(label=LINES_GUIDED)
     _ = page.get_by_label("engine").select_option(label=QWEN_ARTIFACT)
-    page.get_by_role("button", name="Write it").click()
+    page.get_by_role("button", name="Save", exact=True).click()
     page.wait_for_url(re.compile(r"/threads/\d+$"))
     expect(page.get_by_label("skeleton")).to_have_text(
         re.compile(f"{LINES_GUIDED}, in Swedish")

@@ -577,7 +577,7 @@ def said(bench: Bench, subject: Subject, given: schemas.Said) -> None:
 
 @router.post("/threads/{thread}/leave", status_code=204)
 def leave(bench: BenchDep, thread: int) -> Response:
-    _ = bench.leave(Subject(thread=thread))
+    _ = bench.leave(thread)
     return Response(status_code=204)
 
 

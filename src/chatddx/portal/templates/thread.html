@@ -29,7 +29,6 @@
     (_("Tags"), tagged),
     (_("Description"), thread.description or "—"),
   ]) }}
-  {% if thread.kind in ("scorer", "judge") and not thread.deleted %}<p class="mt-3 text-sm">{% trans thread=thread.id %}<a class="bench" href="/scoring/{{ thread }}">Weigh it on Scoring</a>, beside the scorers and judges it works with and how they scored{% endtrans %}</p>{% endif %}
   {% endcall %}
 
   {% set link = "/threads/" ~ thread.id ~ "?" ~ ("into=" ~ (translating.into | urlencode) ~ "&" if translating and translating.into else "") ~ "version=" %}
@@ -80,12 +79,9 @@
     <label class="grid gap-1 text-sm"><span class="text-muted-foreground">{{ _("labels") }}</span>
       <textarea name="labels" rows="4" class="w-full rounded-md border border-input bg-transparent px-2.5 py-1.5 font-mono text-xs">
 {{ typed.labels if typed and typed.labels is not none else labels | pretty }}</textarea>
-      <span class="text-xs text-muted-foreground">{{ _("What its views and resources are called, by position, kept with this edit.") }}</span></label>
+    </label>
     {% endif %}
-    <div class="flex flex-wrap items-center gap-3 text-sm">
-      <button class="primary">{{ _("Save it") }}</button>
-      <span class="text-muted-foreground">{{ pgettext("after the button Save it", "Saves a new version of it.") }}</span>
-    </div>
+    <div class="text-sm"><button class="primary">{{ _("Save it") }}</button></div>
   </form>
   {% endif %}
   {% if checked is not none %}
@@ -165,8 +161,7 @@
   {% set about = typed.about if typed and typed.about else {"name": thread.name or "", "description": thread.description or "", "tags": thread.tags | join(", "), "shared": thread.collaborators | join(", ")} %}
   <form method="post" action="/threads/{{ thread.id }}/said" class="grid max-w-xl gap-3 text-sm">
     <label class="grid gap-1"><span class="font-medium">{{ _("name") | upfirst }}</span>
-      <input name="name" value="{{ about.name }}" class="h-9 rounded-md border border-input bg-transparent px-2.5" placeholder="{{ thread.title }}">
-      <span class="text-xs text-muted-foreground">{{ _("Left empty, it goes by its title.") }}</span></label>
+      <input name="name" value="{{ about.name }}" class="h-9 rounded-md border border-input bg-transparent px-2.5" placeholder="{{ thread.title }}"></label>
     <label class="grid gap-1"><span class="font-medium">{{ _("Description") }}</span>
       <textarea name="description" rows="3" class="rounded-md border border-input bg-transparent px-2.5 py-1.5">{{ about.description }}</textarea></label>
     <label class="grid gap-1"><span class="font-medium">{{ _("Tags") }}</span>
@@ -177,16 +172,14 @@
   </form>
   <form method="post" action="/threads/{{ thread.id }}/delete" class="mt-6 border-t border-border/60 pt-4 text-sm">
     <button class="danger">{{ _("Delete it") }}</button>
-    <span class="ml-2 text-muted-foreground">{{ pgettext("after the button Delete it", "It stays in the runs that used it, and you can restore it from the Library.") }}</span>
   </form>
   {% endcall %}
   {% endif %}
 
   {% if not mine and person.login in thread.collaborators %}
   {% call section((_("shared with you") | upfirst), "shared") %}
-  <form method="post" action="/threads/{{ thread.id }}/leave" class="flex flex-wrap items-center gap-3 text-sm">
+  <form method="post" action="/threads/{{ thread.id }}/leave" class="text-sm">
     <button>{{ _("Leave it") }}</button>
-    <span class="text-muted-foreground">{{ _("%(owner)s shares it with you. Leaving takes it out of what you see, here and wherever it is offered, until %(owner)s shares it again.", owner=thread.owner) }}</span>
   </form>
   {% endcall %}
   {% endif %}
@@ -198,7 +191,6 @@
       <input name="name" required pattern=".*\S.*" value="{{ thread | titled }}" class="h-9 w-72 rounded-md border border-input bg-transparent px-2.5"></label>
     <button>{{ _("Fork it as it is") }}</button>
   </form>
-  <p class="mt-2 text-sm text-muted-foreground">{{ pgettext("after the button Fork it as it is", "A thread of your own, starting from its latest version, which follows this one's changes when you ask.") }}</p>
   {% endcall %}
   {% endif %}
 </div>

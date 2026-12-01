@@ -28,7 +28,7 @@
 
 {% block main %}
 <div class="mx-auto max-w-6xl px-4 py-8">
-  {{ heading(_("Library"), _("Everything you work with, kept with every version, so that nothing is lost and every run can be traced to what it ran. Your own first.")) }}
+  {{ heading(_("Library")) }}
   <div class="grid gap-6 lg:grid-cols-[13rem_minmax(0,1fr)]">
     <details class="pane rounded-2xl lg:hidden">
       <summary class="cursor-pointer px-4 py-3 text-sm font-medium">{{ _("Kinds: %(kind)s", kind=word | kind) if word else _("Kinds") }}</summary>
@@ -66,7 +66,7 @@
           <a class="font-medium" href="/library?kind={{ k.word }}">{{ k.display_kind }}</a>
           <div>
             <p>{{ _(k.about) }}</p>
-            <p class="text-xs text-muted-foreground">{{ ngettext("%(num)s yours", "%(num)s yours", k.mine) }} · {{ ngettext("%(num)s shared with you", "%(num)s shared with you", k.seen - k.mine) }}{% if k.word == "case" %} · {{ _("loaded with data sets, or typed on Home") }}{% endif %}</p>
+            <p class="text-xs text-muted-foreground">{{ ngettext("%(num)s yours", "%(num)s yours", k.mine) }} · {{ ngettext("%(num)s shared with you", "%(num)s shared with you", k.seen - k.mine) }}</p>
           </div>
         </li>
         {% endfor %}
@@ -76,9 +76,7 @@
       {% else %}
 
       {% call section(word | kind, about=_(about)) %}
-      {% if word == "case" %}
-      <p class="mb-3 text-sm text-muted-foreground">{{ _("loaded with data sets, or typed on Home") | upfirst }}.</p>
-      {% elif begun %}
+      {% if begun %}
       <p class="mb-3 text-sm"><a class="begin" href="/library/new?kind={{ word }}">{{ _("Create new") }}</a></p>
       {% endif %}
       {% set shown = cases if word == "case" else threads %}
@@ -145,13 +143,9 @@
             <label class="grid gap-1"><span class="text-muted-foreground">{{ _("owner") }}</span>
               <input name="owner" class="h-9 rounded-md border border-input bg-transparent px-2.5" placeholder="{{ pgettext('any owner', 'any') }}"></label>
             <button class="primary">{{ _("Take for the picked") }}</button>
-            <span class="basis-full text-xs text-muted-foreground">{{ pgettext("after the button Take for the picked", "Takes the expectation shared with you, under the schema, for each picked case: yours stay as they are.") }}</span>
           </div>
           {% endif %}
-          <div class="flex flex-wrap items-center gap-3">
-            <button formaction="/library/new" formmethod="get" name="kind" value="trial">{{ _("Begin a trial of the picked") }}</button>
-            <span class="text-muted-foreground">{{ pgettext("after the button Begin a trial of the picked", "Its cases are the picked, and its language theirs.") }}</span>
-          </div>
+          <div><button formaction="/library/new" formmethod="get" name="kind" value="trial">{{ _("Begin a trial of the picked") }}</button></div>
         </div>
       </form>
       {% else %}
@@ -189,14 +183,12 @@
       {% if runnable %}
       <div class="sticky bottom-0 -mx-5 mt-2 flex flex-wrap items-center gap-3 border-t border-border/60 bg-card/95 px-5 py-3 text-sm backdrop-blur sm:-mx-6 sm:px-6">
         <button class="run">{{ _("Run the picked") }}</button>
-        <span class="text-muted-foreground">{{ pgettext("after the button Run the picked", "together, as one start.") }}</span>
         <a class="view" href="{{ listing.link() if every else listing.link(pick='all') }}">{{ _("Pick none") if every else _("Pick every one shown") }}</a>
       </div>
       </form>
       {% endif %}
-      {% elif listing.q or listing.schema %}
-      <p class="text-sm text-muted-foreground">{{ upfirst }}.</p>
-      <p class="text-sm text-muted-foreground">{{ upfirst }}.</p>
+      {% else %}
+      <p class="text-sm text-muted-foreground">{{ _("none you see") | upfirst }}.</p>
       {% endif %}
       {% endif %}
       {% endcall %}
