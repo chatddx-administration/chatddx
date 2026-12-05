@@ -484,6 +484,11 @@ class = "machinery"
 doc = "docs/parts/store.md"
 code = ["src/chatddx/store"]
 
+[parts.teams]
+stage = "named"
+class = "datamodel"
+code = []
+
 [parts.test]
 stage = "solidified"
 class = "machinery"
