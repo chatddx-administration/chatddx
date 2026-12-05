@@ -273,6 +273,11 @@ class = "machinery"
 doc = "docs/parts/fake_vllm.md"
 code = ["src/chatddx/fake_vllm"]
 
+[parts.groups]
+stage = "itemized"
+class = "datamodel"
+code = []
+
 [parts.identity]
 stage = "solidified"
 class = "datamodel"
@@ -483,11 +488,6 @@ stage = "solidified"
 class = "machinery"
 doc = "docs/parts/store.md"
 code = ["src/chatddx/store"]
-
-[parts.teams]
-stage = "itemized"
-class = "datamodel"
-code = []
 
 [parts.test]
 stage = "solidified"

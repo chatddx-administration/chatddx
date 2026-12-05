@@ -46,7 +46,7 @@ doc in docs/parts/ tracks is that doc's, not this document's.
   - [Appendices without threads](#appendices-without-threads)
 <<<<<<< signed
 =======
-  - [Teams](#teams)
+  - [Groups](#groups)
 >>>>>>> @stamp
 - [Waiting](#waiting)
   - [Splits beyond `lines@1`](#splits-beyond-lines1)
@@ -95,8 +95,13 @@ canary's answer (`canary.drift`) and prompt-token fingerprint (`canary.prompt_dr
 engine says (`engine.system_drift`), as findings. `check_run` compares a run's own phases, and a run's page the person's
 earlier finished runs of its trial at its endpoint too (`src/chatddx/api/runs.py:_checked`).
 
+<<<<<<< signed
 Take: the group under a handle is where its canaries would be compared across its engines, which would give the group
 the evidence it lacks; still a take.
+=======
+Take: a handle's engines are where its canaries would be compared, one engine against another, which would give the
+handle the evidence it lacks; still a take.
+>>>>>>> @stamp
 
 - Nothing but a run's page compares runs: the portal's run page, scores and the breakdown don't say that a run's engine
   drifted from an earlier one's.
@@ -520,37 +525,56 @@ has no shelf of appendices and no page of one (src/chatddx/portal/shelves.py:IN_
 
 <<<<<<< signed
 =======
-### Teams
+### Groups
 
-`teams`: people who review and compose together, adding to one pool: a configuration in Compose, or a case in Review,
+`groups`: people who review and compose together, adding to one pool: a configuration in Compose, or a case in Review,
 shows the same runs, plots and standing to each of them, and each adds to it.
 
-Decided: a team is an owner, as a person is. A person acts for themselves or for a team they are a member of, and what
-they make while acting for it is the team's: its configurations, its expectations, its runs and scores, and what Compose
-saves into is the team's thread rather than a fork. Who wrote each row stays the person (`by`). Called a team, as "group"
-names a gathering's group of seedings and a handle's group of engines. `docs/chatddx.md`'s "what one person sees and
-does" becomes what one person sees and does acting for themselves or a team.
+Decided: a group is a view rather than an owner. Two people in a group see, while that group's view is picked, the union
+of what each of them owns, and what either makes stays their own: nobody acts as the group, and the portal only picks
+which view is shown, the person's alone or a group's. Where a group can't be a view alone, it is a light identity: who
+its members are. `docs/chatddx.md`'s "what one person sees and does" becomes what one person sees and does, alone or in
+a group's view.
 
-Take: a switch in the portal saying who the person acts for, as organisations are switched to elsewhere; members written
-by the commands that write people (see "Administering people"); a person's existing work moved to a team by an owner
-entry.
+Built: presses of Run take turns per configuration, whoever presses (`src/chatddx/store/queue.py:Queue.starting`), so
+two members pressing at once start one gathering.
 
-- **Only a person owns.** An owner or collaborator entry names a row of `identity.person`
-  (`src/chatddx/store/migrations/0010-t0-catalog.sql`, `0012-t2-catalog.sql`), and `identity` knows no principal but a
-  person (`src/chatddx/identity/identity.py:Person`).
-- **The bench acts as the person it is.** `Seen` holds a person and no one it acts for, and every "the person's own"
-  goes through `owns(seen.person.id, …)`: the configurations Review runs under and Compose lists
-  (`src/chatddx/portal/pages.py:configurations`), the runs and so the gatherings, the breakdown and its peers
-  (`src/chatddx/bench/seen.py:Seen.runs`), the thread Compose's Save versions rather than forks
-  (`src/chatddx/bench/composing.py:_related`), `preferred`, `choices`, `picked` and taking.
-- **One live expectation per person, case and schema**, in Python (`src/chatddx/catalog/threads.py:_check_expectation`)
-  and in tier 2, and scoring picks the run's owner's (`src/chatddx/bench/seen.py:scoring`). So whether a run is scored
-  as things are now is said of whoever looks: two people looking at one run would be told two standings.
-- **A job is its owner's, a person's.** `worker.job.owner` references `identity.person`
-  (`src/chatddx/store/migrations/0019-t0-worker.sql`), and the worker sends and scores through that person's bench
-  (`src/chatddx/worker/worker.py:Worker`).
-- **The quota counts a person's runs** (`src/chatddx/store/catalog.py:Catalog.runs_started`), the owner entries they
-  are named in.
+Take: members written by the commands that write people (see "Administering people"), each member's consent being their
+being written in; the view picked per session, as the language is, and named on each request the API serves.
+
+- **Nothing says who is in a group.** A union needs the consent of those it unites, so membership is stored: a group
+  and its members in `identity`, nothing in the catalog naming a group, every owner staying a person
+  (`src/chatddx/store/migrations/0010-t0-catalog.sql`).
+- **The bench is one person's.** `Seen` holds a person (`src/chatddx/bench/seen.py:Seen`) and every "the person's own"
+  is `owns(seen.person.id, …)`: the configurations Review runs under and Compose lists
+  (`src/chatddx/portal/pages.py:configurations`, `src/chatddx/api/standing.py:configurations`), the runs and so the
+  gatherings, standing, the breakdown and its peers (`Seen.runs`, through `Catalog.involving` for one person),
+  `preferred`, `choices`, `picked` and taking. In a group's view each is the members' own; who writes stays the person
+  (`by`).
+- **Only the owner edits a thread** (`src/chatddx/bench/components.py:edit`), and Compose's Save forks a thread that
+  isn't the person's (`src/chatddx/bench/composing.py:_related`), so a member saving another's configuration would split
+  the pool into two. Take: in a group's view a member versions a member's thread in place, its owner staying who it was.
+- **Seeing is owning or being a collaborator** (`src/chatddx/identity/identity.py:sees`), and a member starts runs of
+  configurations other members own, which the worker sends through the starter's bench. Take: membership makes a member
+  see what the others own, whichever view is picked, so the worker needs no view to send.
+- **Several live expectations meet in a view.** The rule is one per person, case and schema
+  (`src/chatddx/catalog/threads.py:_check_expectation`, tier 2), so a group's view of a case can hold one per member, to
+  choose from, which scoring refuses (`src/chatddx/bench/seen.py:picked`). Take: shown to choose from in Review, as
+  several of a person's own are, till the members keep one.
+- **Scoring goes by the job's owner.** The worker scores through the owner's bench (`src/chatddx/worker/worker.py:Worker`),
+  so against the expectations that person picks alone. The job names the group whose view it was queued in, a column of
+  `worker.job` with its tier 2 trigger. A scoring is content-addressed, scorer, expectations and judges, so a score by any
+  member is the view's as long as the view picks the same.
+- **A run's page is its owner's.** `Seen.run` and `Seen.runs` take only the person's own, halting and pausing are the
+  owner's (`worker.control` by owner), and scoring again or running again by another member is a score or a run of
+  their own.
+- **Typed vignettes come along.** What a member typed as a case, and every response to it, is in the union; clearance
+  decides whether a group may hold them (`docs/parts/clearance.md`, "Typed vignettes").
+- **Messages say "of yours"** where they mean the view's ("no run %s of yours"), each to be told apart by the scenario
+  index (`docs/parts/locale.md`, "The scenario index").
+- **A member leaving takes their own along**: a gathering whole by their runs falls behind for the rest, and Run starts
+  it again.
+- The quota stays a person's (`src/chatddx/store/catalog.py:Catalog.runs_started`), as does the queue's order.
 
 >>>>>>> @stamp
 ## Waiting
@@ -669,7 +693,11 @@ Decided: a person's runs are read whole until that is slow, then paged in the st
   transaction, would remove most of it.
 - `api/threads.py:thread_of` reads a compilation per configuration listed, for `translated`.
 - **A start isn't a subject.** Its runs are tied by a `with` entry and found by a scan (`Seen.runs(started_with=…)`);
+<<<<<<< signed
   the group that a run over mixed-language cases forms is known by an entry, as variants were known by a name, one level
+=======
+  the runs that a start over mixed-language cases makes are known by an entry, as variants were known by a name, one level
+>>>>>>> @stamp
   up. Small today, and the same shape.
 
 ### Execution settings as a component
@@ -729,7 +757,7 @@ special case.
 ### Pages follow what others start
 
 Review and Compose following runs started by anyone in the pool, not only by the press made on the page. Waits for
-"Teams".
+"Groups".
 
 - **A page follows the runs under way as it was read.** How the case fares and How it fared are read again while a run
   is under way, and Compose's Run follows the runs it was given (`frontend/src/lib/compose/following.svelte.ts`); a run
