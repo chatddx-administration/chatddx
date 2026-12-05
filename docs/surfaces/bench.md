@@ -233,7 +233,11 @@ Raises:
 ## `Bench.gathering`
 `src/chatddx/bench/gathering.py:gathering`
 
+<<<<<<< signed
 The person's runs about the center gathered into the seedings, a group for each
+=======
+The person's runs about the center gathered into the seedings, a fill for each
+>>>>>>> @stamp
 configuration they varied and the latest run first, kept to those started with
 `started_with` and among `among` when given. A component's runs are those whose
 trial or a score reaches it, a seed's those whose trial holds it. Reads the

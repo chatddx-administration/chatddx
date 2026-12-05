@@ -29,7 +29,7 @@ def test_a_scripted_review_writes_versions_and_evaluations_over_past_weeks(
     for first in firsts:
         held = bench.gathering(Center(component=case), REVIEW, started_with=first)
         assert held is not None
-        assert all(len(g) == len(REVIEW) for g in held.groups())
+        assert all(len(g) == len(REVIEW) for g in held.fills())
     now = datetime.now(UTC)
     assert min(r.at for r in runs) < now - timedelta(days=7)
     assert max(r.at for r in runs) < now

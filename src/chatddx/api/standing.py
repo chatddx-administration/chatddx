@@ -170,14 +170,14 @@ def _behind(
         [(resolve(get, r.trial, Trial).skeleton, r.run, r.trial) for r in runs],
         get,
     )
-    groups = [] if held is None else held.groups()
+    fills = [] if held is None else held.fills()
     seeds: Seeds = (
-        {s: resolve(get, g.trial, Trial).seeds for s, g in groups[0].items()}
-        if groups
+        {s: resolve(get, g.trial, Trial).seeds for s, g in fills[0].items()}
+        if fills
         else {}
     )
-    whole = len(groups) == len(sent) and all(len(g) == len(seedings) for g in groups)
-    if not whole or len(runs) > len(seedings) * len(groups):
+    whole = len(fills) == len(sent) and all(len(g) == len(seedings) for g in fills)
+    if not whole or len(runs) > len(seedings) * len(fills):
         return [Behind("not_whole", rerun=seeds)]
     head = seedings[0].name
     now = {
@@ -191,9 +191,9 @@ def _behind(
         )[1].digest
         for each, skeleton in sent
     }
-    if {g[head].trial for g in groups} != now:
+    if {g[head].trial for g in fills} != now:
         return [Behind("changed", rerun=seeds)]
-    gathered = [g.run for group in groups for g in group.values()]
+    gathered = [g.run for fill in fills for g in fill.values()]
     if any(status(r) == "stopped" for r in gathered):
         return [Behind("halted", rerun=seeds)]
     found: list[Behind] = []

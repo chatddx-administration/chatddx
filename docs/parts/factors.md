@@ -124,8 +124,13 @@ its order, and `Execution.overlaid` takes a start's concurrency and order over a
 
 ## Gatherings
 
+<<<<<<< signed
 A :Gathering binds runs about a :Center, a seed or a component of any kind but a gathering, to the groups it holds: each
 run by its id, the trial it ran and the :Seeding it takes in its group, once at most
+=======
+A :Gathering binds runs about a :Center, a seed or a component of any kind but a gathering, to the fills it holds: each
+run by its id, the trial it ran and the :Seeding it takes in its fill, once at most
+>>>>>>> @stamp
 (`src/chatddx/factors/gathering.py:Gathering`). The seedings are data, each so many seeds, one of which may repeat a
 seeding before it on that one's last seeds; `REVIEW` is a review's, an original of three replicates and a repeat of the
 third, and `BASELINE` a baseline's, an original of one replicate and its repeat. Its cross-check holds each run's trial
@@ -135,8 +140,13 @@ are one. How a run is about the center is the source's to say, as a score reache
 its runs by id and what they ran by digest, and guarantees nothing of how the runs compare: when or where they ran, or
 that they ran at all. Nothing stores one yet.
 
+<<<<<<< signed
 `gather` makes one of runs found, each by its group's key (`src/chatddx/factors/gatherer.py:gather`): each seeding in
 turn takes the first run of the group that fits it, so the order found is the preference, and the groups go by their
+=======
+`gather` makes one of runs found, each by its fill's key (`src/chatddx/factors/gatherer.py:gather`): each seeding in
+turn takes the first run of the fill that fits it, so the order found is the preference, and the fills go by their
+>>>>>>> @stamp
 trials, so the same runs gather alike.
 
 ## Scoring

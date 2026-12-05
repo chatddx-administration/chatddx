@@ -11,8 +11,8 @@ def gather(
     found: Iterable[tuple[Hashable, UUID, str]],
     get: Resolver,
 ) -> Gathering | None:
-    """The gathering of the runs found, each given by its group's key, its id and its
-    trial, or None when no run fits a seeding. In each group each seeding in turn takes
+    """The gathering of the runs found, each given by its fill's key, its id and its
+    trial, or None when no run fits a seeding. In each fill each seeding in turn takes
     the first run found that fits it, so the order found is the preference; each try
     resolves the run's trial."""
     candidates: dict[Hashable, list[tuple[UUID, str]]] = {}
@@ -32,11 +32,11 @@ def gather(
             filled.append(taken)
     if not filled:
         return None
-    # Policy: groups go by their trials, so that the same runs gather alike whatever
-    # their groups' keys and the order they were found in.
+    # Policy: fills go by their trials, so that the same runs gather alike whatever
+    # their fills' keys and the order they were found in.
     filled.sort(key=lambda t: [t[s.name][1] if s.name in t else "" for s in seedings])
     gathered = tuple(
-        Gathered(group=i, seeding=s.name, run=t[s.name][0], trial=t[s.name][1])
+        Gathered(fill=i, seeding=s.name, run=t[s.name][0], trial=t[s.name][1])
         for i, t in enumerate(filled)
         for s in seedings
         if s.name in t

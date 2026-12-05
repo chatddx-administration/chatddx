@@ -97,7 +97,7 @@ BASELINE: tuple[Seeding, ...] = (
 def fits(
     seeding: Seeding, trial: str, bound: Mapping[str, str], get: Resolver
 ) -> str | None:
-    """Why a run of the trial can't take the seeding in a group whose other seedings
+    """Why a run of the trial can't take the seeding in a fill whose other seedings
     hold the trials in `bound`, or None when it can; resolves the trial, and a repeat
     the trial it repeats."""
     ran = resolve(get, trial, Trial)
@@ -116,7 +116,7 @@ def fits(
 
 
 class Gathered(Frozen):
-    group: int = Field(ge=0)
+    fill: int = Field(ge=0)
     seeding: SeedingName
     run: UUID
     trial: TrialRef
@@ -134,29 +134,29 @@ class Gathering(Component):
         for g in self.gathered:
             if g.seeding not in order:
                 raise ValueError(f"no seeding {g.seeding} to gather into")
-        keys = [(g.group, order[g.seeding]) for g in self.gathered]
+        keys = [(g.fill, order[g.seeding]) for g in self.gathered]
         if keys != sorted(set(keys)):
-            raise ValueError("runs go by group, then by seeding in its order, once")
+            raise ValueError("runs go by fill, then by seeding in its order, once")
         if sorted({g for g, _ in keys}) != list(range(keys[-1][0] + 1)):
-            raise ValueError("groups are numbered from 0 without gaps")
+            raise ValueError("fills are numbered from 0 without gaps")
         if len({g.run for g in self.gathered}) != len(self.gathered):
             raise ValueError("a run is gathered once")
         return self
 
-    def groups(self) -> list[dict[str, Gathered]]:
+    def fills(self) -> list[dict[str, Gathered]]:
         held: list[dict[str, Gathered]] = [
-            {} for _ in range(self.gathered[-1].group + 1)
+            {} for _ in range(self.gathered[-1].fill + 1)
         ]
         for g in self.gathered:
-            held[g.group][g.seeding] = g
+            held[g.fill][g.seeding] = g
         return held
 
     @override
     def cross_check(self, get: Resolver) -> list[str]:
         problems: list[str] = []
-        for i, group in enumerate(self.groups()):
-            bound = {name: g.trial for name, g in group.items()}
+        for i, fill in enumerate(self.fills()):
+            bound = {name: g.trial for name, g in fill.items()}
             for s in self.seedings:
-                if s.name in group and (why := fits(s, bound[s.name], bound, get)):
-                    problems.append(f"group {i}'s {s.name} {why}")
+                if s.name in fill and (why := fits(s, bound[s.name], bound, get)):
+                    problems.append(f"fill {i}'s {s.name} {why}")
         return problems
