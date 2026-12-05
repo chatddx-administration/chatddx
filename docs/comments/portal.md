@@ -168,13 +168,8 @@ Written by `chatddx-dev index` from the comments in `[parts.portal]`'s code in `
 ## `src/chatddx/portal/review.py:running_in_review`
 
 ```
-<<<<<<< signed
-# Policy: as on the run page, a press made while a run of the case is under way
-# counts as made.
-=======
 # Policy: as on the run page, a press made while a run of the case is under way,
 # another press's among them, counts as made, and the page follows that run.
->>>>>>> @stamp
 ```
 
 ## `src/chatddx/portal/runs.py:halting`

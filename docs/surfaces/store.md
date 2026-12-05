@@ -453,8 +453,6 @@ Raises:
 * `lost: timedelta`
 * ∟`Standing`
 
-<<<<<<< signed
-=======
 ## `Queue.starting` `@contextmanager`
 `src/chatddx/store/queue.py:Queue.starting`
 
@@ -465,7 +463,6 @@ the wait.
 * `configurations: Collection[int]`
 * ∟`Generator[None]`
 
->>>>>>> @stamp
 ## `Queue.stop`
 `src/chatddx/store/queue.py:Queue.stop`
 

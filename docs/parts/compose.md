@@ -71,14 +71,10 @@ query (`schemas.Varying`, its parts, `head`, `under`, `tag`).
     `POST /compose/{id}/runs` (`src/chatddx/portal/compose.py:running_in_compose`) brings the configuration it saved
     into to a whole baseline, as Review's Run brings a case to a whole gathering. Its state is how the baseline stands,
     told in no words: enabled while something is behind that a run mends, marked to run again where the baseline is
-<<<<<<< signed
-    whole, and disabled while it is under way; a refusal, or its being out of date, is told among its findings. While it
-=======
     whole, and disabled while it is under way, a press made then, another's at the same moment among them, starting
-    nothing, as in Review; a refusal, or its being out of date, is told among its findings. While it
->>>>>>> @stamp
-    is under way, beneath it is how far it has come: the items ended over all its runs, and each run linking to its page
-    with where it stands, queued, sending, scoring or ended, each read again while any is open
+    nothing, as in Review; a refusal, or its being out of date, is told among its findings. While it is under way,
+    beneath it is how far it has come: the items ended over all its runs, and each run linking to its page with where it
+    stands, queued, sending, scoring or ended, each read again while any is open
     (`frontend/src/lib/compose/following.svelte.ts`); once they all end, Run and the breakdown follow without a reload.
 
   - **Run it on cases**, below Save (`frontend/src/lib/compose/Cases.svelte`), as the Lab's run was: the cases the

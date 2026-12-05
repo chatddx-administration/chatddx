@@ -330,8 +330,6 @@ Written by `chatddx-dev index` from the comments in `[parts.store]`'s code in `s
 # it and to be claimed; none while its owner has paused.
 ```
 
-<<<<<<< signed
-=======
 ## `src/chatddx/store/queue.py:Queue.starting`
 
 ```
@@ -339,7 +337,6 @@ Written by `chatddx-dev index` from the comments in `[parts.store]`'s code in `s
 # queues is committed as it goes, so that one waiting reads it once it is let go.
 ```
 
->>>>>>> @stamp
 ## `src/chatddx/store/store.py:_PARSED`
 
 ```

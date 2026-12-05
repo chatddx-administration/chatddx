@@ -44,10 +44,7 @@ doc in docs/parts/ tracks is that doc's, not this document's.
   - [Missing tests](#missing-tests)
   - [The archive's configuration under another name](#the-archives-configuration-under-another-name)
   - [Appendices without threads](#appendices-without-threads)
-<<<<<<< signed
-=======
   - [Groups](#groups)
->>>>>>> @stamp
 - [Waiting](#waiting)
   - [Splits beyond `lines@1`](#splits-beyond-lines1)
   - [Shipped code: scorers and tools](#shipped-code-scorers-and-tools)
@@ -61,10 +58,7 @@ doc in docs/parts/ tracks is that doc's, not this document's.
   - [Chat templates as components](#chat-templates-as-components)
   - [Text cleanup steps](#text-cleanup-steps)
   - [The appendix layout as a part](#the-appendix-layout-as-a-part)
-<<<<<<< signed
-=======
   - [Pages follow what others start](#pages-follow-what-others-start)
->>>>>>> @stamp
 - [Olof's work](#olofs-work)
   - [The sample's judge](#the-samples-judge)
 
@@ -95,13 +89,8 @@ canary's answer (`canary.drift`) and prompt-token fingerprint (`canary.prompt_dr
 engine says (`engine.system_drift`), as findings. `check_run` compares a run's own phases, and a run's page the person's
 earlier finished runs of its trial at its endpoint too (`src/chatddx/api/runs.py:_checked`).
 
-<<<<<<< signed
-Take: the group under a handle is where its canaries would be compared across its engines, which would give the group
-the evidence it lacks; still a take.
-=======
 Take: a handle's engines are where its canaries would be compared, one engine against another, which would give the
 handle the evidence it lacks; still a take.
->>>>>>> @stamp
 
 - Nothing but a run's page compares runs: the portal's run page, scores and the breakdown don't say that a run's engine
   drifted from an earlier one's.
@@ -523,8 +512,6 @@ has no shelf of appendices and no page of one (src/chatddx/portal/shelves.py:IN_
 - **A case's title names its appendices by their threads' names**, and `case_titled` looks them up by those names
   (src/chatddx/bench/seen.py:Seen.case_titled), so an appendix without a thread needs its name kept elsewhere.
 
-<<<<<<< signed
-=======
 ### Groups
 
 `groups`: people who review and compose together, adding to one pool: a configuration in Compose, or a case in Review,
@@ -542,8 +529,8 @@ two members pressing at once start one gathering.
 Take: members written by the commands that write people (see "Administering people"), each member's consent being their
 being written in; the view picked per session, as the language is, and named on each request the API serves.
 
-- **Nothing says who is in a group.** A union needs the consent of those it unites, so membership is stored: a group
-  and its members in `identity`, nothing in the catalog naming a group, every owner staying a person
+- **Nothing says who is in a group.** A union needs the consent of those it unites, so membership is stored: a group and
+  its members in `identity`, nothing in the catalog naming a group, every owner staying a person
   (`src/chatddx/store/migrations/0010-t0-catalog.sql`).
 - **The bench is one person's.** `Seen` holds a person (`src/chatddx/bench/seen.py:Seen`) and every "the person's own"
   is `owns(seen.person.id, …)`: the configurations Review runs under and Compose lists
@@ -561,13 +548,13 @@ being written in; the view picked per session, as the language is, and named on 
   (`src/chatddx/catalog/threads.py:_check_expectation`, tier 2), so a group's view of a case can hold one per member, to
   choose from, which scoring refuses (`src/chatddx/bench/seen.py:picked`). Take: shown to choose from in Review, as
   several of a person's own are, till the members keep one.
-- **Scoring goes by the job's owner.** The worker scores through the owner's bench (`src/chatddx/worker/worker.py:Worker`),
-  so against the expectations that person picks alone. The job names the group whose view it was queued in, a column of
-  `worker.job` with its tier 2 trigger. A scoring is content-addressed, scorer, expectations and judges, so a score by any
-  member is the view's as long as the view picks the same.
+- **Scoring goes by the job's owner.** The worker scores through the owner's bench
+  (`src/chatddx/worker/worker.py:Worker`), so against the expectations that person picks alone. The job names the group
+  whose view it was queued in, a column of `worker.job` with its tier 2 trigger. A scoring is content-addressed, scorer,
+  expectations and judges, so a score by any member is the view's as long as the view picks the same.
 - **A run's page is its owner's.** `Seen.run` and `Seen.runs` take only the person's own, halting and pausing are the
-  owner's (`worker.control` by owner), and scoring again or running again by another member is a score or a run of
-  their own.
+  owner's (`worker.control` by owner), and scoring again or running again by another member is a score or a run of their
+  own.
 - **Typed vignettes come along.** What a member typed as a case, and every response to it, is in the union; clearance
   decides whether a group may hold them (`docs/parts/clearance.md`, "Typed vignettes").
 - **Messages say "of yours"** where they mean the view's ("no run %s of yours"), each to be told apart by the scenario
@@ -576,7 +563,6 @@ being written in; the view picked per session, as the language is, and named on 
   it again.
 - The quota stays a person's (`src/chatddx/store/catalog.py:Catalog.runs_started`), as does the queue's order.
 
->>>>>>> @stamp
 ## Waiting
 
 ### Splits beyond `lines@1`
@@ -693,12 +679,8 @@ Decided: a person's runs are read whole until that is slow, then paged in the st
   transaction, would remove most of it.
 - `api/threads.py:thread_of` reads a compilation per configuration listed, for `translated`.
 - **A start isn't a subject.** Its runs are tied by a `with` entry and found by a scan (`Seen.runs(started_with=…)`);
-<<<<<<< signed
-  the group that a run over mixed-language cases forms is known by an entry, as variants were known by a name, one level
-=======
-  the runs that a start over mixed-language cases makes are known by an entry, as variants were known by a name, one level
->>>>>>> @stamp
-  up. Small today, and the same shape.
+  the runs that a start over mixed-language cases makes are known by an entry, as variants were known by a name, one
+  level up. Small today, and the same shape.
 
 ### Execution settings as a component
 
@@ -752,8 +734,6 @@ special case.
 - **The appendix layout as a part** a variation replaces, when someone wants to vary it. It is a value rather than a
   chunk, so a part would hold one where the others hold a digest, at every edge.
 
-<<<<<<< signed
-=======
 ### Pages follow what others start
 
 Review and Compose following runs started by anyone in the pool, not only by the press made on the page. Waits for
@@ -765,7 +745,6 @@ Review and Compose following runs started by anyone in the pool, not only by the
 - **A save on a moved thread is told as a newer version** (`moved_on`, `frontend/src/lib/api/client.ts`), with nothing
   to say who saved it or to carry the draft over to it.
 
->>>>>>> @stamp
 ## Olof's work
 
 ### The sample's judge
