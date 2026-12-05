@@ -1,4 +1,5 @@
-from collections.abc import Collection, Mapping
+from collections.abc import Collection, Generator, Mapping
+from contextlib import contextmanager
 from dataclasses import dataclass
 from datetime import datetime, timedelta
 from typing import Any, Literal, cast, get_args
@@ -165,6 +166,29 @@ class Queue:
             f"SELECT {_COLUMNS} FROM worker.job j WHERE j.run = %s AND {_OPEN}", (run,)
         ).fetchone()
         return None if row is None else _job(row)
+
+    # Policy: held by the connection rather than a transaction, as what a start begins and
+    # queues is committed as it goes, so that one waiting reads it once it is let go.
+    @contextmanager
+    def starting(self, configurations: Collection[int]) -> Generator[None]:
+        """Holds the start of each configuration's gatherings till left, waiting for
+        any other connection holding one of them. Costs a lock and an unlock each, and
+        the wait."""
+        held: list[int] = []
+        try:
+            for c in sorted(set(configurations)):
+                _ = self._conn.execute(
+                    "SELECT pg_advisory_lock(hashtext('worker.start'), %s::int)",
+                    (c % 2**31,),
+                )
+                held.append(c)
+            yield
+        finally:
+            for c in reversed(held):
+                _ = self._conn.execute(
+                    "SELECT pg_advisory_unlock(hashtext('worker.start'), %s::int)",
+                    (c % 2**31,),
+                )
 
     # Policy: a queued job's place is the jobs at its endpoint under way, or queued before
     # it and to be claimed; none while its owner has paused.

@@ -47,7 +47,6 @@ doc in docs/parts/ tracks is that doc's, not this document's.
 <<<<<<< signed
 =======
   - [Teams](#teams)
-  - [One start of a gathering at a time](#one-start-of-a-gathering-at-a-time)
 >>>>>>> @stamp
 - [Waiting](#waiting)
   - [Splits beyond `lines@1`](#splits-beyond-lines1)
@@ -552,19 +551,6 @@ entry.
   (`src/chatddx/worker/worker.py:Worker`).
 - **The quota counts a person's runs** (`src/chatddx/store/catalog.py:Catalog.runs_started`), the owner entries they
   are named in.
-
-### One start of a gathering at a time
-
-Run's starts of one gathering taking turns, so that two presses at once start it once.
-
-Take: an advisory lock on the configuration and the cases, as edits take theirs (`src/chatddx/store/catalog.py:Catalog._lock`),
-and its standing read again under it, a press that finds it under way counting as made, as one does for a resumed or
-rescored run.
-
-- **Two presses at once start two gatherings.** `src/chatddx/portal/mending.py:mend` reads where each configuration
-  stands, then begins its runs, holding nothing between; a run already queued is refused (`UnderWay`) but a start
-  isn't. Each start runs the whole gathering, and the latest stands for it. Today it takes a second tab; with `teams`, a
-  second member.
 
 >>>>>>> @stamp
 ## Waiting

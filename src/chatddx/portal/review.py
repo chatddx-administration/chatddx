@@ -147,21 +147,24 @@ def running_in_review(
     back: Annotated[str | None, Form()] = None,
 ) -> Response:
     picked = _picked(api_families.family(bench, family), case)
-    # Policy: as on the run page, a press made while a run of the case is under way
-    # counts as made.
-    if _busy(bench, picked.case):
-        return _moved(family, back, picked.case)
     schema = _under(_schemas(bench), under)
     expected = next(
         (e for e in picked.expectations if e.expectation_schema == schema), None
     )
     marked = expected is not None and expected.expectation is not None
     left = against(bench, schema, marked)
-    stood = standing(bench, owned(bench), [picked.case], REVIEW, left)
-    if not mend(bench, stood, [picked.case], REVIEW, left):
-        raise Invalid.of(
-            "no configuration can run %(case)s now", case=display_case(picked.titled)
-        )
+    configurations = owned(bench)
+    with Queue(bench.conn).starting([t.id for t in configurations]):
+        # Policy: as on the run page, a press made while a run of the case is under way,
+        # another press's among them, counts as made, and the page follows that run.
+        if _busy(bench, picked.case):
+            return _moved(family, back, picked.case)
+        stood = standing(bench, configurations, [picked.case], REVIEW, left)
+        if not mend(bench, stood, [picked.case], REVIEW, left):
+            raise Invalid.of(
+                "no configuration can run %(case)s now",
+                case=display_case(picked.titled),
+            )
     return _moved(family, back, picked.case)
 
 

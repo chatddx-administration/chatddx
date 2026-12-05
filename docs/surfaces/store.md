@@ -453,6 +453,19 @@ Raises:
 * `lost: timedelta`
 * ∟`Standing`
 
+<<<<<<< signed
+=======
+## `Queue.starting` `@contextmanager`
+`src/chatddx/store/queue.py:Queue.starting`
+
+Holds the start of each configuration's gatherings till left, waiting for
+any other connection holding one of them. Costs a lock and an unlock each, and
+the wait.
+
+* `configurations: Collection[int]`
+* ∟`Generator[None]`
+
+>>>>>>> @stamp
 ## `Queue.stop`
 `src/chatddx/store/queue.py:Queue.stop`
 

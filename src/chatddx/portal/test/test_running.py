@@ -1,6 +1,8 @@
 import html
 import re
+import threading
 import time
+from concurrent.futures import ThreadPoolExecutor
 from typing import Any
 from urllib.parse import parse_qs, urlencode, urlsplit
 
@@ -274,6 +276,31 @@ def test_a_case_s_review_runs_no_other_while_one_is_open(signed: TestClient) -> 
 
 @pytest.mark.usefixtures("fake")
 @pytest.mark.slow
+def test_two_presses_at_once_start_one_review(signed: TestClient) -> None:
+    [crlf] = signed.get("/api/families", params={"name": "crlf"}).json()
+    form = {"case": crlf["case"]}
+    assert signed.post("/queue/pause").status_code == 303
+    assert at_once(signed, f"/review/{crlf['id']}/runs", form) == [303, 303]
+    runs = reaching(signed, crlf)
+    assert runs and len(runs) == 2 * len({r["ran"]["configuration"] for r in runs})
+    assert signed.post("/queue/resume").status_code == 303
+    for r in runs:
+        _ = settled(signed, r["id"])
+
+
+def at_once(signed: TestClient, path: str, form: dict[str, str]) -> list[int]:
+    together = threading.Barrier(2)
+
+    def press(_: int) -> int:
+        _ = together.wait()
+        return signed.post(path, data=form).status_code
+
+    with ThreadPoolExecutor(2) as pool:
+        return list(pool.map(press, range(2)))
+
+
+@pytest.mark.usefixtures("fake")
+@pytest.mark.slow
 def test_a_review_starts_nothing_over_the_quota(
     signed: TestClient, monkeypatch: pytest.MonkeyPatch
 ) -> None:
@@ -507,6 +534,27 @@ def test_a_configuration_s_baseline_is_run_from_compose(signed: TestClient) -> N
     assert all(f"/runs/{r['id']}" in page for r in fresh)
     unknown = "00000000-0000-0000-0000-000000000000"
     assert signed.get(f"/api/gatherings/{unknown}").status_code == 404
+
+
+@pytest.mark.usefixtures("fake")
+@pytest.mark.slow
+def test_two_presses_at_once_start_one_baseline(signed: TestClient) -> None:
+    query = {"kind": "configuration", "purpose": "generation", "owner": "alice"}
+    mine = min(
+        signed.get("/api/threads", params=query).json(),
+        key=lambda t: t["name"] or t["title"],
+    )
+    assert signed.post("/queue/pause").status_code == 303
+    assert at_once(signed, f"/compose/{mine['id']}/runs", {}) == [303, 303]
+    runs = [
+        r
+        for r in signed.get("/api/runs", params={"limit": 200}).json()
+        if r["ran"]["configuration"] == mine["id"]
+    ]
+    assert runs and len(runs) == 2 * len({tuple(r["cases"]) for r in runs})
+    assert signed.post("/queue/resume").status_code == 303
+    for r in runs:
+        _ = settled(signed, r["id"])
 
 
 @pytest.mark.usefixtures("fake")

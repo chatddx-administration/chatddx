@@ -200,12 +200,22 @@ Written by `chatddx-dev index` from the comments in `[parts.compose]`'s code in 
 ## `src/chatddx/portal/compose.py:running_in_compose`
 
 ```
+<<<<<<< signed
 # Policy: as in Review, a press made while its baseline is under way counts as made.
+=======
+# Policy: as in Review, a press made while its baseline is under way, another
+# press's among them, counts as made.
+>>>>>>> @stamp
 ```
 
 ```
+<<<<<<< signed
 # Policy: a baseline whole as things are now is run again on seeds drawn anew, as
 # its seeds again would only repeat what it answered.
+=======
+# Policy: a baseline whole as things are now is run again on seeds drawn anew,
+# as its seeds again would only repeat what it answered.
+>>>>>>> @stamp
 ```
 
 ```

@@ -32,6 +32,7 @@ from chatddx.factors.request import (
     texts,
     translated,
 )
+from chatddx.store import Queue
 
 from .mending import mend, placed
 from .pages import BenchDep, configurations, page, refusal_of
@@ -166,17 +167,19 @@ def running_in_compose(
         )
     if not (cases := baseline_cases(bench)):
         raise NotFound("this World names no baseline cases")
-    stood = _stood(bench, shown, cases, head)
     back = f"/compose/{thread}" + ("" if head is None else f"?head={head}")
-    # Policy: as in Review, a press made while its baseline is under way counts as made.
-    if any(b.why == "under_way" for b in stood.behind):
-        return RedirectResponse(back, 303)
-    # Policy: a baseline whole as things are now is run again on seeds drawn anew, as
-    # its seeds again would only repeat what it answered.
-    if not stood.behind:
-        stood = replace(stood, behind=[Behind("no_runs", rerun={})])
-    # Policy: a baseline that can't run says why on the page it leads back to.
-    _ = mend(bench, [stood], cases, BASELINE, bench.unscored)
+    with Queue(bench.conn).starting([thread]):
+        stood = _stood(bench, shown, cases, head)
+        # Policy: as in Review, a press made while its baseline is under way, another
+        # press's among them, counts as made.
+        if any(b.why == "under_way" for b in stood.behind):
+            return RedirectResponse(back, 303)
+        # Policy: a baseline whole as things are now is run again on seeds drawn anew,
+        # as its seeds again would only repeat what it answered.
+        if not stood.behind:
+            stood = replace(stood, behind=[Behind("no_runs", rerun={})])
+        # Policy: a baseline that can't run says why on the page it leads back to.
+        _ = mend(bench, [stood], cases, BASELINE, bench.unscored)
     return RedirectResponse(back, 303)
 
 
