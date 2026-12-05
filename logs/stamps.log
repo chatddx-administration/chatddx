@@ -1,5 +1,4 @@
-2026-12-01T12:29:35Z 9a2751a ./dev/check.sh stamps
+2026-12-05T01:06:08Z 3388716 ./dev/check.sh stamps
 • stamps
 ok
-against 9a2751a stamp
-ok
+stamps: no commit known to be stamped, as dev/stamped.sh tells, so the prose isn't checked

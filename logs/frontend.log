@@ -1,4 +1,4 @@
-2026-12-01T12:29:35Z 9a2751a ./dev/check.sh frontend
+2026-12-05T01:06:08Z 3388716 ./dev/check.sh frontend
 • frontend
 
 > chatddx-portal@0.0.0 check /home/user/chatddx/frontend
@@ -9,9 +9,9 @@
 > openapi-typescript openapi.json --default-non-nullable false --output src/lib/api/schema.d.ts
 
 ✨ openapi-typescript 7.13.0
-🚀 openapi.json → src/lib/api/schema.d.ts [304ms]
-1796128189438 START "/home/user/chatddx/frontend"
-1796128189441 COMPLETED 899 FILES 0 ERRORS 0 WARNINGS 0 FILES_WITH_PROBLEMS
+🚀 openapi.json → src/lib/api/schema.d.ts [454ms]
+1796432779358 START "/home/user/chatddx/frontend"
+1796432779361 COMPLETED 899 FILES 0 ERRORS 0 WARNINGS 0 FILES_WITH_PROBLEMS
 
 > chatddx-portal@0.0.0 test /home/user/chatddx/frontend
 > vitest run
@@ -22,9 +22,9 @@
 
  Test Files  25 passed (25)
       Tests  113 passed (113)
-   Start at  12:29:50
-   Duration  2.68s (transform 53%, import 30%, tests 12%, worker 4%)
+   Start at  01:06:20
+   Duration  1.99s (transform 65%, import 22%, tests 9%, worker 3%)
 
-    Isolate  25 workers spawned · ~164ms startup each (spawn + environment, per file)
-             at least ~1.20s faster with isolate: false — reuses workers across files instead of one per file
+    Isolate  25 workers spawned · ~108ms startup each (spawn + environment, per file)
+             at least ~792ms faster with isolate: false — reuses workers across files instead of one per file
 

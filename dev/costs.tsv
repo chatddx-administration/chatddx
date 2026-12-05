@@ -3016,3 +3016,17 @@
 2026-12-01T12:54:59Z	container	42.0	0	2	8ca7894	./dev/check.sh python-lint
 2026-12-01T12:57:21Z	container	183.5	0	2	8ca7894	pytest -n 4
 2026-12-01T12:57:21Z	container	184.1	0	2	8ca7894	./dev/check.sh python-tests
+2026-12-05T01:06:09Z	container	1.2	0	8	3388716	./dev/check.sh stamps
+2026-12-05T01:06:09Z	container	1.8	0	8	3388716	./dev/check.sh docs
+2026-12-05T01:06:11Z	container	3.5	0	8	3388716	./dev/check.sh openapi
+2026-12-05T01:06:13Z	container	5.4	0	8	3388716	./dev/check.sh pending
+2026-12-05T01:06:13Z	container	5.8	0	8	3388716	./dev/check.sh locale
+2026-12-05T01:06:17Z	container	9.5	0	8	3388716	./dev/check.sh format
+2026-12-05T01:06:22Z	container	3.2	0	8	3388716	pnpm --dir frontend test
+2026-12-05T01:06:22Z	container	14.5	0	8	3388716	./dev/check.sh frontend
+2026-12-05T01:06:26Z	container	18.1	0	8	3388716	./dev/check.sh index
+2026-12-05T01:06:34Z	container	26.1	0	8	3388716	./dev/check.sh python-lint
+2026-12-05T15:00:32Z	container	16.1	0	0	3388716	./dev/check.sh index
+2026-12-05T15:01:03Z	container	1.4	0	2	d2ef218	./dev/check.sh docs
+2026-12-05T15:01:09Z	container	7.4	0	2	d2ef218	./dev/check.sh format
+2026-12-05T15:01:17Z	container	15.6	0	2	d2ef218	./dev/check.sh index
