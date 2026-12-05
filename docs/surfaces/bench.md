@@ -729,6 +729,17 @@ averaged before they get here. None for none.
 
 * ∟`str`
 
+## `fitting`
+`src/chatddx/bench/seen.py:fitting`
+
+The digests of the reasoning and sampling that fit the facts about the recipe's
+model, by part, where they differ from the recipe's (`fitted`). Writes those new to
+the store.
+
+* `seen: Seen`
+* `recipe: Recipe`
+* ∟`dict[str, str | None]`
+
 ## `Gathered` `@dataclass(frozen=True)`
 `src/chatddx/bench/breakdown.py:Gathered`
 

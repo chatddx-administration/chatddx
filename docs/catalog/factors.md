@@ -260,12 +260,6 @@ a reasoning level is worked out from the model's facts, so it comes without an e
 `refusal`
 
 ```
-a recommended sampling is worked out from the facts about the recipe's model, which has none
-```
-
-`refusal`
-
-```
 a tool needs a function with a name, not %(tool)s
 ```
 
@@ -297,12 +291,6 @@ only an output with a schema can show it
 
 ```
 passthrough may not set %(keys)s
-```
-
-`refusal`
-
-```
-reasoning %(level)s is worked out from the facts about the recipe's model, which has none
 ```
 
 `refusal`

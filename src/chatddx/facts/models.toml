@@ -104,3 +104,35 @@ default = "native"
 native = {}
 tool = { note = "it calls tools in XML, which vLLM reads with --tool-call-parser=qwen3_coder, not hermes" }
 text = {}
+
+# Provenance: google/medgemma-2-E4B-it's model card at the revision aquaman serves, its
+# sampling, thinking, size, context and licence, with its chat template, which is
+# google/gemma-4-E4B-it's to the byte. Its config.json and generation_config.json are gated.
+[model."google/medgemma-2-E4B-it"]
+family = "gemma4"
+parameters_b = 8
+active_parameters_b = 4.5
+quantization = "bf16"
+context_length = 131072
+licence = "health-ai-developer-foundations"
+
+[model."google/medgemma-2-E4B-it".reasoning]
+default = "off"
+off = { chat_template_kwargs = { enable_thinking = false } }
+on = { chat_template_kwargs = { enable_thinking = true } }
+minimal = "on"
+low = "on"
+medium = "on"
+high = "on"
+xhigh = "on"
+budget = "thinking_token_budget"
+
+[model."google/medgemma-2-E4B-it".sampling.recommended]
+on = { temperature = 1.0, top_p = 0.95, top_k = 64 }
+off = { temperature = 1.0, top_p = 0.95, top_k = 64 }
+
+[model."google/medgemma-2-E4B-it".output]
+default = "native"
+native = {}
+tool = {}
+text = {}

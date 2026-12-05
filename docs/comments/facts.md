@@ -51,3 +51,9 @@ Written by `chatddx-dev index` from the comments in `[parts.facts]`'s code in `s
 # Non-evident: the chat template reads reasoning_effort itself, and refuses any but
 # xhigh, medium and low, so it is passed as a template argument rather than the field.
 ```
+
+```
+# Provenance: google/medgemma-2-E4B-it's model card at the revision aquaman serves, its
+# sampling, thinking, size, context and licence, with its chat template, which is
+# google/gemma-4-E4B-it's to the byte. Its config.json and generation_config.json are gated.
+```

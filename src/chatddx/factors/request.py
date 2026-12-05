@@ -964,15 +964,8 @@ def landings(
     if asked is None and not sampling.recommended:
         return None, None
     if facts is None:
-        if asked is None:
-            raise StructuralError.of(
-                "a recommended sampling is worked out from the facts about the "
-                + "recipe's model, which has none"
-            )
-        raise StructuralError.of(
-            "reasoning %(level)s is worked out from the facts about the recipe's "
-            + "model, which has none",
-            level=repr(asked),
+        raise StructuralError.raw(
+            "no facts about %(model)s", model=model_of(recipe.model, get).name
         )
     try:
         landed = None if asked is None else facts.reasoning.landing(asked)
@@ -987,6 +980,56 @@ def landings(
             "%(model)s: %(refused)s", model=facts.model, refused=str(e)
         ) from None
     return landed, followed
+
+
+# Dependency: frontend/src/lib/compose/logic.ts:fitted fits the same way as it's composed.
+def fitted(
+    recipe: Recipe, get: Resolver, facts: ModelFacts | None
+) -> dict[str, Reasoning | Sampling | None]:
+    """The reasoning and sampling that `landings` takes with these facts, by part,
+    where they differ from the recipe's: a level they don't land falls to the default,
+    or to no reasoning where none lands; a budget beside a level they know none of is
+    dropped; and so is a recommended sampling with nothing recommended at the level
+    followed. Resolves the two chunks."""
+
+    def lands(level: Effort) -> Landing | None:
+        try:
+            return None if facts is None else facts.reasoning.landing(level)
+        except Refused:
+            return None
+
+    was = (
+        None if recipe.reasoning is None else resolve(get, recipe.reasoning, Reasoning)
+    )
+    reasoning = was
+    if reasoning is not None and reasoning.level and not lands(reasoning.level):
+        reasoning = (
+            reasoning.model_copy(update={"level": "default"})
+            if lands("default")
+            else None
+        )
+    if facts is not None and reasoning is not None and reasoning.level is not None:
+        try:
+            if reasoning.thinking_token_budget:
+                facts.check_budget()
+        except Refused:
+            reasoning = reasoning.model_copy(update={"thinking_token_budget": None})
+    sampling = resolve(get, recipe.sampling, Sampling)
+    if sampling.recommended:
+        asked = None if reasoning is None else reasoning.level
+        followed = lands(asked or "default")
+        if (
+            facts is None
+            or followed is None
+            or (followed.level not in facts.sampling.recommended)
+        ):
+            sampling = sampling.model_copy(update={"recommended": False})
+    found: dict[str, Reasoning | Sampling | None] = {}
+    if reasoning != was:
+        found["reasoning"] = reasoning
+    if sampling.digest != recipe.sampling:
+        found["sampling"] = sampling
+    return found
 
 
 Origin = Literal[

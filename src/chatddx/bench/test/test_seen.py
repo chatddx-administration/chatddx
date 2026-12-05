@@ -12,15 +12,16 @@ from chatddx.bench import (
     NotFound,
     ScorerStarted,
     ScoringEvent,
+    TriedVariation,
 )
 from chatddx.bench.seen import scoring
 from chatddx.bench.test.helpers import another_expectation, ran, trial
 from chatddx.catalog import About, Edit, Entry, EntryField, Subject, read, threads
 from chatddx.curation import Plan, load_cases
-from chatddx.factors.base import StructuralError, resolve
+from chatddx.factors.base import Component, StructuralError, resolve
 from chatddx.factors.bundle import Registry
 from chatddx.factors.engine import FileDigest, LocalEngine, LocalModel, model_of
-from chatddx.factors.request import Prompt
+from chatddx.factors.request import Prompt, Reasoning, Sampling
 from chatddx.factors.scoring import Expectation, Judge, View
 from chatddx.identity import Person, owns
 from chatddx.inventory import World
@@ -138,6 +139,32 @@ def test_a_variation_is_made_from_a_configuration_s_id_and_digests(
     chunk = bench.thread("off", "reasoning")[0].thread
     with pytest.raises(NotFound, match=f"no configuration {chunk} for alice"):
         _ = bench.variation(chunk)
+
+
+def test_a_variation_moved_onto_another_model_keeps_what_its_facts_work_out(
+    bench: Bench,
+) -> None:
+    thread = bench.variation(LINES).configuration.thread
+    unknown = bench.endpoint(REMOTE).model.digest
+    mistral = bench.endpoint(MISTRAL).model.digest
+    on = bench.thread("on", "reasoning")[0].digest
+
+    def held(varied: TriedVariation, part: str) -> Component | None:
+        digest = varied.held(part)
+        return None if digest is None else bench.store.get(digest)
+
+    moved = bench.variation(thread, {"model": unknown, "reasoning": on})
+    assert held(moved, "reasoning") is None
+    assert held(moved, "sampling") == Sampling()
+    assert "temperature" not in bench.skeleton(moved).body
+
+    moved = bench.variation(thread, {"model": mistral, "reasoning": on})
+    assert held(moved, "reasoning") == Reasoning(level="default")
+    assert "sampling" not in moved.parts
+    assert bench.skeleton(moved).body["temperature"] == 0.3
+
+    kept = bench.variation(thread, {"reasoning": on})
+    assert kept.parts.keys() == {"reasoning"}
 
 
 def test_a_person_finds_their_runs_and_those_that_reach_a_digest(

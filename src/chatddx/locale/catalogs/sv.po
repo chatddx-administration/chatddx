@@ -3620,15 +3620,6 @@ msgstr ""
 "en resonemangsnivå tas fram ur modellens fakta, så den kommer utan en "
 "ansträngning eller argument till chattmallen"
 
-#: src/chatddx/factors/request.py
-msgctxt "refusal"
-msgid ""
-"a recommended sampling is worked out from the facts about the recipe's "
-"model, which has none"
-msgstr ""
-"en rekommenderad sampling tas fram ur fakta om receptets modell, som inte"
-" har några"
-
 #: src/chatddx/portal/templates/world.html
 msgid "a remote API's model"
 msgstr "en modell bakom ett externt API"
@@ -4591,16 +4582,6 @@ msgstr "resonemang"
 msgctxt "kind"
 msgid "reasoning"
 msgstr "resonemang"
-
-#: src/chatddx/factors/request.py
-#, python-format
-msgctxt "refusal"
-msgid ""
-"reasoning %(level)s is worked out from the facts about the recipe's "
-"model, which has none"
-msgstr ""
-"resonemang %(level)s tas fram ur fakta om receptets modell, som inte har "
-"några"
 
 #: src/chatddx/portal/templates/world.html
 #, python-format

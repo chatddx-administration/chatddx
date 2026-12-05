@@ -121,8 +121,7 @@ def test_facts_are_planned_for_the_models_served_and_recipes_for_the_world_s_eng
     )
     assert landed.body["reasoning_effort"] == "low"
     assert on("gemma@api", factors=INTENTS).skipped[-1] == (
-        "recipe raw: reasoning 'off' is worked out from the facts about the recipe's "
-        + "model, which has none, for model.remote gemma@api"
+        "recipe raw: no facts about google/gemma-3-27b-it, for model.remote gemma@api"
     )
     assert on(None, factors=INTENTS).skipped[-1] == (
         "recipe raw: the World names no handle configurations are made for"

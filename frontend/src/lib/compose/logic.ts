@@ -35,8 +35,7 @@ export function whereSaveGoes(given: {
 
 type Fitted = { reasoning: Body | null; sampling: Body };
 
-// Dependency: src/chatddx/factors/request.py:landings, which a level the facts don't land, a budget they don't know
-// and a sampling they recommend nothing of at the level followed refuse.
+// Dependency: src/chatddx/factors/request.py:fitted, which fits the same way where a model is swapped on the server.
 export function fitted(reasoning: Body | null, sampling: Body, facts: Facts | null): Fitted {
   const lands = (level: unknown): boolean => facts?.levels[String(level)]?.lands != null;
   let held = reasoning;

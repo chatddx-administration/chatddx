@@ -146,6 +146,12 @@ Written by `chatddx-dev index` from the comments in `[parts.factors]`'s code in 
 # answer outside the output contract, or put the prompt's text in the stored response.
 ```
 
+## `src/chatddx/factors/request.py:fitted`
+
+```
+# Dependency: frontend/src/lib/compose/logic.ts:fitted fits the same way as it's composed.
+```
+
 ## `src/chatddx/factors/request.py:SchemaOp`
 
 ```

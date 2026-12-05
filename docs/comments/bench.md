@@ -108,6 +108,14 @@ Written by `chatddx-dev index` from the comments in `[parts.bench]`'s code in `s
 # Dependency: src/chatddx/factors/lint.py:_made_for reads them from the registry.
 ```
 
+## `src/chatddx/bench/seen.py:fitting`
+
+```
+# Policy: a recipe moved onto another model keeps what of its reasoning and sampling the
+# model's facts work out, rather than being refused, as the person moving it didn't ask
+# for what its new model can't do.
+```
+
 ## `src/chatddx/bench/seen.py:judging`
 
 ```

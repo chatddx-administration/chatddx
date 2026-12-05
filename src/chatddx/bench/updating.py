@@ -23,7 +23,15 @@ from chatddx.identity import owns, preferred
 from .components import keep_language
 from .errors import NotFound
 from .model import COMPILED_LANGUAGE, LABELLED, Kin, Proposed, Reason, Written
-from .seen import Seen, check_expecting, check_scorer, compiled, linted, worded
+from .seen import (
+    Seen,
+    check_expecting,
+    check_scorer,
+    compiled,
+    fitting,
+    linted,
+    worded,
+)
 
 # Policy: what is read is updated before what reads it: a scorer's update reads its
 # judges', and a fork's its origin's, which a fork's greater id says.
@@ -199,6 +207,7 @@ def _proposed(seen: Seen, thread: int) -> tuple[Proposed, Registry, list[str]] |
         if isinstance(held, Recipe):
             if (newer := _newer(seen, held.model)) is not None:
                 held = Recipe.model_validate(held.model_dump() | {"model": newer})
+                held = Recipe.model_validate(held.model_dump() | fitting(seen, held))
             registry, made = compiled(seen, held)
             digest, compilation = made.skeleton, made.digest
         else:

@@ -529,6 +529,20 @@ the trial it repeats.
 * `get: Resolver`
 * ∟`str | None`
 
+## `fitted`
+`src/chatddx/factors/request.py:fitted`
+
+The reasoning and sampling that `landings` takes with these facts, by part,
+where they differ from the recipe's: a level they don't land falls to the default,
+or to no reasoning where none lands; a budget beside a level they know none of is
+dropped; and so is a recommended sampling with nothing recommended at the level
+followed. Resolves the two chunks.
+
+* `recipe: Recipe`
+* `get: Resolver`
+* `facts: ModelFacts | None`
+* ∟`dict[str, Reasoning | Sampling | None]`
+
 ## `flag_names`
 `src/chatddx/factors/engine.py:flag_names`
 
@@ -705,9 +719,8 @@ Raises:
 
 Raises:
 1. `Self`: `"facts about %(facts)s can't compile for %(model)s", facts=facts.model, model=model` (through `raw`)
-2. `StructuralError`: `"a recommended sampling is worked out from the facts about the recipe's model, which has none"`
-3. `StructuralError`: `"reasoning %(level)s is worked out from the facts about the recipe's model, which has none", level=repr(asked)`
-4. `StructuralError`: `"%(model)s: %(refused)s", model=facts.model, refused=str(e)` (from `Refused`)
+2. `Self`: `"no facts about %(model)s", model=model_of(recipe.model, get).name` (through `raw`)
+3. `StructuralError`: `"%(model)s: %(refused)s", model=facts.model, refused=str(e)` (from `Refused`)
 
 ## `LANGUAGE`
 `src/chatddx/factors/base.py:LANGUAGE`

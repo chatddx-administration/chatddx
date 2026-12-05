@@ -171,8 +171,7 @@ Written by `chatddx-dev index` from the comments in `[parts.compose]`'s code in 
 ## `frontend/src/lib/compose/logic.ts:fitted`
 
 ```
-// Dependency: src/chatddx/factors/request.py:landings, which a level the facts don't land, a budget they don't know
-// and a sampling they recommend nothing of at the level followed refuse.
+// Dependency: src/chatddx/factors/request.py:fitted, which fits the same way where a model is swapped on the server.
 ```
 
 ## `frontend/src/lib/compose/logic.ts:whereSaveGoes`

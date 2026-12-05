@@ -70,6 +70,7 @@ from chatddx.factors.request import (
     Translations,
     compile_request,
     compiled,
+    fitted,
     landings,
     next_request,
     remapped,
@@ -1810,7 +1811,7 @@ def test_intents_are_worked_out_from_the_facts_of_the_engine_s_model() -> None:
             _ = compile_request(
                 base.model_copy(update={"reasoning": asked}), reg.get, facts
             )
-    with pytest.raises(StructuralError, match="reasoning 'off' is worked out"):
+    with pytest.raises(StructuralError, match="no facts about google/gemma-3-12b-it"):
         _ = compile_request(off, reg.get)
     other = facts.model_copy(update={"model": "other/model"})
     with pytest.raises(StructuralError, match="facts about other/model"):
@@ -1827,6 +1828,50 @@ def test_intents_are_worked_out_from_the_facts_of_the_engine_s_model() -> None:
     ).cross_check(reg.get) == [
         "facts about other/model compiled a recipe for google/gemma-3-12b-it"
     ]
+
+
+def test_a_recipe_is_fitted_to_what_the_facts_about_its_model_work_out() -> None:
+    reg = Registry()
+    base = generation_recipe(reg)
+    facts = ModelFacts(
+        model="google/gemma-3-12b-it",
+        reasoning=ReasoningFacts(
+            default="on",
+            on="medium",
+            low=Writes(effort="low"),
+            medium=Writes(effort="medium"),
+            high=Refusal(refused="no high effort"),
+            budget=Refusal(refused="no budget"),
+        ),
+        sampling=SamplingFacts(recommended={"medium": SamplingValues(temperature=0.8)}),
+    )
+    recommended = reg.add(Sampling(recommended=True, temperature=0.5))
+    unrecommended = Sampling(temperature=0.5)
+
+    def fit(level: Level, budget: int | None = None) -> Recipe:
+        asked = reg.add(Reasoning(level=level, thinking_token_budget=budget))
+        return base.model_copy(update={"reasoning": asked, "sampling": recommended})
+
+    assert fitted(fit("high", 64), reg.get, facts) == {
+        "reasoning": Reasoning(level="default")
+    }
+    assert fitted(fit("medium"), reg.get, facts) == {}
+    assert fitted(fit("low"), reg.get, facts) == {"sampling": unrecommended}
+    assert fitted(fit("high", 64), reg.get, None) == {
+        "reasoning": None,
+        "sampling": unrecommended,
+    }
+    moving: list[tuple[Level, int | None, ModelFacts | None]] = [
+        ("high", 64, facts),
+        ("low", None, None),
+    ]
+    for level, budget, about in moving:
+        recipe = fit(level, budget)
+        found = fitted(recipe, reg.get, about)
+        changes = {p: None if c is None else reg.add(c) for p, c in found.items()}
+        moved = recipe.model_copy(update=changes)
+        assert fitted(moved, reg.get, about) == {}
+        _ = compile_request(moved, reg.get, about)
 
 
 GEMMA = ModelFacts(

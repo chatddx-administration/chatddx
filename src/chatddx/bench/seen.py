@@ -31,6 +31,7 @@ from chatddx.factors.request import (
     Skeleton,
     compile_request,
     compiled as compile_recipe,
+    fitted,
     landings,
     translated,
 )
@@ -414,6 +415,11 @@ class Seen:
             found = found.set(
                 part, digest, NONE if digest is None else self.title(digest)
             )
+        if "model" in found.parts and (recipe := found.varied) is not None:
+            for part, digest in fitting(self, recipe).items():
+                found = found.set(
+                    part, digest, NONE if digest is None else self.title(digest)
+                )
         return found
 
     def skeleton(self, variation: TriedVariation, into: str | None = None) -> Skeleton:
@@ -1032,6 +1038,22 @@ def compiled_with(seen: Seen, variation: TriedVariation) -> ModelFacts | None:
         pinned = resolve(seen.store.get, made, Compilation).facts
         return None if pinned is None else resolve(seen.store.get, pinned, ModelFacts)
     return seen.facts.about(recipe.model, seen.store.get)
+
+
+# Policy: a recipe moved onto another model keeps what of its reasoning and sampling the
+# model's facts work out, rather than being refused, as the person moving it didn't ask
+# for what its new model can't do.
+def fitting(seen: Seen, recipe: Recipe) -> dict[str, str | None]:
+    """The digests of the reasoning and sampling that fit the facts about the recipe's
+    model, by part, where they differ from the recipe's (`fitted`). Writes those new to
+    the store."""
+    registry = seen.store.load(s.digest for s in iter_refs(recipe))
+    found = fitted(recipe, registry.get, seen.facts.about(recipe.model, seen.store.get))
+    made = Registry()
+    digests = {p: None if c is None else made.add(c) for p, c in found.items()}
+    if new := [d for d in digests.values() if d is not None]:
+        _ = seen.store.add(made, new)
+    return digests
 
 
 def compiled(

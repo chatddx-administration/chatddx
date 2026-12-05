@@ -3110,3 +3110,50 @@
 2026-12-05T22:08:11Z	container	132.3	0	0	82d4ba7	./dev/check.sh python-tests
 2026-12-05T22:10:07Z	container	112.5	0	0	82d4ba7	pytest -m browser
 2026-12-05T22:10:08Z	container	116.8	0	0	82d4ba7	./dev/check.sh browser
+2026-12-05T01:06:13Z	container	1.8	0	8	3388716	./dev/check.sh stamps
+2026-12-05T01:06:13Z	container	2.3	0	8	3388716	./dev/check.sh docs
+2026-12-05T01:06:15Z	container	4.1	0	8	3388716	./dev/check.sh openapi
+2026-12-05T01:06:18Z	container	6.7	0	8	3388716	./dev/check.sh pending
+2026-12-05T01:06:19Z	container	7.9	0	8	3388716	./dev/check.sh locale
+2026-12-05T01:06:23Z	container	11.5	0	8	3388716	./dev/check.sh format
+2026-12-05T01:06:30Z	container	4.1	0	8	3388716	pnpm --dir frontend test
+2026-12-05T01:06:30Z	container	18.8	0	8	3388716	./dev/check.sh frontend
+2026-12-05T01:06:35Z	container	23.6	0	8	3388716	./dev/check.sh index
+2026-12-05T01:06:42Z	container	30.5	0	8	3388716	./dev/check.sh python-lint
+2026-12-05T22:43:09Z	container	2.6	0	8	255320d	./dev/check.sh openapi
+2026-12-05T22:43:10Z	container	3.7	0	8	255320d	./dev/check.sh stamps
+2026-12-05T22:43:10Z	container	3.9	0	8	255320d	./dev/check.sh docs
+2026-12-05T22:43:11Z	container	4.2	0	8	255320d	./dev/check.sh locale
+2026-12-05T22:43:12Z	container	5.3	0	8	255320d	./dev/check.sh pending
+2026-12-05T22:43:19Z	container	13.1	0	8	255320d	./dev/check.sh format
+2026-12-05T22:43:24Z	container	3.2	0	8	255320d	pnpm --dir frontend test
+2026-12-05T22:43:24Z	container	17.2	0	8	255320d	./dev/check.sh frontend
+2026-12-05T22:43:26Z	container	20.1	0	8	255320d	./dev/check.sh index
+2026-12-05T22:43:37Z	container	30.7	0	8	255320d	./dev/check.sh python-lint
+2026-12-05T22:49:33Z	container	0.1	1	0	255320d	pytest src/chatddx/curation/test/test_plan.py -k 'nearest or facts or gemma' -x
+2026-12-05T22:50:12Z	container	5.5	0	3	255320d	./dev/check.sh locale
+2026-12-05T22:50:17Z	container	10.4	0	3	255320d	./dev/check.sh format
+2026-12-05T22:50:39Z	container	32.7	0	3	255320d	./dev/check.sh python-lint
+2026-12-05T22:53:03Z	container	176.2	1	3	255320d	pytest -n 4
+2026-12-05T22:53:03Z	container	176.7	1	3	255320d	./dev/check.sh python-tests
+2026-12-05T22:53:08Z	container	0.7	0	0	255320d	pytest src/chatddx/factors/test/test_factors.py src/chatddx/curation/test/test_plan.py
+2026-12-05T22:53:12Z	container	3.2	0	2	255320d	./dev/check.sh locale
+2026-12-05T22:53:15Z	container	5.9	0	2	255320d	./dev/check.sh format
+2026-12-05T22:53:34Z	container	25.3	0	2	255320d	./dev/check.sh python-lint
+2026-12-05T23:07:15Z	container	0.6	1	0	1e89d80	pytest -x src/chatddx/factors src/chatddx/curation src/chatddx/bench src/chatddx/api src/chatddx/portal src/chatddx/repl
+2026-12-05T23:11:48Z	container	268.0	0	0	1e89d80	pytest src/chatddx/factors src/chatddx/curation src/chatddx/bench src/chatddx/api src/chatddx/portal src/chatddx/repl
+2026-12-05T23:12:08Z	container	0.1	0	0	1e89d80	pytest src/chatddx/factors/test/test_factors.py -k 'fitted or intents'
+2026-12-05T23:12:40Z	container	2.1	0	0	1e89d80	pytest src/chatddx/bench/test/test_seen.py -k moved_onto
+2026-12-05T23:13:08Z	container	0.1	1	4	1e89d80	./dev/check.sh python-lint
+2026-12-05T23:13:15Z	container	7.0	0	4	1e89d80	./dev/check.sh locale
+2026-12-05T23:13:18Z	container	10.0	0	4	1e89d80	./dev/check.sh format
+2026-12-05T23:13:25Z	container	4.0	0	4	1e89d80	pnpm --dir frontend test
+2026-12-05T23:13:25Z	container	17.1	0	4	1e89d80	./dev/check.sh frontend
+2026-12-05T23:15:47Z	container	158.5	0	4	1e89d80	pytest -n 4
+2026-12-05T23:15:47Z	container	158.9	0	4	1e89d80	./dev/check.sh python-tests
+2026-12-05T23:15:58Z	container	5.1	0	1	1e89d80	./dev/check.sh format
+2026-12-05T23:16:16Z	container	23.4	1	1	1e89d80	./dev/check.sh python-lint
+2026-12-05T23:16:22Z	container	4.7	0	0	1e89d80	pytest src/chatddx/factors/test/test_factors.py src/chatddx/bench/test/test_seen.py
+2026-12-05T23:16:31Z	container	5.0	0	1	1e89d80	./dev/check.sh format
+2026-12-05T23:16:44Z	container	17.9	0	1	1e89d80	./dev/check.sh python-lint
+2026-12-05T23:16:45Z	container	0.3	0	0	1e89d80	pytest src/chatddx/factors/test/test_factors.py
