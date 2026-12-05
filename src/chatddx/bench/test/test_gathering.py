@@ -20,7 +20,7 @@ def started(bench: Bench, configuration: str, case: str, *seeds: int) -> UUID:
 
 def seedings(held: Gathering | None) -> list[dict[str, UUID]]:
     assert held is not None
-    return [{s: g.run for s, g in group.items()} for group in held.groups()]
+    return [{s: g.run for s, g in fill.items()} for fill in held.fills()]
 
 
 @pytest.mark.usefixtures("fake")

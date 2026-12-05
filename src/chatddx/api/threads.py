@@ -44,15 +44,31 @@ from .state import refused
 router = APIRouter(tags=["threads"])
 
 type _Asked = tuple[
-    int, str, str | None, str | None, frozenset[str], bool, str | None, str | None
+    int,
+    frozenset[int],
+    str,
+    str | None,
+    str | None,
+    frozenset[str],
+    bool,
+    str | None,
+    str | None,
 ]
 
 # Policy: so many listings held and no more; each is what a person was shown of a kind
 # under the filters asked, held while the catalog's version stands, as the threads it
 # lists and how each is told (titles, whether it is outdated) are read from the catalog,
 # the components and the inventory alone, a database being served one World, besides
-# logins, which never change.
+# logins, which never change, and whom the person sees through their groups, which is
+# part of what is asked.
 _THREADS: Cache[_Asked, tuple[schemas.Thread, ...]] = Cache(1_000)
+
+
+def ours(bench: Bench, found: list[schemas.Thread]) -> list[schemas.Thread]:
+    """Those of the threads owned by the person, or with a group picked by one of its
+    members. Costs a read of each member's login, once."""
+    logins = {bench.login(p) for p in bench.among}
+    return [t for t in found if t.owner in logins]
 
 
 def login(bench: Bench, person: int | None) -> str | None:
@@ -149,6 +165,7 @@ def threads(
         purpose = purpose or "generation"
     asked = (
         bench.person.id,
+        bench.fellows,
         kind,
         name,
         owner,

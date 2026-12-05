@@ -205,7 +205,7 @@ async def events(
 ) -> StreamingResponse:
     _ = await run_in_threadpool(bench.run, run)
     return StreamingResponse(
-        told(state(request), bench.person, run, last or 0),
+        told(state(request), bench.person, bench.group, run, last or 0),
         media_type=STREAM,
         headers={**NO_STORE, "X-Accel-Buffering": "no"},
     )

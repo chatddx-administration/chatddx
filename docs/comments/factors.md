@@ -106,8 +106,8 @@ Written by `chatddx-dev index` from the comments in `[parts.factors]`'s code in 
 ## `src/chatddx/factors/gatherer.py:gather`
 
 ```
-# Policy: groups go by their trials, so that the same runs gather alike whatever
-# their groups' keys and the order they were found in.
+# Policy: fills go by their trials, so that the same runs gather alike whatever
+# their fills' keys and the order they were found in.
 ```
 
 ## `src/chatddx/factors/gathering.py:BASELINE`

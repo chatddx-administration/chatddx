@@ -95,6 +95,37 @@ def _person_password(args: argparse.Namespace) -> None:
     print(f"password set for {args.login}")
 
 
+def _group_add(args: argparse.Namespace) -> None:
+    with psycopg.connect(settings.database()) as conn:
+        group = People(conn).add_group(args.name)
+    print(f"added group {group.name}")
+
+
+def _group_join(args: argparse.Namespace) -> None:
+    _members(args, "joined")
+
+
+def _group_leave(args: argparse.Namespace) -> None:
+    _members(args, "left")
+
+
+def _members(args: argparse.Namespace, done: str) -> None:
+    with psycopg.connect(settings.database()) as conn:
+        people = People(conn)
+        group = people.find_group(args.name)
+        if group is None:
+            raise SystemExit(f"no group {args.name!r}: chatddx group add adds it")
+        for login in args.login:
+            person = people.find(login)
+            if person is None:
+                raise SystemExit(f"no person with login {login!r}")
+            if done == "joined":
+                people.join(group.id, person.id)
+            else:
+                people.leave(group.id, person.id)
+            print(f"{group.name}: {login} {done}")
+
+
 # Policy: a World's data set is where the World itself doesn't read it; sync-archive's by
 # default.
 DATA = "_data"
@@ -578,6 +609,22 @@ def main(argv: Sequence[str] | None = None) -> None:
         "--name", help="the name a person added is given (their login)"
     )
     provisioning.set_defaults(run=_person_provision)
+
+    grouping = commands.add_parser(
+        "group", help="manage groups, whose members see each other's work, as DB_USER"
+    )
+    group_commands = grouping.add_subparsers(required=True)
+    group_add = group_commands.add_parser("add", help="add a group")
+    _ = group_add.add_argument("name")
+    group_add.set_defaults(run=_group_add)
+    joining = group_commands.add_parser("join", help="make people members of a group")
+    _ = joining.add_argument("name")
+    _ = joining.add_argument("login", nargs="+")
+    joining.set_defaults(run=_group_join)
+    leaving = group_commands.add_parser("leave", help="take people out of a group")
+    _ = leaving.add_argument("name")
+    _ = leaving.add_argument("login", nargs="+")
+    leaving.set_defaults(run=_group_leave)
 
     syncing = commands.add_parser(
         "sync-archive",

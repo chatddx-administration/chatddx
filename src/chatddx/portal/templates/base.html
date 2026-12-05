@@ -166,6 +166,15 @@
         <button class="view" name="tag" value="{{ tag }}" lang="{{ tag }}"{% if tag == locale.tag %} aria-current="true"{% endif %}>{{ offered.name }}</button>
         {% endfor %}
       </form>
+      {% if person and groups %}
+      <form method="post" action="/view" aria-label="{{ _('whose work is shown') | upfirst }}" class="flex items-center gap-3 text-xs">
+        <input type="hidden" name="next" value="{{ staying }}">
+        <button class="view" name="group" value=""{% if not group %} aria-current="true"{% endif %}>{{ person.name }}</button>
+        {% for each in groups %}
+        <button class="view" name="group" value="{{ each.id }}"{% if group and group.id == each.id %} aria-current="true"{% endif %}>{{ each.name }}</button>
+        {% endfor %}
+      </form>
+      {% endif %}
       {% if person %}
       <div class="flex items-center gap-3">
         <span class="text-muted-foreground">{{ person.name }}</span>

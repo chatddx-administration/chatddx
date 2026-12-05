@@ -18,7 +18,7 @@ from chatddx.factors.request import (
     traced,
     translated,
 )
-from chatddx.identity import owns, sees
+from chatddx.identity import owns
 
 from .components import edit, fork, new
 from .configurations import kept
@@ -213,7 +213,7 @@ def _holders(seen: Seen, digest: str) -> list[tuple[int, About]]:
     return [
         (t, a)
         for t in heads
-        if not (a := known[Subject(thread=t)]).deleted and sees(seen.person.id, a)
+        if not (a := known[Subject(thread=t)]).deleted and seen.sees(a)
     ]
 
 

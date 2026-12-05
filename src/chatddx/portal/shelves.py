@@ -2,7 +2,6 @@ from dataclasses import dataclass
 
 from chatddx.bench import KINDS, WRITTEN, Bench
 from chatddx.catalog import threads as catalog_threads
-from chatddx.identity import sees
 from chatddx.locale import N_, pgettext, pgettext_noop, tr, upfirst
 
 
@@ -223,7 +222,7 @@ def _counted(bench: Bench) -> dict[str, tuple[int, int]]:
             a
             for k in KINDS[word]
             for _, a in catalog_threads.heads(bench.rows, k)
-            if sees(person, a)
+            if bench.sees(a)
         ]
         counted[word] = (sum(a.owner == person for a in seen), len(seen))
     families = bench.families()

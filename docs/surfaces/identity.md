@@ -31,6 +31,13 @@ Finds:
 * `owned: Owned`
 * ∟`bool`
 
+## `Group` `(BaseModel)`
+`src/chatddx/identity/identity.py:Group`
+
+* `model_config: ClassVar[ConfigDict] = ConfigDict(frozen=True, extra="forbid")`
+* `id: int`
+* `name: str`
+
 ## `hash_password`
 `src/chatddx/identity/identity.py:hash_password`
 
@@ -110,8 +117,12 @@ Raises:
 ## `sees`
 `src/chatddx/identity/identity.py:sees`
 
+Whether the person owns it, it is shared with them, or a fellow member of one of
+their groups owns it, while it is live.
+
 * `person: int`
 * `owned: Owned`
+* `fellows: Collection[int] = ()`
 * ∟`bool`
 
 ## `token_digest`

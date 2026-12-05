@@ -273,6 +273,12 @@ class = "machinery"
 doc = "docs/parts/fake_vllm.md"
 code = ["src/chatddx/fake_vllm"]
 
+[parts.groups]
+stage = "drafted"
+class = "datamodel"
+doc = "docs/parts/groups.md"
+code = ["src/chatddx/portal/test/test_groups.py"]
+
 [parts.identity]
 stage = "solidified"
 class = "datamodel"

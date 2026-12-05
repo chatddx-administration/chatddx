@@ -1,4 +1,4 @@
-2026-12-01T12:29:35Z 9a2751a ./dev/check.sh frontend
+2026-12-05T16:37:14Z 7a69d94 ./dev/check.sh frontend
 • frontend
 
 > chatddx-portal@0.0.0 check /home/user/chatddx/frontend
@@ -9,9 +9,9 @@
 > openapi-typescript openapi.json --default-non-nullable false --output src/lib/api/schema.d.ts
 
 ✨ openapi-typescript 7.13.0
-🚀 openapi.json → src/lib/api/schema.d.ts [304ms]
-1796128189438 START "/home/user/chatddx/frontend"
-1796128189441 COMPLETED 899 FILES 0 ERRORS 0 WARNINGS 0 FILES_WITH_PROBLEMS
+🚀 openapi.json → src/lib/api/schema.d.ts [674.1ms]
+1796488651953 START "/home/user/chatddx/frontend"
+1796488651963 COMPLETED 899 FILES 0 ERRORS 0 WARNINGS 0 FILES_WITH_PROBLEMS
 
 > chatddx-portal@0.0.0 test /home/user/chatddx/frontend
 > vitest run
@@ -22,9 +22,10 @@
 
  Test Files  25 passed (25)
       Tests  113 passed (113)
-   Start at  12:29:50
-   Duration  2.68s (transform 53%, import 30%, tests 12%, worker 4%)
+   Start at  16:37:33
+   Duration  3.56s (transform 65%, import 21%, tests 9%, worker 4%)
 
-    Isolate  25 workers spawned · ~164ms startup each (spawn + environment, per file)
-             at least ~1.20s faster with isolate: false — reuses workers across files instead of one per file
+  Transform  transforming modules took 3.31s · 65% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
 

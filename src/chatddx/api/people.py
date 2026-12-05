@@ -7,7 +7,7 @@ from fastapi.security import APIKeyCookie, HTTPAuthorizationCredentials, HTTPBea
 
 from chatddx import settings
 from chatddx.bench import Bench
-from chatddx.identity import Person
+from chatddx.identity import Group, Person
 from chatddx.store import People
 from chatddx.store.store import Connection
 
@@ -15,6 +15,7 @@ from .schemas import Me, SignedIn, SignIn
 from .state import connection, state
 
 COOKIE = "__Host-chatddx-session"
+GROUP = "__Host-chatddx-group"
 _SAFE = frozenset({"GET", "HEAD", "OPTIONS"})
 
 _bearer = HTTPBearer(auto_error=False, description="the token POST /api/session gives")
@@ -90,11 +91,23 @@ def signed_in(held: Annotated[Session, Depends(session)]) -> Person:
     return held.person
 
 
+def viewing(
+    request: Request, conn: Connection, person: Person
+) -> tuple[list[Group], Group | None]:
+    """The groups the person is a member of, and the one the cookie `GROUP` picks
+    among them, None for the person alone, or for a group they are no longer in. Costs
+    a read."""
+    groups = People(conn).groups_of(person.id)
+    chosen = request.cookies.get(GROUP)
+    return groups, next((g for g in groups if str(g.id) == chosen), None)
+
+
 def bench(
     request: Request, conn: ConnDep, person: Annotated[Person, Depends(signed_in)]
 ) -> Bench:
     held = state(request)
-    return Bench(conn, person, held.inventory)
+    _, group = viewing(request, conn, person)
+    return Bench(conn, person, held.inventory, group)
 
 
 type BenchDep = Annotated[Bench, Depends(bench)]

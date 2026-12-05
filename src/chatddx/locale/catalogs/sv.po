@@ -5395,6 +5395,10 @@ msgctxt "refusal"
 msgid "whitespace isn't translated"
 msgstr "blanksteg översätts inte"
 
+#: src/chatddx/portal/templates/base.html
+msgid "whose work is shown"
+msgstr "vems arbete som visas"
+
 #: src/chatddx/factors/lint.py
 msgctxt "vllm.native_tools_uncallable"
 msgid ""

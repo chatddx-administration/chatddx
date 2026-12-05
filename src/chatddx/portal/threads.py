@@ -20,7 +20,6 @@ from chatddx.factors.kinds import BY_KIND
 from chatddx.factors.request import RECIPE_PARTS, Purpose, Recipe, Translations
 from chatddx.factors.scoring import Expectation, Scorer
 from chatddx.factors.trial import Trial, suggest_seeds
-from chatddx.identity import sees
 from chatddx.ledger import RunStarted
 from chatddx.locale import pgettext, pgettext_noop
 
@@ -643,7 +642,7 @@ def _links(bench: Bench, digests: Iterable[str]) -> dict[str, str]:
                 if family is None
                 else read.about(bench.rows, Subject(family=family))
             )
-            if about is not None and sees(bench.person.id, about):
+            if about is not None and bench.sees(about):
                 found[digest] = f"/cases/{family}"
         elif (held := bench.holder(digest)) is not None:
             found[digest] = f"/threads/{held[0].thread}"

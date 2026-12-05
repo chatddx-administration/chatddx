@@ -1,5 +1,6 @@
 from .identity import (
     LOGIN,
+    Group,
     Owned,
     Person,
     Role,
@@ -16,6 +17,7 @@ from .identity import (
 
 __all__ = [
     "LOGIN",
+    "Group",
     "Owned",
     "Person",
     "Role",

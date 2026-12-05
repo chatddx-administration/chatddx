@@ -316,6 +316,33 @@ Written by `chatddx-dev index` from the comments in `[parts.store]`'s code in `s
 -- added, not of those there are.
 ```
 
+## `src/chatddx/store/migrations/0031-t0-identity-groups.sql`
+
+```
+-- Accommodating for SQL, where GROUP is a keyword: the table is named in the plural.
+```
+
+## `src/chatddx/store/migrations/0032-t1-identity-groups.sql`
+
+```
+-- Policy: groups are never removed, so that what a view showed can be told again; members
+-- come and go.
+```
+
+## `src/chatddx/store/migrations/0034-t0-worker-group.sql`
+
+```
+-- Policy: the group whose view a job was queued in, so that it is sent and scored as that
+-- view sees things; none for the person alone.
+```
+
+## `src/chatddx/store/migrations/0035-t2-worker-group.sql`
+
+```
+-- Policy: what a job is asked to do never changes, and what it has scored only grows; only
+-- how it stands changes.
+```
+
 ## `src/chatddx/store/notify.py:LIMIT`
 
 ```
@@ -328,6 +355,13 @@ Written by `chatddx-dev index` from the comments in `[parts.store]`'s code in `s
 ```
 # Policy: a queued job's place is the jobs at its endpoint under way, or queued before
 # it and to be claimed; none while its owner has paused.
+```
+
+## `src/chatddx/store/queue.py:Queue.starting`
+
+```
+# Policy: held by the connection rather than a transaction, as what a start begins and
+# queues is committed as it goes, so that one waiting reads it once it is let go.
 ```
 
 ## `src/chatddx/store/store.py:_PARSED`

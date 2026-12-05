@@ -519,7 +519,7 @@ Raises:
 ## `fits`
 `src/chatddx/factors/gathering.py:fits`
 
-Why a run of the trial can't take the seeding in a group whose other seedings
+Why a run of the trial can't take the seeding in a fill whose other seedings
 hold the trials in `bound`, or None when it can; resolves the trial, and a repeat
 the trial it repeats.
 
@@ -550,8 +550,8 @@ the trial it repeats.
 ## `gather`
 `src/chatddx/factors/gatherer.py:gather`
 
-The gathering of the runs found, each given by its group's key, its id and its
-trial, or None when no run fits a seeding. In each group each seeding in turn takes
+The gathering of the runs found, each given by its fill's key, its id and its
+trial, or None when no run fits a seeding. In each fill each seeding in turn takes
 the first run found that fits it, so the order found is the preference; each try
 resolves the run's trial.
 
@@ -564,7 +564,7 @@ resolves the run's trial.
 ## `Gathered` `(Frozen)`
 `src/chatddx/factors/gathering.py:Gathered`
 
-* `group: int = Field(ge=0)`
+* `fill: int = Field(ge=0)`
 * `seeding: SeedingName`
 * `run: UUID`
 * `trial: TrialRef`
@@ -579,8 +579,8 @@ resolves the run's trial.
 
 Raises:
 1. `ValueError`: `"no seeding {g.seeding} to gather into"` (through `Gathering._gathered`, in a `ValidationError`)
-2. `ValueError`: `"runs go by group, then by seeding in its order, once"` (through `Gathering._gathered`, in a `ValidationError`)
-3. `ValueError`: `"groups are numbered from 0 without gaps"` (through `Gathering._gathered`, in a `ValidationError`)
+2. `ValueError`: `"runs go by fill, then by seeding in its order, once"` (through `Gathering._gathered`, in a `ValidationError`)
+3. `ValueError`: `"fills are numbered from 0 without gaps"` (through `Gathering._gathered`, in a `ValidationError`)
 4. `ValueError`: `"a run is gathered once"` (through `Gathering._gathered`, in a `ValidationError`)
 
 ## `Gathering.cross_check` `@override`
@@ -589,8 +589,8 @@ Raises:
 * `get: Resolver`
 * ∟`list[str]`
 
-## `Gathering.groups`
-`src/chatddx/factors/gathering.py:Gathering.groups`
+## `Gathering.fills`
+`src/chatddx/factors/gathering.py:Gathering.fills`
 
 * ∟`list[dict[str, Gathered]]`
 

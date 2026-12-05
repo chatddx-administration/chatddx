@@ -31,13 +31,13 @@ def center(reg: Registry) -> Center:
     return Center(component=resolve(reg.get, world(reg)["trial"], Trial).cases[0])
 
 
-def gathered(reg: Registry, *groups: tuple[str, ...]) -> Gathering:
+def gathered(reg: Registry, *fills: tuple[str, ...]) -> Gathering:
     return Gathering(
         center=center(reg),
         seedings=REVIEW,
         gathered=tuple(
-            Gathered(group=g, seeding=s.name, run=uuid4(), trial=trial)
-            for g, trials in enumerate(groups)
+            Gathered(fill=g, seeding=s.name, run=uuid4(), trial=trial)
+            for g, trials in enumerate(fills)
             for s, trial in zip(REVIEW, trials, strict=False)
         ),
     )
@@ -48,7 +48,7 @@ def test_a_gathering_binds_each_group_s_seedings_to_runs(reg: Registry) -> None:
         reg, (seeded(reg, 11, 12, 13), seeded(reg, 13)), (seeded(reg, 21, 22, 23),)
     )
     assert held.cross_check(reg.get) == []
-    assert [list(g) for g in held.groups()] == [
+    assert [list(g) for g in held.fills()] == [
         ["original", "repeat"],
         ["original"],
     ]
@@ -87,7 +87,7 @@ def test_seedings_are_named_once_and_repeat_what_comes_before(
             center=center(reg),
             seedings=seedings,
             gathered=(
-                Gathered(group=0, seeding="a", run=uuid4(), trial=seeded(reg, 1)),
+                Gathered(fill=0, seeding="a", run=uuid4(), trial=seeded(reg, 1)),
             ),
         )
 
@@ -101,9 +101,9 @@ def test_runs_go_in_order_once_each(reg: Registry) -> None:
         with pytest.raises(ValidationError, match=why):
             _ = held.model_copy(update={"gathered": changed})
 
-    refused((runs[1], runs[0], *runs[2:]), "by group, then by seeding")
-    refused((runs[0], runs[0], *runs[2:]), "by group, then by seeding")
-    refused(tuple(r.model_copy(update={"group": r.group * 2}) for r in runs), "gaps")
+    refused((runs[1], runs[0], *runs[2:]), "by fill, then by seeding")
+    refused((runs[0], runs[0], *runs[2:]), "by fill, then by seeding")
+    refused(tuple(r.model_copy(update={"fill": r.fill * 2}) for r in runs), "gaps")
     refused((runs[0], runs[1].model_copy(update={"run": runs[0].run})), "once")
     refused((runs[0].model_copy(update={"seeding": "spare"}),), "no seeding spare")
 
@@ -111,20 +111,20 @@ def test_runs_go_in_order_once_each(reg: Registry) -> None:
 def test_the_cross_check_holds_each_run_to_its_seeding(reg: Registry) -> None:
     three, one = seeded(reg, 11, 12, 13), seeded(reg, 13)
     assert gathered(reg, (seeded(reg, 1, 2), one)).cross_check(reg.get) == [
-        "group 0's original ran 2 seeds, not 3",
-        "group 0's repeat ran other than original's trial on its last seeds",
+        "fill 0's original ran 2 seeds, not 3",
+        "fill 0's repeat ran other than original's trial on its last seeds",
     ]
     assert gathered(reg, (three, seeded(reg, 12))).cross_check(reg.get) == [
-        "group 0's repeat ran other than original's trial on its last seeds"
+        "fill 0's repeat ran other than original's trial on its last seeds"
     ]
     uncleaned = seeded(reg, 13, cleanup=())
     assert gathered(reg, (three, uncleaned)).cross_check(reg.get) == [
-        "group 0's repeat ran other than original's trial on its last seeds"
+        "fill 0's repeat ran other than original's trial on its last seeds"
     ]
     alone = gathered(reg, (three, one)).model_copy(
         update={"gathered": (gathered(reg, (three, one)).gathered[1],)}
     )
-    assert alone.cross_check(reg.get) == ["group 0's repeat has no original to repeat"]
+    assert alone.cross_check(reg.get) == ["fill 0's repeat has no original to repeat"]
 
 
 def test_a_greedy_repeat_names_its_replicate_by_position(reg: Registry) -> None:
@@ -177,12 +177,12 @@ def test_gather_fills_each_group_s_seedings_with_the_first_run_that_fits(
     ]
     held = gather(center(reg), REVIEW, found, reg.get)
     assert held is not None and held.cross_check(reg.get) == []
-    by_run = {g.run: (g.group, g.seeding) for g in held.gathered}
+    by_run = {g.run: (g.fill, g.seeding) for g in held.gathered}
     a = by_run[runs["three"]][0]
     assert by_run[runs["one"]] == (a, "repeat")
     assert runs["older"] not in by_run and runs["stray"] not in by_run
     assert by_run[runs["b"]] == (1 - a, "original")
-    assert len(held.groups()) == 2
+    assert len(held.fills()) == 2
 
     again = gather(center(reg), REVIEW, reversed(found), reg.get)
     assert again is not None

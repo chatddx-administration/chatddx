@@ -11,7 +11,7 @@ from chatddx.factors.scoring import Expectation, Judge, Scorer
 from chatddx.factors.select import field
 from chatddx.factors.trial import Trial, replicates
 from chatddx.facts import lints
-from chatddx.identity import owns, sees
+from chatddx.identity import owns
 from chatddx.scorers.shipped import refused
 
 from .configurations import kept
@@ -321,7 +321,7 @@ def bound(seen: Seen, appendix: Appendix) -> Appendix:
     held = {b.family for b in seen.rows.bindings_sharing(vignette)}
     if not any(
         seen.rows.bindings([f])[-1].vignette == vignette
-        and sees(seen.person.id, read.about(seen.rows, Subject(family=f)))
+        and seen.sees(read.about(seen.rows, Subject(family=f)))
         for f in held
     ):
         raise ValueError(

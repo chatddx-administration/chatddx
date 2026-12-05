@@ -66,8 +66,8 @@ docs/parts/, and a module's public surface is in docs/surfaces/.
 3. `store`: what is kept, in PostgreSQL 16: components by digest, the ledger's records, the catalog's rows, people,
    typed vignettes and the worker's queue. `curation` loads a data set into it as the :Archive's.
 4. `catalog` and `identity`: how people name, own, share and follow what the store holds, and who a :Person is.
-5. `bench`: what one person sees and does, whatever the :Edge: the `api`, the `portal`, with `locale` for its languages,
-   and the `repl`.
+5. `bench`: what one person sees and does, alone or in a :Group's view, whatever the :Edge: the `api`, the `portal`,
+   with `locale` for its languages, and the `repl`.
 6. `worker` and `runner`: the worker claims the runs queued for it; the runner sends a run's items and canaries to its
    endpoint, refusing sensitive content where it isn't cleared (`src/chatddx/runner/gate.py:bar`), runs its `tools`, and
    writes the run and its scores.

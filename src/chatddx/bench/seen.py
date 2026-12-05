@@ -1,6 +1,6 @@
 import re
 from collections.abc import Callable, Iterable, Mapping, Sequence
-from functools import partial
+from functools import cached_property, partial
 from typing import Literal, get_args
 from uuid import UUID
 
@@ -37,7 +37,7 @@ from chatddx.factors.request import (
 from chatddx.factors.scoring import Expectation, Judge, JudgeEngine, Scorer, Scoring
 from chatddx.factors.trial import Trial, replicates
 from chatddx.facts import Facts, lints
-from chatddx.identity import Person, collaborates, owns, preferred, sees
+from chatddx.identity import Group, Owned, Person, collaborates, preferred, sees
 from chatddx.inventory import Inventory
 from chatddx.ledger import ItemKey, RunStarted, ScoreStarted
 from chatddx.rig import rig
@@ -73,10 +73,17 @@ _ALL_KINDS = tuple(kind for held in KINDS.values() for kind in held)
 
 
 class Seen:
-    def __init__(self, conn: Connection, person: Person, inventory: Inventory) -> None:
+    def __init__(
+        self,
+        conn: Connection,
+        person: Person,
+        inventory: Inventory,
+        group: Group | None = None,
+    ) -> None:
         self.conn: Connection = conn
         self.person: Person = person
         self.inventory: Inventory = inventory
+        self.group: Group | None = group
         self.store: Store = Store(conn)
         self.catalog: Catalog = Catalog(conn)
         self.rows: Rows = Rows(conn)
@@ -84,6 +91,27 @@ class Seen:
         self._logins: dict[int, str] = {}
         self._models: dict[str, Model] = {}
         self._handles: dict[str, Handle] = {}
+
+    @cached_property
+    def fellows(self) -> frozenset[int]:
+        """The person and everyone in a group with them, whose own they see. Costs a
+        read, once."""
+        return self.people.fellows(self.person.id)
+
+    @cached_property
+    def among(self) -> frozenset[int]:
+        """Whose own is taken for the person's: theirs alone, or with the group picked
+        each member's too. Costs a read, once, with a group."""
+        if self.group is None:
+            return frozenset({self.person.id})
+        return self.people.members(self.group.id) | {self.person.id}
+
+    def sees(self, about: Owned) -> bool:
+        return sees(self.person.id, about, self.fellows)
+
+    def ours(self, about: Owned) -> bool:
+        """Whether it is live and owned by one of `among`."""
+        return not about.deleted and about.owner in self.among
 
     def login(self, person: int | None) -> str:
         if person is None:
@@ -135,11 +163,7 @@ class Seen:
         return [
             (e, a)
             for e, a in threads.heads(self.rows, kind)
-            if (
-                a.deleted and a.owner == self.person.id
-                if deleted
-                else sees(self.person.id, a)
-            )
+            if (a.deleted and a.owner == self.person.id if deleted else self.sees(a))
         ]
 
     def thread(
@@ -149,7 +173,7 @@ class Seen:
             return self._named_thread(found, word)
         about = read.about(self.rows, Subject(thread=found))
         held = self.rows.thread(found)
-        seen = sees(self.person.id, about) or (
+        seen = self.sees(about) or (
             deleted and about.deleted and about.owner == self.person.id
         )
         if (
@@ -227,7 +251,7 @@ class Seen:
         return [
             ((e, a), a.owner)
             for t, e in held.items()
-            if sees(self.person.id, a := known[Subject(thread=t)])
+            if self.sees(a := known[Subject(thread=t)])
         ]
 
     def endpoint(self, name: str) -> Endpoint:
@@ -622,7 +646,7 @@ class Seen:
         found = [(f, known[Subject(family=f)]) for f in ids]
         if deleted:
             return [(f, a) for f, a in found if a.deleted and a.owner == self.person.id]
-        return [(f, a) for f, a in found if sees(self.person.id, a)]
+        return [(f, a) for f, a in found if self.sees(a)]
 
     def _cases(
         self, families: list[int]
@@ -645,7 +669,7 @@ class Seen:
                 [(f, f.name, f.about) for f in self.families()], found, "case"
             )
         about = read.about(self.rows, Subject(family=found))
-        seen = sees(self.person.id, about) or (
+        seen = self.sees(about) or (
             deleted and about.deleted and about.owner == self.person.id
         )
         held = self._cases([found]).get(found) if seen else None
@@ -679,7 +703,7 @@ class Seen:
         heads = [
             e.digest
             for e, a in threads.expecting(self.rows, [case])[case]
-            if sees(self.person.id, a)
+            if self.sees(a)
         ]
         held = (resolve(self.store.get, d, Expectation) for d in heads)
         return sorted({e.expectation_schema for e in held})
@@ -739,14 +763,14 @@ class Seen:
         scored_by: str | None = None,
         started_with: UUID | None = None,
     ) -> list[RunStarted]:
-        involved = [s for s in self.rows.involving(self.person.id) if s.run]
+        involved = list(
+            {
+                s.run: s for p in self.among for s in self.rows.involving(p) if s.run
+            }.values()
+        )
         known = read.abouts(self.rows, involved)
         found = self.store.started(
-            [
-                s.run
-                for s in involved
-                if s.run is not None and owns(self.person.id, known[s])
-            ]
+            [s.run for s in involved if s.run is not None and self.ours(known[s])]
         )
         if reaching is not None:
             trials = set(self.store.reaching(reaching, "trial"))
@@ -773,7 +797,7 @@ class Seen:
         if isinstance(found, UUID):
             about = read.about(self.rows, Subject(run=found))
             started = self.store.started([found])
-            if not owns(self.person.id, about) or not started:
+            if not self.ours(about) or not started:
                 raise NotFound(f"no run {found} of yours")
             return started[0]
         runs = self.runs()
@@ -951,7 +975,7 @@ class Seen:
 
 def choices(seen: Seen, cases: Sequence[str], schema: str) -> dict[str, dict[int, str]]:
     return {
-        case: {e.thread: e.digest for e, a in held if owns(seen.person.id, a)}
+        case: {e.thread: e.digest for e, a in held if seen.ours(a)}
         for case, held in threads.expecting(seen.rows, cases, schema).items()
     }
 

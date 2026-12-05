@@ -233,7 +233,7 @@ Raises:
 ## `Bench.gathering`
 `src/chatddx/bench/gathering.py:gathering`
 
-The person's runs about the center gathered into the seedings, a group for each
+The person's runs about the center gathered into the seedings, a fill for each
 configuration they varied and the latest run first, kept to those started with
 `started_with` and among `among` when given. A component's runs are those whose
 trial or a score reaches it, a seed's those whose trial holds it. Reads the
@@ -1055,6 +1055,7 @@ A case's value under a view, with the score it is read from.
 * `conn: Connection`
 * `person: Person`
 * `inventory: Inventory`
+* `group: Group | None`
 * `store: Store`
 * `catalog: Catalog`
 * `rows: Rows`
@@ -1066,6 +1067,15 @@ A case's value under a view, with the score it is read from.
 * `conn: Connection`
 * `person: Person`
 * `inventory: Inventory`
+* `group: Group | None = None`
+
+## `Seen.among` `@cached_property`
+`src/chatddx/bench/seen.py:Seen.among`
+
+Whose own is taken for the person's: theirs alone, or with the group picked
+each member's too. Costs a read, once, with a group.
+
+* ∟`frozenset[int]`
 
 ## `Seen.answers`
 `src/chatddx/bench/seen.py:Seen.answers`
@@ -1158,6 +1168,14 @@ Raises:
 2. `Ambiguous`: `"{word} {name!r} names {len(several)}; name one as OWNER/NAME"` (through `Seen._named`)
 3. `NotFound`: `"no case {found} for {self.person.login}"`
 
+## `Seen.fellows` `@cached_property`
+`src/chatddx/bench/seen.py:Seen.fellows`
+
+The person and everyone in a group with them, whose own they see. Costs a
+read, once.
+
+* ∟`frozenset[int]`
+
 ## `Seen.findings`
 `src/chatddx/bench/seen.py:Seen.findings`
 
@@ -1234,6 +1252,14 @@ Raises:
 * `person: int | None`
 * ∟`str`
 
+## `Seen.ours`
+`src/chatddx/bench/seen.py:Seen.ours`
+
+Whether it is live and owned by one of `among`.
+
+* `about: Owned`
+* ∟`bool`
+
 ## `Seen.outstanding`
 `src/chatddx/bench/seen.py:Seen.outstanding`
 
@@ -1297,6 +1323,12 @@ Raises:
 * `run: RunStarted`
 * `every: bool = False`
 * ∟`list[Graded]`
+
+## `Seen.sees`
+`src/chatddx/bench/seen.py:Seen.sees`
+
+* `about: Owned`
+* ∟`bool`
 
 ## `Seen.served`
 `src/chatddx/bench/seen.py:Seen.served`

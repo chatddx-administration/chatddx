@@ -57,6 +57,7 @@ doc in docs/parts/ tracks is that doc's, not this document's.
   - [Chat templates as components](#chat-templates-as-components)
   - [Text cleanup steps](#text-cleanup-steps)
   - [The appendix layout as a part](#the-appendix-layout-as-a-part)
+  - [Pages follow what others start](#pages-follow-what-others-start)
 - [Olof's work](#olofs-work)
   - [The sample's judge](#the-samples-judge)
 
@@ -87,8 +88,8 @@ canary's answer (`canary.drift`) and prompt-token fingerprint (`canary.prompt_dr
 engine says (`engine.system_drift`), as findings. `check_run` compares a run's own phases, and a run's page the person's
 earlier finished runs of its trial at its endpoint too (`src/chatddx/api/runs.py:_checked`).
 
-Take: the group under a handle is where its canaries would be compared across its engines, which would give the group
-the evidence it lacks; still a take.
+Take: a handle's engines are where its canaries would be compared, one engine against another, which would give the
+handle the evidence it lacks; still a take.
 
 - Nothing but a run's page compares runs: the portal's run page, scores and the breakdown don't say that a run's engine
   drifted from an earlier one's.
@@ -626,8 +627,8 @@ Decided: a person's runs are read whole until that is slow, then paged in the st
   transaction, would remove most of it.
 - `api/threads.py:thread_of` reads a compilation per configuration listed, for `translated`.
 - **A start isn't a subject.** Its runs are tied by a `with` entry and found by a scan (`Seen.runs(started_with=…)`);
-  the group that a run over mixed-language cases forms is known by an entry, as variants were known by a name, one level
-  up. Small today, and the same shape.
+  the runs that a start over mixed-language cases makes are known by an entry, as variants were known by a name, one
+  level up. Small today, and the same shape.
 
 ### Execution settings as a component
 
@@ -680,6 +681,17 @@ special case.
 
 - **The appendix layout as a part** a variation replaces, when someone wants to vary it. It is a value rather than a
   chunk, so a part would hold one where the others hold a digest, at every edge.
+
+### Pages follow what others start
+
+Review and Compose following runs started by anyone in the pool, not only by the press made on the page. Waits for
+`groups` (`docs/parts/groups.md`).
+
+- **A page follows the runs under way as it was read.** How the case fares and How it fared are read again while a run
+  is under way, and Compose's Run follows the runs it was given (`frontend/src/lib/compose/following.svelte.ts`); a run
+  another member starts after shows once the page is read again.
+- **A save on a moved thread is told as a newer version** (`moved_on`, `frontend/src/lib/api/client.ts`), with nothing
+  to say who saved it or to carry the draft over to it.
 
 ## Olof's work
 

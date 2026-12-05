@@ -213,6 +213,9 @@ to it. Shown and found by its name, or its vignette's `SOURCE/ID`. `src/chatddx/
 :Few-shot — A chunk of example messages, each the user's or the assistant's, in plain text, sent after the instructions
 and before the prompt. `src/chatddx/factors/request.py:FewShot`
 
+:Fill — One filling of a gathering's shape: a run for each of its seedings, in practice one language its cases are sent
+in. `src/chatddx/factors/gathering.py:Gathered.fill`
+
 :Fill rule — How a judge writes a view's picks into its completion and expectation slots. Fill rules are named and
 versioned; the only one, `text@1`, writes a string as it is, strings one per line, and anything else as JSON.
 `src/chatddx/factors/scoring.py:Judge.fill`
@@ -234,7 +237,7 @@ for them; a view's own parameters override them. The shipped code takes none.
 sensitive source not cleared, tools on a sensitive source, a judge that reads the case, an unset secret, or a server not
 serving the model. `src/chatddx/runner/gate.py:bar`
 
-:Gathering — Runs about a center bound each to a seeding of a group, with the trial it ran.
+:Gathering — Runs about a center bound each to a seeding of a fill, with the trial it ran.
 `src/chatddx/factors/gathering.py:Gathering`
 
 :Giftbag — A person's own forks of the chunks, tools, skeletons and expectations the archive holds, given by a
@@ -242,6 +245,9 @@ provision. `src/chatddx/curation/write.py:_Writer.giftbag`
 
 :Greedy — Sampling at a temperature of exactly 0. The settings that matter only when sampling are dropped, so equivalent
 greedy chunks share a digest, and no seed is sent. `src/chatddx/factors/request.py:Skeleton.greedy`
+
+:Group — People who review and compose together: while its view is picked, what each member owns is taken for the
+person's own, and what either makes stays their own. `src/chatddx/bench/seen.py:Seen.among`
 
 :Guidance — Text that tells the model how to answer, an output's, which may show the schema, or how to use its tools, a
 toolset's. `src/chatddx/factors/request.py:Output.guidance`
@@ -533,10 +539,11 @@ stored holds it. `src/chatddx/inventory/inventory.py:EndpointSpec.credential`
 replicate, and a greedy trial's seeds are its replicates' positions, from 0, since none is sent; a judge's seeds and an
 execution's shuffle seed are not. `src/chatddx/factors/trial.py:Trial.seeds`
 
-:Seeding — A run's part in a gathering's group: so many seeds, and maybe the last of another seeding's, repeated on its
+:Seeding — A run's part in a gathering's fill: so many seeds, and maybe the last of another seeding's, repeated on its
 trial. `src/chatddx/factors/gathering.py:Seeding`
 
-:Sees — Owns or collaborates on; a run only when one owns it. `src/chatddx/identity/identity.py:sees`
+:Sees — Owns, collaborates on, or is in a group with its owner; a run only when it is the person's own, or with a group
+picked a member's. `src/chatddx/identity/identity.py:sees`
 
 :Segment — One piece of a message: a literal string or a slot. A prompt's pieces may also be inserts, which compiling
 fills. `src/chatddx/factors/request.py:Segment`
@@ -551,6 +558,9 @@ and everything made from them. Today only sending to an endpoint is checked. `sr
 :Served model name — The name a request asks an engine for and the engine answers as: for a local engine its own digest,
 so each response names the exact engine; for a remote engine its model's name.
 `src/chatddx/factors/engine.py:served_model_name`
+
+:Shape — A gathering's seedings: Review's 3 replicates and a repeat (`REVIEW`), a baseline's 1 and a repeat
+(`BASELINE`). `src/chatddx/factors/gathering.py:REVIEW`
 
 :Session — A person signed in: a token, carried as a bearer or a cookie, of which only a digest is kept. It lasts 12
 hours, or until they sign out or are made inactive. `src/chatddx/store/people.py:People.open_session`

@@ -26,7 +26,9 @@ If the case chosen is with an appendix that the user owns it can be deleted and 
 A run button that saves what is unsaved, as Save does, then brings the case it saved into to a whole gathering of 3
 replicates and 1 repeat under each of the person's configurations as things are now, and leads back to the page as it
 was. It is disabled while a run of the case is queued or under way, and, once How the case fares has read, while nothing
-is behind that a run mends.
+is behind that a run mends. Presses take turns under each configuration (`src/chatddx/store/queue.py:Queue.starting`),
+so one made while a run of the case is queued or under way, another press's at the same moment among them, starts
+nothing and leads to the page following it.
 
 ## Gatherings
 

@@ -373,7 +373,8 @@ Raises:
 ## `configurations`
 `src/chatddx/api/standing.py:configurations`
 
-The person's own configurations that generate, by name.
+The configurations that generate and are the person's own, or with a group
+picked its members', by name.
 
 * `bench: Bench`
 * ∟`list[schemas.Thread]`
@@ -790,6 +791,11 @@ Raises:
 
 * `graded: benches.Graded`
 * ∟`schemas.Graded`
+
+## `GROUP`
+`src/chatddx/api/people.py:GROUP`
+
+`GROUP = "__Host-chatddx-group"`
 
 ## `halt` `@router.post("/runs/{run}/halt", …)`
 `src/chatddx/api/runs.py:halt`
@@ -1356,6 +1362,16 @@ Raises:
 `src/chatddx/api/standing.py:OPEN`
 
 `OPEN = ("queued", "under way")`
+
+## `ours`
+`src/chatddx/api/threads.py:ours`
+
+Those of the threads owned by the person, or with a group picked by one of its
+members. Costs a read of each member's login, once.
+
+* `bench: Bench`
+* `found: list[schemas.Thread]`
+* ∟`list[schemas.Thread]`
 
 ## `Part` `(_Schema)`
 `src/chatddx/api/schemas.py:Part`
@@ -2237,6 +2253,7 @@ Raises:
 
 * `held: AppState`
 * `person: Person`
+* `group: Group | None`
 * `run: UUID`
 * `after: int`
 * ∟`AsyncIterator[str]`
@@ -2351,6 +2368,18 @@ Raises:
 `src/chatddx/api/schemas.py:Versioned`
 
 * `version: int = Field(…)`
+
+## `viewing`
+`src/chatddx/api/people.py:viewing`
+
+The groups the person is a member of, and the one the cookie `GROUP` picks
+among them, None for the person alone, or for a group they are no longer in. Costs
+a read.
+
+* `request: Request`
+* `conn: Connection`
+* `person: Person`
+* ∟`tuple[list[Group], Group | None]`
 
 ## `Vignette` `(_Schema)`
 `src/chatddx/api/schemas.py:Vignette`

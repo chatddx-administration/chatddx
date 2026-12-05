@@ -15,7 +15,7 @@ from . import schemas
 from .people import BenchDep
 from .standing import baseline_cases
 from .state import no_store, refused
-from .threads import edits, thread as threads_detail, threads
+from .threads import edits, ours, thread as threads_detail, threads
 
 router = APIRouter(tags=["threads"])
 
@@ -83,11 +83,8 @@ def scoring_again(bench: BenchDep, thread: int) -> list[UUID]:
 
 
 def _owned(bench: Bench) -> dict[int, schemas.Thread]:
-    login = bench.person.login
-    return {
-        t.id: t
-        for t in threads(bench, "configuration", purpose="generation", owner=login)
-    }
+    found = threads(bench, "configuration", purpose="generation")
+    return {t.id: t for t in ours(bench, found)}
 
 
 @router.get("/gatherings/{started}", tags=["runs"], dependencies=[Depends(no_store)])

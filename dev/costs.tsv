@@ -3016,3 +3016,97 @@
 2026-12-01T12:54:59Z	container	42.0	0	2	8ca7894	./dev/check.sh python-lint
 2026-12-01T12:57:21Z	container	183.5	0	2	8ca7894	pytest -n 4
 2026-12-01T12:57:21Z	container	184.1	0	2	8ca7894	./dev/check.sh python-tests
+2026-12-05T01:06:09Z	container	1.2	0	8	3388716	./dev/check.sh stamps
+2026-12-05T01:06:09Z	container	1.8	0	8	3388716	./dev/check.sh docs
+2026-12-05T01:06:11Z	container	3.5	0	8	3388716	./dev/check.sh openapi
+2026-12-05T01:06:13Z	container	5.4	0	8	3388716	./dev/check.sh pending
+2026-12-05T01:06:13Z	container	5.8	0	8	3388716	./dev/check.sh locale
+2026-12-05T01:06:17Z	container	9.5	0	8	3388716	./dev/check.sh format
+2026-12-05T01:06:22Z	container	3.2	0	8	3388716	pnpm --dir frontend test
+2026-12-05T01:06:22Z	container	14.5	0	8	3388716	./dev/check.sh frontend
+2026-12-05T01:06:26Z	container	18.1	0	8	3388716	./dev/check.sh index
+2026-12-05T01:06:34Z	container	26.1	0	8	3388716	./dev/check.sh python-lint
+2026-12-05T15:00:32Z	container	16.1	0	0	3388716	./dev/check.sh index
+2026-12-05T15:01:03Z	container	1.4	0	2	d2ef218	./dev/check.sh docs
+2026-12-05T15:01:09Z	container	7.4	0	2	d2ef218	./dev/check.sh format
+2026-12-05T15:01:17Z	container	15.6	0	2	d2ef218	./dev/check.sh index
+2026-12-05T15:30:01Z	container	4.9	1	0	231f186	pytest src/chatddx/portal/test/test_running.py -k two_presses
+2026-12-05T15:30:13Z	container	9.2	0	0	231f186	pytest src/chatddx/portal/test/test_running.py -k two_presses
+2026-12-05T15:30:25Z	container	9.8	0	0	231f186	pytest src/chatddx/portal/test/test_running.py -k two_presses
+2026-12-05T15:30:37Z	container	10.8	0	0	231f186	pytest src/chatddx/portal/test/test_running.py -k two_presses
+2026-12-05T15:31:39Z	container	57.4	0	0	231f186	pytest -n 4 src/chatddx/portal/test/test_running.py src/chatddx/store
+2026-12-05T15:32:01Z	container	21.4	1	1	231f186	./dev/check.sh index
+2026-12-05T15:32:08Z	container	28.5	0	1	231f186	./dev/check.sh python-lint
+2026-12-05T15:32:57Z	container	0.5	0	3	231f186	./dev/check.sh stamps
+2026-12-05T15:32:58Z	container	0.7	0	3	231f186	./dev/check.sh docs
+2026-12-05T15:33:03Z	container	6.5	0	3	231f186	./dev/check.sh format
+2026-12-05T15:33:12Z	container	15.4	0	3	231f186	./dev/check.sh index
+2026-12-05T15:34:18Z	container	35.3	0	0	95ee5e9	pytest -n 4 src/chatddx/factors/test/test_gathering.py src/chatddx/bench/test/test_gathering.py src/chatddx/bench/test src/chatddx/api/test
+2026-12-05T15:34:46Z	container	0.8	0	3	95ee5e9	./dev/check.sh docs
+2026-12-05T15:34:57Z	container	12.0	0	3	95ee5e9	./dev/check.sh format
+2026-12-05T15:35:06Z	container	20.2	0	3	95ee5e9	./dev/check.sh index
+2026-12-05T15:35:14Z	container	28.5	1	3	95ee5e9	./dev/check.sh python-lint
+2026-12-05T15:35:44Z	container	24.2	0	0	95ee5e9	./dev/check.sh python-lint
+2026-12-05T15:36:39Z	container	53.9	0	0	95ee5e9	pytest src/chatddx/scripted
+2026-12-05T15:37:14Z	container	0.4	0	1	95ee5e9	./dev/check.sh stamps
+2026-12-05T15:37:31Z	container	16.8	0	1	95ee5e9	./dev/check.sh index
+2026-12-05T15:38:49Z	container	0.5	0	3	e2aae34	./dev/check.sh stamps
+2026-12-05T15:38:50Z	container	0.7	0	3	e2aae34	./dev/check.sh docs
+2026-12-05T15:38:57Z	container	8.2	0	3	e2aae34	./dev/check.sh format
+2026-12-05T15:39:05Z	container	15.5	0	3	e2aae34	./dev/check.sh index
+2026-12-05T15:42:31Z	container	169.6	0	0	c99e67a	pytest -n 4
+2026-12-05T15:42:31Z	container	170.0	0	0	c99e67a	./dev/check.sh python-tests
+2026-12-05T16:20:42Z	container	2.9	0	6	d5e69ee	./dev/check.sh openapi
+2026-12-05T16:20:45Z	container	5.8	0	6	d5e69ee	./dev/check.sh pending
+2026-12-05T16:20:45Z	container	6.1	0	6	d5e69ee	./dev/check.sh locale
+2026-12-05T16:20:50Z	container	10.8	0	6	d5e69ee	./dev/check.sh format
+2026-12-05T16:21:01Z	container	21.7	0	6	d5e69ee	./dev/check.sh index
+2026-12-05T16:21:11Z	container	31.7	0	6	d5e69ee	./dev/check.sh python-lint
+2026-12-05T16:24:21Z	container	4.4	1	0	d5e69ee	pytest src/chatddx/store/test/test_groups.py src/chatddx/identity src/chatddx/portal/test/test_groups.py
+2026-12-05T16:24:44Z	container	1.5	0	0	d5e69ee	pytest src/chatddx/store/test/test_groups.py src/chatddx/identity
+2026-12-05T16:25:15Z	container	2.4	1	0	d5e69ee	pytest src/chatddx/store/test/test_cli.py src/chatddx/store/test/test_queue.py
+2026-12-05T16:25:21Z	container	1.7	0	0	d5e69ee	pytest src/chatddx/store/test/test_cli.py
+2026-12-05T16:27:21Z	container	4.4	1	0	d5e69ee	pytest src/chatddx/portal/test/test_groups.py -x
+2026-12-05T16:27:31Z	container	2.8	1	0	d5e69ee	pytest src/chatddx/portal/test/test_groups.py -x -k both
+2026-12-05T16:27:44Z	container	7.3	0	0	d5e69ee	pytest src/chatddx/portal/test/test_running.py -x -k baseline_is_run_from_compose
+2026-12-05T16:27:56Z	container	3.0	1	0	d5e69ee	pytest src/chatddx/portal/test/test_groups.py -x -k both
+2026-12-05T16:28:09Z	container	2.2	1	0	d5e69ee	pytest src/chatddx/portal/test/test_dbg_tmp.py
+2026-12-05T16:28:18Z	container	2.2	1	0	d5e69ee	pytest src/chatddx/portal/test/test_dbg_tmp.py
+2026-12-05T16:28:34Z	container	7.8	0	0	d5e69ee	pytest src/chatddx/portal/test/test_groups.py -x
+2026-12-05T16:29:01Z	container	23.8	1	0	d5e69ee	./dev/check.sh python-lint
+2026-12-05T16:29:34Z	container	24.9	1	0	d5e69ee	./dev/check.sh python-lint
+2026-12-05T16:30:03Z	container	25.1	0	0	d5e69ee	./dev/check.sh python-lint
+2026-12-05T16:33:23Z	container	199.5	1	0	d5e69ee	pytest -n 4
+2026-12-05T16:33:23Z	container	199.9	1	0	d5e69ee	./dev/check.sh python-tests
+2026-12-05T16:33:31Z	container	0.3	0	0	d5e69ee	pytest src/chatddx/store/test/test_store.py -k migrations
+2026-12-05T16:34:40Z	container	2.7	0	2	d5e69ee	./dev/check.sh openapi
+2026-12-05T16:34:41Z	container	3.8	0	2	d5e69ee	./dev/check.sh locale
+2026-12-05T16:34:55Z	container	17.5	1	2	d5e69ee	./dev/check.sh index
+2026-12-05T16:35:30Z	container	0.6	1	1	d5e69ee	./dev/check.sh docs
+2026-12-05T16:35:35Z	container	5.6	0	1	d5e69ee	./dev/check.sh format
+2026-12-05T16:36:53Z	container	0.9	0	4	7a69d94	./dev/check.sh docs
+2026-12-05T16:36:55Z	container	2.9	0	4	7a69d94	./dev/check.sh stamps
+2026-12-05T16:36:57Z	container	4.9	0	4	7a69d94	./dev/check.sh locale
+2026-12-05T16:37:01Z	container	9.5	0	4	7a69d94	./dev/check.sh format
+2026-12-05T16:37:09Z	container	17.2	0	4	7a69d94	./dev/check.sh index
+2026-12-05T16:37:18Z	container	4.1	0	3	7a69d94	./dev/check.sh openapi
+2026-12-05T16:37:37Z	container	5.3	0	3	7a69d94	pnpm --dir frontend test
+2026-12-05T16:37:37Z	container	22.9	0	3	7a69d94	./dev/check.sh frontend
+2026-12-05T16:37:54Z	container	39.8	0	3	7a69d94	./dev/check.sh python-lint
+2026-12-05T16:40:36Z	container	201.5	1	3	7a69d94	pytest -n 4
+2026-12-05T16:40:36Z	container	202.0	1	3	7a69d94	./dev/check.sh python-tests
+2026-12-05T16:40:41Z	container	1.1	0	0	7a69d94	pytest src/chatddx/runner/test/test_run.py::test_an_interrupt_hangs_up_every_call_in_flight_and_records_them_as_stopped
+2026-12-05T16:40:43Z	container	1.0	0	0	7a69d94	pytest src/chatddx/runner/test/test_run.py::test_an_interrupt_hangs_up_every_call_in_flight_and_records_them_as_stopped
+2026-12-05T16:40:46Z	container	1.0	0	0	7a69d94	pytest src/chatddx/runner/test/test_run.py::test_an_interrupt_hangs_up_every_call_in_flight_and_records_them_as_stopped
+2026-12-05T22:04:27Z	container	1.8	0	6	0290282	./dev/check.sh openapi
+2026-12-05T22:04:32Z	container	6.9	0	6	0290282	./dev/check.sh locale
+2026-12-05T22:04:32Z	container	6.9	0	6	0290282	./dev/check.sh pending
+2026-12-05T22:04:36Z	container	11.0	0	6	0290282	./dev/check.sh format
+2026-12-05T22:04:42Z	container	16.9	0	6	0290282	./dev/check.sh index
+2026-12-05T22:04:51Z	container	26.6	0	6	0290282	./dev/check.sh python-lint
+2026-12-05T22:05:40Z	container	0.5	0	4	82d4ba7	./dev/check.sh docs
+2026-12-05T22:05:59Z	container	19.5	0	4	82d4ba7	./dev/check.sh dev
+2026-12-05T22:08:11Z	container	131.9	0	0	82d4ba7	pytest -n 4
+2026-12-05T22:08:11Z	container	132.3	0	0	82d4ba7	./dev/check.sh python-tests
+2026-12-05T22:10:07Z	container	112.5	0	0	82d4ba7	pytest -m browser
+2026-12-05T22:10:08Z	container	116.8	0	0	82d4ba7	./dev/check.sh browser
