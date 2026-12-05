@@ -3084,3 +3084,17 @@
 2026-12-05T16:34:55Z	container	17.5	1	2	d5e69ee	./dev/check.sh index
 2026-12-05T16:35:30Z	container	0.6	1	1	d5e69ee	./dev/check.sh docs
 2026-12-05T16:35:35Z	container	5.6	0	1	d5e69ee	./dev/check.sh format
+2026-12-05T16:36:53Z	container	0.9	0	4	7a69d94	./dev/check.sh docs
+2026-12-05T16:36:55Z	container	2.9	0	4	7a69d94	./dev/check.sh stamps
+2026-12-05T16:36:57Z	container	4.9	0	4	7a69d94	./dev/check.sh locale
+2026-12-05T16:37:01Z	container	9.5	0	4	7a69d94	./dev/check.sh format
+2026-12-05T16:37:09Z	container	17.2	0	4	7a69d94	./dev/check.sh index
+2026-12-05T16:37:18Z	container	4.1	0	3	7a69d94	./dev/check.sh openapi
+2026-12-05T16:37:37Z	container	5.3	0	3	7a69d94	pnpm --dir frontend test
+2026-12-05T16:37:37Z	container	22.9	0	3	7a69d94	./dev/check.sh frontend
+2026-12-05T16:37:54Z	container	39.8	0	3	7a69d94	./dev/check.sh python-lint
+2026-12-05T16:40:36Z	container	201.5	1	3	7a69d94	pytest -n 4
+2026-12-05T16:40:36Z	container	202.0	1	3	7a69d94	./dev/check.sh python-tests
+2026-12-05T16:40:41Z	container	1.1	0	0	7a69d94	pytest src/chatddx/runner/test/test_run.py::test_an_interrupt_hangs_up_every_call_in_flight_and_records_them_as_stopped
+2026-12-05T16:40:43Z	container	1.0	0	0	7a69d94	pytest src/chatddx/runner/test/test_run.py::test_an_interrupt_hangs_up_every_call_in_flight_and_records_them_as_stopped
+2026-12-05T16:40:46Z	container	1.0	0	0	7a69d94	pytest src/chatddx/runner/test/test_run.py::test_an_interrupt_hangs_up_every_call_in_flight_and_records_them_as_stopped

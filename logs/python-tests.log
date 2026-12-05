@@ -1,4 +1,4 @@
-2026-12-05T16:30:03Z d5e69ee ./dev/check.sh python-tests
+2026-12-05T16:37:14Z 7a69d94 ./dev/check.sh python-tests
 • python-tests
 ============================= test session starts ==============================
 platform linux -- Python 3.13.18, pytest-9.1.1, pluggy-1.6.0
@@ -13,71 +13,66 @@ created: 4/4 workers
 ........................................................................ [ 11%]
 ........................................................................ [ 17%]
 ........................................................................ [ 23%]
-...........................................................Fssss.sssssss [ 29%]
-sssssssssss.ssssssssssss................................................ [ 34%]
+........................................................................ [ 29%]
+........................ssssssssssssssssssssssssssssssssss.............. [ 34%]
 ........................................................................ [ 40%]
 ........................................................................ [ 46%]
 ........................................................................ [ 52%]
 ........................................................................ [ 58%]
 ........................................................................ [ 63%]
-........................................................................ [ 69%]
+......................................................................F. [ 69%]
 ........................................................................ [ 75%]
 ........................................................................ [ 81%]
 ........................................................................ [ 87%]
-.................................F...................................... [ 93%]
+........................................................................ [ 93%]
 ........................................................................ [ 98%]
 ..............                                                           [100%]
 =================================== FAILURES ===================================
-_______________ test_each_surface_is_as_chatddx_stamp_writes_it ________________
+_ test_an_interrupt_hangs_up_every_call_in_flight_and_records_them_as_stopped __
 [gw1] linux -- Python 3.13.18 /home/user/chatddx/.venv/bin/python
 
-    @pytest.mark.slow
-    def test_each_surface_is_as_chatddx_stamp_writes_it() -> None:
-        for s in proofs():
->           assert not s.behind, "chatddx-dev index"
-E           AssertionError: chatddx-dev index
-E           assert not True
-E            +  where True = Proof(path=PosixPath('/home/user/chatddx/docs/surfaces/api.md'), current='# `api`\n\nWritten by `chatddx-dev index` fr...emas = components["schemas"];`\n\n## `why`\n`frontend/src/lib/api/client.ts:why`\n\n* `error: unknown`\n* ∟`string`\n').behind
+conn = <psycopg.Connection [IDLE] (user=chatddx_writer database=chatddx_test_ad3c56fdce77) at 0x7fc794b9cc80>
+inventory = Inventory(sources={'test': DirectorySource(name='test', sensitive=True, cleanup=(), kind='directory', path=PosixPath('...ct': 'qwen3-8b-awq', 'graded': 'qwen3-8b-awq', 'remote': 'unknown'}, configurations='qwen3-8b-awq', baseline='targets')
+alice = Person(id=1, login='alice', name='Alice', roles=frozenset(), active=True)
+plan = Plan(registry=<chatddx.factors.bundle.Registry object at 0x7fc794a5dd10>, facts=Facts(models={'Qwen/Qwen3-8B-AWQ': Mod...4fd66b98b834fedaf58b6febe3674d5b31ad826ec': 'sha256:29a0c07805b0282d97e743d005f6c4aff3261439a6451af7f580667bd3d72566'})
 
-dev/src/chatddx_dev/index/test/test_index.py:1084: AssertionError
-______________________ test_migrations_apply_up_to_a_tier ______________________
-[gw2] linux -- Python 3.13.18 /home/user/chatddx/.venv/bin/python
+    @pytest.mark.usefixtures("delayed")
+    def test_an_interrupt_hangs_up_every_call_in_flight_and_records_them_as_stopped(
+        conn: Connection, inventory: Inventory, alice: Person, plan: Plan
+    ) -> None:
+        running = Runner(conn, inventory, alice).start(
+            trial(plan), plan.registry, QWEN, Execution(concurrency=2)
+        )
+        deltas: list[Streamed] = []
+    
+        def interrupt(event: RunEvent) -> None:
+            if isinstance(event, Streamed):
+                deltas.append(event)
+                if len(deltas) == 2:
+                    raise KeyboardInterrupt
+    
+        with pytest.raises(KeyboardInterrupt):
+            running.send(Heard(then=interrupt))
+        running.send()
+        _ = running.finish()
+        items = Store(conn).run(running.run).items
+        assert [i.call.error for i in items] == [STOPPED, STOPPED]
+>       assert all(i.call.prompt_tokens is not None for i in items)
+E       assert False
+E        +  where False = all(<generator object test_an_interrupt_hangs_up_every_call_in_flight_and_records_them_as_stopped.<locals>.<genexpr> at 0x7fc794944ad0>)
 
-empty = <psycopg.Connection [IDLE] (user=chatddx database=chatddx_test_f926b2faadb7) at 0x7ff051cab890>
-
-    @pytest.mark.slow
-    def test_migrations_apply_up_to_a_tier(empty: Connection) -> None:
->       assert migrate(empty, tier=0) == [
-            "0001-t0-factor",
-            "0004-t0-ledger",
-            "0007-t0-identity",
-            "0010-t0-catalog",
-            "0013-t0-catalog-binding-content",
-            "0014-t0-source",
-            "0017-t0-catalog-label-edit",
-            "0019-t0-worker",
-            "0022-t0-ledger-seq",
-            "0024-t0-worker-scored",
-            "0028-t0-catalog-version",
-            "0029-t0-ledger-canaries",
-        ]
-E       AssertionError: assert ['0001-t0-fac...-source', ...] == ['0001-t0-fac...-source', ...]
-E         
-E         Left contains 2 more items, first extra item: '0031-t0-identity-groups'
-E         Use -v to get more diff
-
-src/chatddx/store/test/test_store.py:43: AssertionError
+src/chatddx/runner/test/test_run.py:443: AssertionError
 ================================= slow budget ==================================
-533.1 s in 1204 tests; slow from 0.452 s on
-the quick run takes 43.6 s of it, 8%
-set up once for many tests: tmp_path_factory 0.0 s, cheap_hashing 0.0 s, shipped_test_tools 0.0 s, unsynced_commits 0.0 s, copies 0.0 s, migrated 1.1 s, curated 4.5 s, plan 1.3 s, described 1.4 s, loaded 1.9 s, ran 5.2 s, sampled 9.9 s, pytestconfig 0.0 s, parsed 2.3 s, each 0.2 s
-waited for, made ahead: db 36.7 s
-mark slow: src/chatddx/portal/test/test_running.py::test_a_baseline_with_texts_left_to_translate_runs_nothing_and_says_nothing_above (1.613 s)
-unmark: src/chatddx/bench/test/test_seen.py::test_a_judged_scorer_applies_where_the_world_lets_its_judges_run (0.134 s)
-unmark: src/chatddx/bench/test/test_seen.py::test_a_run_s_scores_are_read_the_latest_every_one_or_one_by_id (0.145 s)
-unmark: src/chatddx/repl/test/test_inspecting.py::test_show_says_the_seed_isn_t_sent_when_sampling_is_greedy (0.140 s)
-unmark: src/chatddx/repl/test/test_inspecting.py::test_show_says_which_cases_each_scorer_can_hold_the_variation_to (0.135 s)
+520.7 s in 1204 tests; slow from 0.433 s on
+the quick run takes 47.6 s of it, 9%
+set up once for many tests: tmp_path_factory 0.0 s, cheap_hashing 0.0 s, shipped_test_tools 0.0 s, unsynced_commits 0.0 s, copies 0.0 s, migrated 1.7 s, curated 5.5 s, plan 1.3 s, described 1.4 s, loaded 1.8 s, ran 4.5 s, sampled 8.8 s, pytestconfig 0.0 s, parsed 1.9 s, each 0.2 s
+waited for, made ahead: db 65.0 s
+mark slow: dev/src/chatddx_dev/index/test/test_frontend.py::test_a_module_s_facts_are_its_top_level_names_its_class_s_members_and_comments (1.612 s)
+mark slow: dev/src/chatddx_dev/index/test/test_frontend.py::test_a_module_s_surface_is_what_it_exports_its_class_s_public_members_among_it (1.423 s)
+unmark: src/chatddx/api/test/test_threads.py::test_a_thread_is_shown_with_its_recipe_and_its_versions (0.136 s)
+unmark: src/chatddx/repl/test/test_inspecting.py::test_show_says_what_is_set_and_what_the_configuration_has (0.140 s)
+unmark: src/chatddx/repl/test/test_listing.py::test_judge_configurations_are_listed_apart (0.136 s)
+unmark: src/chatddx/store/test/test_catalog.py::test_languages_are_kept_on_digests (0.110 s)
 =========================== short test summary info ============================
-FAILED dev/src/chatddx_dev/index/test/test_index.py::test_each_surface_is_as_chatddx_stamp_writes_it
-FAILED src/chatddx/store/test/test_store.py::test_migrations_apply_up_to_a_tier
-============ 2 failed, 1202 passed, 34 skipped in 199.45s (0:03:19) ============
+FAILED src/chatddx/runner/test/test_run.py::test_an_interrupt_hangs_up_every_call_in_flight_and_records_them_as_stopped
+============ 1 failed, 1203 passed, 34 skipped in 201.43s (0:03:21) ============
