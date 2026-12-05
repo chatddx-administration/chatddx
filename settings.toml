@@ -274,8 +274,9 @@ doc = "docs/parts/fake_vllm.md"
 code = ["src/chatddx/fake_vllm"]
 
 [parts.groups]
-stage = "itemized"
+stage = "planned"
 class = "datamodel"
+doc = "docs/parts/groups.md"
 code = []
 
 [parts.identity]
