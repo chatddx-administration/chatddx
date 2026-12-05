@@ -229,7 +229,9 @@ class Worker:
         self, conn: Connection, publisher: Publisher, held: _Held
     ) -> Literal["finished", "stopped", "queued"]:
         job = held.job
-        bench = Bench(conn, People(conn).get(job.owner), self._inventory)
+        people = People(conn)
+        group = None if job.group is None else people.group(job.group)
+        bench = Bench(conn, people.get(job.owner), self._inventory, group)
         started = bench.run(job.run)
         try:
             if bench.store.run(job.run).finished is None:

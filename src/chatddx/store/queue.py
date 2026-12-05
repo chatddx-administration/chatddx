@@ -20,7 +20,7 @@ TAKEN_OUT = "taken out of the queue"
 
 _COLUMNS = """
     j.id, j.owner, j.run, j.endpoint, j.slots, j.score, j.scorers, j.scored, j.status,
-    j.why, j.halt, j.worker, j.queued, j.claimed, j.beat, j.ended
+    j.why, j.halt, j.worker, j.queued, j.claimed, j.beat, j.ended, j."group"
 """
 
 _OPEN = "j.status IN ('queued', 'under way')"
@@ -54,6 +54,7 @@ class Job:
     claimed: datetime | None
     beat: datetime | None
     ended: datetime | None
+    group: int | None = None
 
 
 @dataclass(frozen=True)
@@ -101,6 +102,7 @@ def _job(row: tuple[Any, ...]) -> Job:
         claimed,
         beat,
         ended,
+        group,
     ) = row
     return Job(
         id=id,
@@ -119,6 +121,7 @@ def _job(row: tuple[Any, ...]) -> Job:
         claimed=claimed,
         beat=beat,
         ended=ended,
+        group=group,
     )
 
 
@@ -134,14 +137,15 @@ class Queue:
         slots: int,
         score: bool,
         scorers: Collection[str] | None = None,
+        group: int | None = None,
     ) -> Job:
         try:
             with self._conn.transaction():
                 row = self._conn.execute(
                     f"""
                     INSERT INTO worker.job AS j
-                        (owner, run, endpoint, slots, score, scorers)
-                    VALUES (%s, %s, %s, %s, %s, %s)
+                        (owner, run, endpoint, slots, score, scorers, "group")
+                    VALUES (%s, %s, %s, %s, %s, %s, %s)
                     RETURNING {_COLUMNS}
                     """,
                     (
@@ -151,6 +155,7 @@ class Queue:
                         slots,
                         score,
                         None if scorers is None else sorted(set(scorers)),
+                        group,
                     ),
                 ).fetchone()
                 self._tell(run, "queued")

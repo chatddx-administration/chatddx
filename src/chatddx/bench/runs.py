@@ -170,6 +170,7 @@ def queue(seen: Seen, running: Running, score: bool = True) -> Job:
         started.endpoint.name,
         started.execution.concurrency,
         score,
+        group=None if seen.group is None else seen.group.id,
     )
 
 
@@ -185,7 +186,8 @@ def queue_scoring(
     if not chosen:
         raise ValueError(f"no scorer applies to run {run.run}")
     endpoint = "" if run.endpoint is None else run.endpoint.name
-    _ = Queue(seen.conn).put(seen.person.id, run.run, endpoint, 0, True, chosen)
+    group = None if seen.group is None else seen.group.id
+    _ = Queue(seen.conn).put(seen.person.id, run.run, endpoint, 0, True, chosen, group)
     return chosen
 
 

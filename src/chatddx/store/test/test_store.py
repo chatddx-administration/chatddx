@@ -53,6 +53,8 @@ def test_migrations_apply_up_to_a_tier(empty: Connection) -> None:
         "0024-t0-worker-scored",
         "0028-t0-catalog-version",
         "0029-t0-ledger-canaries",
+        "0031-t0-identity-groups",
+        "0034-t0-worker-group",
     ]
     assert empty.info.transaction_status == TransactionStatus.IDLE
     assert migrate(empty, tier=0) == []
@@ -81,6 +83,9 @@ def test_migrations_apply_up_to_a_tier(empty: Connection) -> None:
         "0026-t2-catalog-run-variation",
         "0027-t2-catalog-description",
         "0030-t2-ledger-canaries",
+        "0032-t1-identity-groups",
+        "0033-t2-identity-groups",
+        "0035-t2-worker-group",
     ]
     with pytest.raises(errors.RaiseException, match="insert-only"):
         _ = empty.execute("TRUNCATE factor.component CASCADE")

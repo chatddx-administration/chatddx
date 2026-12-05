@@ -4,6 +4,7 @@ from typing import Any
 
 from chatddx import settings
 from chatddx.identity import (
+    Group,
     Person,
     Role,
     hash_password,
@@ -143,3 +144,69 @@ class People:
             "DELETE FROM identity.session WHERE token_digest = %s",
             (token_digest(token),),
         )
+
+    def add_group(self, name: str) -> Group:
+        row = self._conn.execute(
+            "INSERT INTO identity.groups (name) VALUES (%s) RETURNING id, name", (name,)
+        ).fetchone()
+        assert row is not None
+        return Group(id=row[0], name=row[1])
+
+    def group(self, id: int) -> Group:
+        row = self._conn.execute(
+            "SELECT id, name FROM identity.groups WHERE id = %s", (id,)
+        ).fetchone()
+        if row is None:
+            raise LookupError(f"no group with id {id}")
+        return Group(id=row[0], name=row[1])
+
+    def find_group(self, name: str) -> Group | None:
+        row = self._conn.execute(
+            "SELECT id, name FROM identity.groups WHERE name = %s", (name,)
+        ).fetchone()
+        return None if row is None else Group(id=row[0], name=row[1])
+
+    def join(self, group: int, person: int) -> None:
+        _ = self._conn.execute(
+            """
+            INSERT INTO identity.member ("group", person) VALUES (%s, %s)
+            ON CONFLICT DO NOTHING
+            """,
+            (group, person),
+        )
+
+    def leave(self, group: int, person: int) -> None:
+        _ = self._conn.execute(
+            'DELETE FROM identity.member WHERE "group" = %s AND person = %s',
+            (group, person),
+        )
+
+    def groups_of(self, person: int) -> list[Group]:
+        """The groups the person is a member of, by name."""
+        rows = self._conn.execute(
+            """
+            SELECT g.id, g.name FROM identity.groups g
+            JOIN identity.member m ON m."group" = g.id
+            WHERE m.person = %s ORDER BY g.name
+            """,
+            (person,),
+        ).fetchall()
+        return [Group(id=id, name=name) for id, name in rows]
+
+    def members(self, group: int) -> frozenset[int]:
+        rows = self._conn.execute(
+            'SELECT person FROM identity.member WHERE "group" = %s', (group,)
+        ).fetchall()
+        return frozenset(p for (p,) in rows)
+
+    def fellows(self, person: int) -> frozenset[int]:
+        """The person and everyone who is a member of a group with them."""
+        rows = self._conn.execute(
+            """
+            SELECT DISTINCT o.person FROM identity.member m
+            JOIN identity.member o ON o."group" = m."group"
+            WHERE m.person = %s
+            """,
+            (person,),
+        ).fetchall()
+        return frozenset({person, *(p for (p,) in rows)})

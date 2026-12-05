@@ -42,6 +42,13 @@ class Person(BaseModel):
         return login
 
 
+class Group(BaseModel):
+    model_config: ClassVar[ConfigDict] = ConfigDict(frozen=True, extra="forbid")
+
+    id: int
+    name: str
+
+
 # Dependency: src/chatddx/catalog/model.py:About is one, said of a thread, family, run
 # or score.
 class Owned(Protocol):
@@ -63,8 +70,14 @@ def collaborates(person: int, owned: Owned) -> bool:
     return not owned.deleted and owned.owner != person and person in owned.collaborators
 
 
-def sees(person: int, owned: Owned) -> bool:
-    return owns(person, owned) or collaborates(person, owned)
+def sees(person: int, owned: Owned, fellows: Collection[int] = ()) -> bool:
+    """Whether the person owns it, it is shared with them, or a fellow member of one of
+    their groups owns it, while it is live."""
+    return (
+        owns(person, owned)
+        or collaborates(person, owned)
+        or (not owned.deleted and owned.owner is not None and owned.owner in fellows)
+    )
 
 
 def preferred[T](person: int, seen: Iterable[tuple[T, int | None]]) -> list[T]:

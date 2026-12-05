@@ -933,6 +933,13 @@ Scoring
 
 ```
 Sign out
+<<<<<<< signed
+=======
+```
+
+```
+whose work is shown
+>>>>>>> @stamp
 ```
 
 ```

@@ -36,6 +36,9 @@ def test_migrate_command(
         "would apply 0024-t0-worker-scored",
         "would apply 0028-t0-catalog-version",
         "would apply 0029-t0-ledger-canaries",
+        "would apply 0031-t0-identity-groups",
+        "would apply 0032-t1-identity-groups",
+        "would apply 0034-t0-worker-group",
         "applied 0001-t0-factor",
         "applied 0002-t1-factor",
         "applied 0004-t0-ledger",
@@ -55,6 +58,9 @@ def test_migrate_command(
         "applied 0024-t0-worker-scored",
         "applied 0028-t0-catalog-version",
         "applied 0029-t0-ledger-canaries",
+        "applied 0031-t0-identity-groups",
+        "applied 0032-t1-identity-groups",
+        "applied 0034-t0-worker-group",
         "nothing to apply up to tier 1",
         "applied 0003-t2-factor",
         "applied 0006-t2-ledger",
@@ -67,6 +73,8 @@ def test_migrate_command(
         "applied 0026-t2-catalog-run-variation",
         "applied 0027-t2-catalog-description",
         "applied 0030-t2-ledger-canaries",
+        "applied 0033-t2-identity-groups",
+        "applied 0035-t2-worker-group",
     ]
     with pytest.raises(SystemExit):
         main(["migrate", "--tier", "3"])
@@ -95,3 +103,31 @@ def test_person_commands(
     with psycopg.connect(settings.database(), dbname=db) as conn:
         person = People(conn).authenticate("alice", "secret")
     assert person is not None and person.roles == {Role.ADMIN, Role.OPS}
+
+
+def test_group_commands(
+    db: str, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
+) -> None:
+    monkeypatch.setenv("DB_NAME", db)
+    main(["person", "add", "alice", "Alice"])
+    main(["person", "add", "bob", "Bob"])
+    main(["group", "add", "ward"])
+    main(["group", "join", "ward", "alice", "bob"])
+    main(["group", "leave", "ward", "alice"])
+    with pytest.raises(SystemExit, match="no group 'night'"):
+        main(["group", "join", "night", "bob"])
+    with pytest.raises(SystemExit, match="no person with login 'carol'"):
+        main(["group", "join", "ward", "carol"])
+    said = capsys.readouterr().out.splitlines()
+    assert said[2:] == [
+        "added group ward",
+        "ward: alice joined",
+        "ward: bob joined",
+        "ward: alice left",
+    ]
+    with psycopg.connect(settings.database(), dbname=db) as conn:
+        people = People(conn)
+        ward = people.find_group("ward")
+        bob = people.find("bob")
+        assert ward is not None and bob is not None
+        assert people.members(ward.id) == {bob.id}

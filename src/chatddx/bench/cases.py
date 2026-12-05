@@ -7,7 +7,6 @@ from chatddx.catalog.read import abouts
 from chatddx.factors.base import Fingerprint, Invalid
 from chatddx.factors.bundle import Registry
 from chatddx.factors.cases import Case, Vignette
-from chatddx.identity import sees
 from chatddx.inventory import DatabaseSource
 from chatddx.store import Texts
 
@@ -21,9 +20,7 @@ def case(seen: Seen, family: int, appendices: Sequence[str]) -> str:
     for digest in appendices:
         held = seen.rows.edits_holding([digest])
         threads = [Subject(thread=e.thread) for e in held]
-        if not any(
-            sees(seen.person.id, a) for a in abouts(seen.rows, threads).values()
-        ):
+        if not any(seen.sees(a) for a in abouts(seen.rows, threads).values()):
             raise NotFound(f"no appendix {digest} for {seen.person.login}")
     made = Case(vignette=found.vignette, appendices=tuple(appendices))
     registry = seen.store.load(appendices)

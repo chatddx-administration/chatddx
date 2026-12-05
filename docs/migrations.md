@@ -69,16 +69,30 @@ A new schema gets its own section with all three tiers.
   tables here may be mutable. The writer gets SELECT, INSERT, UPDATE on `person` and `credential`, and no DELETE, so
   people are never removed; and SELECT, INSERT, DELETE on `session` (sessions are deleted on logout, expiry and
   deactivation). The reader gets SELECT on `person` only.
+<<<<<<< signed
+=======
+- `0032-t1-identity-groups.sql`: the writer gets SELECT, INSERT, UPDATE on `groups`, and no DELETE, so groups are never
+  removed; and SELECT, INSERT, DELETE on `member`, as members come and go. The reader gets SELECT on both.
+>>>>>>> @stamp
 - `0007-t0-identity.sql`: schema `identity`, the one mutable schema.
   - `person (id, name, login, roles, active)`: `id` generated as identity, `login` unique.
   - `credential (person, hash)`.
   - `session (token_digest, person, created, expires)`: only a digest of the token is stored.
+<<<<<<< signed
+=======
+- `0031-t0-identity-groups.sql`: `groups (id, name)`, named in the plural as GROUP is a keyword in SQL, `name` unique; and
+  `member (group, person)`, who is a member of which group.
+>>>>>>> @stamp
 
 ### Tier 2
 
 - `0009-t2-identity.sql`: CHECKs on `person.login` (lowercase pattern), `person.roles` (known role names) and `session`
   expiry. Repeated by `src/chatddx/identity/identity.py:LOGIN` and `Role`, and `Role` is tested against the check
   (`test/test_identity.py`). No insert-only triggers.
+<<<<<<< signed
+=======
+- `0033-t2-identity-groups.sql`: a CHECK that a group's name isn't empty.
+>>>>>>> @stamp
 
 ## catalog
 
@@ -193,6 +207,11 @@ A new schema gets its own section with all three tiers.
   a job failed can quote what it was sending.
 - `0024-t0-worker-scored.sql`: `job.scored`, the scorers a job has finished, so that a job queued again mid-scoring
   scores what is left.
+<<<<<<< signed
+=======
+- `0034-t0-worker-group.sql`: `job.group`, referencing `identity.groups`: the group whose view a job was queued in, so
+  that it is sent and scored as that view sees things; none for the person alone.
+>>>>>>> @stamp
 
 ### Tier 2
 
@@ -202,3 +221,7 @@ A new schema gets its own section with all three tiers.
   has ended.
 - `0025-t2-worker-scored.sql`: CHECKs that only a job that scores has scored any, and only scorers it names; the trigger
   again, also refusing to take away from what a job has scored.
+<<<<<<< signed
+=======
+- `0035-t2-worker-group.sql`: the trigger again, also refusing to change a job's group.
+>>>>>>> @stamp

@@ -18,7 +18,7 @@ from chatddx.factors.engine import model_of
 from chatddx.factors.request import Recipe, Skeleton
 from chatddx.factors.scoring import Expectation, Judge, Scorer
 from chatddx.factors.trial import Trial, replicates
-from chatddx.identity import owns, preferred, sees
+from chatddx.identity import owns, preferred
 
 from .components import keep_language
 from .errors import NotFound
@@ -139,7 +139,7 @@ def _origin_moved(seen: Seen, thread: int) -> Divergence | None:
     if diverged is None or not diverged.moved:
         return None
     origin = Subject(thread=diverged.origin_head.thread)
-    return diverged if sees(seen.person.id, read.about(seen.rows, origin)) else None
+    return diverged if seen.sees(read.about(seen.rows, origin)) else None
 
 
 def _caught_up(seen: Seen, edit: Edit, kind: str, facts: bool = True) -> list[Reason]:
@@ -429,11 +429,7 @@ def _scorer(seen: Seen, held: Scorer, name: str) -> Scorer:
 def _latest(seen: Seen, judge: str) -> str | None:
     held = sorted({e.thread for e in seen.rows.edits_holding([judge])})
     known = read.abouts(seen.rows, [Subject(thread=t) for t in held])
-    shown = [
-        (t, a.owner)
-        for t in held
-        if sees(seen.person.id, a := known[Subject(thread=t)])
-    ]
+    shown = [(t, a.owner) for t in held if seen.sees(a := known[Subject(thread=t)])]
     found = next(iter(preferred(seen.person.id, shown)), None)
     return None if found is None else threads.head(seen.rows, found).digest
 

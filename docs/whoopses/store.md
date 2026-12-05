@@ -49,6 +49,15 @@ assert row is not None
 assert row is not None
 ```
 
+<<<<<<< signed
+=======
+## `src/chatddx/store/people.py:People.add_group`
+
+```
+assert row is not None
+```
+
+>>>>>>> @stamp
 ## `src/chatddx/store/queue.py:Queue.claim`
 
 ```

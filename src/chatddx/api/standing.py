@@ -17,7 +17,7 @@ from chatddx.runner.gate import bar
 from chatddx.store import Queue
 
 from . import schemas
-from .threads import threads
+from .threads import ours, threads
 
 OPEN = ("queued", "under way")
 
@@ -60,8 +60,9 @@ class Standing:
 
 
 def configurations(bench: Bench) -> list[schemas.Thread]:
-    """The person's own configurations that generate, by name."""
-    found = threads(bench, "configuration", owner=bench.person.login)
+    """The configurations that generate and are the person's own, or with a group
+    picked its members', by name."""
+    found = ours(bench, threads(bench, "configuration"))
     return sorted(found, key=lambda t: t.name or t.title)
 
 

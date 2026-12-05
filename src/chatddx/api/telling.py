@@ -10,7 +10,7 @@ from chatddx.factors.bundle import Registry
 from chatddx.factors.request import Skeleton
 from chatddx.factors.scoring import Scoring
 from chatddx.factors.trial import Trial
-from chatddx.identity import Person
+from chatddx.identity import Group, Person
 from chatddx.ledger import (
     CanaryCall,
     Record,
@@ -163,11 +163,11 @@ class Telling:
 
 # Policy: it listens before it reads, so that no row lands unheard in between.
 async def told(
-    held: AppState, person: Person, run: UUID, after: int
+    held: AppState, person: Person, group: Group | None, run: UUID, after: int
 ) -> AsyncIterator[str]:
     conn = await run_in_threadpool(held.connect)
     try:
-        bench = Bench(conn, person, held.inventory)
+        bench = Bench(conn, person, held.inventory, group)
         queue = Queue(conn)
         async with held.listener.heard(run) as hearing:
             telling = await run_in_threadpool(Telling, bench, run, after)

@@ -245,6 +245,12 @@ provision. `src/chatddx/curation/write.py:_Writer.giftbag`
 
 :Greedy — Sampling at a temperature of exactly 0. The settings that matter only when sampling are dropped, so equivalent
 greedy chunks share a digest, and no seed is sent. `src/chatddx/factors/request.py:Skeleton.greedy`
+<<<<<<< signed
+=======
+
+:Group — People who review and compose together: while its view is picked, what each member owns is taken for the
+person's own, and what either makes stays their own. `src/chatddx/bench/seen.py:Seen.among`
+>>>>>>> @stamp
 
 :Guidance — Text that tells the model how to answer, an output's, which may show the schema, or how to use its tools, a
 toolset's. `src/chatddx/factors/request.py:Output.guidance`
@@ -539,7 +545,12 @@ execution's shuffle seed are not. `src/chatddx/factors/trial.py:Trial.seeds`
 :Seeding — A run's part in a gathering's fill: so many seeds, and maybe the last of another seeding's, repeated on its
 trial. `src/chatddx/factors/gathering.py:Seeding`
 
+<<<<<<< signed
 :Sees — Owns or collaborates on; a run only when one owns it. `src/chatddx/identity/identity.py:sees`
+=======
+:Sees — Owns, collaborates on, or is in a group with its owner; a run only when it is the person's own, or with a
+group picked a member's. `src/chatddx/identity/identity.py:sees`
+>>>>>>> @stamp
 
 :Segment — One piece of a message: a literal string or a slot. A prompt's pieces may also be inserts, which compiling
 fills. `src/chatddx/factors/request.py:Segment`

@@ -144,5 +144,10 @@ Written by `chatddx-dev index` from the comments in `[parts.api]`'s code in `set
 # under the filters asked, held while the catalog's version stands, as the threads it
 # lists and how each is told (titles, whether it is outdated) are read from the catalog,
 # the components and the inventory alone, a database being served one World, besides
+<<<<<<< signed
 # logins, which never change.
+=======
+# logins, which never change, and whom the person sees through their groups, which is
+# part of what is asked.
+>>>>>>> @stamp
 ```

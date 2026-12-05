@@ -12,12 +12,20 @@ from pydantic import JsonValue
 
 from chatddx import locale, settings
 from chatddx.api import schemas, threads as api_threads
-from chatddx.api.people import COOKIE, ConnDep, drop_cookie, keep_cookie, same_origin
+from chatddx.api.people import (
+    COOKIE,
+    GROUP,
+    ConnDep,
+    drop_cookie,
+    keep_cookie,
+    same_origin,
+    viewing,
+)
 from chatddx.api.state import NO_STORE, state
-from chatddx.bench import Bench, Conflict, MovedOn, OverQuota
+from chatddx.bench import Bench, Conflict, MovedOn, NotFound, OverQuota
 from chatddx.factors import Worded
 from chatddx.factors.base import LANGUAGE
-from chatddx.identity import Person
+from chatddx.identity import Group, Person
 from chatddx.store import People, UnderWay
 
 from .shelves import display_kind
@@ -87,6 +95,8 @@ router = APIRouter()
 
 _CHOSEN_FOR = 365 * 24 * 60 * 60
 
+_ALONE: tuple[list[Group], Group | None] = ([], None)
+
 
 class SignInFirst(Exception):
     def __init__(self, request: Request) -> None:
@@ -106,10 +116,20 @@ def page(request: Request, name: str, status: int = 200, **context: Any) -> Resp
         request.headers.get("accept-language"), request.cookies.get(locale.CHOSEN)
     )
     with locale.localizing(negotiated):
+        groups, group = cast(
+            tuple[list[Group], Group | None],
+            getattr(request.state, "viewing", _ALONE),
+        )
         return templates.TemplateResponse(
             request,
             name,
-            {"assets": assets, "locale": negotiated, **context},
+            {
+                "assets": assets,
+                "locale": negotiated,
+                "groups": groups,
+                "group": group,
+                **context,
+            },
             status_code=status,
             headers=NO_STORE,
         )
@@ -123,7 +143,10 @@ def within(next: str | None) -> str:
 
 def _person(request: Request, conn: ConnDep) -> Person | None:
     token = request.cookies.get(COOKIE)
-    return None if token is None else People(conn).session(token)
+    person = None if token is None else People(conn).session(token)
+    if person is not None:
+        request.state.viewing = viewing(request, conn, person)
+    return person
 
 
 def signed_in(request: Request, conn: ConnDep) -> Person:
@@ -139,7 +162,8 @@ type PersonDep = Annotated[Person, Depends(signed_in)]
 
 def page_bench(request: Request, conn: ConnDep, person: PersonDep) -> Bench:
     held = state(request)
-    return Bench(conn, person, held.inventory)
+    _, group = request.state.viewing
+    return Bench(conn, person, held.inventory, group)
 
 
 type BenchDep = Annotated[Bench, Depends(page_bench)]
@@ -166,13 +190,10 @@ def own_first(bench: Bench, found: list[schemas.Thread]) -> list[schemas.Thread]
 
 
 def configurations(bench: Bench) -> list[schemas.Thread]:
-    """The person's own configurations of generation, by name: those Review runs a case
-    under and Compose lists."""
-    login = bench.person.login
-    found = api_threads.threads(
-        bench, "configuration", purpose="generation", owner=login
-    )
-    return sorted(found, key=lambda t: t.name or t.title)
+    """The configurations of generation that are the person's own, or with a group
+    picked its members', by name: those Review runs a case under and Compose lists."""
+    found = api_threads.threads(bench, "configuration", purpose="generation")
+    return sorted(api_threads.ours(bench, found), key=lambda t: t.name or t.title)
 
 
 def _back(request: Request) -> str | None:
@@ -271,6 +292,26 @@ def choosing_locale(
         chosen.set_cookie(
             locale.CHOSEN, tag, max_age=_CHOSEN_FOR, secure=True, samesite="lax"
         )
+    return chosen
+
+
+@router.post("/view")
+def choosing_view(
+    request: Request,
+    person: PersonDep,
+    group: Annotated[str, Form()] = "",
+    next: Annotated[str, Form()] = "/",
+) -> Response:
+    chosen = RedirectResponse(within(next), 303)
+    if not group:
+        chosen.delete_cookie(GROUP, secure=True, httponly=True, samesite="lax")
+        return chosen
+    groups, _ = request.state.viewing
+    if not any(str(g.id) == group for g in groups):
+        raise NotFound(f"no group {group} with {person.login} in it")
+    chosen.set_cookie(
+        GROUP, group, max_age=_CHOSEN_FOR, secure=True, httponly=True, samesite="lax"
+    )
     return chosen
 
 

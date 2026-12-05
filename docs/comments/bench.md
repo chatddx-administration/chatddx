@@ -64,7 +64,12 @@ Written by `chatddx-dev index` from the comments in `[parts.bench]`'s code in `s
 ```
 # Policy: so many finished runs and scores held as rows and no more: what a run or a
 # score finished with is sealed, so one is held without a version; what isn't scored as
+<<<<<<< signed
 # things are now is held while the catalog stands and the run's scores are the same.
+=======
+# things are now is held while the catalog stands and the run's scores are the same,
+# for whose own it is taken by, as the expectations it is scored against are theirs.
+>>>>>>> @stamp
 ```
 
 ## `src/chatddx/bench/observed.py:_said`

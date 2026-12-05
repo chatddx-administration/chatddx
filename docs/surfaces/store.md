@@ -215,6 +215,10 @@ commits: one query.
 * `claimed: datetime | None`
 * `beat: datetime | None`
 * `ended: datetime | None`
+<<<<<<< signed
+=======
+* `group: int | None = None`
+>>>>>>> @stamp
 
 ## `JobChanged` `@dataclass(frozen=True)`
 `src/chatddx/store/notify.py:JobChanged`
@@ -280,6 +284,15 @@ commits: one query.
 * `roles: Iterable[Role] = ()`
 * ∟`Person`
 
+<<<<<<< signed
+=======
+## `People.add_group`
+`src/chatddx/store/people.py:People.add_group`
+
+* `name: str`
+* ∟`Group`
+
+>>>>>>> @stamp
 ## `People.authenticate`
 `src/chatddx/store/people.py:People.authenticate`
 
@@ -293,11 +306,31 @@ commits: one query.
 * `token: str`
 * ∟`None`
 
+<<<<<<< signed
+=======
+## `People.fellows`
+`src/chatddx/store/people.py:People.fellows`
+
+The person and everyone who is a member of a group with them.
+
+* `person: int`
+* ∟`frozenset[int]`
+
+>>>>>>> @stamp
 ## `People.find`
 `src/chatddx/store/people.py:People.find`
 
 * `login: str`
 * ∟`Person | None`
+<<<<<<< signed
+=======
+
+## `People.find_group`
+`src/chatddx/store/people.py:People.find_group`
+
+* `name: str`
+* ∟`Group | None`
+>>>>>>> @stamp
 
 ## `People.get`
 `src/chatddx/store/people.py:People.get`
@@ -307,6 +340,46 @@ commits: one query.
 
 Raises:
 1. `LookupError`: `"no person with id {id}"`
+<<<<<<< signed
+=======
+
+## `People.group`
+`src/chatddx/store/people.py:People.group`
+
+* `id: int`
+* ∟`Group`
+
+Raises:
+1. `LookupError`: `"no group with id {id}"`
+
+## `People.groups_of`
+`src/chatddx/store/people.py:People.groups_of`
+
+The groups the person is a member of, by name.
+
+* `person: int`
+* ∟`list[Group]`
+
+## `People.join`
+`src/chatddx/store/people.py:People.join`
+
+* `group: int`
+* `person: int`
+* ∟`None`
+
+## `People.leave`
+`src/chatddx/store/people.py:People.leave`
+
+* `group: int`
+* `person: int`
+* ∟`None`
+
+## `People.members`
+`src/chatddx/store/people.py:People.members`
+
+* `group: int`
+* ∟`frozenset[int]`
+>>>>>>> @stamp
 
 ## `People.open_session`
 `src/chatddx/store/people.py:People.open_session`
@@ -425,6 +498,10 @@ Raises:
 * `slots: int`
 * `score: bool`
 * `scorers: Collection[str] | None = None`
+<<<<<<< signed
+=======
+* `group: int | None = None`
+>>>>>>> @stamp
 * ∟`Job`
 
 Raises:

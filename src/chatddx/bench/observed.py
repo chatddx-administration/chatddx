@@ -76,10 +76,13 @@ class Observed:
 
 # Policy: so many finished runs and scores held as rows and no more: what a run or a
 # score finished with is sealed, so one is held without a version; what isn't scored as
-# things are now is held while the catalog stands and the run's scores are the same.
+# things are now is held while the catalog stands and the run's scores are the same,
+# for whose own it is taken by, as the expectations it is scored against are theirs.
 _RAN: Cache[UUID, Ran] = Cache(50_000)
 _VALUED: Cache[UUID, Valued] = Cache(200_000)
-_UNSCORED: Cache[tuple[UUID, frozenset[UUID]], frozenset[str]] = Cache(50_000)
+_UNSCORED: Cache[tuple[UUID, frozenset[UUID], frozenset[int]], frozenset[str]] = Cache(
+    50_000
+)
 
 
 def observed(seen: Seen, runs: Sequence[RunStarted]) -> list[Observed]:
@@ -100,7 +103,7 @@ def observed(seen: Seen, runs: Sequence[RunStarted]) -> list[Observed]:
             valued = _valued(seen, started.score)
             if valued is not None and valued.scorer not in latest:
                 latest[valued.scorer] = valued
-        key = (r.run, frozenset(s.score for s in given))
+        key = (r.run, frozenset(s.score for s in given), seen.among)
         unscored = _UNSCORED.get(seen.conn, key, version)
         if unscored is None:
             unscored = frozenset(seen.unscored(r))

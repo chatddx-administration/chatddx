@@ -1055,6 +1055,10 @@ A case's value under a view, with the score it is read from.
 * `conn: Connection`
 * `person: Person`
 * `inventory: Inventory`
+<<<<<<< signed
+=======
+* `group: Group | None`
+>>>>>>> @stamp
 * `store: Store`
 * `catalog: Catalog`
 * `rows: Rows`
@@ -1066,6 +1070,18 @@ A case's value under a view, with the score it is read from.
 * `conn: Connection`
 * `person: Person`
 * `inventory: Inventory`
+<<<<<<< signed
+=======
+* `group: Group | None = None`
+
+## `Seen.among` `@cached_property`
+`src/chatddx/bench/seen.py:Seen.among`
+
+Whose own is taken for the person's: theirs alone, or with the group picked
+each member's too. Costs a read, once, with a group.
+
+* ∟`frozenset[int]`
+>>>>>>> @stamp
 
 ## `Seen.answers`
 `src/chatddx/bench/seen.py:Seen.answers`
@@ -1158,6 +1174,17 @@ Raises:
 2. `Ambiguous`: `"{word} {name!r} names {len(several)}; name one as OWNER/NAME"` (through `Seen._named`)
 3. `NotFound`: `"no case {found} for {self.person.login}"`
 
+<<<<<<< signed
+=======
+## `Seen.fellows` `@cached_property`
+`src/chatddx/bench/seen.py:Seen.fellows`
+
+The person and everyone in a group with them, whose own they see. Costs a
+read, once.
+
+* ∟`frozenset[int]`
+
+>>>>>>> @stamp
 ## `Seen.findings`
 `src/chatddx/bench/seen.py:Seen.findings`
 
@@ -1234,6 +1261,17 @@ Raises:
 * `person: int | None`
 * ∟`str`
 
+<<<<<<< signed
+=======
+## `Seen.ours`
+`src/chatddx/bench/seen.py:Seen.ours`
+
+Whether it is live and owned by one of `among`.
+
+* `about: Owned`
+* ∟`bool`
+
+>>>>>>> @stamp
 ## `Seen.outstanding`
 `src/chatddx/bench/seen.py:Seen.outstanding`
 
@@ -1297,6 +1335,15 @@ Raises:
 * `run: RunStarted`
 * `every: bool = False`
 * ∟`list[Graded]`
+<<<<<<< signed
+=======
+
+## `Seen.sees`
+`src/chatddx/bench/seen.py:Seen.sees`
+
+* `about: Owned`
+* ∟`bool`
+>>>>>>> @stamp
 
 ## `Seen.served`
 `src/chatddx/bench/seen.py:Seen.served`
