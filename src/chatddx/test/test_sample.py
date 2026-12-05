@@ -111,11 +111,6 @@ def test_kompismoln_s_facts_are_the_bundled_ones_as_its_engines_serve_them() -> 
     assert (qwen.context_length, gpt_oss.context_length) == (8192, 32768)
     assert isinstance(qwen.reasoning.budget, Refusal)
     assert qwen.reasoning.budget.refused.startswith("qwen3-8b@pelle serves it without")
-    qwen38 = plan.facts.models["Inferact/Qwen3.8-27B-NVFP4"]
-    assert (qwen38.context_length, qwen38.reasoning.budget) == (
-        16384,
-        "thinking_token_budget",
-    )
     stored = plan.named("facts", QWEN_MODEL).digest
     assert resolve(plan.registry.get, stored, ModelFacts) == qwen
 

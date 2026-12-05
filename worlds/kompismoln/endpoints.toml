@@ -4,19 +4,19 @@
 # includes it.
 
 [endpoint."qwen3-8b@pelle"]
-engine = "sha256:e28e829cac0c4c9819c0ef80826c58e409f1f078292496e5f1f322541678369a"
+engine = "sha256:3a3449d42652f7ea033670108f192255a29d0466ba9204f232fc6b6d133c1720"
 url = "http://pelle.via-pelle.int.kompismoln.se:12009/v1/"
 host = "pelle"
 capacity = 1
 
 [endpoint."gpt-oss-20b@malborg"]
-engine = "sha256:389286f96e5ab0c3cdb4adcd9dde4718b1395064f5eaa02e5f2297de12a5f05c"
+engine = "sha256:31505afe6b38a1dee649a48ccce998476f0e5de994adbc924e02f66fbf07ce21"
 url = "http://malborg.via-pelle.int.kompismoln.se:12009/v1/"
 host = "malborg"
 capacity = 4
 
-[endpoint."qwen38-27b@aquaman"]
-engine = "sha256:1b16b39b39415741cf7d13385efc1a463035b5b948a47fb8f156d6223b273a77"
+[endpoint."medgemma-2-e4b@aquaman"]
+engine = "sha256:727aed5dd18d568fa4eef9b32847db92a7a1a06e6a0223ee81cc22ab888f02ce"
 url = "http://aquaman.via-pelle.int.kompismoln.se:12009/v1/"
 host = "aquaman"
 capacity = 4
@@ -34,7 +34,7 @@ e132ae041e1217b5e1114eb9dc292484a7f478df945d72fa49ba01b88d8ec01a = "/nix/store/s
 bind = "127.0.0.1"
 
 [host.malborg.models]
-"sha256:8325b4ac257bf3cc56f9e12ec5b9c31cb2d7911da2edb7024ba7a4474c54edef" = "/srv/models/huggingface/models--openai--gpt-oss-20b/snapshots/6cee5e81ee83917806bbde320786a8fb61efebee"
+"sha256:35894394c8c917e2db3954b71d78bda2f3d955d044d20f94231a2a77d3dbad4b" = "/srv/models/huggingface/models--openai--gpt-oss-20b/snapshots/6cee5e81ee83917806bbde320786a8fb61efebee"
 
 [host.malborg.templates]
 a4c9919cbbd4acdd51ccffe22da049264b1b73e59055fa58811a99efbd7c8146 = "/nix/store/b2wrirjmiw1zk4ciprdgpvjk12cximh9-chat_template.jinja"
@@ -43,7 +43,7 @@ a4c9919cbbd4acdd51ccffe22da049264b1b73e59055fa58811a99efbd7c8146 = "/nix/store/b
 bind = "127.0.0.1"
 
 [host.aquaman.models]
-"sha256:d23439a0afcbacbc060d483c774a17681a3f0e16e28bd02347306687b650e74f" = "/srv/models/huggingface/models--Inferact--Qwen3.8-27B-NVFP4/snapshots/6128240ebaf4eaa7bad2b3d1c72c37d677c5f462"
+"sha256:9ee509e6c58e749ed38640500d879f3f42e76d195a8f67e41592b069502e8319" = "/srv/models/huggingface/models--google--medgemma-2-E4B-it/snapshots/394ee9f08c07a240872abc64a7b63e0bb8cbc13b"
 
 [host.aquaman.templates]
-c3cf9e34abf4f9e36c2d72165aa9c132d3e2a725b6c2586aaa3a8af9d7a81041 = "/nix/store/5cyijfkwb3866a6x765wvzdamgvk3vfy-chat_template.jinja"
+0a2c8073c878ab1da004bee933a998606537bbb62016310352c7285c3f01c5b5 = "/nix/store/3744q06bkhibpfgk045x6zj4cmdzh7hz-chat_template.jinja"
