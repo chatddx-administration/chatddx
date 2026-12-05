@@ -485,7 +485,7 @@ doc = "docs/parts/store.md"
 code = ["src/chatddx/store"]
 
 [parts.teams]
-stage = "named"
+stage = "itemized"
 class = "datamodel"
 code = []
 

@@ -44,6 +44,11 @@ doc in docs/parts/ tracks is that doc's, not this document's.
   - [Missing tests](#missing-tests)
   - [The archive's configuration under another name](#the-archives-configuration-under-another-name)
   - [Appendices without threads](#appendices-without-threads)
+<<<<<<< signed
+=======
+  - [Teams](#teams)
+  - [One start of a gathering at a time](#one-start-of-a-gathering-at-a-time)
+>>>>>>> @stamp
 - [Waiting](#waiting)
   - [Splits beyond `lines@1`](#splits-beyond-lines1)
   - [Shipped code: scorers and tools](#shipped-code-scorers-and-tools)
@@ -57,6 +62,10 @@ doc in docs/parts/ tracks is that doc's, not this document's.
   - [Chat templates as components](#chat-templates-as-components)
   - [Text cleanup steps](#text-cleanup-steps)
   - [The appendix layout as a part](#the-appendix-layout-as-a-part)
+<<<<<<< signed
+=======
+  - [Pages follow what others start](#pages-follow-what-others-start)
+>>>>>>> @stamp
 - [Olof's work](#olofs-work)
   - [The sample's judge](#the-samples-judge)
 
@@ -510,6 +519,54 @@ has no shelf of appendices and no page of one (src/chatddx/portal/shelves.py:IN_
 - **A case's title names its appendices by their threads' names**, and `case_titled` looks them up by those names
   (src/chatddx/bench/seen.py:Seen.case_titled), so an appendix without a thread needs its name kept elsewhere.
 
+<<<<<<< signed
+=======
+### Teams
+
+`teams`: people who review and compose together, adding to one pool: a configuration in Compose, or a case in Review,
+shows the same runs, plots and standing to each of them, and each adds to it.
+
+Decided: a team is an owner, as a person is. A person acts for themselves or for a team they are a member of, and what
+they make while acting for it is the team's: its configurations, its expectations, its runs and scores, and what Compose
+saves into is the team's thread rather than a fork. Who wrote each row stays the person (`by`). Called a team, as "group"
+names a gathering's group of seedings and a handle's group of engines. `docs/chatddx.md`'s "what one person sees and
+does" becomes what one person sees and does acting for themselves or a team.
+
+Take: a switch in the portal saying who the person acts for, as organisations are switched to elsewhere; members written
+by the commands that write people (see "Administering people"); a person's existing work moved to a team by an owner
+entry.
+
+- **Only a person owns.** An owner or collaborator entry names a row of `identity.person`
+  (`src/chatddx/store/migrations/0010-t0-catalog.sql`, `0012-t2-catalog.sql`), and `identity` knows no principal but a
+  person (`src/chatddx/identity/identity.py:Person`).
+- **The bench acts as the person it is.** `Seen` holds a person and no one it acts for, and every "the person's own"
+  goes through `owns(seen.person.id, …)`: the configurations Review runs under and Compose lists
+  (`src/chatddx/portal/pages.py:configurations`), the runs and so the gatherings, the breakdown and its peers
+  (`src/chatddx/bench/seen.py:Seen.runs`), the thread Compose's Save versions rather than forks
+  (`src/chatddx/bench/composing.py:_related`), `preferred`, `choices`, `picked` and taking.
+- **One live expectation per person, case and schema**, in Python (`src/chatddx/catalog/threads.py:_check_expectation`)
+  and in tier 2, and scoring picks the run's owner's (`src/chatddx/bench/seen.py:scoring`). So whether a run is scored
+  as things are now is said of whoever looks: two people looking at one run would be told two standings.
+- **A job is its owner's, a person's.** `worker.job.owner` references `identity.person`
+  (`src/chatddx/store/migrations/0019-t0-worker.sql`), and the worker sends and scores through that person's bench
+  (`src/chatddx/worker/worker.py:Worker`).
+- **The quota counts a person's runs** (`src/chatddx/store/catalog.py:Catalog.runs_started`), the owner entries they
+  are named in.
+
+### One start of a gathering at a time
+
+Run's starts of one gathering taking turns, so that two presses at once start it once.
+
+Take: an advisory lock on the configuration and the cases, as edits take theirs (`src/chatddx/store/catalog.py:Catalog._lock`),
+and its standing read again under it, a press that finds it under way counting as made, as one does for a resumed or
+rescored run.
+
+- **Two presses at once start two gatherings.** `src/chatddx/portal/mending.py:mend` reads where each configuration
+  stands, then begins its runs, holding nothing between; a run already queued is refused (`UnderWay`) but a start
+  isn't. Each start runs the whole gathering, and the latest stands for it. Today it takes a second tab; with `teams`, a
+  second member.
+
+>>>>>>> @stamp
 ## Waiting
 
 ### Splits beyond `lines@1`
@@ -681,6 +738,20 @@ special case.
 - **The appendix layout as a part** a variation replaces, when someone wants to vary it. It is a value rather than a
   chunk, so a part would hold one where the others hold a digest, at every edge.
 
+<<<<<<< signed
+=======
+### Pages follow what others start
+
+Review and Compose following runs started by anyone in the pool, not only by the press made on the page. Waits for
+"Teams".
+
+- **A page follows the runs under way as it was read.** How the case fares and How it fared are read again while a run
+  is under way, and Compose's Run follows the runs it was given (`frontend/src/lib/compose/following.svelte.ts`); a run
+  another member starts after shows once the page is read again.
+- **A save on a moved thread is told as a newer version** (`moved_on`, `frontend/src/lib/api/client.ts`), with nothing
+  to say who saved it or to carry the draft over to it.
+
+>>>>>>> @stamp
 ## Olof's work
 
 ### The sample's judge
