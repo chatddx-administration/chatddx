@@ -1,4 +1,4 @@
-2026-12-05T15:39:41Z c99e67a ./dev/check.sh python-tests
+2026-12-05T16:30:03Z d5e69ee ./dev/check.sh python-tests
 • python-tests
 ============================= test session starts ==============================
 platform linux -- Python 3.13.18, pytest-9.1.1, pluggy-1.6.0
@@ -7,35 +7,77 @@ configfile: pyproject.toml
 testpaths: dev/src, src
 plugins: xdist-3.8.0, anyio-4.15.1
 created: 4/4 workers
-4 workers [1228 items]
+4 workers [1238 items]
 
 ........................................................................ [  5%]
 ........................................................................ [ 11%]
 ........................................................................ [ 17%]
 ........................................................................ [ 23%]
-..............................................................ssssssssss [ 29%]
-ssssssssssssssssssssssss................................................ [ 35%]
-........................................................................ [ 41%]
+...........................................................Fssss.sssssss [ 29%]
+sssssssssss.ssssssssssss................................................ [ 34%]
+........................................................................ [ 40%]
 ........................................................................ [ 46%]
 ........................................................................ [ 52%]
 ........................................................................ [ 58%]
-........................................................................ [ 64%]
-........................................................................ [ 70%]
-........................................................................ [ 76%]
-........................................................................ [ 82%]
+........................................................................ [ 63%]
+........................................................................ [ 69%]
+........................................................................ [ 75%]
+........................................................................ [ 81%]
 ........................................................................ [ 87%]
-........................................................................ [ 93%]
-........................................................................ [ 99%]
-....                                                                     [100%]
+.................................F...................................... [ 93%]
+........................................................................ [ 98%]
+..............                                                           [100%]
+=================================== FAILURES ===================================
+_______________ test_each_surface_is_as_chatddx_stamp_writes_it ________________
+[gw1] linux -- Python 3.13.18 /home/user/chatddx/.venv/bin/python
+
+    @pytest.mark.slow
+    def test_each_surface_is_as_chatddx_stamp_writes_it() -> None:
+        for s in proofs():
+>           assert not s.behind, "chatddx-dev index"
+E           AssertionError: chatddx-dev index
+E           assert not True
+E            +  where True = Proof(path=PosixPath('/home/user/chatddx/docs/surfaces/api.md'), current='# `api`\n\nWritten by `chatddx-dev index` fr...emas = components["schemas"];`\n\n## `why`\n`frontend/src/lib/api/client.ts:why`\n\n* `error: unknown`\n* ∟`string`\n').behind
+
+dev/src/chatddx_dev/index/test/test_index.py:1084: AssertionError
+______________________ test_migrations_apply_up_to_a_tier ______________________
+[gw2] linux -- Python 3.13.18 /home/user/chatddx/.venv/bin/python
+
+empty = <psycopg.Connection [IDLE] (user=chatddx database=chatddx_test_f926b2faadb7) at 0x7ff051cab890>
+
+    @pytest.mark.slow
+    def test_migrations_apply_up_to_a_tier(empty: Connection) -> None:
+>       assert migrate(empty, tier=0) == [
+            "0001-t0-factor",
+            "0004-t0-ledger",
+            "0007-t0-identity",
+            "0010-t0-catalog",
+            "0013-t0-catalog-binding-content",
+            "0014-t0-source",
+            "0017-t0-catalog-label-edit",
+            "0019-t0-worker",
+            "0022-t0-ledger-seq",
+            "0024-t0-worker-scored",
+            "0028-t0-catalog-version",
+            "0029-t0-ledger-canaries",
+        ]
+E       AssertionError: assert ['0001-t0-fac...-source', ...] == ['0001-t0-fac...-source', ...]
+E         
+E         Left contains 2 more items, first extra item: '0031-t0-identity-groups'
+E         Use -v to get more diff
+
+src/chatddx/store/test/test_store.py:43: AssertionError
 ================================= slow budget ==================================
-445.8 s in 1194 tests; slow from 0.366 s on
-the quick run takes 36.4 s of it, 8%
-set up once for many tests: tmp_path_factory 0.0 s, cheap_hashing 0.0 s, shipped_test_tools 0.0 s, unsynced_commits 0.0 s, copies 0.0 s, migrated 0.9 s, curated 3.8 s, plan 1.1 s, described 1.0 s, loaded 1.7 s, ran 4.7 s, sampled 8.5 s, pytestconfig 0.0 s, parsed 1.3 s, each 0.2 s
-waited for, made ahead: db 28.0 s
-mark slow: src/chatddx/portal/test/test_running.py::test_a_baseline_with_texts_left_to_translate_runs_nothing_and_says_nothing_above (1.132 s)
-unmark: dev/src/chatddx_dev/stamp/test/test_stamp.py::test_docs_stamps_a_catalog_s_translations_since_the_commit_alone (0.108 s)
-unmark: src/chatddx/api/test/test_variations.py::test_a_judge_configuration_is_looked_at_as_a_judge (0.103 s)
-unmark: src/chatddx/api/test/test_world.py::test_endpoints_say_what_they_serve_and_what_they_re_cleared_for (0.116 s)
-unmark: src/chatddx/bench/test/test_writes.py::test_a_person_writes_expectations_and_hears_what_the_lints_say (0.113 s)
-unmark: src/chatddx/runner/test/test_run.py::test_rounds_run_on_the_workers_above_concurrency_1 (0.118 s)
-================= 1194 passed, 34 skipped in 169.58s (0:02:49) =================
+533.1 s in 1204 tests; slow from 0.452 s on
+the quick run takes 43.6 s of it, 8%
+set up once for many tests: tmp_path_factory 0.0 s, cheap_hashing 0.0 s, shipped_test_tools 0.0 s, unsynced_commits 0.0 s, copies 0.0 s, migrated 1.1 s, curated 4.5 s, plan 1.3 s, described 1.4 s, loaded 1.9 s, ran 5.2 s, sampled 9.9 s, pytestconfig 0.0 s, parsed 2.3 s, each 0.2 s
+waited for, made ahead: db 36.7 s
+mark slow: src/chatddx/portal/test/test_running.py::test_a_baseline_with_texts_left_to_translate_runs_nothing_and_says_nothing_above (1.613 s)
+unmark: src/chatddx/bench/test/test_seen.py::test_a_judged_scorer_applies_where_the_world_lets_its_judges_run (0.134 s)
+unmark: src/chatddx/bench/test/test_seen.py::test_a_run_s_scores_are_read_the_latest_every_one_or_one_by_id (0.145 s)
+unmark: src/chatddx/repl/test/test_inspecting.py::test_show_says_the_seed_isn_t_sent_when_sampling_is_greedy (0.140 s)
+unmark: src/chatddx/repl/test/test_inspecting.py::test_show_says_which_cases_each_scorer_can_hold_the_variation_to (0.135 s)
+=========================== short test summary info ============================
+FAILED dev/src/chatddx_dev/index/test/test_index.py::test_each_surface_is_as_chatddx_stamp_writes_it
+FAILED src/chatddx/store/test/test_store.py::test_migrations_apply_up_to_a_tier
+============ 2 failed, 1202 passed, 34 skipped in 199.45s (0:03:19) ============
