@@ -13,6 +13,14 @@ Written by `chatddx-dev index` from the comments in `[parts.settings]`'s code in
 - A comment in or above no name is under its file alone, and comments on lines one after another are one.
 - A stamp pending is a git conflict, from `<<<<<<< signed` to `=======` as last stamped and on to the `>>>>>>>` closing it as written now, till it is stamped.
 
+## `src/chatddx/settings.py:PROBE_EVERY`
+
+```
+# Policy: how often, and how long at most, each local endpoint is asked whether it serves
+# its engine now (src/chatddx/runner/online.py:Online), so that a model a host swaps out
+# is offline within a probe and online again once swapped back.
+```
+
 ## `src/chatddx/settings.py:SERVE_GRACE`
 
 ```

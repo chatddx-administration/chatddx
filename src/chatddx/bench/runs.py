@@ -132,7 +132,7 @@ def again(seen: Seen, run: RunStarted, seeds: Sequence[int]) -> Running:
             + "updated",
             run=str(run.run),
         )
-    at = seen.served(handle)
+    at = seen.reached(handle)
     return _begun(
         seen,
         skeleton,

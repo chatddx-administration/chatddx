@@ -34,6 +34,11 @@ WORKER_LOST = timedelta(seconds=10)
 # Policy: within the stop timeout of the service that runs the worker, TimeoutStopSec in
 # nix/module.nix.
 WORKER_DEADLINE = timedelta(seconds=60)
+# Policy: how often, and how long at most, each local endpoint is asked whether it serves
+# its engine now (src/chatddx/runner/online.py:Online), so that a model a host swaps out
+# is offline within a probe and online again once swapped back.
+PROBE_EVERY = timedelta(seconds=15)
+PROBE_TIMEOUT = timedelta(seconds=3)
 # Policy: bounds a worker's threads, and its connections at 1 + 2 per job
 # (src/chatddx/worker/worker.py:Worker._work).
 WORKER_JOBS = 8

@@ -25,12 +25,29 @@ def admit(
 ) -> str | None:
     bar(inventory, get, endpoint, trial, judged)
     engine = trial.engine if judged is None else judged[1]
+    try:
+        expected = served_model_name(engine, get)
+    except StructuralError as e:
+        raise Refused.raw(
+            "endpoint %(endpoint)s can't be confirmed: %(error)s",
+            endpoint=repr(endpoint),
+            error=str(e),
+        ) from None
+    return confirm(inventory, endpoint, expected, timeout)
+
+
+def confirm(
+    inventory: Inventory, endpoint: str, expected: str, timeout: float = 10.0
+) -> str | None:
+    """The endpoint's secret, once it lists `expected` among the models it serves. Costs
+    a request to it, of `timeout` at most.
+
+    Raises `Refused` with what it serves otherwise, or why it can't be asked."""
     key = _secret(inventory, endpoint)
     url = str(inventory.endpoint(endpoint).url)
     try:
-        expected = served_model_name(engine, get)
         listed = served(url, secret=key, timeout=timeout)
-    except (StructuralError, OSError) as e:
+    except OSError as e:
         raise Refused.raw(
             "endpoint %(endpoint)s can't be confirmed: %(error)s",
             endpoint=repr(endpoint),

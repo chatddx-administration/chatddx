@@ -50,6 +50,16 @@ Finds:
 
 * ∟`Path`
 
+## `PROBE_EVERY`
+`src/chatddx/settings.py:PROBE_EVERY`
+
+`PROBE_EVERY = timedelta(seconds=15)`
+
+## `PROBE_TIMEOUT`
+`src/chatddx/settings.py:PROBE_TIMEOUT`
+
+`PROBE_TIMEOUT = timedelta(seconds=3)`
+
 ## `PROJECT_ROOT`
 `src/chatddx/settings.py:PROJECT_ROOT`
 

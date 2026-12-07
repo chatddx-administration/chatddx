@@ -26,6 +26,20 @@ Written by `chatddx-dev index` from the comments in `[parts.worker]`'s code in `
 # an endpoint that answers.
 ```
 
+## `src/chatddx/worker/worker.py:Worker.__init__`
+
+```
+# Policy: started and stopped by whoever made it; without it every endpoint is
+# taken to be online.
+```
+
+## `src/chatddx/worker/worker.py:Worker._capacity`
+
+```
+# Policy: an endpoint offline takes no job, so that what is queued for it waits till
+# its model is served again rather than failing at the gate.
+```
+
 ## `src/chatddx/worker/worker.py:Worker._scored`
 
 ```

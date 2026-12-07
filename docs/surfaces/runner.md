@@ -36,10 +36,7 @@ Finds:
 * ∟`str | None`
 
 Raises:
-1. `Refused`: `"endpoint {endpoint!r} needs the secret in ${credential}, which isn't set"` (through `_secret`)
-2. `Self`: `"endpoint %(endpoint)s can't be confirmed: %(error)s", endpoint=repr(endpoint), error=str(e)` (from `(StructuralError, OSError)`, through `raw`)
-3. `Self`: `"endpoint %(endpoint)s can't be confirmed: it serves nothing at %(url)s, not %(expected)s", endpoint=repr(endpoint), url=url, expected=expected` (through `raw`)
-4. `Self`: `"endpoint %(endpoint)s can't be confirmed: it serves %(served)s at %(url)s, not %(expected)s", endpoint=repr(endpoint), served=", ".join(listed), url=url, expected=expected` (through `raw`)
+1. `Self`: `"endpoint %(endpoint)s can't be confirmed: %(error)s", endpoint=repr(endpoint), error=str(e)` (from `StructuralError`, through `raw`)
 
 ## `assemble`
 `src/chatddx/runner/wire.py:assemble`
@@ -84,6 +81,26 @@ Raises:
 1. `ValueError`: `"a chunk that isn't a JSON object: {data[:200]!r}"`
 2. `Rejected`: `200, chunk`
 3. `Unfinished`: `"the stream ended before [DONE]"`
+
+## `confirm`
+`src/chatddx/runner/gate.py:confirm`
+
+The endpoint's secret, once it lists `expected` among the models it serves. Costs
+a request to it, of `timeout` at most.
+
+Raises `Refused` with what it serves otherwise, or why it can't be asked.
+
+* `inventory: Inventory`
+* `endpoint: str`
+* `expected: str`
+* `timeout: float = 10.0`
+* ∟`str | None`
+
+Raises:
+1. `Refused`: `"endpoint {endpoint!r} needs the secret in ${credential}, which isn't set"` (through `_secret`)
+2. `Self`: `"endpoint %(endpoint)s can't be confirmed: %(error)s", endpoint=repr(endpoint), error=str(e)` (from `OSError`, through `raw`)
+3. `Self`: `"endpoint %(endpoint)s can't be confirmed: it serves nothing at %(url)s, not %(expected)s", endpoint=repr(endpoint), url=url, expected=expected` (through `raw`)
+4. `Self`: `"endpoint %(endpoint)s can't be confirmed: it serves %(served)s at %(url)s, not %(expected)s", endpoint=repr(endpoint), served=", ".join(listed), url=url, expected=expected` (through `raw`)
 
 ## `converse`
 `src/chatddx/runner/rounds.py:converse`
@@ -302,6 +319,58 @@ Raises:
 `src/chatddx/runner/events.py:Noted`
 
 * `finding: Finding`
+
+## `Online`
+`src/chatddx/runner/online.py:Online`
+
+Which of an inventory's local endpoints serve their engine now, as each last
+answered. Remote endpoints aren't asked, nor any before `start`: either is taken to
+be online, for the gate to confirm as a run starts.
+
+* `inventory: Inventory`
+
+## `Online.__init__`
+`src/chatddx/runner/online.py:Online.__init__`
+
+* `inventory: Inventory`
+* `every: timedelta = settings.PROBE_EVERY`
+* `timeout: timedelta = settings.PROBE_TIMEOUT`
+
+## `Online.offline`
+`src/chatddx/runner/online.py:Online.offline`
+
+Why the endpoint didn't serve its engine when last asked, or None.
+
+* `endpoint: str`
+* ∟`str | None`
+
+## `Online.on_change`
+`src/chatddx/runner/online.py:Online.on_change`
+
+* `changed: Callable[[], None]`
+* ∟`None`
+
+## `Online.probe`
+`src/chatddx/runner/online.py:Online.probe`
+
+Asks each local endpoint whether it serves its engine, all at once. Costs a
+request to each, of `timeout` at most.
+
+* ∟`None`
+
+## `Online.start`
+`src/chatddx/runner/online.py:Online.start`
+
+Asks each local endpoint at once, resolving its engine with `get`, then again
+every `every` on a thread of its own, till `stop`.
+
+* `get: Resolver`
+* ∟`None`
+
+## `Online.stop`
+`src/chatddx/runner/online.py:Online.stop`
+
+* ∟`None`
 
 ## `Outcome`
 `src/chatddx/runner/outcome.py:Outcome`

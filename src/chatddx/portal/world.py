@@ -62,6 +62,7 @@ class _Held:
     host: str | None
     engine: _Pinned | None
     facts: int | None
+    offline: bool = False
 
 
 @dataclass(frozen=True)
@@ -151,6 +152,7 @@ def _handles(
                 None if at is None else at.spec.host,
                 None if at is None else engines.get(at.engine),
                 facts.get(weights.name),
+                at is not None and bench.offline(at.name),
             )
         )
     return sorted(found, key=lambda h: h.endpoint is None)

@@ -42,7 +42,7 @@ from chatddx.identity import Group, Owned, Person, collaborates, preferred, sees
 from chatddx.inventory import Inventory
 from chatddx.ledger import ItemKey, RunStarted, ScoreStarted
 from chatddx.rig import rig
-from chatddx.runner import STOPPED, Refused, judge_at
+from chatddx.runner import STOPPED, Online, Refused, judge_at
 from chatddx.scorers.shipped import problems, read_by
 from chatddx.store import Catalog, People, Rows, Store
 from chatddx.store.store import Connection
@@ -80,11 +80,13 @@ class Seen:
         person: Person,
         inventory: Inventory,
         group: Group | None = None,
+        online: Online | None = None,
     ) -> None:
         self.conn: Connection = conn
         self.person: Person = person
         self.inventory: Inventory = inventory
         self.group: Group | None = group
+        self.online: Online | None = online
         self.store: Store = Store(conn)
         self.catalog: Catalog = Catalog(conn)
         self.rows: Rows = Rows(conn)
@@ -344,6 +346,20 @@ class Seen:
             )
         return self.served(handle)
 
+    def offline(self, endpoint: str) -> bool:
+        return self.online is not None and self.online.offline(endpoint) is not None
+
+    def reached(self, handle: Handle) -> Endpoint:
+        """Where the handle is served (`served`), once it serves its engine there now, as
+        `online` last found."""
+        found = self.served(handle)
+        if self.offline(found.name):
+            raise Invalid.of(
+                "model %(model)s isn't served now: run it once it is, or pick another",
+                model=handle.name,
+            )
+        return found
+
     def under(self, engine: str) -> tuple[Handle | None, bool]:
         weights = self._served_model(engine)
         if weights is None:
@@ -374,7 +390,7 @@ class Seen:
                     "%(configuration)s names no model: name the one to run it under",
                     configuration=variation.label,
                 )
-            return self.served(self.handle_named(model))
+            return self.reached(self.handle_named(model))
         if model is not None:
             raise ValueError(
                 f"{variation.label} runs under its model's handle: set its model instead"
@@ -385,7 +401,7 @@ class Seen:
                 "%(name)s is out of date: update it on its page",
                 name=variation.label,
             )
-        return self.served(handle)
+        return self.reached(handle)
 
     def variation(
         self,

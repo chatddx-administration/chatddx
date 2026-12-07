@@ -1067,6 +1067,7 @@ A case's value under a view, with the score it is read from.
 * `person: Person`
 * `inventory: Inventory`
 * `group: Group | None`
+* `online: Online | None`
 * `store: Store`
 * `catalog: Catalog`
 * `rows: Rows`
@@ -1079,6 +1080,7 @@ A case's value under a view, with the score it is read from.
 * `person: Person`
 * `inventory: Inventory`
 * `group: Group | None = None`
+* `online: Online | None = None`
 
 ## `Seen.among` `@cached_property`
 `src/chatddx/bench/seen.py:Seen.among`
@@ -1263,6 +1265,12 @@ Raises:
 * `person: int | None`
 * ∟`str`
 
+## `Seen.offline`
+`src/chatddx/bench/seen.py:Seen.offline`
+
+* `endpoint: str`
+* ∟`bool`
+
 ## `Seen.ours`
 `src/chatddx/bench/seen.py:Seen.ours`
 
@@ -1282,6 +1290,18 @@ Whether it is live and owned by one of `among`.
 * `variation: TriedVariation`
 * `families: list[Family]`
 * ∟`list[Reach]`
+
+## `Seen.reached`
+`src/chatddx/bench/seen.py:Seen.reached`
+
+Where the handle is served (`served`), once it serves its engine there now, as
+`online` last found.
+
+* `handle: Handle`
+* ∟`Endpoint`
+
+Raises:
+1. `Invalid`: `"model %(model)s isn't served now: run it once it is, or pick another", model=handle.name`
 
 ## `Seen.request`
 `src/chatddx/bench/seen.py:Seen.request`

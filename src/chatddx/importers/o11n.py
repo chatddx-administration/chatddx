@@ -1,7 +1,6 @@
 import json
 import re
 import sys
-import urllib.parse
 import urllib.request
 from collections.abc import Iterable, Sequence
 from dataclasses import dataclass
@@ -23,7 +22,7 @@ from chatddx.inventory import EndpointSpec, HostSpec, Inventory, broken, check
 
 # Dependency: the report o11n.vllm writes about the vLLM servers on one host
 # (Kompismoln/o11n, nixos/vllm-report.py).
-REPORT = "o11n.vllm.report/1"
+REPORT = "o11n.vllm.report/2"
 
 _HOST_ENV = frozenset(
     {
@@ -48,25 +47,23 @@ class Imported:
     host: str
     model: LocalModel
     engine: LocalEngine
-    bind: str
     location: str
     template: str
     endpoint: EndpointSpec
     findings: tuple[Finding, ...]
 
 
-def read(source: str) -> tuple[dict[str, Any], str | None]:
+def read(source: str) -> dict[str, Any]:
     if re.match(r"^https?://", source):
         with urllib.request.urlopen(source, timeout=600) as response:
             data: Any = json.loads(response.read())
-        hostname = urllib.parse.urlsplit(source).hostname
     else:
         text = sys.stdin.read() if source == "-" else Path(source).read_text()
-        data, hostname = json.loads(text), None
+        data = json.loads(text)
     report = cast(dict[str, Any], data) if isinstance(data, dict) else {}
     if report.get("report") != REPORT:
         raise ValueError(f"{source} is not an {REPORT} report")
-    return report, hostname
+    return report
 
 
 # Accommodating for o11n's report: a part it couldn't gather holds only the error.
@@ -93,8 +90,13 @@ def _max_num_seqs(argv: tuple[str, ...]) -> int | None:
     return None if value is None else int(value)
 
 
-def _url(host: str, port: int) -> str:
-    return f"http://{f'[{host}]' if ':' in host else host}:{port}/v1/"
+# Accommodating for o11n's report, whose url is the server's on the service's vpn, with
+# none for a service on no vpn.
+def _url(server: dict[str, Any]) -> str:
+    url = server.get("url")
+    if url is None:
+        raise ValueError("it has no url, as o11n serves it on no vpn")
+    return str(url).rstrip("/") + "/v1/"
 
 
 def _template(engine: LocalEngine, template: dict[str, Any]) -> Iterable[Finding]:
@@ -138,6 +140,14 @@ def _own(template: dict[str, Any]) -> None:
 
 
 def _serving(engine: LocalEngine, server: dict[str, Any]) -> Iterable[Finding]:
+    if server.get("run") is False:
+        yield Finding(
+            level="info",
+            code="endpoint.not_run",
+            message="o11n declares it not to run, so nothing answers at it till it does",
+            subject=engine.digest,
+        )
+        return
     process = cast(dict[str, Any], server.get("process") or {})
     if (error := _error(process)) is not None:
         yield Finding(
@@ -185,9 +195,7 @@ def _serving(engine: LocalEngine, server: dict[str, Any]) -> Iterable[Finding]:
         )
 
 
-def imported(
-    report: dict[str, Any], server: str, endpoint_host: str | None = None
-) -> Imported:
+def imported(report: dict[str, Any], server: str) -> Imported:
     hostname = cast(str, report["hostname"])
     name = f"{server}@{hostname}"
     servers = cast(dict[str, dict[str, Any]], report["servers"])
@@ -197,6 +205,7 @@ def imported(
         )
     s = servers[server]
     try:
+        url = _url(s)
         gpus = cast(list[dict[str, Any]], _section(s, "gpus"))
         if len(gpus) != 1:
             raise ValueError(
@@ -248,7 +257,7 @@ def imported(
     endpoint = EndpointSpec.model_validate(
         {
             "engine": engine.digest,
-            "url": _url(endpoint_host or hostname, s["port"]),
+            "url": url,
             "host": hostname,
             "capacity": _max_num_seqs(argv) or 1,
         }
@@ -259,7 +268,6 @@ def imported(
         host=hostname,
         model=model,
         engine=engine,
-        bind=s["host"],
         location=found["path"],
         template=template["path"],
         endpoint=endpoint,
@@ -342,13 +350,8 @@ def _inventory(imports: Iterable[Imported]) -> Inventory:
         if (other := urls.setdefault(str(e.url), i.name)) != i.name:
             raise ValueError(f"{i.name} and {other} are both at {e.url}")
         endpoints[i.name] = e
-        known = hosts.get(i.host, HostSpec(bind=i.bind))
-        if known.bind != i.bind:
-            raise ValueError(
-                f"{i.name} binds {i.bind}, another server on {i.host} {known.bind}"
-            )
+        known = hosts.get(i.host, HostSpec())
         hosts[i.host] = HostSpec(
-            bind=i.bind,
             models=known.models | {i.model.digest: i.location},
             templates=known.templates | {i.engine.chat_template: i.template},
         )
@@ -367,8 +370,7 @@ def endpoints_toml(imports: Iterable[Imported]) -> str:
     ]
     for name, host in inventory.hosts.items():
         tables.append(
-            f"[host.{_key(name)}]\nbind = {_value(host.bind)}\n\n"
-            + f"[host.{_key(name)}.models]\n"
+            f"[host.{_key(name)}.models]\n"
             + "".join(f"{_key(k)} = {_value(v)}\n" for k, v in host.models.items())
             + f"\n[host.{_key(name)}.templates]\n"
             + "".join(f"{_key(k)} = {_value(v)}\n" for k, v in host.templates.items())

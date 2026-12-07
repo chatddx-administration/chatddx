@@ -138,6 +138,12 @@ model %(model)s is deleted: pick another
 `refusal`
 
 ```
+model %(model)s isn't served now: run it once it is, or pick another
+```
+
+`refusal`
+
+```
 no endpoint here serves model %(model)s: pick another
 ```
 

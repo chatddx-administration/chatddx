@@ -40,7 +40,7 @@ Each area's lint, then its tests:
 - `./dev/check.sh frontend` ~11s, `pnpm --dir frontend check` (`svelte-check`, after `pnpm types` writes
   `frontend/src/lib/api/schema.d.ts`) and `pnpm --dir frontend test` (`vitest`).
 - `./dev/check.sh dev` ~22s, `shellcheck`, `.shellcheckrc` holding what it leaves out, and `bats dev/test`.
-- `./dev/check.sh docs` ~1.7s, `chatddx-dev refcheck`: broken references, commits not in main among them.
+- `./dev/check.sh docs` ~0.7s, `chatddx-dev refcheck`: broken references, commits not in main among them.
 
 The built app in a browser:
 

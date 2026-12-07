@@ -87,6 +87,11 @@ bench.thread("plan-shown", "configuration")[0] == mine  # True
   to make again.
 - Where a variation runs (`Seen.at`): under the handle of its recipe's model, which must hold that model still; under a
   handle the person names, only for a hand-written configuration; at an endpoint named, only for a `:Scripted run`.
+- Which declared models are served now is found at runtime (`src/chatddx/runner/online.py:Online`): `chatddx portal`,
+  `chatddx run` and `chatddx worker` ask each local endpoint for its engine every `src/chatddx/settings.py:PROBE_EVERY`.
+  Where a variation runs refuses a model served at an `:Offline (endpoint)` (`Seen.reached`), as a configuration's
+  standing says. The handle stays, and is listed where it is served; the repl and tests ask nothing, and the gate
+  confirms as a run starts.
 - A judge is asked where its model's handle is served (`Seen.judged`), and is refused once its handle holds other
   weights. It still applies to a run (`Seen.scorers`), so that its scorer stays `:Left to score` and scoring says why.
 

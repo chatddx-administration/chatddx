@@ -7,6 +7,7 @@ from fastapi import HTTPException, Request, Response
 
 from chatddx.bench import Conflict, MovedOn, OverQuota
 from chatddx.inventory import Inventory
+from chatddx.runner import Online
 from chatddx.store import UnderWay
 from chatddx.store.store import Connection
 
@@ -19,6 +20,7 @@ class AppState:
     inventory: Inventory
     listener: Listener
     synthetic: int | None = None
+    online: Online | None = None
 
     def connect(self) -> Connection:
         return psycopg.connect(self.conninfo, autocommit=True)

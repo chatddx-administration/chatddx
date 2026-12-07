@@ -28,6 +28,7 @@ from chatddx.rig import rig
 STORE = "/nix/store/" + "s" * 32
 SNAPSHOTS = "/srv/models/huggingface/models--{}/snapshots/{}"
 COMMIT = "4da05a8edb55c6046cce958586c33b61da07bb79"
+URL = "http://qwen3-8b-4da05a8.data.int.kompismoln.se/v1/"
 TEMPLATE = "{%- for message in messages %}{{ message.content }}{%- endfor %}\n"
 
 
@@ -71,8 +72,11 @@ def server(**changes: Any) -> dict[str, Any]:
             "VLLM_USE_FLASHINFER_SAMPLER": "0",
             "TIKTOKEN_ENCODINGS_BASE": "0",
         },
-        "host": "::",
-        "port": 12009,
+        "run": True,
+        "address": "fd00:0:0:ffff:1:1009:9",
+        "port": 8000,
+        "label": "qwen3-8b-4da05a8",
+        "url": "http://qwen3-8b-4da05a8.data.int.kompismoln.se",
         "model": {
             "id": "Qwen/Qwen3-8B-AWQ",
             "revision": COMMIT,
@@ -104,6 +108,10 @@ def server(**changes: Any) -> dict[str, Any]:
         },
     }
     return reported | changes
+
+
+def labelled(label: str) -> dict[str, str]:
+    return {"label": label, "url": f"http://{label}.data.int.kompismoln.se"}
 
 
 def report(
@@ -138,7 +146,7 @@ def test_a_server_s_network_leaves_its_engine_as_it_was() -> None:
 
 
 def test_a_server_s_report_becomes_its_model_engine_endpoint_and_host() -> None:
-    i = imported(report(), "qwen3-8b", "pelle.kompismoln.se")
+    i = imported(report(), "qwen3-8b")
     assert i.name == "qwen3-8b@pelle"
     assert (i.model.repo, i.model.revision) == ("Qwen/Qwen3-8B-AWQ", COMMIT)
     assert [f.path for f in i.model.files] == ["config.json", "model.safetensors"]
@@ -154,18 +162,18 @@ def test_a_server_s_report_becomes_its_model_engine_endpoint_and_host() -> None:
     assert e.chat_template == template()["sha256"]
     assert e.argv == tuple(server()["extra_args"])
     assert e.env == {"VLLM_USE_FLASHINFER_SAMPLER": "0"}
-    assert str(i.endpoint.url) == "http://pelle.kompismoln.se:12009/v1/"
+    assert str(i.endpoint.url) == URL
     assert (i.endpoint.engine, i.endpoint.host, i.endpoint.capacity) == (
         e.digest,
         "pelle",
         1,
     )
-    assert (i.bind, i.location, i.template) == (
-        "::",
+    assert (i.location, i.template) == (
         SNAPSHOTS.format("Qwen--Qwen3-8B-AWQ", COMMIT),
         f"{STORE}-chat_template.jinja",
     )
-    assert str(imported(report(), "qwen3-8b").endpoint.url) == "http://pelle:12009/v1/"
+    with pytest.raises(ValueError, match="it has no url, as o11n serves it on no vpn"):
+        _ = imported(report({"qwen3-8b": server(url=None)}), "qwen3-8b")
 
 
 def test_its_capacity_is_the_server_s_max_num_seqs_however_it_is_spelled() -> None:
@@ -187,9 +195,10 @@ def test_the_tables_it_prints_plan_the_engine_it_imported_and_start_it_as_served
         chat_template=template("null\n", used=False),
         extra_args=["--max-num-seqs", "4", "--reasoning-parser=openai_gptoss"],
         environment=server()["environment"] | {"VLLM_SYSTEM_START_DATE": "2026-01-01"},
+        **labelled("gpt-oss-20b-4da05a8"),
     )
     imports = [
-        imported(report(), "qwen3-8b", "pelle.kompismoln.se"),
+        imported(report(), "qwen3-8b"),
         imported(report({"gpt-oss-20b": gpt}, "malborg"), "gpt-oss-20b"),
     ]
     engines = tmp_path / "engines.toml"
@@ -216,9 +225,9 @@ def test_the_tables_it_prints_plan_the_engine_it_imported_and_start_it_as_served
         "--chat-template",
         f"{STORE}-chat_template.jinja",
         "--host",
-        "::",
+        "0.0.0.0",
         "--port",
-        "12009",
+        "80",
         *server()["extra_args"],
     )
     assert startup.env == {"VLLM_USE_FLASHINFER_SAMPLER": "0"}
@@ -246,7 +255,7 @@ def test_the_tables_it_prints_plan_the_engine_it_imported_and_start_it_as_served
         )
 
 
-def test_servers_on_one_host_share_its_table_unless_they_bind_apart() -> None:
+def test_servers_on_one_host_share_its_table_each_at_a_url_of_its_own() -> None:
     other = server(
         model=server()["model"]
         | {
@@ -254,17 +263,15 @@ def test_servers_on_one_host_share_its_table_unless_they_bind_apart() -> None:
             "path": SNAPSHOTS.format("Qwen--Qwen3-0.6B", COMMIT),
         },
         chat_template=template("{{ messages }}"),
-        port=12010,
+        label="small-4da05a8",
+        url="http://small-4da05a8.data.int.kompismoln.se",
     )
     both = report({"qwen3-8b": server(), "small": other})
     world = endpoints_toml([imported(both, "qwen3-8b"), imported(both, "small")])
-    assert world.count("[host.pelle]") == 1
+    assert world.count("[host.pelle.models]") == 1
     for repo in ("Qwen--Qwen3-0.6B", "Qwen--Qwen3-8B-AWQ"):
         assert f'= "{SNAPSHOTS.format(repo, COMMIT)}"' in world
-    apart = report({"qwen3-8b": server(), "small": other | {"host": "127.0.0.1"}})
-    with pytest.raises(ValueError, match="small@pelle binds 127.0.0.1"):
-        _ = endpoints_toml([imported(apart, "qwen3-8b"), imported(apart, "small")])
-    same = report({"qwen3-8b": server(), "small": other | {"port": 12009}})
+    same = report({"qwen3-8b": server(), "small": other | {"url": server()["url"]}})
     with pytest.raises(ValueError, match="small@pelle and qwen3-8b@pelle are both at"):
         _ = endpoints_toml([imported(same, "qwen3-8b"), imported(same, "small")])
 
@@ -273,6 +280,7 @@ def test_it_checks_the_inventory_it_writes_against_the_engines_it_writes() -> No
     other = server(
         model=server()["model"] | {"id": "openai/gpt-oss-20b"},
         chat_template=template("null\n", used=False),
+        **labelled("gpt-oss-20b-4da05a8"),
     )
     imports = [
         imported(report(), "qwen3-8b"),
@@ -341,6 +349,9 @@ def test_it_reports_what_doesn_t_hold() -> None:
         "engine.chat_template_unused"
     ]
     assert codes({"process": {"running": False}}) == ["endpoint.not_running"]
+    resting = server(run=False, process={"running": False}, served=None)
+    found = imported(report({"qwen3-8b": resting}), "qwen3-8b").findings
+    assert [f.code for f in found] == ["endpoint.not_run"]
     assert codes({"process": {"error": "OSError: x"}}) == ["endpoint.process"]
     assert codes({"process": {"running": True, "matches": False}}) == ["endpoint.argv"]
     assert codes({"package": server()["package"] | {"version": "0.24.1"}}) == [
@@ -378,12 +389,12 @@ def serving(body: bytes) -> Generator[str]:
 
 def test_it_reads_a_report_from_its_endpoint_or_a_file(tmp_path: Path) -> None:
     with serving(json.dumps(report()).encode()) as url:
-        assert read(url) == (report(), "127.0.0.1")
+        assert read(url) == report()
     path = tmp_path / "report.json"
     _ = path.write_text(json.dumps(report()))
-    assert read(str(path)) == (report(), None)
+    assert read(str(path)) == report()
     _ = path.write_text(json.dumps({"servers": {}}))
-    with pytest.raises(ValueError, match="is not an o11n.vllm.report/1 report"):
+    with pytest.raises(ValueError, match="is not an o11n.vllm.report/2 report"):
         _ = read(str(path))
 
 
@@ -407,15 +418,10 @@ def test_the_command_writes_the_engines_and_their_endpoints_apart(
 ) -> None:
     path = tmp_path / "report.json"
     _ = path.write_text(json.dumps(report()))
-    engines, endpoints = import_engine(
-        tmp_path, str(path), "--endpoint-host", "pelle.km"
-    )
+    engines, endpoints = import_engine(tmp_path, str(path))
     out, err = capsys.readouterr()
     digest = imported(report(), "qwen3-8b").engine.digest
-    assert (
-        out
-        == f"[import] qwen3-8b@pelle: engine {digest} at http://pelle.km:12009/v1/\n"
-    )
+    assert out == f"[import] qwen3-8b@pelle: engine {digest} at {URL}\n"
     assert err == (
         "[import warning] qwen3-8b@pelle: endpoint.served_name: the server answers as "
         + f"Qwen/Qwen3-8B-AWQ; put {digest} first in its servedModelNames\n"
@@ -444,7 +450,9 @@ def test_the_command_writes_the_engines_and_their_endpoints_apart(
 
 def test_a_server_s_name_is_its_model_s_handle_on_every_host() -> None:
     pelle = imported(report(), "qwen3-8b")
-    malborg = imported(report(hostname="malborg"), "qwen3-8b")
+    malborg = imported(
+        report({"qwen3-8b": server(**labelled("qwen3-8b-b"))}, "malborg"), "qwen3-8b"
+    )
     assert engines_toml([pelle, malborg]).count("[local_model.qwen3-8b]") == 1
     with pytest.raises(
         ValueError, match="qwen3-8b@malborg, qwen3-8b@pelle serve the same"
@@ -459,7 +467,10 @@ def test_a_server_s_name_is_its_model_s_handle_on_every_host() -> None:
 def test_the_command_imports_several_hosts_at_once(
     tmp_path: Path, capsys: pytest.CaptureFixture[str]
 ) -> None:
-    gpt = server(model=server()["model"] | {"id": "openai/gpt-oss-20b"})
+    gpt = server(
+        model=server()["model"] | {"id": "openai/gpt-oss-20b"},
+        **labelled("gpt-oss-20b-4da05a8"),
+    )
     paths = [str(tmp_path / "pelle.json"), str(tmp_path / "malborg.json")]
     _ = Path(paths[0]).write_text(json.dumps(report()))
     _ = Path(paths[1]).write_text(json.dumps(report({"gpt-oss-20b": gpt}, "malborg")))
@@ -473,5 +484,3 @@ def test_the_command_imports_several_hosts_at_once(
     assert "[local_model.gpt-oss-20b]" in engines.read_text()
     _ = import_engine(tmp_path, *paths, "--server", "gpt-oss-20b")
     assert "[local_model.qwen3-8b]" not in engines.read_text()
-    with pytest.raises(SystemExit, match="--endpoint-host takes one report"):
-        _ = import_engine(tmp_path, *paths, "--endpoint-host", "pelle.km")

@@ -15,6 +15,7 @@ from chatddx import settings
 from chatddx.bench import Bench
 from chatddx.identity import Person
 from chatddx.inventory import Inventory
+from chatddx.runner import Online
 from chatddx.store import Job, Queue, Store
 from chatddx.store.notify import Assembler, Events, JobChanged, Rows, channel, listen
 from chatddx.store.store import Connection
@@ -54,8 +55,9 @@ def serving(
     beat: timedelta = BEAT,
     deadline: timedelta = settings.WORKER_DEADLINE,
     jobs: int = settings.WORKER_JOBS,
+    online: Online | None = None,
 ) -> Generator[Worker]:
-    worker = Worker(conninfo, world, beat, LOST, deadline, jobs)
+    worker = Worker(conninfo, world, beat, LOST, deadline, jobs, online)
     stopping = threading.Event()
     thread = threading.Thread(target=worker.serve, args=(stopping,))
     thread.start()
@@ -421,6 +423,28 @@ def test_a_run_the_gate_now_refuses_fails_with_why(
     assert failed.status == "failed"
     assert failed.why is not None and "isn't cleared for source test" in failed.why
     assert Store(conn).run(started).finished is None
+
+
+def test_a_job_at_an_endpoint_offline_waits_till_it_serves_its_engine_again(
+    conn: Connection, conninfo: str, world: Inventory, bench: Bench, alice: Person
+) -> None:
+    queue = Queue(conn)
+    with faked(world, Store(conn).get):
+        started = start(bench)
+    job = queue.put(alice.id, started, QWEN, 1, True)
+    online = Online(world, timedelta(hours=1), timedelta(seconds=1))
+    online.start(Store(conn).get)
+    try:
+        with serving(conninfo, world, online=online):
+            time.sleep(10 * BEAT.total_seconds())
+            assert latest(queue, job).status == "queued"
+            with faked(world, Store(conn).get):
+                online.probe()
+                done = until(queue, job, ended)
+    finally:
+        online.stop()
+
+    assert done.status == "finished"
 
 
 @pytest.mark.slow

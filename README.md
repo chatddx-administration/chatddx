@@ -170,17 +170,18 @@ frontend's types.
 
 ### Kompismoln's hosts
 
-On the Kompismoln VPN, ask pelle and malborg what they serve:
+On Kompismoln's `wg-data`, ask pelle, malborg and aquaman what they declare:
 
 ```sh
 chatddx import-engine \
-  http://pelle.via-pelle.int.kompismoln.se:12008 http://malborg.via-pelle.int.kompismoln.se:12008 \
+  http://vllm-pelle.data.int.kompismoln.se http://vllm-malborg.data.int.kompismoln.se \
+  http://vllm-aquaman.data.int.kompismoln.se \
   --engines worlds/kompismoln/engines.toml --endpoints worlds/kompismoln/endpoints.toml
 git diff
 ```
 
-No diff means the hosts still serve the engines `worlds/kompismoln` pins. Both are cleared for the sample's vignettes,
-so a case can run on them:
+No diff means the hosts still serve the engines `worlds/kompismoln` pins. Each is cleared for the sample's vignettes, so
+a case can run on them:
 
 ```sh
 chatddx sync-archive --world worlds/kompismoln

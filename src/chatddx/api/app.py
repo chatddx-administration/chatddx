@@ -16,8 +16,8 @@ from starlette.exceptions import HTTPException
 from chatddx.bench import Ambiguous, Conflict, MovedOn, NotFound, OverQuota
 from chatddx.factors import Invalid
 from chatddx.inventory import Inventory
-from chatddx.runner import Refused
-from chatddx.store import UnderWay
+from chatddx.runner import Online, Refused
+from chatddx.store import Store, UnderWay
 from chatddx.whoops import Whoops
 from chatddx.worker import Worker
 
@@ -137,7 +137,9 @@ def _lifespan(
         assert isinstance(held, AppState)
         stopping = threading.Event()
         serving: threading.Thread | None = None
-        made_worker = Worker(held.conninfo, held.inventory)
+        if held.online is not None:
+            await run_in_threadpool(_started, held.online, held.conninfo)
+        made_worker = Worker(held.conninfo, held.inventory, online=held.online)
         if worker:
             serving = threading.Thread(
                 target=made_worker.serve,
@@ -153,9 +155,16 @@ def _lifespan(
             made_worker.wake()
             if serving is not None:
                 await run_in_threadpool(serving.join)
+            if held.online is not None:
+                await run_in_threadpool(held.online.stop)
             held.listener.stop()
 
     return lifespan
+
+
+def _started(online: Online, conninfo: str) -> None:
+    with psycopg.connect(conninfo, autocommit=True) as conn:
+        online.start(Store(conn).get)
 
 
 def app(
@@ -163,6 +172,7 @@ def app(
     conninfo: str,
     worker: bool = False,
     synthetic: int | None = None,
+    probe: bool = False,
 ) -> FastAPI:
     made = FastAPI(
         title="chatddx",
@@ -172,7 +182,13 @@ def app(
         redoc_url=None,
         lifespan=_lifespan(worker),
     )
-    made.state.chatddx = AppState(conninfo, inventory, Listener(conninfo), synthetic)
+    made.state.chatddx = AppState(
+        conninfo,
+        inventory,
+        Listener(conninfo),
+        synthetic,
+        Online(inventory) if probe else None,
+    )
     for module in (
         people,
         threads,

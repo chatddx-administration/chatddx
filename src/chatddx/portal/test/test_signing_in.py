@@ -150,10 +150,12 @@ def test_chatddx_portal_and_run_serve_the_portal_and_the_api(
 ) -> None:
     monkeypatch.setenv("DB_NAME", db)
     heard: list[tuple[object, str, int]] = []
-    workers: list[bool] = []
+    workers: list[tuple[bool, bool]] = []
 
-    def portal(world: World, conninfo: str, worker: bool = False) -> FastAPI:
-        workers.append(worker)
+    def portal(
+        world: World, conninfo: str, worker: bool = False, probe: bool = False
+    ) -> FastAPI:
+        workers.append((worker, probe))
         return app(world, conninfo, worker=worker)
 
     def run(served: object, host: str, port: int, **_: object) -> None:
@@ -162,7 +164,7 @@ def test_chatddx_portal_and_run_serve_the_portal_and_the_api(
     monkeypatch.setattr(cli, "portal", portal)
     monkeypatch.setattr(uvicorn, "run", run)
     cli.main([command, "--world", str(TEST), "--bind", "127.0.0.1:9999"])
-    assert workers == [worker]
+    assert workers == [(worker, True)]
     [(served, host, port)] = heard
     assert isinstance(served, FastAPI) and (host, port) == ("127.0.0.1", 9999)
     paths = ("home", "signing_in_page", "signing_in", "signing_out", "me")

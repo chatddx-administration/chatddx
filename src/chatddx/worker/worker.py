@@ -16,7 +16,7 @@ from chatddx.api.events import graded_of, scoring_of
 from chatddx.bench import Bench, Graded
 from chatddx.inventory import Inventory, check
 from chatddx.ledger import RunStarted
-from chatddx.runner import Halt, Running
+from chatddx.runner import Halt, Online, Running
 from chatddx.store import Job, People, Queue, Store
 from chatddx.store.notify import WORKERS, listen
 from chatddx.store.store import Connection
@@ -81,10 +81,14 @@ class Worker:
         lost: timedelta = settings.WORKER_LOST,
         deadline: timedelta = settings.WORKER_DEADLINE,
         jobs: int = settings.WORKER_JOBS,
+        online: Online | None = None,
     ) -> None:
         self.id: UUID = uuid4()
         self._conninfo: str = conninfo
         self._inventory: Inventory = inventory
+        # Policy: started and stopped by whoever made it; without it every endpoint is
+        # taken to be online.
+        self._online: Online | None = online
         self._beat_every: float = beat.total_seconds()
         self._lost: timedelta = lost
         self._deadline: float = deadline.total_seconds()
@@ -95,7 +99,6 @@ class Worker:
         self._cutting: threading.Event = threading.Event()
 
     def serve(self, stopping: threading.Event) -> None:
-        capacity = {name: e.capacity for name, e in self._inventory.endpoints.items()}
         woken, waking = socket.socketpair()
         waking.setblocking(False)
         with self._guard:
@@ -111,6 +114,8 @@ class Worker:
                         f.code,
                         f.message,
                     )
+                if self._online is not None:
+                    self._online.on_change(self.wake)
                 queue = Queue(conn)
                 queue.enlist(self.id)
                 listen(conn, WORKERS)
@@ -132,7 +137,11 @@ class Worker:
                     if not leaving:
                         while (
                             len(self._holding()) < self._jobs
-                            and (job := queue.claim(self.id, capacity, self._lost))
+                            and (
+                                job := queue.claim(
+                                    self.id, self._capacity(), self._lost
+                                )
+                            )
                             is not None
                         ):
                             self._take(job)
@@ -142,6 +151,15 @@ class Worker:
                 self._waking = None
             woken.close()
             waking.close()
+
+    # Policy: an endpoint offline takes no job, so that what is queued for it waits till
+    # its model is served again rather than failing at the gate.
+    def _capacity(self) -> dict[str, int]:
+        online = self._online
+        return {
+            name: 0 if online is not None and online.offline(name) else e.capacity
+            for name, e in self._inventory.endpoints.items()
+        }
 
     def cut(self) -> None:
         """Stops serving as `stopping` does with its deadline already past: what is under
@@ -231,7 +249,7 @@ class Worker:
         job = held.job
         people = People(conn)
         group = None if job.group is None else people.group(job.group)
-        bench = Bench(conn, people.get(job.owner), self._inventory, group)
+        bench = Bench(conn, people.get(job.owner), self._inventory, group, self._online)
         started = bench.run(job.run)
         try:
             if bench.store.run(job.run).finished is None:

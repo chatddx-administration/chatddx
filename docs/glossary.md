@@ -178,9 +178,9 @@ engine, its capacity, the variable holding its secret, and the canary set and ex
 :Engine — What answers requests: a vLLM server we run, pinned by its hardware, runtime, weights, chat template and
 arguments, or a remote API's model. Where it is reached is its endpoint. `src/chatddx/factors/engine.py:LocalEngine`
 
-:Engine import — `chatddx import-engine`: reading o11n's reports of a host's vLLM servers, and writing each server's
-model, engine, endpoint and host into a World, its model under the server's name as its handle. Its files are rewritten
-whole, so they are changed by importing again. `src/chatddx/importers/o11n.py:imported`
+:Engine import — `chatddx import-engine`: reading o11n's reports of a host's vLLM servers, running or not, and writing
+each server's model, engine, endpoint and host into a World, its model under the server's name as its handle. Its files
+are rewritten whole, so they are changed by importing again. `src/chatddx/importers/o11n.py:imported`
 
 :Entry — Something said about a thread, a family, a run or a score: a name, description, tag, owner, collaborator,
 deleted flag, a family's language, or what a run varied, replaced and was started with.
@@ -382,6 +382,10 @@ revision and the hash of every file, or a remote model, a provider's model by na
 
 :No target — Why a view gives a case no value: its expectation gives the view nothing to hold an answer to, or there is
 none. `src/chatddx/scorers/scorer.py:NO_TARGET`
+
+:Offline (endpoint) — A local endpoint that didn't list its engine when last asked, as when its host serves another of
+the models declared for it. A model served there is refused where a variation runs, and the jobs queued for it wait.
+`src/chatddx/runner/online.py:Online`
 
 :Origin — The thread a fork was started from, of the same kind. The fork's base is one of its versions, and following
 brings the fork onto its head. `src/chatddx/catalog/threads.py:origin`

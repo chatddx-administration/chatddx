@@ -26,6 +26,13 @@ Written by `chatddx-dev index` from the comments in `[parts.importers]`'s code i
 # change with the host's network and never an answer.
 ```
 
+## `src/chatddx/importers/o11n.py:_url`
+
+```
+# Accommodating for o11n's report, whose url is the server's on the service's vpn, with
+# none for a service on no vpn.
+```
+
 ## `src/chatddx/importers/o11n.py:REPORT`
 
 ```

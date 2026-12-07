@@ -75,6 +75,7 @@ those a finished run isn't scored by as things are now, if `marked`, else none.
 * `conninfo: str`
 * `worker: bool = False`
 * `synthetic: int | None = None`
+* `probe: bool = False`
 * ∟`FastAPI`
 
 ## `appendix` `@router.post("/families/{family}/appendices", status_code=201)`
@@ -94,6 +95,7 @@ those a finished run isn't scored by as things are now, if `marked`, else none.
 * `inventory: Inventory`
 * `listener: Listener`
 * `synthetic: int | None = None`
+* `online: Online | None = None`
 
 ## `AppState.connect`
 `src/chatddx/api/state.py:AppState.connect`

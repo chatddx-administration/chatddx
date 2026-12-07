@@ -27,9 +27,8 @@ destination is cleared as this plan builds it.
 Until clearance has a database grant, a World inventory's `[cleared]` table says which sensitive sources each endpoint
 may receive sensitive content from.
 
-Decided: Kompismoln's endpoints, `qwen3-8b@pelle` and `gpt-oss-20b@malborg`, are cleared for the sample World's
-vignettes, in `worlds/kompismoln/inventory.toml`. Kompismoln will need to be cleared for the sample World in the
-clearance pipeline when it is up, as the table goes.
+Decided: Kompismoln's endpoints are cleared for the sample World's vignettes, in `worlds/kompismoln/inventory.toml`.
+Kompismoln will need to be cleared for the sample World in the clearance pipeline when it is up, as the table goes.
 
 Before a run or a judged scoring writes anything, the gate refuses (`src/chatddx/runner/gate.py`):
 

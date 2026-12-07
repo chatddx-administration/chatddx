@@ -90,6 +90,7 @@ Finds:
 * `lost: timedelta = settings.WORKER_LOST`
 * `deadline: timedelta = settings.WORKER_DEADLINE`
 * `jobs: int = settings.WORKER_JOBS`
+* `online: Online | None = None`
 
 ## `Worker.cut`
 `src/chatddx/worker/worker.py:Worker.cut`

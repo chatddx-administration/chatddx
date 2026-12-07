@@ -107,7 +107,7 @@ def bench(
 ) -> Bench:
     held = state(request)
     _, group = viewing(request, conn, person)
-    return Bench(conn, person, held.inventory, group)
+    return Bench(conn, person, held.inventory, group, held.online)
 
 
 type BenchDep = Annotated[Bench, Depends(bench)]

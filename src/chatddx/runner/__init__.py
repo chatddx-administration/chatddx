@@ -12,6 +12,7 @@ from .events import (
     ToolRan,
 )
 from .gate import Refused
+from .online import Online
 from .outcome import Outcome, outcome, usage, used
 from .prepare import rendered_again
 from .run import Runner, Running
@@ -31,6 +32,7 @@ __all__ = [
     "JudgeAnswered",
     "JudgeAsked",
     "Noted",
+    "Online",
     "Outcome",
     "Refused",
     "RunEvent",

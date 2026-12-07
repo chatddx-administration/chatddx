@@ -13,6 +13,13 @@ Written by `chatddx-dev index` from the comments in `[parts.runner]`'s code in `
 - A comment in or above no name is under its file alone, and comments on lines one after another are one.
 - A stamp pending is a git conflict, from `<<<<<<< signed` to `=======` as last stamped and on to the `>>>>>>>` closing it as written now, till it is stamped.
 
+## `src/chatddx/runner/online.py:Online._asked`
+
+```
+# Dependency: a local engine is served under its digest
+# (src/chatddx/factors/engine.py:served_model_name).
+```
+
 ## `src/chatddx/runner/outcome.py:_streamed`
 
 ```

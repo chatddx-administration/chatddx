@@ -326,7 +326,7 @@ class Queue:
                 ).fetchall()
             )
             endpoints = sorted(capacity)
-            free = [capacity[e] - int(used.get(e, 0)) for e in endpoints]
+            free = [max(0, capacity[e] - int(used.get(e, 0))) for e in endpoints]
             row = self._conn.execute(
                 f"""
                 SELECT j.id FROM worker.job j

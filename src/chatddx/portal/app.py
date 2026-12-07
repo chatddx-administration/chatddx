@@ -32,8 +32,9 @@ def app(
     conninfo: str,
     assets: Path | None = None,
     worker: bool = False,
+    probe: bool = False,
 ) -> FastAPI:
-    made = api.app(world.inventory, conninfo, worker, world.synthetic)
+    made = api.app(world.inventory, conninfo, worker, world.synthetic, probe)
     made.state.world = world
     made.state.assets = Assets(assets or settings.portal_assets())
     made.state.locales = Locales()

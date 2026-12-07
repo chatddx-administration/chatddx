@@ -163,7 +163,7 @@ type PersonDep = Annotated[Person, Depends(signed_in)]
 def page_bench(request: Request, conn: ConnDep, person: PersonDep) -> Bench:
     held = state(request)
     _, group = request.state.viewing
-    return Bench(conn, person, held.inventory, group)
+    return Bench(conn, person, held.inventory, group, held.online)
 
 
 type BenchDep = Annotated[Bench, Depends(page_bench)]

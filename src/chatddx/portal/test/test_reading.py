@@ -2,8 +2,11 @@ import html
 import json
 import re
 from collections import Counter
+from dataclasses import replace
+from datetime import timedelta
 from typing import Any
 
+import psycopg
 import pytest
 from fastapi import FastAPI
 from fastapi.testclient import TestClient
@@ -18,7 +21,8 @@ from chatddx.portal.test.helpers import (
     said,
     shown,
 )
-from chatddx.store import People
+from chatddx.runner import Online
+from chatddx.store import People, Store
 from chatddx.store.store import Connection
 from chatddx.test.world import (
     GPT_OSS,
@@ -254,6 +258,30 @@ def test_a_handle_and_an_engine_no_endpoint_serves_say_so_and_come_last(
             re.findall(rf'id="{section[:-1]}-\d+"', within.split("</section>")[0])[-1]
             == f'id="{last}"'
         )
+
+
+def test_the_world_says_which_handles_aren_t_served_now(signed: TestClient) -> None:
+    app = signed.app
+    assert isinstance(app, FastAPI)
+    held = app.state.chatddx
+    assert isinstance(held, AppState)
+    online = Online(held.inventory, timedelta(hours=1), timedelta(seconds=1))
+    with psycopg.connect(held.conninfo) as conn:
+        online.start(Store(conn).get)
+    app.state.chatddx = replace(held, online=online)
+    try:
+        page = shown(signed, "/world")
+    finally:
+        app.state.chatddx = held
+        online.stop()
+    threads = {t["name"]: t["id"] for t in _threads(signed, "model")}
+    for handle, swapped in (
+        (QWEN_ARTIFACT, True),
+        (MISTRAL_ARTIFACT, True),
+        (UNKNOWN_MODEL, False),
+    ):
+        card = _card(page, f"handle-{threads[handle]}")
+        assert ("it isn't served now" in card) == swapped, handle
 
 
 def _threads(client: TestClient, kind: str, name: str | None = None) -> Any:

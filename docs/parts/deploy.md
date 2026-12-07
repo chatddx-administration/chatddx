@@ -168,8 +168,8 @@ flake's `checks.<system>.module`, boots it in a VM.
 ## On Kompismoln
 
 Built, in use: two apps of Kompismoln's org run this repository's `main` with the World `worlds/kompismoln`, and their
-runs on the sample's vignettes go to pelle and malborg. Decided: neither is the deployment, both sign people in and hold
-fictional cases only, so "Before real patient data" (`docs/parts/clearance.md`) doesn't hold them back.
+runs on the sample's vignettes go to pelle, malborg and aquaman. Decided: neither is the deployment, both sign people in
+and hold fictional cases only, so "Before real patient data" (`docs/parts/clearance.md`) doesn't hold them back.
 
 - **chatddx**, at chatddx.com on helsinki, for the people who use the rig. It replaced the Django app of the same name,
   whose database was dumped and dropped first, and it started with an empty store.
@@ -193,8 +193,8 @@ revision its input is locked to.
   repository's `worlds/` into the home, since `worlds/kompismoln` refers to the sample's vignettes and `_data`.
 - **One chatddx to a database server**: the migrations name the writer's and the reader's roles, which are the server's,
   not the database's. chatddx and chatddx-dev are on different hosts.
-- **Shared engines**: both send to pelle and malborg, and each holds an endpoint to its capacity on its own, so an
-  endpoint can take up to twice its capacity at once. Decided: accepted, as chatddx-dev is for testing.
+- **Shared engines**: both send to pelle, malborg and aquaman, and each holds an endpoint to its capacity on its own, so
+  an endpoint can take up to twice its capacity at once. Decided: accepted, as chatddx-dev is for testing.
 
 ## Containers for Kubernetes
 
@@ -220,8 +220,8 @@ revision its input is locked to.
 - **Probes**: the app has no health route, and the worker no HTTP at all. The app answers HEAD with 405, as FastAPI adds
   no HEAD to a GET route, so a probe has to GET. Open: a route for readiness, and whether the worker's beats
   (`settings.WORKER_BEAT`) can serve as its liveness.
-- **Reaching the inference hosts**: pelle and malborg are on Kompismoln's VPN (README, "Kompismoln's hosts"). Open: how
-  the cluster's pods reach them.
+- **Reaching the inference hosts**: pelle, malborg and aquaman are on Kompismoln's VPN (README, "Kompismoln's hosts").
+  Open: how the cluster's pods reach them.
 - Open: where the manifests live and what writes them (plain YAML in the repository, Helm, or Nix).
 
 ## Open

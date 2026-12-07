@@ -4092,6 +4092,10 @@ msgstr "den har inga körningar av fallet än"
 msgid "it isn't scored against the expectation as it is"
 msgstr "den är inte rättad mot förväntan som den är nu"
 
+#: src/chatddx/portal/templates/world.html
+msgid "it isn't served now"
+msgstr "den tillhandahålls inte just nu"
+
 #: frontend/src/lib/review/faring.ts
 msgid "it stopped before it finished"
 msgstr "den stannade innan den blev klar"
@@ -4252,6 +4256,14 @@ msgstr "modell"
 msgctxt "refusal"
 msgid "model %(model)s is deleted: pick another"
 msgstr "modellen %(model)s är raderad: välj en annan"
+
+#: src/chatddx/bench/seen.py
+#, python-format
+msgctxt "refusal"
+msgid "model %(model)s isn't served now: run it once it is, or pick another"
+msgstr ""
+"modellen %(model)s tillhandahålls inte just nu: kör den när den "
+"tillhandahålls igen, eller välj en annan"
 
 #: src/chatddx/portal/templates/landing.html
 msgid "model weights"

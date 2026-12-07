@@ -43,7 +43,7 @@ from chatddx.portal.assets import Assets
 from chatddx.repl.loop import HISTORY, loop
 from chatddx.repl.shell import Repl, console
 from chatddx.rig import rig
-from chatddx.runner import Refused, outcome
+from chatddx.runner import Online, Refused, outcome
 from chatddx.scripted import (
     RUNS,
     composed as composed_scripted,
@@ -237,14 +237,12 @@ def _wipe_data(args: argparse.Namespace) -> None:
 
 
 def _import_engine(args: argparse.Namespace) -> None:
-    if args.endpoint_host and len(args.reports) > 1:
-        raise SystemExit("import-engine: --endpoint-host takes one report")
     try:
         imports: list[Imported] = []
         for source in args.reports:
-            report, url_host = read(source)
+            report = read(source)
             imports += [
-                imported(report, server, args.endpoint_host or url_host)
+                imported(report, server)
                 for server in report["servers"]
                 if not args.server or server in args.server
             ]
@@ -448,12 +446,12 @@ def _serve(
 
 
 def _api(args: argparse.Namespace) -> None:
-    _serve("api", args, lambda w, c: app(w.inventory, c))
+    _serve("api", args, lambda w, c: app(w.inventory, c, probe=True))
 
 
 def _portal(args: argparse.Namespace) -> None:
     _unbuilt("portal", "or CHATDDX_PORTAL_ASSETS")
-    _serve("portal", args, portal)
+    _serve("portal", args, lambda w, c: portal(w, c, probe=True))
 
 
 def _run(args: argparse.Namespace) -> None:
@@ -461,7 +459,7 @@ def _run(args: argparse.Namespace) -> None:
         _unbuilt("run", "or --watch")
     watching = _watching() if args.watch else None
     try:
-        _serve("run", args, lambda w, c: portal(w, c, worker=True))
+        _serve("run", args, lambda w, c: portal(w, c, worker=True, probe=True))
     finally:
         if watching is not None:
             watching.terminate()
@@ -492,10 +490,12 @@ def _watching() -> subprocess.Popen[bytes]:
 
 def _worker(args: argparse.Namespace) -> None:
     world = _world("worker", args.world)
+    online = Online(world.inventory)
     with psycopg.connect(settings.database()) as conn:
         _held("worker", world, conn)
+        online.start(Store(conn).get)
     logging.basicConfig(level=logging.INFO, format="%(message)s")
-    worker = Worker(settings.database(), world.inventory)
+    worker = Worker(settings.database(), world.inventory, online=online)
     stopping = threading.Event()
 
     # Policy: as the repl's Ctrl-C, the first press ends the runs after the items under
@@ -518,7 +518,10 @@ def _worker(args: argparse.Namespace) -> None:
     for asked in (signal.SIGTERM, signal.SIGINT):
         _ = signal.signal(asked, stop)
     print(f"worker {worker.id}: serving the queue for {world.path}")
-    worker.serve(stopping)
+    try:
+        worker.serve(stopping)
+    finally:
+        online.stop()
     print(f"worker {worker.id}: stopped, and what it held is queued again")
 
 
@@ -694,18 +697,12 @@ def main(argv: Sequence[str] | None = None) -> None:
         "reports",
         nargs="+",
         help="each host's report: its URL, such as "
-        + "http://pelle.via-pelle.int.kompismoln.se:12008/, a file, or "
-        + "- for stdin",
+        + "http://vllm-pelle.data.int.kompismoln.se/, a file, or - for stdin",
     )
     _ = imp.add_argument(
         "--server",
         action="append",
         help="a server to import, by name (default: every server of every report)",
-    )
-    _ = imp.add_argument(
-        "--endpoint-host",
-        help="the host in the endpoints' URLs, for one report (default: the report "
-        + "URL's, or else the host's name)",
     )
     _ = imp.add_argument(
         "--engines",
