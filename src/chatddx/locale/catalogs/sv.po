@@ -90,7 +90,7 @@ msgstr "%(configuration)s, som den frågas nu"
 #: src/chatddx/portal/templates/gathering.html
 #, python-format
 msgid "%(configuration)s, version %(n)s, on its baseline"
-msgstr "%(configuration)s, version %(n)s, på sin baslinje"
+msgstr "%(configuration)s, version %(n)s, på referensfall"
 
 #: src/chatddx/factors/request.py
 #, python-format
@@ -1208,11 +1208,11 @@ msgstr "Tillbaka dit du var"
 #: src/chatddx/portal/templates/compose.html
 #: src/chatddx/portal/templates/gathering.html
 msgid "Baseline"
-msgstr "Baslinje"
+msgstr "Referensfall"
 
 #: src/chatddx/portal/templates/gathering.html
 msgid "Baseline run"
-msgstr "Baslinjekörning"
+msgstr "Kör referensfall"
 
 #: src/chatddx/portal/templates/landing.html
 msgid ""
@@ -4526,13 +4526,13 @@ msgstr "sida %(at)s av %(of)s"
 #: frontend/src/lib/kinds.ts src/chatddx/portal/shelves.py
 msgctxt "kind"
 msgid "passthrough"
-msgstr "genomsläpp"
+msgstr "medskick"
 
 #: src/chatddx/factors/request.py
 #, python-format
 msgctxt "refusal"
 msgid "passthrough may not set %(keys)s"
-msgstr "ett genomsläpp får inte sätta %(keys)s"
+msgstr "ett medskick får inte sätta %(keys)s"
 
 #: frontend/src/lib/compose/baseline.ts
 #: src/chatddx/portal/templates/macros.html
@@ -5189,7 +5189,7 @@ msgstr "top p"
 
 #: src/chatddx/portal/templates/compose.html
 msgid "translate it to run the baseline"
-msgstr "översätt den för att köra baslinjen"
+msgstr "översätt den för att köra referensfallen"
 
 #: frontend/src/lib/kinds.ts src/chatddx/portal/shelves.py
 msgctxt "kind"
