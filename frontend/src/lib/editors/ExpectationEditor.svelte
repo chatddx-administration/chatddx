@@ -19,7 +19,7 @@
   import { refusal, t } from "$lib/locale";
   import type { Edited, Wrote } from "$lib/review/edited.svelte";
   import type { Measure } from "$lib/review/measure.svelte";
-  import { blank, fieldName, glimpse, kept, pruned, widget } from "$lib/schema/form";
+  import { blank, fieldLabel, glimpse, kept, pruned, widget } from "$lib/schema/form";
   import SchemaField from "$lib/schema/SchemaField.svelte";
   import Findings from "./Findings.svelte";
   import { type Checked, checked, type Component, saved } from "./writing";
@@ -169,7 +169,7 @@
           class="flex cursor-pointer list-none items-center gap-2 px-3 py-2 text-sm [&::-webkit-details-marker]:hidden"
         >
           <ChevronRightIcon class="size-4 shrink-0 text-muted-foreground transition-transform group-open:rotate-90" />
-          <span class="font-medium">{fieldName(p.name)}</span>
+          <span class="font-medium">{fieldLabel(p.name)}</span>
           <span class="min-w-0 flex-1 truncate text-xs text-muted-foreground">{held(fields()[p.name])}</span>
           {#if measure?.fields.includes(p.name) && measure.field === null}
             <button

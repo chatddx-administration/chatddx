@@ -21,19 +21,19 @@
   {% set origin_link %}{% if origin %}<a href="/threads/{{ origin.id }}">{{ named(origin) }}</a>{% elif thread.forked_from is not none %}{{ _("one you don't see") }}{% else %}—{% endif %}{% endset %}
   {% set tagged %}{% for t in thread.tags %}{{ chip(t) }} {% else %}—{% endfor %}{% endset %}
   {{ facts([
-    (_("Kind"), word | kind),
+    (_("kind") | upfirst, word | kind),
     ((_("owner") | upfirst), thread.owner or "—"),
     (_("Shared with"), thread.collaborators | join(", ") or "—"),
     ((_("language") | upfirst), thread.language | language if thread.language else "—"),
     (_("Origin"), origin_link),
-    (_("Tags"), tagged),
+    (_("tags") | upfirst, tagged),
     (_("Description"), thread.description or "—"),
   ]) }}
   {% endcall %}
 
   {% set link = "/threads/" ~ thread.id ~ "?" ~ ("into=" ~ (translating.into | urlencode) ~ "&" if translating and translating.into else "") ~ "version=" %}
   {% call section(_("Contents"), "holds") %}
-  <nav class="mb-4 flex flex-wrap items-center gap-3 text-sm" aria-label="{{ _('Versions') }}">
+  <nav class="mb-4 flex flex-wrap items-center gap-3 text-sm" aria-label="{{ _('versions') | upfirst }}">
     {% if at > 1 %}<a class="view" href="{{ link ~ (at - 1) }}" aria-label="{{ _('Previous version') }}">◀</a>{% else %}<span class="text-muted-foreground/50" aria-hidden="true">◀</span>{% endif %}
     <span class="font-medium">{{ _("version %(at)s of %(last)s", at=at, last=last) | upfirst }}</span>
     {% if at < last %}<a class="view" href="{{ link ~ (at + 1) }}" aria-label="{{ _('Next version') }}">▶</a>{% else %}<span class="text-muted-foreground/50" aria-hidden="true">▶</span>{% endif %}
@@ -60,7 +60,7 @@
   {% if translating %}
   {{ translations(thread, translating, translatable, at, at == current) }}
   {% elif parts %}
-  <h3>{{ _("Recipe") }}</h3>
+  <h3>{{ _("recipe") | upfirst }}</h3>
   {{ rows(parts, picked, titles, links) }}
   <details class="text-sm">
     <summary class="cursor-pointer text-muted-foreground">{{ _("Request") }}</summary>
@@ -85,7 +85,7 @@
   </form>
   {% endif %}
   {% if checked is not none %}
-  <h3>{{ _("Findings") }}</h3>
+  <h3>{{ _("findings") | upfirst }}</h3>
   {% set found, refused = checked %}
   {% for r in refused %}<p class="mb-2 text-sm text-warning">{{ r }}</p>{% endfor %}
   {{ findings(found) }}
@@ -120,7 +120,7 @@
     {% endfor %}
   </ul>
   {% endif %}
-  <h3>{{ _("Versions") }}</h3>
+  <h3>{{ _("versions") | upfirst }}</h3>
   {% call paged(versions | length) %}
   <ol class="space-y-1 text-sm" data-paged>
     {% for v in versions | reverse %}
@@ -164,7 +164,7 @@
       <input name="name" value="{{ about.name }}" class="h-9 rounded-md border border-input bg-transparent px-2.5" placeholder="{{ thread.title }}"></label>
     <label class="grid gap-1"><span class="font-medium">{{ _("Description") }}</span>
       <textarea name="description" rows="3" class="rounded-md border border-input bg-transparent px-2.5 py-1.5">{{ about.description }}</textarea></label>
-    <label class="grid gap-1"><span class="font-medium">{{ _("Tags") }}</span>
+    <label class="grid gap-1"><span class="font-medium">{{ _("tags") | upfirst }}</span>
       <input name="tags" value="{{ about.tags }}" class="h-9 rounded-md border border-input bg-transparent px-2.5" placeholder="{{ _('comma separated') }}"></label>
     <label class="grid gap-1"><span class="font-medium">{{ _("Shared with") }}</span>
       <input name="shared" value="{{ about.shared }}" class="h-9 rounded-md border border-input bg-transparent px-2.5" placeholder="{{ _('logins, comma separated') }}"></label>

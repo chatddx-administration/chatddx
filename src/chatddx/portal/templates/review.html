@@ -50,14 +50,14 @@
     <nav data-filters class="mb-3 space-y-1.5 text-xs" aria-label="{{ _('Filters') }}">
       <p class="flex flex-wrap gap-x-2.5 gap-y-1"><a href="{{ here }}{{ filtered }}" data-all{% if not keep.tag and not keep.language %} aria-current="true"{% endif %} class="view">{{ _("all") }}</a></p>
       {% if tags %}
-      <p class="flex flex-wrap gap-x-2.5 gap-y-1" aria-label="{{ _('Tags') }}">
+      <p class="flex flex-wrap gap-x-2.5 gap-y-1" aria-label="{{ _('tags') | upfirst }}">
         {% for t in tags %}
         <a href="{{ here }}{{ query(case=case.case, tag=toggled(keep.tag, t), language=keep.language, schema=keep.schema) }}" data-tag="{{ t }}"{% if keep.tag and t in keep.tag %} aria-current="true"{% endif %} class="view">{{ t }}</a>
         {% endfor %}
       </p>
       {% endif %}
       {% if languages %}
-      <p class="flex flex-wrap gap-x-2.5 gap-y-1" aria-label="{{ _('Languages') }}">
+      <p class="flex flex-wrap gap-x-2.5 gap-y-1" aria-label="{{ _('languages') | upfirst }}">
         {% for l in languages %}
         <a href="{{ here }}{{ query(case=case.case, tag=keep.tag, language=toggled(keep.language, l), schema=keep.schema) }}" data-language="{{ l }}"{% if keep.language and l in keep.language %} aria-current="true"{% endif %} class="view">{{ l | language }}</a>
         {% endfor %}
@@ -69,7 +69,7 @@
     <ol class="space-y-0.5 text-sm">
       {% for f in every %}
       {% set m = marks[f.id] %}
-      {% set synced = _("can't be checked") | upfirst if m.drifted is none else (_("Needs repairing") if m.drifted else _("In sync")) %}
+      {% set synced = _("can't be checked") | upfirst if m.drifted is none else (_("needs repairing") | upfirst if m.drifted else _("in sync") | upfirst) %}
       <li data-tags='{{ f.tags | tojson }}' data-language="{{ f.language or '' }}"{% if f.id not in listed %} hidden{% endif %}>
         <a href="/review/{{ f.id }}{{ query(**keep) }}"{% if f.id == family.id and (case.case == f.case or case.case not in m.cases) %} aria-current="page"{% endif %}
            class="flex items-center gap-2 px-2 py-1">
@@ -86,7 +86,7 @@
   </section>
 
   <div class="contents xl:col-span-2 xl:grid xl:grid-cols-subgrid">
-  {% call pane(_("Case"), sticky=True) %}
+  {% call pane("case" | kind | upfirst, sticky=True) %}
   <header class="mb-3 flex flex-wrap items-baseline justify-between gap-x-2">
     <h1 class="text-xl font-bold tracking-tight">{{ family.name }}</h1>
     <a href="/cases/{{ family.id }}" class="text-xs">{{ _("show in the Library") | upfirst }}</a>
@@ -104,11 +104,11 @@
   </div>
   {% endcall %}
 
-  {% call pane(_("Expectation"), sticky=True) %}
+  {% call pane("expectation" | kind | upfirst, sticky=True) %}
   <header class="mb-3 flex flex-wrap items-baseline justify-between gap-2">
-    <h2 class="text-base font-semibold">{{ _("Expectation") }}</h2>
+    <h2 class="text-base font-semibold">{{ "expectation" | kind | upfirst }}</h2>
     {% if visible | length > 1 %}
-    <nav class="flex flex-wrap gap-x-2.5 gap-y-1 text-xs" aria-label="{{ _('Expectation schemas') }}">
+    <nav class="flex flex-wrap gap-x-2.5 gap-y-1 text-xs" aria-label="{{ _('expectation schemas') | upfirst }}">
       {% for t in visible %}
       <a href="{{ here }}{{ query(case=case.case, tag=keep.tag, language=keep.language, schema=t.head.digest) }}"{% if t.head.digest == schema %} aria-current="true"{% endif %} class="view">{{ t.name or t.title }}</a>
       {% endfor %}
@@ -175,9 +175,9 @@
   </section>
 </div>
 {% if schema %}
-<section id="review-faring" aria-label="{{ _('Scores') }}" class="px-4 pt-3 pb-6 sm:px-6">
+<section id="review-faring" aria-label="{{ _('scores') | upfirst }}" class="px-4 pt-3 pb-6 sm:px-6">
   <div class="pane rounded-2xl p-5 sm:p-6">
-    <h2>{{ _("Scores") }}</h2>
+    <h2>{{ _("scores") | upfirst }}</h2>
     <p class="mt-1 text-sm text-muted-foreground">{{ _("needs scripts") | upfirst }}.</p>
   </div>
 </section>

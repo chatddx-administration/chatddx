@@ -13,7 +13,7 @@
   <div class="min-w-0">
     {% if editable %}
     <input type="hidden" name="s.{{ i }}" value='{{ e.text | tojson }}'>
-    <textarea name="t.{{ i }}" aria-label="{{ _('Translation') }}" rows="{{ [1, (e.translation or e.text).count('\n') + 1] | max }}" class="{{ box }} field-sizing-content {{ 'border-input' if e.translation else 'border-dashed border-warning/60' }}">
+    <textarea name="t.{{ i }}" aria-label="{{ _('translation') | upfirst }}" rows="{{ [1, (e.translation or e.text).count('\n') + 1] | max }}" class="{{ box }} field-sizing-content {{ 'border-input' if e.translation else 'border-dashed border-warning/60' }}">
 {{ e.translation }}</textarea>
     {% if e.held %}<label class="mt-1 inline-flex items-center gap-1.5 text-xs text-muted-foreground"><input type="checkbox" name="out.{{ i }}" value="1"> {{ _("Leave it out") }}</label>{% endif %}
     {% elif e.held %}
@@ -27,7 +27,7 @@
 
 {% macro languages(t, base, kept, editable) %}
 {% set new = t.into and t.into not in t.languages and t.into not in t.cased %}
-<nav aria-label="{{ _('Languages') }}" class="mb-3 flex flex-wrap items-center gap-x-2.5 gap-y-1 text-xs">
+<nav aria-label="{{ _('languages') | upfirst }}" class="mb-3 flex flex-wrap items-center gap-x-2.5 gap-y-1 text-xs">
   <span class="text-muted-foreground">{{ pgettext("languages", "Into") }}</span>
   {% for language in t.languages + t.cased + ([t.into] if new else []) %}
   {% set what = _("translated") if language in t.languages else (_("the language of the cases you see") if language in t.cased else _("not translated yet")) %}

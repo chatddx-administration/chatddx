@@ -19,22 +19,22 @@
 {% set here = "/compose/" ~ configuration.id %}
 <div data-slides data-compose class="grid gap-4 px-4 pb-4 max-xl:grid-cols-[minmax(0,1fr)] sm:px-6 xl:overflow-x-clip">
 
-  <section aria-label="{{ _('Configurations') }}" data-slide-out class="pane max-xl:relative min-h-0 overflow-y-auto rounded-2xl p-4 max-xl:max-h-[45dvh]">
-  <nav aria-label="{{ _('Configurations') }}">
+  <section aria-label="{{ _('configurations') | upfirst }}" data-slide-out class="pane max-xl:relative min-h-0 overflow-y-auto rounded-2xl p-4 max-xl:max-h-[45dvh]">
+  <nav aria-label="{{ _('configurations') | upfirst }}">
     <ul class="space-y-0.5 text-sm">
       {{ forks(configurations) }}
     </ul>
   </nav>
   </section>
 
-  {% call pane(_("Configuration"), sticky=True) %}
+  {% call pane("configuration" | kind | upfirst, sticky=True) %}
   <header class="mb-4">
     <div class="flex flex-wrap items-baseline justify-between gap-x-2">
       <h1 class="text-xl font-bold tracking-tight">{{ named(configuration) }}</h1>
       <a href="/threads/{{ configuration.id }}" class="text-xs">{{ _("show in the Library") | upfirst }}</a>
     </div>
     {% set last = versions | length - 1 %}
-    <nav class="mt-3 flex flex-wrap items-center gap-2 text-sm" aria-label="{{ _('Versions') }}">
+    <nav class="mt-3 flex flex-wrap items-center gap-2 text-sm" aria-label="{{ _('versions') | upfirst }}">
       {% if at > 0 %}<a class="view" aria-label="{{ _('Previous version') }}" href="{{ links[at - 1] }}" data-head="{{ versions[at - 1].held.id }}">◀</a>{% else %}<span class="text-muted-foreground/50" aria-hidden="true">◀</span>{% endif %}
       <span class="font-medium">{{ _("version %(at)s of %(last)s", at=at + 1, last=versions | length) | upfirst }}</span>
       {% if at < last %}<a class="view" aria-label="{{ _('Next version') }}" href="{{ links[at + 1] }}" data-head="{{ versions[at + 1].held.id }}">▶</a>{% else %}<span class="text-muted-foreground/50" aria-hidden="true">▶</span>{% endif %}
@@ -46,7 +46,7 @@
   </header>
   {{ updating(configuration, proposal, changes, here) }}
   {% if baseline and (baseline.refusal or baseline.outdated or baseline.untranslated or baseline.findings) %}
-  <section aria-label="{{ _('Findings') }}" class="mb-4 text-sm">
+  <section aria-label="{{ _('findings') | upfirst }}" class="mb-4 text-sm">
     {% if baseline.outdated %}<p class="mb-2 text-warning">{{ _("out of date") | upfirst }}: {{ _("update it on its page") }}</p>{% endif %}
     {% if baseline.untranslated %}<p class="mb-2 text-warning">{{ _("no translation into %(language)s", language=baseline.untranslated | language) | upfirst }}: {{ _("translate it to run the baseline") }}</p>{% endif %}
     {% if baseline.refusal %}<p class="mb-2 text-warning">{{ baseline.refusal }}</p>{% endif %}

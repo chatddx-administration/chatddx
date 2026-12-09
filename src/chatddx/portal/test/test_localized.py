@@ -221,8 +221,8 @@ def test_what_the_portal_s_python_says_is_said_in_the_locale_asked_for(
         catalog(
             tmp_path,
             """
-            msgid "Trials"
-            msgstr "Försök"
+            msgid "trials"
+            msgstr "försök"
 
             msgid "A configuration with its cases and seeds fixed, so that its run can be repeated."
             msgstr "En konfiguration med sina fall och seeds fasta, så att dess körning kan upprepas."

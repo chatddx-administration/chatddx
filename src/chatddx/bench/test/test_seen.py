@@ -213,7 +213,6 @@ def test_a_view_of_the_whole_answer_is_offered_by_a_text_output_only(
     assert {a.name for _, a, _ in bench.scorers(started)} == {"answer"}
 
 
-@pytest.mark.slow
 def test_a_run_is_left_to_score_until_scored_under_the_scoring_built_now(
     conn: Connection, alice: Person, bench: Bench, plan: Plan
 ) -> None:
@@ -570,7 +569,6 @@ def test_a_person_replaces_their_own_expectation_only_when_they_say_so(
     assert held is not None and held.digest == threads.head(rows, origin).digest
 
 
-@pytest.mark.slow
 def test_a_judged_scorer_applies_where_the_world_lets_its_judges_run(
     conn: Connection,
     alice: Person,

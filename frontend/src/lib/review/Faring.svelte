@@ -2,8 +2,9 @@
   import { onMount } from "svelte";
   import LoaderCircleIcon from "@lucide/svelte/icons/loader-circle";
   import { api, type Schemas, why } from "$lib/api/client";
+  import { worded } from "$lib/kinds";
   import { t, tp, upFirst } from "$lib/locale";
-  import { fieldName } from "$lib/schema/form";
+  import { fieldLabel } from "$lib/schema/form";
   import { BINS, type Bin, below, binned, grouped, said, ticks } from "./faring";
 
   let {
@@ -85,7 +86,7 @@
 
 <div bind:this={held}>
   <header class="mb-4 flex flex-wrap items-baseline justify-between gap-x-4 gap-y-2">
-    <h2>{t("Scores")}</h2>
+    <h2>{upFirst(t("scores"))}</h2>
     <ul class="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-muted-foreground" aria-label={t("Legend")}>
       <li class="flex items-center gap-1.5">
         <svg width="14" height="14" aria-hidden="true"><circle cx="7" cy="7" r="5" class="fill-primary" /></svg>
@@ -97,7 +98,7 @@
       </li>
       <li class="flex items-center gap-1.5">
         <svg width="14" height="14" aria-hidden="true"><circle cx="7" cy="7" r="2.5" class="fill-primary/70" /></svg>
-        {t("Replicates")}
+        {upFirst(t("replicates"))}
       </li>
       <li class="flex items-center gap-1.5">
         <svg width="14" height="14" aria-hidden="true"
@@ -124,7 +125,7 @@
   {/if}
 
   {#if got?.configurations.length}
-    <ul class="mb-6 space-y-1 text-sm" aria-label={t("Configurations")}>
+    <ul class="mb-6 space-y-1 text-sm" aria-label={upFirst(t("configurations"))}>
       {#each got.configurations as c (c.id)}
         {@const under = c.behind.some((b) => b.why === "under_way")}
         <li class="flex flex-wrap items-baseline gap-x-2">
@@ -156,9 +157,9 @@
   {:else}
     <div class="space-y-8">
       {#each groups as group (group.field)}
-        <section aria-label={group.field === null ? upFirst(t("the whole answer")) : fieldName(group.field)}>
+        <section aria-label={group.field === null ? upFirst(t("the whole answer")) : fieldLabel(group.field)}>
           <h3 class="mb-3 text-sm font-semibold">
-            {group.field === null ? upFirst(t("the whole answer")) : fieldName(group.field)}
+            {group.field === null ? upFirst(t("the whole answer")) : fieldLabel(group.field)}
           </h3>
           <div class="space-y-5">
             {#each group.metrics as metric (metric.at)}
@@ -302,7 +303,7 @@
           <thead>
             <tr class="text-left text-[0.7rem] tracking-wide text-muted-foreground uppercase">
               <th class="py-1 pr-3 font-medium">{t("View")}</th>
-              <th class="py-1 pr-3 font-medium">{t("Configuration")}</th>
+              <th class="py-1 pr-3 font-medium">{upFirst(worded("configuration"))}</th>
               <th class="py-1 pr-3 text-right font-medium">{t("This case")}</th>
               <th class="py-1 pr-3 text-right font-medium">{t("Above")}</th>
               <th class="py-1 text-right font-medium">{t("Other cases")}</th>

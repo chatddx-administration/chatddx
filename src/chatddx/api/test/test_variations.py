@@ -343,7 +343,6 @@ def test_an_unsaved_variation_is_linted_in_each_language_it_runs_in(
     }
 
 
-@pytest.mark.slow
 def test_a_judge_configuration_is_looked_at_as_a_judge(signed: TestClient) -> None:
     query = {"kind": "configuration", "purpose": "judge", "name": JUDGE}
     [judging] = signed.get("/api/threads", params={**query, "owner": "alice"}).json()

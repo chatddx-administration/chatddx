@@ -14,7 +14,7 @@
 {% macro to_endpoint(name) %}{% if name %}<a href="#endpoint-{{ name }}">{{ name }}</a>{% else %}—{% endif %}{% endmacro %}
 {% macro to_host(name) %}<a href="#host-{{ name }}">{{ name }}</a>{% endmacro %}
 {% macro bound(name) %}{% if named.get(name) %}{{ to_handle(named[name]) }}{% else %}{{ name }}{% endif %}{% endmacro %}
-{% macro history(thread) %}<a href="/threads/{{ thread }}">{{ _("Versions") }}</a>{% endmacro %}
+{% macro history(thread) %}<a href="/threads/{{ thread }}">{{ _("versions") | upfirst }}</a>{% endmacro %}
 {% macro level(name) %}<span class="font-mono text-xs">{{ name }}</span>{% endmacro %}
 {% macro said(r) -%}
 {%- if r.refused is not none and r.nearest -%}
@@ -47,7 +47,7 @@
   ]) }}
   {% endcall %}
 
-  {% call section(_("Handles"), "handles") %}
+  {% call section(_("handles") | upfirst, "handles") %}
   {% call paged(handles | length) %}
   <div class="space-y-2" data-paged>
     {% for h in handles %}
@@ -60,11 +60,11 @@
       {% set host %}{% if h.host %}{{ to_host(h.host) }}{% elif h.endpoint %}{{ _("none: a remote engine") }}{% else %}—{% endif %}{% endset %}
       {% set known %}{% if h.facts %}<a href="#facts-{{ h.facts }}">{{ h.weights.name }}</a>{% else %}—{% endif %}{% endset %}
       {{ facts([
-        (_("Weights"), weights(h.weights)),
-        (_("Engine"), engine),
-        (_("Endpoint"), to_endpoint(h.endpoint)),
-        (_("Host"), host),
-        (_("Facts"), known),
+        (_("weights") | upfirst, weights(h.weights)),
+        ("engine" | kind | upfirst, engine),
+        (_("endpoint") | upfirst, to_endpoint(h.endpoint)),
+        (_("host") | upfirst, host),
+        ("facts" | kind | upfirst, known),
         (_("History"), history(h.thread)),
       ]) }}
       </div>
@@ -76,7 +76,7 @@
   {% endcall %}
   {% endcall %}
 
-  {% call section(_("Facts"), "facts") %}
+  {% call section("facts" | kind | upfirst, "facts") %}
   <p class="mb-3 text-sm text-muted-foreground">{{ _("What is known about each model, so that a configuration asks it only for what it can do.") }}</p>
   {% call paged(known | length) %}
   <div class="space-y-2" data-paged>
@@ -96,7 +96,7 @@
         {% if specs %}{{ facts(specs) }}{% endif %}
         {% if k.reasoning %}
         <div>
-          <h3 class="mb-1 font-medium">{{ _("Reasoning") }}</h3>
+          <h3 class="mb-1 font-medium">{{ "reasoning" | kind | upfirst }}</h3>
           <table class="text-sm">
             <thead class="text-left text-xs text-muted-foreground"><tr><th class="{{ column }}">{{ _("Level") }}</th><th class="{{ column }}">{{ _("Description") }}</th></tr></thead>
             <tbody>
@@ -146,7 +146,7 @@
         {% endif %}
         {% set held %}{% for h in k.handles %}{{ to_handle(h) }}{{ ", " if not loop.last }}{% else %}—{% endfor %}{% endset %}
         {{ facts([
-          (_("Handles"), held),
+          (_("handles") | upfirst, held),
           (_("History"), history(k.thread)),
         ]) }}
       </div>
@@ -178,23 +178,23 @@
         {% set env %}{% if e.env %}<ul class="space-y-0.5 font-mono text-xs">{% for name, value in e.env.items() %}<li>{{ name }}={{ value }}</li>{% endfor %}</ul>{% else %}—{% endif %}{% endset %}
         {% set runtime %}{% trans version=e.runtime.version, closure=e.runtime.closure %}vLLM {{ version }}, from <span class="font-mono text-xs">{{ closure }}</span>{% endtrans %}{% endset %}
         {{ facts([
-          (_("Weights"), weights(p.weights)),
-          (_("Handle"), to_handle(weighed.get(p.weights.digest))),
+          (_("weights") | upfirst, weights(p.weights)),
+          (_("handle") | upfirst, to_handle(weighed.get(p.weights.digest))),
           (_("Hardware"), _("%(gpu)s, compute capability %(capability)s, %(vram)s MiB, driver %(driver)s", gpu=e.hardware.gpu, capability=e.hardware.compute_capability | join("."), vram=e.hardware.vram_mib, driver=e.hardware.driver)),
           (_("Runtime"), runtime),
-          (_("Chat template"), template),
+          (_("chat template") | upfirst, template),
           (_("Arguments"), argv),
           (_("Environment"), env),
           (_("API"), e.api),
-          (_("Endpoint"), to_endpoint(p.endpoint)),
+          (_("endpoint") | upfirst, to_endpoint(p.endpoint)),
           (_("History"), history(p.thread)),
         ]) }}
         {% else %}
         {{ facts([
-          (_("Model"), weights(p.weights)),
-          (_("Handle"), to_handle(weighed.get(p.weights.digest))),
+          ("model" | kind | upfirst, weights(p.weights)),
+          (_("handle") | upfirst, to_handle(weighed.get(p.weights.digest))),
           (_("API"), e.api),
-          (_("Endpoint"), to_endpoint(p.endpoint)),
+          (_("endpoint") | upfirst, to_endpoint(p.endpoint)),
           (_("History"), history(p.thread)),
         ]) }}
         {% endif %}
@@ -207,7 +207,7 @@
   {% endcall %}
   {% endcall %}
 
-  {% call section(_("Endpoints"), "endpoints") %}
+  {% call section(_("endpoints") | upfirst, "endpoints") %}
   <p class="mb-3 text-sm text-muted-foreground">{{ _("Where each engine is reached, so that a run knows where to send, how much at once and which cases may go.") }}</p>
   {% call paged(endpoints | length) %}
   <div class="space-y-2" data-paged>
@@ -221,13 +221,13 @@
       <div class="mt-3">
       {% set engine %}{% if s.engine %}<a href="#engine-{{ s.engine }}">{{ e.title or e.engine | short }}</a>{% else %}{{ e.title or e.engine | short }}{% endif %}{% endset %}
       {{ facts([
-        (_("Engine"), engine),
-        (_("Handle"), to_handle(handle)),
+        ("engine" | kind | upfirst, engine),
+        (_("handle") | upfirst, to_handle(handle)),
         (_("Address"), e.url),
-        (_("Host"), to_host(e.host) if e.host else _("none: a remote engine")),
+        (_("host") | upfirst, to_host(e.host) if e.host else _("none: a remote engine")),
         (_("Capacity"), ngettext("%(num)s at once", "%(num)s at once", e.capacity)),
         (_("Execution"), _("%(concurrency)s, %(order)s, %(retries)s", concurrency=ngettext("%(num)s at once", "%(num)s at once", s.spec.execution.concurrency), order=s.spec.execution.order, retries=ngettext("%(num)s retry", "%(num)s retries", s.spec.execution.retries))),
-        (_("Canaries"), s.canaries or "—"),
+        (_("canaries") | upfirst, s.canaries or "—"),
         (_("Secret variable"), e.credential or _("none: it takes no secret")),
         (_("Cleared for"), e.cleared_for | join(", ") or "—"),
         (_("Typed cases"), _("yes") if e.takes_typed else _("no")),
@@ -241,7 +241,7 @@
   {% endcall %}
   {% endcall %}
 
-  {% call section(_("Hosts"), "hosts") %}
+  {% call section(_("hosts") | upfirst, "hosts") %}
   <p class="mb-3 text-sm text-muted-foreground">{{ _("The machines that run local engines, so that the files an engine pins can be found on them.") }}</p>
   {% call paged(hosts | length) %}
   <div class="space-y-2" data-paged>
@@ -250,11 +250,11 @@
       <summary class="cursor-pointer text-sm"><span class="font-medium">{{ name }}</span> <span class="text-muted-foreground">{{ _("listening on %(bind)s", bind=h.bind) }}</span></summary>
       <div class="mt-3 grid gap-3 text-sm">
         <div>
-          <h3 class="mb-1 font-medium">{{ _("Models") }}</h3>
+          <h3 class="mb-1 font-medium">{{ _("models") | upfirst }}</h3>
           <ul class="space-y-0.5">{% for digest, at in h.models.items() %}<li>{% if weighed.get(digest) %}{{ to_handle(weighed[digest]) }}{% else %}{{ titles[digest] }}{% endif %} <span class="font-mono text-xs text-muted-foreground">{{ at }}</span></li>{% else %}<li class="text-muted-foreground">{{ _("none") | upfirst }}.</li>{% endfor %}</ul>
         </div>
         <div>
-          <h3 class="mb-1 font-medium">{{ _("Chat templates") }}</h3>
+          <h3 class="mb-1 font-medium">{{ _("chat templates") | upfirst }}</h3>
           <ul class="space-y-0.5">{% for sha, at in h.templates.items() %}<li><span class="font-mono text-xs">{{ sha[:12] }}</span> <span class="font-mono text-xs text-muted-foreground">{{ at }}</span>{% if pinning[sha] %} {{ _("pinned by") }} {% for p in pinning[sha] %}<a href="#engine-{{ p.thread }}">{{ p.name }}</a>{{ ", " if not loop.last }}{% endfor %}{% endif %}</li>{% else %}<li class="text-muted-foreground">{{ _("none") | upfirst }}.</li>{% endfor %}</ul>
         </div>
       </div>
@@ -266,7 +266,7 @@
   {% endcall %}
   {% endcall %}
 
-  {% call section(_("Sources"), "sources") %}
+  {% call section(_("sources") | upfirst, "sources") %}
   <p class="mb-3 text-sm text-muted-foreground">{{ _("Where the vignettes come from, so that a sensitive one goes only where it is cleared; none is shown here.") }}</p>
   {% call paged(sources | length) %}
   <div class="space-y-2" data-paged>
@@ -292,11 +292,11 @@
   {% endcall %}
   {% endcall %}
 
-  {% call section(_("Bindings"), "bindings") %}
+  {% call section(_("bindings") | upfirst, "bindings") %}
   {% set judged %}{% for judge, handle in judges %}{% trans judge=judge, handle=bound(handle) %}<span class="font-medium">{{ judge }}</span> to {{ handle }}{% endtrans %}{{ ", " if not loop.last }}{% else %}—{% endfor %}{% endset %}
   {{ facts([
-    (_("Configurations"), bound(configurations) if configurations else "—"),
-    (_("Judges"), judged),
+    (_("configurations") | upfirst, bound(configurations) if configurations else "—"),
+    (_("judges") | upfirst, judged),
   ]) }}
   {% endcall %}
 </div>

@@ -87,7 +87,7 @@
 
     <div class="flex flex-wrap items-end gap-4">
       <div class="space-y-1.5">
-        <Label for="replicates">{t("Replicates")}</Label>
+        <Label for="replicates">{upFirst(t("replicates"))}</Label>
         <Input id="replicates" type="number" min="1" class="w-24" bind:value={replicates} />
       </div>
       <label class="flex items-center gap-2 text-sm">

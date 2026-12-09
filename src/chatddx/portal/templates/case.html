@@ -16,11 +16,11 @@
   {% call section(_("About")) %}
   {% set tagged %}{% for t in case.tags %}{{ chip(t) }} {% else %}—{% endfor %}{% endset %}
   {{ facts([
-    (_("Kind"), "case" | kind),
+    (_("kind") | upfirst, "case" | kind),
     ((_("owner") | upfirst), case.owner or "—"),
     (_("Shared with"), case.collaborators | join(", ") or "—"),
     ((_("language") | upfirst), case.language | language if case.language else "—"),
-    (_("Tags"), tagged),
+    (_("tags") | upfirst, tagged),
     (_("Description"), case.description or "—"),
   ]) }}
   {% endcall %}
@@ -28,7 +28,7 @@
   {% set last = bindings | length %}
   {% set versioned = "/cases/" ~ case.id ~ "?version=" %}
   {% call section(_("Contents"), "holds") %}
-  <nav class="mb-4 flex flex-wrap items-center gap-3 text-sm" aria-label="{{ _('Versions') }}">
+  <nav class="mb-4 flex flex-wrap items-center gap-3 text-sm" aria-label="{{ _('versions') | upfirst }}">
     {% if at > 1 %}<a class="view" href="{{ versioned ~ (at - 1) }}" aria-label="{{ _('Previous version') }}">◀</a>{% else %}<span class="text-muted-foreground/50" aria-hidden="true">◀</span>{% endif %}
     <span class="font-medium">{{ _("version %(at)s of %(last)s", at=at, last=last) | upfirst }}</span>
     {% if at < last %}<a class="view" href="{{ versioned ~ (at + 1) }}" aria-label="{{ _('Next version') }}">▶</a>{% else %}<span class="text-muted-foreground/50" aria-hidden="true">▶</span>{% endif %}
@@ -86,7 +86,7 @@
     {% endfor %}
   </ul>
 
-  <h3>{{ _("Versions") }}</h3>
+  <h3>{{ _("versions") | upfirst }}</h3>
   <ol class="space-y-1 text-sm">
     {% for b in bindings | reverse %}
     {% set i = last - loop.index0 %}
@@ -107,7 +107,7 @@
     <label class="grid gap-1"><span class="font-medium">{{ _("Description") }}</span>
       <textarea name="description" rows="3" class="rounded-md border border-input bg-transparent px-2.5 py-1.5">
 {{ case.description or '' }}</textarea></label>
-    <label class="grid gap-1"><span class="font-medium">{{ _("Tags") }}</span>
+    <label class="grid gap-1"><span class="font-medium">{{ _("tags") | upfirst }}</span>
       <input name="tags" value="{{ case.tags | join(', ') }}" class="h-9 rounded-md border border-input bg-transparent px-2.5" placeholder="{{ _('comma separated') }}"></label>
     <label class="grid gap-1"><span class="font-medium">{{ _("Shared with") }}</span>
       <input name="shared" value="{{ case.collaborators | join(', ') }}" class="h-9 rounded-md border border-input bg-transparent px-2.5" placeholder="{{ _('logins, comma separated') }}"></label>

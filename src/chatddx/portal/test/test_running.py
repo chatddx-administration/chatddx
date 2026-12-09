@@ -651,6 +651,7 @@ def test_a_baseline_with_a_case_it_has_no_translation_for_runs_nothing(
     assert signed.get("/api/runs", params={"limit": 200}).json() == []
 
 
+@pytest.mark.slow
 @pytest.mark.usefixtures("fake")
 def test_a_baseline_with_texts_left_to_translate_runs_nothing_and_says_nothing_above(
     signed: TestClient,

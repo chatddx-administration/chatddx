@@ -54,14 +54,6 @@ Analyze
 ```
 
 ```
-Case
-```
-
-```
-Configuration
-```
-
-```
 Current symptoms, duration, severity, and relevant medical history.
 ```
 
@@ -71,10 +63,6 @@ Describe the patient's symptoms and history for a differential and a management 
 
 ```
 Enter nothing that could identify a patient. De-identifying a case is the responsibility of the clinician or researcher who enters it.
-```
-
-```
-Model
 ```
 
 ```
@@ -268,10 +256,6 @@ A scorer asks the version of a judge it names until it follows another.
 ## `frontend/src/lib/scorer/JudgeFields.svelte`
 
 ```
-Model
-```
-
-```
 Request
 ```
 
@@ -286,10 +270,6 @@ A scorer asks the version of a judge it names until it follows another.
 ```
 
 ```
-Instructions
-```
-
-```
 No changes
 ```
 
@@ -299,10 +279,6 @@ Not now
 
 ```
 Preview
-```
-
-```
-Prompt
 ```
 
 ```
@@ -364,21 +340,13 @@ a view
 ```
 
 ```
-Answer
+answer
 ```
 
 `a verdict`
 
 ```
 at
-```
-
-```
-Expectation
-```
-
-```
-Judge
 ```
 
 ```
@@ -394,7 +362,7 @@ line by line, as a list
 ```
 
 ```
-Metric
+metric
 ```
 
 ```
@@ -702,7 +670,7 @@ configuration
 ```
 
 ```
-Configurations
+configurations
 ```
 
 `kind`
@@ -774,7 +742,7 @@ model
 ```
 
 ```
-Operations
+operations
 ```
 
 `kind`
@@ -874,7 +842,7 @@ trial
 ```
 
 ```
-Trials
+trials
 ```
 
 ```
@@ -942,7 +910,7 @@ Breadcrumb
 ```
 
 ```
-Fields
+fields
 ```
 
 `a language`
@@ -1046,7 +1014,7 @@ id
 ```
 
 ```
-Kind
+kind
 ```
 
 ```
@@ -1112,7 +1080,7 @@ stored
 ```
 
 ```
-Tags
+tags
 ```
 
 ```
@@ -1136,7 +1104,7 @@ version %(n)s, %(at)s
 ```
 
 ```
-Versions
+versions
 ```
 
 ```
@@ -1194,7 +1162,7 @@ runs
 ```
 
 ```
-Scores
+scores
 ```
 
 ```
@@ -1382,7 +1350,7 @@ expectations
 ```
 
 ```
-Factors
+factors
 ```
 
 ```
@@ -1554,10 +1522,6 @@ each of them
 ```
 
 ```
-Expectation schema
-```
-
-```
 Find
 ```
 
@@ -1570,7 +1534,7 @@ forked from %(origin)s
 ```
 
 ```
-Kinds
+kinds
 ```
 
 ```
@@ -1622,7 +1586,7 @@ Pick none
 ```
 
 ```
-Picked
+picked
 ```
 
 ```
@@ -1650,11 +1614,11 @@ show every one
 ```
 
 ```
-Tagged
+tagged
 ```
 
 ```
-Tags
+tags
 ```
 
 ```
@@ -1874,7 +1838,7 @@ Find by what it says
 ```
 
 ```
-Finished
+finished
 ```
 
 `job`
@@ -1942,7 +1906,7 @@ none
 ```
 
 ```
-Not saved
+not saved
 ```
 
 ```
@@ -1954,7 +1918,7 @@ out of date
 ```
 
 ```
-Outcomes
+outcomes
 ```
 
 ```
@@ -1980,7 +1944,7 @@ queued
 ```
 
 ```
-Run
+run
 ```
 
 `outcome`
@@ -2002,7 +1966,7 @@ seeds %(seeds)s
 ```
 
 ```
-Started
+started
 ```
 
 `job`
@@ -2094,19 +2058,7 @@ Breadcrumb
 ```
 
 ```
-Case
-```
-
-```
-Configuration
-```
-
-```
 Difference from the answer above
-```
-
-```
-Engine
 ```
 
 ```
@@ -2126,11 +2078,11 @@ not scored by this scorer
 ```
 
 ```
-Repeats
+repeats
 ```
 
 ```
-Replicate
+replicate
 ```
 
 ```
@@ -2142,11 +2094,11 @@ Request for %(case)s
 ```
 
 ```
-Run
+run
 ```
 
 ```
-Seed
+seed
 ```
 
 ```
@@ -2154,7 +2106,7 @@ Similarity
 ```
 
 ```
-Started
+started
 ```
 
 ```
@@ -2196,10 +2148,6 @@ can't be checked
 ```
 
 ```
-Case
-```
-
-```
 cases
 ```
 
@@ -2216,11 +2164,7 @@ Deletes the appendix %(appendix)s: this case and those under it leave the list
 ```
 
 ```
-Expectation
-```
-
-```
-Expectation schemas
+expectation schemas
 ```
 
 ```
@@ -2234,11 +2178,11 @@ from %(case)s, which it leaves: only if it still holds with this case's appendic
 ```
 
 ```
-In sync
+in sync
 ```
 
 ```
-Languages
+languages
 ```
 
 ```
@@ -2250,7 +2194,7 @@ Move yours here
 ```
 
 ```
-Needs repairing
+needs repairing
 ```
 
 ```
@@ -2296,7 +2240,7 @@ Saving
 ```
 
 ```
-Scores
+scores
 ```
 
 ```
@@ -2308,7 +2252,7 @@ show in the Library
 ```
 
 ```
-Tags
+tags
 ```
 
 ```
@@ -2362,31 +2306,19 @@ Breadcrumb
 ```
 
 ```
-Case
-```
-
-```
 cases
 ```
 
 ```
-Checked now
+checked now
 ```
 
 ```
-Configuration
+findings
 ```
 
 ```
-Engine
-```
-
-```
-Findings
-```
-
-```
-Finished
+finished
 ```
 
 ```
@@ -2394,7 +2326,7 @@ Halt
 ```
 
 ```
-Items
+items
 ```
 
 ```
@@ -2414,10 +2346,6 @@ Mean
 ```
 
 ```
-Model
-```
-
-```
 No answer to show
 ```
 
@@ -2430,11 +2358,11 @@ not scored
 ```
 
 ```
-Outcome
+outcome
 ```
 
 ```
-Recorded
+recorded
 ```
 
 ```
@@ -2442,7 +2370,7 @@ Reload the page to see how far it has come.
 ```
 
 ```
-Replicate
+replicate
 ```
 
 ```
@@ -2464,7 +2392,7 @@ Rig
 ```
 
 ```
-Run
+run
 ```
 
 ```
@@ -2480,7 +2408,7 @@ Score again
 ```
 
 ```
-Scores
+scores
 ```
 
 ```
@@ -2488,7 +2416,7 @@ seeds
 ```
 
 ```
-Started
+started
 ```
 
 ```
@@ -2500,11 +2428,7 @@ the answer
 ```
 
 ```
-Tokens
-```
-
-```
-Trial
+tokens
 ```
 
 ```
@@ -2718,7 +2642,7 @@ Your runs, newest first, to follow what is under way and open what has finished.
 ```
 
 ```
-Answer
+answer
 ```
 
 ```
@@ -2746,11 +2670,7 @@ Detail
 ```
 
 ```
-Expectation
-```
-
-```
-Metric
+metric
 ```
 
 ```
@@ -2774,11 +2694,11 @@ Rebuilt now, this isn't the request that was sent: what it pins, or the code, ha
 ```
 
 ```
-Repeats
+repeats
 ```
 
 ```
-Replicates
+replicates
 ```
 
 ```
@@ -2786,7 +2706,7 @@ Request
 ```
 
 ```
-Run
+run
 ```
 
 ```
@@ -2794,7 +2714,7 @@ Score
 ```
 
 ```
-Scored
+scored
 ```
 
 ```
@@ -2802,7 +2722,7 @@ Scored again now, this comes to %(value)s: the code scores it otherwise than whe
 ```
 
 ```
-Seed
+seed
 ```
 
 ```
@@ -2826,7 +2746,7 @@ Value
 ```
 
 ```
-Verdict
+verdict
 ```
 
 ## `src/chatddx/portal/templates/scoring.html`
@@ -2884,7 +2804,7 @@ an earlier version
 ```
 
 ```
-Answer
+answer
 ```
 
 ```
@@ -2897,10 +2817,6 @@ Ask its latest version
 
 ```
 Ask its latest version, in a scorer of your own
-```
-
-```
-Case
 ```
 
 ```
@@ -2940,19 +2856,15 @@ Each one you see, yours first: the scorers by the expectation schema they grade 
 ```
 
 ```
-Endpoint
+endpoint
 ```
 
 ```
-Expectation
+expected
 ```
 
 ```
-Expected
-```
-
-```
-Findings
+findings
 ```
 
 ```
@@ -2976,11 +2888,7 @@ in %(unit)s
 ```
 
 ```
-Judge
-```
-
-```
-Judges
+judges
 ```
 
 ```
@@ -2988,11 +2896,7 @@ Mean
 ```
 
 ```
-Metric
-```
-
-```
-Model
+metric
 ```
 
 ```
@@ -3032,7 +2936,7 @@ Request
 ```
 
 ```
-Run
+run
 ```
 
 ```
@@ -3044,10 +2948,6 @@ saved %(at)s by %(by)s
 ```
 
 ```
-Scorer
-```
-
-```
 scorers
 ```
 
@@ -3056,7 +2956,7 @@ Scorers and judges
 ```
 
 ```
-Scores
+scores
 ```
 
 ```
@@ -3076,7 +2976,7 @@ show in the Library
 ```
 
 ```
-Slots
+slots
 ```
 
 ```
@@ -3110,7 +3010,7 @@ under %(model)s
 ```
 
 ```
-Verdicts
+verdicts
 ```
 
 ```
@@ -3184,7 +3084,7 @@ Run trials
 ```
 
 ```
-Trials
+trials
 ```
 
 ```
@@ -3206,7 +3106,7 @@ none you see
 ```
 
 ```
-Outcomes
+outcomes
 ```
 
 ```
@@ -3288,7 +3188,7 @@ Edit
 ```
 
 ```
-Findings
+findings
 ```
 
 ```
@@ -3304,7 +3204,7 @@ Fork it as it is
 ```
 
 ```
-Kind
+kind
 ```
 
 ```
@@ -3368,7 +3268,7 @@ Previous version
 ```
 
 ```
-Recipe
+recipe
 ```
 
 `change`
@@ -3410,7 +3310,7 @@ shared with you
 ```
 
 ```
-Tags
+tags
 ```
 
 ```
@@ -3426,7 +3326,7 @@ version %(n)s, %(at)s
 ```
 
 ```
-Versions
+versions
 ```
 
 ```
@@ -3458,7 +3358,7 @@ Into
 ```
 
 ```
-Languages
+languages
 ```
 
 ```
@@ -3498,7 +3398,7 @@ translated
 ```
 
 ```
-Translation
+translation
 ```
 
 ## `src/chatddx/portal/templates/updated.html`
@@ -3520,7 +3420,7 @@ none
 ```
 
 ```
-Not updated
+not updated
 ```
 
 ```
@@ -3528,7 +3428,7 @@ now made for %(now)s, was %(was)s
 ```
 
 ```
-Updated
+updated
 ```
 
 ## `src/chatddx/portal/templates/vignette.html`
@@ -3652,11 +3552,11 @@ as many as are typed
 ```
 
 ```
-Bindings
+bindings
 ```
 
 ```
-Canaries
+canaries
 ```
 
 ```
@@ -3664,11 +3564,11 @@ Capacity
 ```
 
 ```
-Chat template
+chat template
 ```
 
 ```
-Chat templates
+chat templates
 ```
 
 ```
@@ -3676,7 +3576,7 @@ Cleared for
 ```
 
 ```
-Configurations
+configurations
 ```
 
 ```
@@ -3704,15 +3604,11 @@ Directory
 ```
 
 ```
-Endpoint
+endpoint
 ```
 
 ```
-Endpoints
-```
-
-```
-Engine
+endpoints
 ```
 
 ```
@@ -3728,10 +3624,6 @@ Execution
 ```
 
 ```
-Facts
-```
-
-```
 Family
 ```
 
@@ -3744,11 +3636,11 @@ for %(handles)s
 ```
 
 ```
-Handle
+handle
 ```
 
 ```
-Handles
+handles
 ```
 
 ```
@@ -3760,15 +3652,15 @@ History
 ```
 
 ```
-Host
+host
 ```
 
 ```
-Hosts
+hosts
 ```
 
 ```
-Judges
+judges
 ```
 
 ```
@@ -3788,11 +3680,7 @@ listening on %(bind)s
 ```
 
 ```
-Model
-```
-
-```
-Models
+models
 ```
 
 ```
@@ -3848,10 +3736,6 @@ Quantization
 ```
 
 ```
-Reasoning
-```
-
-```
 reasoning budget
 ```
 
@@ -3892,7 +3776,7 @@ serves %(model)s
 ```
 
 ```
-Sources
+sources
 ```
 
 ```
@@ -3936,7 +3820,7 @@ Typed cases
 ```
 
 ```
-Versions
+versions
 ```
 
 ```
@@ -3948,7 +3832,7 @@ vLLM %(version)s, from <span class="font-mono text-xs">%(closure)s</span>
 ```
 
 ```
-Weights
+weights
 ```
 
 ```

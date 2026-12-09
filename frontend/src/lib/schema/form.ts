@@ -1,4 +1,4 @@
-import { tp } from "$lib/locale";
+import { t, tp, upFirst } from "$lib/locale";
 
 export type Schema = Record<string, unknown>;
 
@@ -178,17 +178,22 @@ export function glimpse(value: unknown): string[] {
 
 // Policy: a field goes by its name, but for those the portal words for clinicians.
 const WORDED: Record<string, () => string> = {
-  diagnosis: () => tp("a field", "Final diagnosis"),
-  warning: () => tp("a field", "Possible warnings"),
-  dont_miss: () => tp("a field", "Must not be missed"),
-  disposition: () => tp("a field", "Disposition"),
-  notes: () => tp("a field", "Statement"),
-  pattern: () => tp("a field", "Match"),
-  text: () => tp("a field", "Own note"),
+  diagnosis: () => tp("a field", "final diagnosis"),
+  warning: () => tp("a field", "possible warnings"),
+  dont_miss: () => tp("a field", "must not be missed"),
+  disposition: () => tp("a field", "disposition"),
+  notes: () => tp("a field", "statement"),
+  pattern: () => tp("a field", "match"),
+  text: () => tp("a field", "own note"),
   comment: () => tp("a field", "comment"),
-  answer: () => tp("a field", "answer"),
+  answer: () => t("answer"),
 };
 
 export function fieldName(name: string): string {
   return WORDED[name]?.() ?? name.replaceAll("_", " ");
+}
+
+export function fieldLabel(name: string): string {
+  const worded = WORDED[name];
+  return worded ? upFirst(worded()) : name.replaceAll("_", " ");
 }

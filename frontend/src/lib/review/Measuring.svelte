@@ -6,7 +6,7 @@
   import XIcon from "@lucide/svelte/icons/x";
   import { api, why } from "$lib/api/client";
   import { t, tn, tp, upFirst } from "$lib/locale";
-  import { fieldName } from "$lib/schema/form";
+  import { fieldLabel } from "$lib/schema/form";
   import { kept, type Measure, type Measured, segments, type Shown, shownAs, type Text } from "./measure.svelte";
 
   let {
@@ -86,9 +86,9 @@
     found: "bg-success",
   };
   const said: Record<Shown, () => string> = {
-    missed: () => t("Missed"),
+    missed: () => upFirst(t("missed")),
     unscored: () => upFirst(t("not scored")),
-    found: () => t("Found"),
+    found: () => upFirst(t("found")),
   };
   const counted: Record<Shown, (m: Measured) => number> = {
     missed: (m) => m.missed,
@@ -102,7 +102,7 @@
     <div class="flex items-start justify-between gap-3">
       <div class="min-w-0">
         <p class="text-[0.7rem] tracking-wide text-muted-foreground uppercase">{t("Measuring")}</p>
-        <h2 class="truncate text-base font-semibold">{field === null ? "" : fieldName(field)}</h2>
+        <h2 class="truncate text-base font-semibold">{field === null ? "" : fieldLabel(field)}</h2>
       </div>
       <div class="flex shrink-0 items-center gap-2">
         <button

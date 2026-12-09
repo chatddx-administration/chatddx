@@ -75,7 +75,7 @@
           <p>{{ _("Everything that can change an answer or its score is a factor, pinned by its digest, the hash of what it holds, and referring to the factors it is made of by theirs.") }}</p>
           <p>{{ _("The environment a run took place in can then be rebuilt from the digests it names, and delivered with its results as a bundle anyone can check offline.") }}</p>
         </div>
-        <ul class="flex flex-wrap content-start gap-2" aria-label="{{ _('Factors') }}">
+        <ul class="flex flex-wrap content-start gap-2" aria-label="{{ _('factors') | upfirst }}">
           {% for factor in [_("prompts"), _("sampling"), _("engines"), _("model weights"), _("cases"), _("seeds"), _("expectations"), _("scorers")] %}
           <li class="rounded-full border border-primary/30 bg-primary/10 px-3 py-1 text-sm font-medium text-primary">{{ factor }}</li>
           {% endfor %}

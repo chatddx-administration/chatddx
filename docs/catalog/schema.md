@@ -39,8 +39,6 @@ Not JSON yet: %(error)s
 
 ## `frontend/src/lib/schema/form.ts`
 
-`a field`
-
 ```
 answer
 ```
@@ -54,41 +52,41 @@ comment
 `a field`
 
 ```
-Disposition
+disposition
 ```
 
 `a field`
 
 ```
-Final diagnosis
+final diagnosis
 ```
 
 `a field`
 
 ```
-Match
+match
 ```
 
 `a field`
 
 ```
-Must not be missed
+must not be missed
 ```
 
 `a field`
 
 ```
-Own note
+own note
 ```
 
 `a field`
 
 ```
-Possible warnings
+possible warnings
 ```
 
 `a field`
 
 ```
-Statement
+statement
 ```

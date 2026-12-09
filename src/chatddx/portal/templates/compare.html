@@ -7,7 +7,7 @@
   <nav aria-label="{{ _('Breadcrumb') }}" class="text-sm"><a href="/runs">← {{ _("runs") }}</a></nav>
   {{ heading(_("Comparison"), _("To see how runs fare against each other, side by side over the items they all hold.")) }}
 
-  {% call section(_("Scores")) %}
+  {% call section(_("scores") | upfirst) %}
   <div class="overflow-x-auto">
     <table class="w-full text-sm">
       <thead class="text-left text-xs text-muted-foreground">

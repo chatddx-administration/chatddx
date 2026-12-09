@@ -1,6 +1,7 @@
 <script lang="ts">
   import { type Snippet, untrack } from "svelte";
   import type { Schemas } from "$lib/api/client";
+  import { worded } from "$lib/kinds";
   import { t, tn, tp, upFirst } from "$lib/locale";
   import type { Schema } from "$lib/schema/form";
   import { FIELD } from "$lib/utils";
@@ -141,14 +142,14 @@
           choices={asked}
           value={view.expectation ?? ""}
           set={(v) => (view.expectation = v)}
-          label={t("Expectation")}
+          label={upFirst(worded("expectation"))}
         />
         <div class="grid content-start gap-1">
           <SelectorPicker
             choices={answered}
             value={view.output ?? ""}
             set={(v) => (view.output = v)}
-            label={t("Answer")}
+            label={upFirst(t("answer"))}
           />
           <label class="flex items-center gap-2">
             <input
@@ -162,9 +163,9 @@
       </div>
       <div class="flex flex-wrap items-center gap-x-3 gap-y-1.5">
         <span class="flex items-center gap-2">
-          <span class="text-muted-foreground" aria-hidden="true">{t("Metric")}</span>
+          <span class="text-muted-foreground" aria-hidden="true">{upFirst(t("metric"))}</span>
           <select
-            aria-label={t("Metric")}
+            aria-label={upFirst(t("metric"))}
             class={FIELD}
             title={metric?.measures ?? ""}
             value={view.metric}
@@ -181,9 +182,9 @@
         </span>
         {#if metric?.judged}
           <span class="flex items-center gap-2">
-            <span class="text-muted-foreground" aria-hidden="true">{t("Judge")}</span>
+            <span class="text-muted-foreground" aria-hidden="true">{upFirst(worded("judge"))}</span>
             <select
-              aria-label={t("Judge")}
+              aria-label={upFirst(worded("judge"))}
               class="{FIELD} max-w-56"
               value={writing === at ? "new" : (view.judge ?? "")}
               onchange={(e) => {

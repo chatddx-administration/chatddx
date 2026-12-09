@@ -15,7 +15,7 @@
   {{ heading(titled) }}
   {{ refusal(typed, request) }}
   {% if word == "translations" %}
-  {% call section(_("Fields"), "holds") %}
+  {% call section(_("fields") | upfirst, "holds") %}
   {% if entries is none %}
   <form method="get" action="/library/new" class="flex flex-wrap items-end gap-3 text-sm">
     <input type="hidden" name="kind" value="translations">
@@ -40,7 +40,7 @@
   {% endif %}
   {% endcall %}
   {% else %}
-  {% call section(_("Fields"), "holds") %}
+  {% call section(_("fields") | upfirst, "holds") %}
   <form method="post" action="{{ action }}" class="grid gap-4" data-checked>
     {{ naming(typed) }}
     {{ rows(fields, picked, titles, links) }}

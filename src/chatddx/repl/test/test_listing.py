@@ -1,7 +1,5 @@
 from collections import Counter
 
-import pytest
-
 from chatddx.bench import Bench
 from chatddx.inventory import Inventory
 from chatddx.repl.commands import handle
@@ -78,7 +76,6 @@ def test_configurations_are_listed_a_row_per_name_with_its_languages_and_parts(
     assert line_of(written, LINES_GUIDED).split()[1:4] == ["en,", "sv", CLINICIAN]
 
 
-@pytest.mark.slow
 def test_judge_configurations_are_listed_apart(bench: Bench):
     lines = listed(bench, "configurations").splitlines()
 

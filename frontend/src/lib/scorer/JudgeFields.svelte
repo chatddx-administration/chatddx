@@ -1,5 +1,6 @@
 <script lang="ts">
   import { untrack } from "svelte";
+  import { worded } from "$lib/kinds";
   import { t, upFirst } from "$lib/locale";
   import { FIELD } from "$lib/utils";
   import type { Option } from "./judging";
@@ -39,7 +40,7 @@
   </select></label
 >
 <label class="grid gap-1"
-  ><span class="text-muted-foreground">{t("Model")}</span>
+  ><span class="text-muted-foreground">{upFirst(worded("model"))}</span>
   <select class={FIELD} bind:value={weights}>
     {#each models as m (m.key)}<option value={m.value}>{m.label}</option>{/each}
   </select>

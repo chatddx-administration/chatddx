@@ -3,7 +3,7 @@
   import LoaderCircleIcon from "@lucide/svelte/icons/loader-circle";
   import { api, type Schemas, why } from "$lib/api/client";
   import { t, tn, tp, upFirst } from "$lib/locale";
-  import { fieldName } from "$lib/schema/form";
+  import { fieldLabel } from "$lib/schema/form";
   import { differs, estimated, grouped, languages, mean, named, scattered, unanswered } from "./breakdown";
   import { Following } from "./following.svelte";
 
@@ -176,9 +176,9 @@
   {:else}
     <div class="space-y-8">
       {#each groups as group (group.field)}
-        <section aria-label={group.field === null ? upFirst(t("the whole answer")) : fieldName(group.field)}>
+        <section aria-label={group.field === null ? upFirst(t("the whole answer")) : fieldLabel(group.field)}>
           <h3 class="mb-3 text-sm font-semibold">
-            {group.field === null ? upFirst(t("the whole answer")) : fieldName(group.field)}
+            {group.field === null ? upFirst(t("the whole answer")) : fieldLabel(group.field)}
           </h3>
           <div class="space-y-6">
             {#each group.views as view (view)}
@@ -298,7 +298,7 @@
                       <div
                         class="grid grid-cols-[minmax(0,8rem)_minmax(0,1fr)_2.5rem] items-center gap-x-3 gap-y-1"
                         role="group"
-                        aria-label={t("Configurations")}
+                        aria-label={upFirst(t("configurations"))}
                       >
                         {#each [{ name: got.name, value: latest.means[view] ?? null, own: true, id: 0 }, ...peers.map( (p) => ({ name: p.name, value: p.means[view] ?? null, own: false, id: p.id }) )] as row (row.id)}
                           <span class="truncate text-sm" class:font-medium={row.own}>{row.name}</span>
@@ -380,10 +380,10 @@
           <thead>
             <tr class="text-left text-[0.7rem] tracking-wide text-muted-foreground uppercase">
               <th class="py-1 pr-3 font-medium">{upFirst(t("runs"))}</th>
-              <th class="py-1 pr-3 text-right font-medium">{t("Repeats")}</th>
+              <th class="py-1 pr-3 text-right font-medium">{upFirst(t("repeats"))}</th>
               <th class="py-1 pr-3 text-right font-medium">{tp("job", "failed")}</th>
-              <th class="py-1 pr-3 text-right font-medium">{t("Tokens")}</th>
-              <th class="py-1 font-medium">{t("Languages")}</th>
+              <th class="py-1 pr-3 text-right font-medium">{upFirst(t("tokens"))}</th>
+              <th class="py-1 font-medium">{upFirst(t("languages"))}</th>
             </tr>
           </thead>
           <tbody>

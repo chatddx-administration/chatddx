@@ -1,10 +1,10 @@
 {% extends "base.html" %}
 {% from "macros.html" import heading, section, named, paged with context %}
-{% block title %}{{ _("Updated") }} · ChatDDX{% endblock %}
+{% block title %}{{ _("updated") | upfirst }} · ChatDDX{% endblock %}
 {% block main %}
 <div class="mx-auto max-w-5xl px-4 py-8">
   <nav aria-label="{{ _('Breadcrumb') }}" class="text-sm"><a href="/library">← {{ _("Library") }}</a></nav>
-  {{ heading(_("Updated")) }}
+  {{ heading(_("updated") | upfirst) }}
   {% call section(_("A new version of each")) %}
   {% if updated %}
   {% call paged(updated | length) %}
@@ -17,7 +17,7 @@
   {% endif %}
   {% endcall %}
   {% if refused %}
-  {% call section(_("Not updated")) %}
+  {% call section(_("not updated") | upfirst) %}
   {% call paged(refused | length) %}
   <ul class="space-y-1.5 text-sm" data-paged>
     {% for t, why in refused %}<li><a href="/threads/{{ t.id }}">{{ named(t) }}</a> <span class="text-muted-foreground">{{ t.word | kind }}</span>: <span class="text-warning">{{ why }}</span></li>{% endfor %}

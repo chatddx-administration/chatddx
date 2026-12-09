@@ -234,7 +234,7 @@
     </fieldset>
 
     <fieldset>
-      <legend class="mb-2 font-medium">{t("Reasoning")}</legend>
+      <legend class="mb-2 font-medium">{upFirst(worded("reasoning"))}</legend>
       <div class="flex flex-wrap gap-x-4 gap-y-1">
         {#each REASONING_MODES as [mode, name] (mode)}
           <label class="flex items-center gap-1.5">
@@ -393,7 +393,7 @@
 
     {#if chunks.toolset || toolChoices.length}
       <fieldset>
-        <legend class="mb-2 font-medium">{t("Tools")}</legend>
+        <legend class="mb-2 font-medium">{upFirst(t("tools"))}</legend>
         <ul class="space-y-1">
           {#each held as digest (digest)}
             <li class="flex items-start gap-2">

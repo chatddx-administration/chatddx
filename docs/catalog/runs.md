@@ -70,7 +70,7 @@ Written by `chatddx-dev index` from the messages said in `[parts.runs]`'s code i
 ```
 
 ```
-Answer
+answer
 ```
 
 ```
@@ -95,8 +95,10 @@ judges answered %(answered)s of %(asked)s
 judges answered %(answered)s of %(asked)s
 ```
 
+`a part of a response`
+
 ```
-Reasoning
+reasoning
 ```
 
 ```

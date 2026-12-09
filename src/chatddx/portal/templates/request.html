@@ -18,17 +18,17 @@
 {% endmacro %}
 {% block main %}
 <div class="mx-auto max-w-4xl px-4 py-8">
-  <nav aria-label="{{ _('Breadcrumb') }}" class="text-sm"><a href="/runs/{{ run }}">← {{ _("Run") }}</a></nav>
+  <nav aria-label="{{ _('Breadcrumb') }}" class="text-sm"><a href="/runs/{{ run }}">← {{ _("run") | upfirst }}</a></nav>
   {{ heading(_("Request for %(case)s", case=title), _("The same request in other runs of yours: the same skeleton, engine, cleanup and case, under the same seed.")) }}
 
   {% call section(_("Request")) %}
   {{ facts([
-    (_("Case"), title),
-    (_("Configuration"), skeleton),
-    (_("Engine"), engine),
-    (_("Seed"), seed if seed is not none else _("none, it is greedy")),
-    (_("Replicate"), replicate),
-    (_("Started"), mine.at | when),
+    ("case" | kind | upfirst, title),
+    ("configuration" | kind | upfirst, skeleton),
+    ("engine" | kind | upfirst, engine),
+    (_("seed") | upfirst, seed if seed is not none else _("none, it is greedy")),
+    (_("replicate") | upfirst, replicate),
+    (_("started") | upfirst, mine.at | when),
   ]) }}
   {% endcall %}
 
@@ -37,7 +37,7 @@
   {{ answered(mine.answer) }}
   {% endcall %}
 
-  {% call section(_("Repeats")) %}
+  {% call section(_("repeats") | upfirst) %}
   {% if views | length > 1 %}
   <nav aria-label="{{ _('View') }}" class="mb-4 flex flex-wrap gap-x-3 gap-y-1 text-sm">
     {% for v in views %}
@@ -50,8 +50,8 @@
   <table class="w-full text-sm">
     <thead class="text-left text-xs uppercase tracking-wide text-muted-foreground">
       <tr>
-        <th class="pb-2 pr-4 font-medium">{{ _("Run") }}</th>
-        <th class="pb-2 pr-4 font-medium">{{ _("Replicate") }}</th>
+        <th class="pb-2 pr-4 font-medium">{{ _("run") | upfirst }}</th>
+        <th class="pb-2 pr-4 font-medium">{{ _("replicate") | upfirst }}</th>
         <th class="pb-2 pr-4 font-medium">{{ picked.label if picked else _("Value") }}</th>
         <th class="pb-2 pr-4 font-medium">{{ similarity(none, heading=_("Similarity")) }}</th>
       </tr>

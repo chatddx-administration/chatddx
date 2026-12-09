@@ -28,7 +28,7 @@ SHELVES = (
         },
     ),
     Shelf(
-        N_("Configurations"),
+        N_("configurations"),
         None,
         {
             "configuration": N_(
@@ -84,7 +84,7 @@ SHELVES = (
         },
     ),
     Shelf(
-        N_("Trials"),
+        N_("trials"),
         None,
         {
             "trial": N_(
@@ -94,7 +94,7 @@ SHELVES = (
         },
     ),
     Shelf(
-        N_("Operations"),
+        N_("operations"),
         None,
         {
             "canary_set": N_(

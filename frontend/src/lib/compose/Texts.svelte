@@ -108,12 +108,15 @@
 </script>
 
 <section class="mb-6 border-t border-border/60 pt-4" aria-label={t("Texts")}>
-  <nav class="mb-4 flex flex-wrap items-center gap-1 border-b border-border/60 text-sm" aria-label={t("Languages")}>
+  <nav
+    class="mb-4 flex flex-wrap items-center gap-1 border-b border-border/60 text-sm"
+    aria-label={upFirst(t("languages"))}
+  >
     <button
       type="button"
       class="-mb-px border-b-2 px-3 py-1.5 {shown === null ? 'border-primary font-medium' : 'border-transparent'}"
       aria-current={shown === null ? "page" : undefined}
-      onclick={() => (tab = null)}>{language ? displayLanguage(language) : t("Original")}</button
+      onclick={() => (tab = null)}>{upFirst(language ? displayLanguage(language) : t("original"))}</button
     >
     {#each languages as l (l)}
       {@const [done, all] = counted(texts, into[l] ?? {})}
@@ -123,7 +126,7 @@
         class="-mb-px border-b-2 px-3 py-1.5 {shown === l ? 'border-primary font-medium' : 'border-transparent'}"
         aria-current={shown === l ? "page" : undefined}
         onclick={() => (tab = l)}
-        >{displayLanguage(l)}{#if done < all}<span
+        >{upFirst(displayLanguage(l))}{#if done < all}<span
             class="ml-1 inline-block size-1.5 rounded-full bg-destructive align-super"
             aria-hidden="true"
           ></span>{/if}
@@ -248,7 +251,9 @@
     {/snippet}
     <div class="space-y-5 text-sm">
       <p class="hidden grid-cols-2 gap-2 text-xs text-muted-foreground @3xl:grid" aria-hidden="true">
-        <span>{language ? displayLanguage(language) : t("Original")}</span><span>{displayLanguage(l)}</span>
+        <span>{upFirst(language ? displayLanguage(language) : t("original"))}</span><span
+          >{upFirst(displayLanguage(l))}</span
+        >
       </p>
 
       {#if chunks.instructions}

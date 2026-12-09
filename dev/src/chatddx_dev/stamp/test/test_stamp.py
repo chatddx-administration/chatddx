@@ -236,7 +236,6 @@ def test_docs_stamps_each_change_to_a_doc_since_the_commit_it_is_given_or_checks
     assert (tmp_path / "AGENTS.md").read_text() == restamped("a\nB\n", "a\nB\nc\n")
 
 
-@pytest.mark.slow
 @needs_git
 @pytest.mark.usefixtures("as_bob")
 def test_docs_stamps_a_catalog_s_translations_since_the_commit_alone(

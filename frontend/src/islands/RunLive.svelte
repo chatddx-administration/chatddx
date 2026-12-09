@@ -119,13 +119,15 @@
             {#if item.why}<span class="text-muted-foreground">{item.why}</span>{/if}
           </summary>
           {#if item.text.reasoning}
-            <p class="mt-2 text-xs font-medium text-muted-foreground">{t("Reasoning")}</p>
+            <p class="mt-2 text-xs font-medium text-muted-foreground">
+              {upFirst(tp("a part of a response", "reasoning"))}
+            </p>
             <div class="mt-1 max-h-48 overflow-y-auto whitespace-pre-wrap font-mono text-xs text-muted-foreground">
               {item.text.reasoning}
             </div>
           {/if}
           {#if item.text.content || item.text.tool_call}
-            <p class="mt-2 text-xs font-medium text-muted-foreground">{t("Answer")}</p>
+            <p class="mt-2 text-xs font-medium text-muted-foreground">{upFirst(t("answer"))}</p>
             <div class="mt-1 max-h-72 overflow-y-auto whitespace-pre-wrap font-mono text-xs">
               {item.text.content}{item.text.tool_call}
             </div>

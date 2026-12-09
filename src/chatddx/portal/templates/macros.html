@@ -164,10 +164,10 @@
     <thead class="text-left text-xs uppercase tracking-wide text-muted-foreground">
       <tr>
         <th class="pb-2 pr-2 font-medium"><span class="sr-only">{{ _("Compare") }}</span></th>
-        <th class="pb-2 pr-4 font-medium">{{ _("Started") }}</th>
-        <th class="pb-2 pr-4 font-medium">{{ _("Run") }}</th>
-        <th class="pb-2 pr-4 font-medium">{{ _("Outcomes") }}</th>
-        <th class="pb-2 pr-4 font-medium">{{ _("Finished") }}</th>
+        <th class="pb-2 pr-4 font-medium">{{ _("started") | upfirst }}</th>
+        <th class="pb-2 pr-4 font-medium">{{ _("run") | upfirst }}</th>
+        <th class="pb-2 pr-4 font-medium">{{ _("outcomes") | upfirst }}</th>
+        <th class="pb-2 pr-4 font-medium">{{ _("finished") | upfirst }}</th>
         <th class="pb-2 pr-4 font-medium">{{ _("Job") }}</th>
         {% if left %}<th class="pb-2 font-medium">{{ _("Left to score") }}</th>{% endif %}
       </tr>
@@ -219,7 +219,7 @@
 {% macro refusal(typed, request) %}
 {% if typed %}
 <div role="alert" class="mb-6 rounded-lg border border-destructive/30 bg-destructive/10 p-3 text-sm">
-  <p class="font-medium text-destructive">{{ _("Not saved") if request.method == "POST" else _("can't be shown") | upfirst }}</p>
+  <p class="font-medium text-destructive">{{ _("not saved") | upfirst if request.method == "POST" else _("can't be shown") | upfirst }}</p>
   {% for refused in typed.refused %}<p class="mt-1 [overflow-wrap:anywhere]">{{ refused }}</p>{% endfor %}
   {% if request.method == "POST" and typed.kept %}<p class="mt-1 text-muted-foreground">{{ _("What you typed is kept below, and what was refused is marked there: set it right and send it again.") }}</p>{% endif %}
 </div>

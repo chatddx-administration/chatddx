@@ -91,8 +91,7 @@ each code path that says it.
 - **Checked**, built: `chatddx locale check` fails on messages said alike, their words the same but for case and ending
   punctuation, in the same context or in one that says only where it comes from, `refusal` or `whoops`
   (`src/chatddx/locale/locale.py:said_alike`); what holds no words, `%(label)s: %(said)s`, is layout and left out.
-- **Left as they are**: the kinds' words in their context `kind`, beside the same word said otherwise, till "Open" 1 is
-  settled; and a finding's message in its code's context, its code the scenario.
+- **Left as they are**: a finding's message in its code's context, its code the scenario.
 
 ### The server
 
@@ -123,8 +122,11 @@ each code path that says it.
     `pgettext_noop` marks, translated with `pgettext()` and the same context.
 - **A kind's word**, built: drawn by one filter, `{{ word | kind }}`, translated with `pgettext("kind", …)` from
   `src/chatddx/portal/shelves.py:_WORDS`, which a no-op `pgettext_noop` marks and boot holds to the kinds shelved and
-  shown in the World, so that whether Swedish translates it is decided in the catalog (see "Open"). A list of kinds is
-  sorted by its words as said (`src/chatddx/portal/shelves.py:Shelved.display_kind`).
+  shown in the World. Decided: a kind's word is translated wherever it is shown, and is the one message for that word,
+  its heading or column raising it, the context `kind` telling it from the same word said as a state or a purpose
+  (`reasoning`, `judge`); the English is the kind's identifier, in the address (`?kind=case`), the API and the glossary,
+  and the Library's overview shows it as code beside the word, to teach the data model. A list of kinds is sorted by its
+  words as said (`src/chatddx/portal/shelves.py:Shelved.display_kind`).
 - **How a message is written**, as every page's are:
   - a sentence with links or markup in it a `{% trans %}` block, the markup in its message;
   - what is set apart by `·` a message apiece, the separator left out;
@@ -384,24 +386,20 @@ Each step leaves the portal working in English, and Swedish appearing only where
      know: `Delete it` is _Radera_, `Its versions` _Versioner_.
    - **Decided: one message for ops**, `Copy this and send it to drift@chatddx.com:`, wherever a page or an island
      passes something on, the address written into it until it is a setting.
-   - **Open: the kinds' words** (see "Open") are drafted translated, as `kind` messages a reviewer can leave unreviewed
-     to keep them English.
+   - **Decided: the kinds' words are translated**, the English beside them in the Library (see "A kind's word").
 8. **Numbers**: the global default, `1 000.34`, wherever the server and the islands write a number, counts put into
    messages among them.
 
 ## Open
 
-1. **The kinds' words**: translated, kept as the glossary's (they are the API's, the docs' and the address's,
-   `?kind=configuration`), or both, as the Library is to teach the data model. Step 2 draws them in one place, so this
-   is settled in the catalog whenever it is.
-2. **Refusals**: they are English. A code for each, translated where shown; translated where shown with the English as
+1. **Refusals**: they are English. A code for each, translated where shown; translated where shown with the English as
    the key, as a whoops's `said` is; or English for now. A whoops is settled (see "Start with this"), and so is a
    finding, by its code (see "Findings"), and a refusal, by its wording (see "Refusals").
-3. **What data sets hold**: a schema's titles and descriptions in more than one language is a question of the data
+2. **What data sets hold**: a schema's titles and descriptions in more than one language is a question of the data
    format, and left out of these steps.
-4. **A locale with more plural forms** than one and other: the islands' `t()` would need gettext's forms in the order of
+3. **A locale with more plural forms** than one and other: the islands' `t()` would need gettext's forms in the order of
    CLDR's categories, which Babel derives its own from.
-5. **A catalog bounded by its classes**: a message is of a word (a kind, field, outcome, action or heading), a state
+4. **A catalog bounded by its classes**: a message is of a word (a kind, field, outcome, action or heading), a state
    (with what it is about beside it rather than in it, so that a state is one message whatever it is about), an
    explanation (one to a word, wherever the word is shown), a refusal (each a case to prevent), a layout (names and
    values put together), or free prose (under a budget of its own). The states are each a fixed set (see "How a message

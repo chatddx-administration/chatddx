@@ -39,7 +39,7 @@
   {% else %}
   <p class="text-sm text-muted-foreground">{{ _("none you see") | upfirst }}.</p>
   {% endfor %}
-  <h2 class="mb-1 mt-6 text-sm font-semibold">{{ _("Judges") }}</h2>
+  <h2 class="mb-1 mt-6 text-sm font-semibold">{{ _("judges") | upfirst }}</h2>
   <ol class="space-y-0.5 text-sm">
     {% for t, model in judges %}{{ entry(t, pgettext("a model", "under %(model)s", model=model)) }}{% else %}<li class="text-muted-foreground">{{ _("none you see") | upfirst }}.</li>{% endfor %}
   </ol>
@@ -47,7 +47,7 @@
   <p class="mt-4 text-xs leading-relaxed text-muted-foreground">{{ _("Each one you see, yours first: the scorers by the expectation schema they grade against, the judges by the model they are asked under.") }}</p>
   {% endcall %}
 
-  {% call pane({"scorer": _("Scorer"), "judge": _("Judge")}.get(shown.word, shown.word)) %}
+  {% call pane(shown.word | kind | upfirst) %}
   <header class="mb-4">
     <h1 class="text-xl font-bold tracking-tight">{{ named(shown) }}</h1>
     <p class="mt-1 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-muted-foreground">
@@ -75,7 +75,7 @@
     <div class="overflow-x-auto">
       <table class="w-full text-sm">
         <thead class="text-left text-xs text-muted-foreground">
-          <tr><th class="{{ th }}">{{ _("View") }}</th><th class="{{ th }}">{{ _("Metric") }}</th><th class="{{ th }}">{{ _("Answer") }}</th><th class="{{ th }}">{{ _("Expectation") }}</th><th class="{{ th }}">{{ _("Judge") }}</th><th class="{{ th }}">{{ _("Parameters") }}</th></tr>
+          <tr><th class="{{ th }}">{{ _("View") }}</th><th class="{{ th }}">{{ _("metric") | upfirst }}</th><th class="{{ th }}">{{ _("answer") | upfirst }}</th><th class="{{ th }}">{{ "expectation" | kind | upfirst }}</th><th class="{{ th }}">{{ "judge" | kind | upfirst }}</th><th class="{{ th }}">{{ _("Parameters") }}</th></tr>
         </thead>
         <tbody>
           {% for v in scorer.views %}
@@ -102,7 +102,7 @@
     {{ facts([
       (_("Configurations read"), reads),
       (_("Configurations left out"), skips),
-      (_("Expected"), ngettext("%(expected)s of the %(num)s case you see", "%(expected)s of the %(num)s cases you see", every, expected=c.expected)),
+      (_("expected") | upfirst, ngettext("%(expected)s of the %(num)s case you see", "%(expected)s of the %(num)s cases you see", every, expected=c.expected)),
     ]) }}
     {% if c.choosing %}
     {% set choosing %}{% for f in c.choosing %}<a class="bench" href="/review/{{ f.id }}">{{ f.name }}</a>{{ ", " if not loop.last }}{% endfor %}{% endset %}
@@ -117,14 +117,14 @@
     <p class="mt-3 text-xs text-muted-foreground">{{ _("A view reads a configuration's answers where its output's schema offers what the view picks; a case is graded only where you expect something of it, which is written in Review.") }}</p>
   </section>
 
-  <section class="{{ part }}" aria-label="{{ _('Scores') }}">
-    <h2 class="{{ h2 }}">{{ _("Scores") }}</h2>
+  <section class="{{ part }}" aria-label="{{ _('scores') | upfirst }}">
+    <h2 class="{{ h2 }}">{{ _("scores") | upfirst }}</h2>
     {% if scorer.fared %}
     {% call paged(scorer.fared | length) %}
     <div class="overflow-x-auto">
       <table class="w-full text-sm">
         <thead class="text-left text-xs text-muted-foreground">
-          <tr><th class="{{ th }}">{{ _("Run") }}</th>{% for v in scorer.views %}<th class="{{ th }}">{{ v.label }}</th>{% endfor %}</tr>
+          <tr><th class="{{ th }}">{{ _("run") | upfirst }}</th>{% for v in scorer.views %}<th class="{{ th }}">{{ v.label }}</th>{% endfor %}</tr>
         </thead>
         <tbody data-paged>
           {% for f in scorer.fared %}
@@ -151,10 +151,10 @@
     {% set configuration %}{% call asks(judge.configuration) %}/compose/{{ judge.configuration.thread }}{% endcall %}{% endset %}
     {{ facts([
       (_("Request"), configuration),
-      (_("Model"), judge.model),
+      ("model" | kind | upfirst, judge.model),
       ((_("seeds") | upfirst), judge.seeds | join(", ")),
-      (_("Slots"), judge.fill),
-      (_("Endpoint"), judge.sent or judge.unsent),
+      (_("slots") | upfirst, judge.fill),
+      (_("endpoint") | upfirst, judge.sent or judge.unsent),
     ]) }}
   </section>
 
@@ -188,7 +188,7 @@
         <select name="view" class="{{ field }}">
           {% for a in judge.asked_by %}<option value="{{ a.key }}"{% if a.key == r.by.key %} selected{% endif %}>{{ named(a.scorer) }} · {{ a.label }}</option>{% endfor %}
         </select></label>
-      <label class="grid gap-1"><span class="text-xs text-muted-foreground">{{ _("Case") }}</span>
+      <label class="grid gap-1"><span class="text-xs text-muted-foreground">{{ "case" | kind | upfirst }}</span>
         <select name="family" class="{{ field }}">
           {% for f in r.families %}<option value="{{ f.id }}"{% if r.family and f.id == r.family.id %} selected{% endif %}>{{ f.name }}</option>{% else %}<option value="">{{ _("none you see") }}</option>{% endfor %}
         </select></label>
@@ -214,14 +214,14 @@
     <script type="application/json" id="scoring-props">{{ props | tojson }}</script>
   </section>
 
-  <section class="{{ part }}" aria-label="{{ _('Verdicts') }}">
-    <h2 class="{{ h2 }}">{{ _("Verdicts") }}</h2>
+  <section class="{{ part }}" aria-label="{{ _('verdicts') | upfirst }}">
+    <h2 class="{{ h2 }}">{{ _("verdicts") | upfirst }}</h2>
     {% if judge.judged %}
     {% call paged(judge.judged | length) %}
     <div class="overflow-x-auto">
       <table class="w-full text-sm">
         <thead class="text-left text-xs text-muted-foreground">
-          <tr><th class="{{ th }}">{{ _("Scorer") }} · {{ _("View") }}</th><th class="{{ th }}">{{ _("Answers judged") }}</th><th class="{{ th }}"><abbr class="cursor-help no-underline" title="{{ _("The judge's seeds agree on an answer when each gave it the same value.") }}">{{ _("Agreement") }}</abbr></th><th class="{{ th }}">{{ _("A seed gave none") }}</th><th class="{{ th }}">{{ _("Mean") }}</th></tr>
+          <tr><th class="{{ th }}">{{ "scorer" | kind | upfirst }} · {{ _("View") }}</th><th class="{{ th }}">{{ _("Answers judged") }}</th><th class="{{ th }}"><abbr class="cursor-help no-underline" title="{{ _("The judge's seeds agree on an answer when each gave it the same value.") }}">{{ _("Agreement") }}</abbr></th><th class="{{ th }}">{{ _("A seed gave none") }}</th><th class="{{ th }}">{{ _("Mean") }}</th></tr>
         </thead>
         <tbody data-paged>
           {% for j in judge.judged %}
@@ -254,8 +254,8 @@
   </section>
   {% endif %}
 
-  <section class="{{ part }}" aria-label="{{ _('Findings') }}">
-    <h2 class="{{ h2 }}">{{ _("Findings") }}</h2>
+  <section class="{{ part }}" aria-label="{{ _('findings') | upfirst }}">
+    <h2 class="{{ h2 }}">{{ _("findings") | upfirst }}</h2>
     {% for r in refused %}<p class="mb-2 text-sm text-warning">{{ r }}</p>{% endfor %}
     {{ listed_findings(findings) }}
   </section>

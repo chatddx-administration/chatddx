@@ -152,7 +152,7 @@
       <div class="min-w-0">
         <h2 class="text-base font-semibold">{t("Request")}</h2>
         <p class="text-xs text-muted-foreground">
-          {language ? displayLanguage(language) : t("Original")}
+          {upFirst(language ? displayLanguage(language) : t("original"))}
         </p>
       </div>
       <div class="flex shrink-0 items-center gap-2">
@@ -177,13 +177,13 @@
           type="button"
           class="rounded-md px-2 py-0.5 {raw ? '' : 'bg-muted font-medium'}"
           aria-current={raw ? undefined : "page"}
-          onclick={() => (raw = false)}>{t("Formatted")}</button
+          onclick={() => (raw = false)}>{upFirst(t("formatted"))}</button
         >
         <button
           type="button"
           class="rounded-md px-2 py-0.5 {raw ? 'bg-muted font-medium' : ''}"
           aria-current={raw ? "page" : undefined}
-          onclick={() => (raw = true)}>{t("Raw")}</button
+          onclick={() => (raw = true)}>{upFirst(t("raw"))}</button
         >
       </nav>
     {/if}
@@ -254,7 +254,7 @@
               </dd>
             {/each}
             {#if tools.length}
-              <dt class="text-muted-foreground">{t("Tools")}</dt>
+              <dt class="text-muted-foreground">{upFirst(t("tools"))}</dt>
               <dd>{tools.join(", ")}</dd>
             {/if}
             <dt class="text-muted-foreground">{upFirst(t("the answer"))}</dt>

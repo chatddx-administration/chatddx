@@ -9,7 +9,7 @@
   {% if not trials %}
   <p class="text-sm text-muted-foreground">{{ _("none") | upfirst }}. {% trans %}Trials are picked on the <a href="/library?kind=trial">trial tab</a> of the Library.{% endtrans %}</p>
   {% else %}
-  {% call section(_("Trials")) %}{{ runner(trials, orders) }}{% endcall %}
+  {% call section(_("trials") | upfirst) %}{{ runner(trials, orders) }}{% endcall %}
   {% endif %}
 </div>
 {% endblock %}

@@ -84,7 +84,7 @@ version %(at)s of %(last)s
 ```
 
 ```
-Versions
+versions
 ```
 
 ## `frontend/src/lib/review/Faring.svelte`
@@ -102,11 +102,7 @@ Above
 ```
 
 ```
-Configuration
-```
-
-```
-Configurations
+configurations
 ```
 
 ```
@@ -156,11 +152,11 @@ Replicate %(n)s: %(value)s
 ```
 
 ```
-Replicates
+replicates
 ```
 
 ```
-Scores
+scores
 ```
 
 ```
@@ -214,7 +210,7 @@ Close
 ```
 
 ```
-Found
+found
 ```
 
 ```
@@ -222,7 +218,7 @@ Measuring
 ```
 
 ```
-Missed
+missed
 ```
 
 ```

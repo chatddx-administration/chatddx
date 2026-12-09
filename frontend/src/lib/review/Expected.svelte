@@ -50,7 +50,7 @@
       : ''}"
     inert={measure.field !== null}
   >
-    <nav class="mb-2 flex items-center gap-2 text-xs" aria-label={t("Versions")}>
+    <nav class="mb-2 flex items-center gap-2 text-xs" aria-label={upFirst(t("versions"))}>
       <button
         type="button"
         class="rounded-md border border-border px-2 py-0.5 hover:bg-muted disabled:opacity-40"

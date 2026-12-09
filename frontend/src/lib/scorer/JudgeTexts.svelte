@@ -10,6 +10,7 @@
   import { api } from "$lib/api/client";
   import Findings from "$lib/editors/Findings.svelte";
   import { type Checked, checked, type Component } from "$lib/editors/writing";
+  import { worded } from "$lib/kinds";
   import { displayList, t, upFirst } from "$lib/locale";
   import { type Part, rewritten } from "./rewriting";
   import TextSegments from "./TextSegments.svelte";
@@ -127,7 +128,12 @@
   <div class="grid gap-3 lg:grid-cols-2">
     <div class="space-y-3">
       {#if parts.instructions}
-        <TextSegments label={t("Instructions")} segs={instructions} set={(s) => (instructions = s)} inserts={guiding} />
+        <TextSegments
+          label={upFirst(worded("instructions"))}
+          segs={instructions}
+          set={(s) => (instructions = s)}
+          inserts={guiding}
+        />
       {/if}
       {#if parts.output}
         <TextSegments
@@ -139,7 +145,7 @@
       {/if}
       {#if parts.prompt}
         <TextSegments
-          label={t("Prompt")}
+          label={upFirst(worded("prompt"))}
           segs={prompt}
           set={(s) => (prompt = s)}
           slots={judgeSlots}

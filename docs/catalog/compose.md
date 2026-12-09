@@ -122,7 +122,7 @@ cases
 ```
 
 ```
-Configurations
+configurations
 ```
 
 `job`
@@ -132,7 +132,7 @@ failed
 ```
 
 ```
-Languages
+languages
 ```
 
 ```
@@ -156,7 +156,7 @@ out of date
 ```
 
 ```
-Repeats
+repeats
 ```
 
 ```
@@ -172,7 +172,7 @@ the whole answer
 ```
 
 ```
-Tokens
+tokens
 ```
 
 `cases`
@@ -208,7 +208,7 @@ Pick by tag or language
 ```
 
 ```
-Replicates
+replicates
 ```
 
 ```
@@ -288,7 +288,7 @@ Compiles it again as it is written now, saved or not
 ```
 
 ```
-Formatted
+formatted
 ```
 
 ```
@@ -296,7 +296,7 @@ not translated yet
 ```
 
 ```
-Original
+original
 ```
 
 ```
@@ -308,7 +308,7 @@ Put between them as it is compiled
 ```
 
 ```
-Raw
+raw
 ```
 
 `change`
@@ -334,7 +334,7 @@ Tool guidance
 ```
 
 ```
-Tools
+tools
 ```
 
 ```
@@ -480,10 +480,6 @@ Read JSON out of the answer, checked against a schema
 ```
 
 ```
-Reasoning
-```
-
-```
 Reasoning token budget
 ```
 
@@ -552,7 +548,7 @@ Tool rounds
 ```
 
 ```
-Tools
+tools
 ```
 
 ```
@@ -578,7 +574,7 @@ Appendix layout
 ```
 
 ```
-Languages
+languages
 ```
 
 ```
@@ -590,7 +586,7 @@ none
 ```
 
 ```
-Original
+original
 ```
 
 ```
@@ -698,15 +694,11 @@ Compose
 ```
 
 ```
-Configuration
+configurations
 ```
 
 ```
-Configurations
-```
-
-```
-Findings
+findings
 ```
 
 ```
@@ -770,7 +762,7 @@ version %(at)s of %(last)s
 ```
 
 ```
-Versions
+versions
 ```
 
 ## `src/chatddx/portal/templates/gathering.html`
@@ -828,10 +820,6 @@ By case, under %(view)s
 ```
 
 ```
-Case
-```
-
-```
 cases
 ```
 
@@ -840,7 +828,7 @@ language
 ```
 
 ```
-Languages
+languages
 ```
 
 ```
@@ -860,15 +848,15 @@ Repeat
 ```
 
 ```
-Repeats
+repeats
 ```
 
 ```
-Replicate
+replicate
 ```
 
 ```
-Replicates
+replicates
 ```
 
 ```
@@ -876,7 +864,7 @@ Review run
 ```
 
 ```
-Run
+run
 ```
 
 ```
@@ -884,11 +872,11 @@ runs
 ```
 
 ```
-Scored
+scored
 ```
 
 ```
-Scores
+scores
 ```
 
 `cases`

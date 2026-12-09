@@ -1,6 +1,6 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
-import { authored, blank, deref, fieldName, glimpse, kept, pruned, type Schema, widget } from "./form";
+import { authored, blank, deref, fieldLabel, fieldName, glimpse, kept, pruned, type Schema, widget } from "./form";
 
 const TARGETS = JSON.parse(
   readFileSync(new URL("../../../../worlds/test/_data/schemas/targets.json", import.meta.url), "utf8"),
@@ -115,8 +115,10 @@ describe("a union told apart by a field each of its members fixes", () => {
 describe("a field's name", () => {
   it("is its own, spaced, but for those worded for clinicians", () => {
     expect(fieldName("author")).toBe("author");
-    expect(fieldName("dont_miss")).toBe("Must not be missed");
-    expect(fieldName("text")).toBe("Own note");
+    expect(fieldName("dont_miss")).toBe("must not be missed");
+    expect(fieldName("text")).toBe("own note");
+    expect(fieldLabel("text")).toBe("Own note");
+    expect(fieldLabel("author")).toBe("author");
     expect(fieldName("comment")).toBe("comment");
   });
 });

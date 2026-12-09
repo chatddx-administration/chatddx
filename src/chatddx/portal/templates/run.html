@@ -1,6 +1,6 @@
 {% extends "base.html" %}
 {% from "macros.html" import heading, section, facts, findings, outcome, json, job, mean, paged, run_title %}
-{% block title %}{{ _("Run") }} · ChatDDX{% endblock %}
+{% block title %}{{ _("run") | upfirst }} · ChatDDX{% endblock %}
 {% block main %}
 <div class="mx-auto max-w-5xl px-4 py-8">
   <nav aria-label="{{ _('Breadcrumb') }}" class="text-sm"><a href="/runs">← {{ _("runs") | upfirst }}</a></nav>
@@ -25,30 +25,30 @@
   </div>
   {% endif %}
 
-  {% call section(_("Run")) %}
+  {% call section(_("run") | upfirst) %}
   {% set trial_held %}{% if trial %}<a href="/threads/{{ trial[0] }}">{{ trial[1] }}</a> {% endif %}<span class="font-mono text-xs text-muted-foreground">{{ run.trial | short }}</span>{% endset %}
   {% set held %}{% if configuration %}<a href="{{ configuration[0] }}">{{ configuration[1] }}</a>{% else %}{{ run.skeleton | short }}{% endif %}{% endset %}
   {% set started_with %}{% for other, language in together %}<a href="/runs/{{ other }}">{{ _("%(name)s, in %(language)s", name=(other | string)[:8], language=language | language if language else _("a language unknown")) }}</a>{% if not loop.last %}; {% endif %}{% else %}—{% endfor %}{% endset %}
   {{ facts([
-    (_("Started"), run.at | when),
+    (_("started") | upfirst, run.at | when),
     ((_("language") | upfirst), run.language | language if run.language else "—"),
     (_("Started with"), started_with),
-    (_("Finished"), run.finished_at | when),
+    (_("finished") | upfirst, run.finished_at | when),
     (_("Job"), job(run.job)),
-    (_("Configuration"), held),
-    (_("Model"), (run.model or "—") if run.latest else _("%(model)s, an earlier engine", model=run.model or "—")),
-    (_("Engine"), engine),
+    ("configuration" | kind | upfirst, held),
+    ("model" | kind | upfirst, (run.model or "—") if run.latest else _("%(model)s, an earlier engine", model=run.model or "—")),
+    ("engine" | kind | upfirst, engine),
     ((_("cases") | upfirst), run.cases | length),
     ((_("seeds") | upfirst), run.seeds | join(", ")),
-    (_("Trial"), trial_held),
+    ("trial" | kind | upfirst, trial_held),
     (_("Rig"), run.rig.distribution ~ " " ~ run.rig.version ~ (" (" ~ run.rig.revision ~ ")" if run.rig.revision else "")),
   ]) }}
   {% endcall %}
 
-  {% call section(_("Findings")) %}
-  <h3>{{ _("Recorded") }}</h3>
+  {% call section(_("findings") | upfirst) %}
+  <h3>{{ _("recorded") | upfirst }}</h3>
   {{ findings(run.noted) }}
-  <h3>{{ _("Checked now") }}</h3>
+  <h3>{{ _("checked now") | upfirst }}</h3>
   {{ findings(run.findings) }}
   {% endcall %}
 
@@ -60,12 +60,12 @@
   </div>
   <script type="application/json" id="run-live-props">{{ live | tojson }}</script>
   {% else %}
-  {% call section(_("Items")) %}
+  {% call section(_("items") | upfirst) %}
   {% call paged(run.items | length) %}
   <div class="overflow-x-auto">
     <table class="w-full text-sm">
       <thead class="text-left text-xs uppercase tracking-wide text-muted-foreground">
-        <tr><th class="pb-2 pr-4 font-medium">{{ _("Case") }}</th><th class="pb-2 pr-4 font-medium">{{ _("Replicate") }}</th><th class="pb-2 pr-4 font-medium">{{ _("Outcome") }}</th><th class="pb-2 pr-4 font-medium">{{ _("Tokens") }}</th></tr>
+        <tr><th class="pb-2 pr-4 font-medium">{{ "case" | kind | upfirst }}</th><th class="pb-2 pr-4 font-medium">{{ _("replicate") | upfirst }}</th><th class="pb-2 pr-4 font-medium">{{ _("outcome") | upfirst }}</th><th class="pb-2 pr-4 font-medium">{{ _("tokens") | upfirst }}</th></tr>
       </thead>
       <tbody data-paged>
         {% for item in run.items %}
@@ -84,7 +84,7 @@
   {% endcall %}
   {% endcall %}
 
-  {% call section(_("Scores")) %}
+  {% call section(_("scores") | upfirst) %}
   {% for graded, rows, units in scores %}
   <div class="mb-6 last:mb-0">
     <h3>{{ graded.name }}
@@ -96,7 +96,7 @@
     <div class="overflow-x-auto">
       <table class="w-full text-sm">
         <thead class="text-left text-xs uppercase tracking-wide text-muted-foreground">
-          <tr><th class="pb-2 pr-4 font-medium">{{ _("Case") }}</th>{% for label in graded.labels %}<th class="pb-2 pr-4 font-medium">{{ label }}</th>{% endfor %}</tr>
+          <tr><th class="pb-2 pr-4 font-medium">{{ "case" | kind | upfirst }}</th>{% for label in graded.labels %}<th class="pb-2 pr-4 font-medium">{{ label }}</th>{% endfor %}</tr>
         </thead>
         <tbody data-paged>
           {% for case, at, values in rows %}

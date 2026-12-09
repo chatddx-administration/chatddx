@@ -14,22 +14,22 @@
   {{ heading(_("%(configuration)s, version %(n)s, on %(cases)s", configuration=held.name, n=p.version, cases=titles[held.rows[0].case] if held.cases == 1 else counted), p.at | when) }}
   {% endif %}
 
-  {% call section(_("Run")) %}
+  {% call section(_("run") | upfirst) %}
   {% set runs %}{% for r in held.runs %}<a href="/runs/{{ r.run }}">{% set said = r.language | language if r.language else _("a language unknown") %}{% if r.repeat %}{{ _("%(run)s, the repeat in %(language)s", run=(r.run | string)[:8], language=said) }}{% else %}{{ _("%(run)s, the original in %(language)s", run=(r.run | string)[:8], language=said) }}{% endif %}</a>{% if not loop.last %}; {% endif %}{% endfor %}{% endset %}
   {% set languages %}{% for l in p.languages %}{{ l.language | language if l.language else "—" }} {{ l.cases }}{% if not loop.last %}, {% endif %}{% endfor %}{% endset %}
   {% set unanswered %}{% if p.missing %}<span class="text-destructive">{{ ngettext("%(missing)s of %(of)s case unanswered", "%(missing)s of %(of)s cases unanswered", held.cases, missing=p.missing, of=held.cases) }}</span>{% else %}—{% endif %}{% endset %}
   {% set before %}{% if b %}<a href="/gatherings/{{ b.point.started }}?configuration={{ held.configuration }}">v{{ b.point.version }} · {{ b.point.at | when }}</a>{% else %}—{% endif %}{% endset %}
   {{ facts([
     (_("Baseline"), held.tag ~ " · " ~ counted) if held.shape == "baseline" else ((_("cases") | upfirst), counted),
-    (_("Languages"), languages),
+    (_("languages") | upfirst, languages),
     (pgettext("cases", "Unanswered"), unanswered),
-    (_("Scored"), _("out of date") if p.stale else _("up to date")),
+    (_("scored") | upfirst, _("out of date") if p.stale else _("up to date")),
     ((_("runs") | upfirst), runs),
     (_("Previous run"), before),
   ]) }}
   {% endcall %}
 
-  {% call section(_("Scores")) %}
+  {% call section(_("scores") | upfirst) %}
   <div class="overflow-x-auto">
     <table class="w-full text-sm">
       <thead class="text-left text-xs text-muted-foreground">
@@ -38,7 +38,7 @@
           <th class="pb-2 pr-4 text-right font-medium">{{ _("Mean") }}</th>
           <th class="pb-2 pr-4 text-right font-medium">±95%</th>
           <th class="pb-2 pr-4 text-right font-medium">{{ _("cases") | upfirst }}</th>
-          <th class="pb-2 pr-4 text-right font-medium">{{ _("Repeats") }}</th>
+          <th class="pb-2 pr-4 text-right font-medium">{{ _("repeats") | upfirst }}</th>
           <th class="pb-2 text-right font-medium">Δ</th>
         </tr>
       </thead>
@@ -69,9 +69,9 @@
     <table class="w-full text-sm">
       <thead class="text-left text-xs text-muted-foreground">
         <tr>
-          <th class="pb-2 pr-4 font-medium">{{ _("Case") }}</th>
+          <th class="pb-2 pr-4 font-medium">{{ "case" | kind | upfirst }}</th>
           <th class="pb-2 pr-4 font-medium">{{ _("language") | upfirst }}</th>
-          <th class="pb-2 pr-4 text-right font-medium">{{ _("Replicates") if replicated else _("Replicate") }}</th>
+          <th class="pb-2 pr-4 text-right font-medium">{{ _("replicates") | upfirst if replicated else _("replicate") | upfirst }}</th>
           <th class="pb-2 pr-4 text-right font-medium">{{ similarity(none, heading=_("Repeat")) }}</th>
           <th class="pb-2 pr-4 text-right font-medium">{{ _("Mean") }}</th>
           <th class="pb-2 pr-4 text-right font-medium">{{ _("Previous run") }}</th>

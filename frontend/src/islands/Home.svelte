@@ -12,6 +12,7 @@
   import * as NativeSelect from "$lib/components/ui/native-select";
   import { Textarea } from "$lib/components/ui/textarea";
   import { api, type Schemas, why } from "$lib/api/client";
+  import { worded } from "$lib/kinds";
   import { displayLanguage, t, th, tn, tp, upFirst } from "$lib/locale";
   import { watch } from "$lib/runs/events";
   import { begun, failed, fold, streaming } from "$lib/runs/progress";
@@ -184,7 +185,7 @@
       <form class="space-y-5" onsubmit={analyze}>
         <Textarea
           bind:value={text}
-          aria-label={t("Case")}
+          aria-label={upFirst(worded("case"))}
           placeholder={t(
             "65-year-old man with sudden chest pain for 2 hours, radiating to the left arm, nausea, cold sweats. History of hypertension and type 2 diabetes.",
           )}
@@ -204,7 +205,7 @@
         <div class="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
           <div class="flex flex-col gap-4 sm:flex-row">
             <div class="grid gap-2">
-              <Label for="model">{t("Model")}</Label>
+              <Label for="model">{upFirst(worded("model"))}</Label>
               <NativeSelect.Root id="model" class="min-w-52" bind:value={model} disabled={busy}>
                 {#each models as m (m.name)}
                   <NativeSelect.Option value={m.name}>{m.name}</NativeSelect.Option>
@@ -212,7 +213,7 @@
               </NativeSelect.Root>
             </div>
             <div class="grid gap-2">
-              <Label for="configuration">{t("Configuration")}</Label>
+              <Label for="configuration">{upFirst(worded("configuration"))}</Label>
               <NativeSelect.Root id="configuration" bind:value={configuration} disabled={busy}>
                 {#each configurations as c (c.id)}
                   <NativeSelect.Option value={c.id}>{named(c)}</NativeSelect.Option>

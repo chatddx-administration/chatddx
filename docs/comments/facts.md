@@ -57,3 +57,10 @@ Written by `chatddx-dev index` from the comments in `[parts.facts]`'s code in `s
 # sampling, reasoning, size, context and licence, with its chat template, which is
 # google/gemma-4-E4B-it's to the byte. Its config.json and generation_config.json are gated.
 ```
+
+```
+# Provenance: google/medgemma-2-26B-A4B-it's model card at the revision aquaman serves, its
+# sampling, reasoning, size, context and licence, with its chat template, which is
+# google/gemma-4-26B-A4B-it's to the byte, as is the architecture, whose config.json
+# gives the context. Its own config.json and generation_config.json are gated.
+```
