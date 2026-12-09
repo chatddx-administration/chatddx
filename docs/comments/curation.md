@@ -13,6 +13,28 @@ Written by `chatddx-dev index` from the comments in `[parts.curation]`'s code in
 - A comment in or above no name is under its file alone, and comments on lines one after another are one.
 - A stamp pending is a git conflict, from `<<<<<<< signed` to `=======` as last stamped and on to the `>>>>>>>` closing it as written now, till it is stamped.
 
+## `src/chatddx/curation/export.py:_HEADED`
+
+```
+# Policy: a case's appendices are a table under a header of their own, as the data
+# sets write them.
+```
+
+## `src/chatddx/curation/export.py:_Merge.appendix`
+
+```
+# Policy: a person's appendix is named as its thread is, else by the thread; a name
+# the data gives another text is suffixed with the person's login.
+```
+
+## `src/chatddx/curation/export.py:merged`
+
+```
+# Policy: the person's value wins where the data changed the same place since their
+# fork's base; a list of what people wrote is merged an author's item at a time, as
+# the portal keeps one item an author.
+```
+
 ## `src/chatddx/curation/plan.py:_LATE_TABLES`
 
 ```

@@ -190,6 +190,16 @@ Written by `chatddx-dev index` from the comments in `[parts.dev]`'s code in `set
 # Policy: refs/stamped/<branch> marks what was stamped, for dev/stamped.sh to stamp against.
 ```
 
+## `dev/remote.sh`
+
+```
+# shellcheck source=dev/settings.sh
+```
+
+```
+# Dependency: ssh joins the remote command's words with spaces for the host's shell, so each is quoted for it.
+```
+
 ## `dev/settings.sh:setting`
 
 ```

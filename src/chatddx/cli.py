@@ -10,16 +10,28 @@ from collections import Counter
 from collections.abc import Callable, Sequence
 from pathlib import Path
 from types import FrameType
+from typing import Any, cast
 
 import psycopg
 import uvicorn
 from fastapi import FastAPI
+from pydantic import ValidationError
 
 from chatddx import locale, settings
 from chatddx.api.app import app
 from chatddx.bench import Bench
 from chatddx.bench.handles import broken
-from chatddx.curation import load_cases, plan_factors, provision, repair, sync, wipe
+from chatddx.curation import (
+    collect,
+    load_cases,
+    merge,
+    plan_factors,
+    provision,
+    repair,
+    sync,
+    wipe,
+)
+from chatddx.curation.export import FORMAT, Holding
 from chatddx.curation.write import ARCHIVE
 from chatddx.factors.base import resolve
 from chatddx.factors.request import Skeleton
@@ -235,6 +247,81 @@ def _wipe_data(args: argparse.Namespace) -> None:
         lines = wipe(conn, user)
     for line in lines:
         print(line)
+
+
+def _export_data(args: argparse.Namespace) -> None:
+    merging = args.data or args.case or args.dry_run
+    if args.json and (merging or args.source):
+        raise SystemExit(
+            "export-data: --json prints what the store holds and writes no files; "
+            + "--from, --data, --case and --dry-run are the merge's"
+        )
+    if (args.user is None) == (args.source is None):
+        raise SystemExit(
+            "export-data: give a person's login, or --from what export-data --json "
+            + "printed"
+        )
+    if args.user == ARCHIVE:
+        raise SystemExit(
+            f"export-data: {ARCHIVE!r} is what is exported into; it isn't exported"
+        )
+    data = None if args.json else _exported_into(args.world, args.data)
+    if args.source is not None:
+        holding = _holding(args.source)
+    else:
+        with psycopg.connect(settings.database()) as conn:
+            user = People(conn).find(args.user)
+            if user is None:
+                raise SystemExit(f"export-data: no person with login {args.user!r}")
+            try:
+                holding = collect(conn, user)
+            except ValueError as e:
+                raise SystemExit(f"export-data: {e}") from None
+    if data is None:
+        print(holding.model_dump_json(indent=2))
+        return
+    try:
+        lines = merge(holding, data, args.case or (), dry=args.dry_run)
+    except ValueError as e:
+        raise SystemExit(f"export-data: {e}") from None
+    for line in lines:
+        print(line)
+
+
+def _exported_into(world: Path | None, data: Path | None) -> Path:
+    if data is None:
+        found = _world("export-data", world)
+        data = found.path / DATA
+        if not data.is_dir():
+            raise SystemExit(
+                f"export-data: {found.path} has no {DATA}/: give a data set with "
+                + "--data DIR"
+            )
+    if not data.is_dir():
+        raise SystemExit(f"export-data: {data} is no directory")
+    return data
+
+
+def _holding(source: str) -> Holding:
+    where = "stdin" if source == "-" else source
+    try:
+        raw: Any = json.loads(
+            sys.stdin.read() if source == "-" else Path(source).read_text()
+        )
+    except (OSError, json.JSONDecodeError) as e:
+        raise SystemExit(f"export-data: {where}: {e}") from None
+    version: Any = (
+        cast(dict[str, Any], raw).get("version") if isinstance(raw, dict) else None
+    )
+    if version != FORMAT:
+        raise SystemExit(
+            f"export-data: {where} is no export of format {FORMAT}, which this "
+            + f"chatddx reads, but of {version}: export with a chatddx of its revision"
+        )
+    try:
+        return Holding.model_validate(raw)
+    except ValidationError as e:
+        raise SystemExit(f"export-data: {where}: {e}") from None
 
 
 def _import_engine(args: argparse.Namespace) -> None:
@@ -695,6 +782,49 @@ def main(argv: Sequence[str] | None = None) -> None:
     )
     _ = wipe_parser.add_argument("user", help="the person's login")
     wipe_parser.set_defaults(run=_wipe_data)
+
+    exporting = commands.add_parser(
+        "export-data",
+        help="write what a person holds of the archive's cases, their expectations "
+        + "and appendices, into the data set's cases files, for git to keep and "
+        + "sync-archive to load; --json and --from split it between where the store "
+        + "is and where the data set is",
+    )
+    _ = exporting.add_argument(
+        "user", nargs="?", help="the person's login, unless --from is given"
+    )
+    _ = exporting.add_argument(
+        "--json",
+        action="store_true",
+        help="print what the person holds, as --from reads it, and write no files",
+    )
+    _ = exporting.add_argument(
+        "--from",
+        dest="source",
+        metavar="FILE",
+        help="merge what export-data --json printed, a file or - for stdin, instead "
+        + "of reading the store",
+    )
+    _ = exporting.add_argument(
+        "--world", type=Path, help="the World directory (CHATDDX_WORLD)"
+    )
+    _ = exporting.add_argument(
+        "--data",
+        type=Path,
+        help="where to write: a directory with cases-<language>.toml "
+        + f"(the World's {DATA}/)",
+    )
+    _ = exporting.add_argument(
+        "--case",
+        action="append",
+        help="only this case of the data, by its id; given again for more",
+    )
+    _ = exporting.add_argument(
+        "--dry-run",
+        action="store_true",
+        help="say what would be written, write nothing",
+    )
+    exporting.set_defaults(run=_export_data)
 
     imp = commands.add_parser(
         "import-engine",

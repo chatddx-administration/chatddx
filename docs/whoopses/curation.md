@@ -13,6 +13,12 @@ Written by `chatddx-dev index` from the `raise Whoops` and `assert` statements i
 - A statement in no name is under its file alone, and a `Whoops` is any of its subclasses too.
 - A stamp pending is a git conflict, from `<<<<<<< signed` to `=======` as last stamped and on to the `>>>>>>>` closing it as written now, till it is stamped.
 
+## `src/chatddx/curation/export.py:_Merge.expectation`
+
+```
+assert entry is not None
+```
+
 ## `src/chatddx/curation/plan.py:plan_factors.under`
 
 ```

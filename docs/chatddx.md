@@ -109,6 +109,10 @@ must mention "sensitive" in the docs in preparation for the clearance pipeline (
 included. Clearance and sensitivity are considered a moving target until release: own store as cleared by definition,
 and errors as an exception until the clearance pipeline exists.
 
+Expectations and appendices are a clinician's own writing about a case, not content the rig makes from it, and aren't
+sensitive: keeping them de-identified is the clinician's duty, as it is for a typed case, so that they can be exported
+into a data set and kept in git.
+
 In short: Sensitive content may go only where it is cleared to go, so sending it to an engine that isn't cleared, judge
 engines included, must be refused, and so must storing it, showing it at an edge, handing it to a tool's third party or
 exporting it where it isn't.

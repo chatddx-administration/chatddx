@@ -141,6 +141,19 @@ names what `fetch` tells of and `stamp` refuses on: what `turn-start` checks, so
 what `merge` refuses on besides, on the branch once stamped, before it squashes: a failure leaves it stamped, and main
 as it was.
 
+## Remote
+
+`./dev/remote.sh [-t] <app> [argument]...` runs `chatddx` with the arguments on the host of one of Kompismoln's apps,
+over ssh, as `settings.toml`'s `[remote]` reaches it: as root, where the operator's `chatddx` runs as the services do,
+with their World, database and secrets (`docs/parts/deploy.md`, "The NixOS module"). Its output comes back on stdout, so
+that what a deployment holds is fed into the development shell's `chatddx`, as an export is:
+
+```sh
+./dev/remote.sh chatddx export-data alice --json | chatddx export-data --from - --data worlds/kompismoln/_data
+```
+
+`-t` asks for a terminal, for `repl`. What runs there is the revision the app's deploy locked, not the checkout's.
+
 ## Agent
 
 All `./dev/agent.sh` exits 0 but `turn-end`, which exits 2 to have the turn go on, and says nothing unless the agent has

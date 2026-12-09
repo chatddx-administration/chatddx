@@ -194,6 +194,11 @@ deleted flag, a family's language, or what a run varied, replaced and was starte
 runaway cutoff. Recorded at the start, not pinned; the endpoint gives the default.
 `src/chatddx/factors/trial.py:Execution`
 
+:Export (data set) — `chatddx export-data`: writing a person's expectations of the archive's cases, and the appendices
+they send, into a data set's cases files, merged by what their forks changed, theirs taken where both changed; read
+where the store is and merged where the data set is. `src/chatddx/curation/export.py:collect`,
+`src/chatddx/curation/export.py:merge`
+
 :Expectation — The reference data for one case, written to an expectation schema, that a scorer's views grade answers
 against. `src/chatddx/factors/scoring.py:Expectation`
 

@@ -1,4 +1,4 @@
-2026-12-09T16:24:44Z b7abf43 ./dev/check.sh python-tests
+2026-12-09T18:24:09Z 7434522 ./dev/check.sh python-tests
 • python-tests
 ============================= test session starts ==============================
 platform linux -- Python 3.13.18, pytest-9.1.1, pluggy-1.6.0
@@ -7,34 +7,32 @@ configfile: pyproject.toml
 testpaths: dev/src, src
 plugins: xdist-3.8.0, anyio-4.15.1
 created: 4/4 workers
-4 workers [1257 items]
+4 workers [1261 items]
 
 ........................................................................ [  5%]
 ........................................................................ [ 11%]
 ........................................................................ [ 17%]
 ........................................................................ [ 22%]
-...................................................................sssss [ 28%]
-sssssssssssssssssssssssssssss........................................... [ 34%]
-........................................................................ [ 40%]
+........................................................................ [ 28%]
+....................................................ssssssssssssssssssss [ 34%]
+ssssssssssssss.......................................................... [ 39%]
 ........................................................................ [ 45%]
 ........................................................................ [ 51%]
 ........................................................................ [ 57%]
-........................................................................ [ 63%]
+........................................................................ [ 62%]
 ........................................................................ [ 68%]
 ........................................................................ [ 74%]
-........................................................................ [ 80%]
+........................................................................ [ 79%]
 ........................................................................ [ 85%]
 ........................................................................ [ 91%]
 ........................................................................ [ 97%]
-.................................                                        [100%]
+.....................................                                    [100%]
 ================================= slow budget ==================================
-604.0 s in 1223 tests; slow from 0.500 s on
-the quick run takes 54.7 s of it, 9%
-set up once for many tests: tmp_path_factory 0.0 s, cheap_hashing 0.0 s, shipped_test_tools 0.0 s, unsynced_commits 0.0 s, copies 0.0 s, migrated 1.3 s, curated 5.3 s, plan 1.1 s, described 1.4 s, loaded 2.4 s, ran 5.8 s, sampled 10.4 s, pytestconfig 0.0 s, parsed 2.5 s, each 0.2 s
-waited for, made ahead: db 22.8 s
-unmark: src/chatddx/api/test/test_world.py::test_endpoints_say_what_they_serve_and_what_they_re_cleared_for (0.156 s)
-unmark: src/chatddx/repl/test/test_choosing.py::test_save_keeps_the_variation_as_a_configuration_of_one_s_own (0.138 s)
-unmark: src/chatddx/repl/test/test_choosing.py::test_saving_again_is_a_new_version_or_nothing (0.116 s)
-unmark: src/chatddx/runner/test/test_run.py::test_rounds_run_on_the_workers_above_concurrency_1 (0.156 s)
-unmark: src/chatddx/store/test/test_catalog.py::test_titles_fall_back_to_what_a_thread_holds (0.164 s)
-================= 1223 passed, 34 skipped in 241.91s (0:04:01) =================
+565.5 s in 1227 tests; slow from 0.437 s on
+the quick run takes 61.4 s of it, 11%
+set up once for many tests: tmp_path_factory 0.0 s, cheap_hashing 0.0 s, shipped_test_tools 0.0 s, unsynced_commits 0.0 s, copies 0.0 s, migrated 0.8 s, curated 5.0 s, plan 1.5 s, described 1.5 s, loaded 2.1 s, ran 5.4 s, sampled 10.7 s, pytestconfig 0.0 s, parsed 1.4 s, each 0.3 s
+waited for, made ahead: db 3.7 s
+mark slow: dev/src/chatddx_dev/index/test/test_frontend.py::test_a_module_s_facts_are_its_top_level_names_its_class_s_members_and_comments (2.222 s)
+mark slow: src/chatddx/curation/test/test_export.py::test_each_world_s_cases_are_written_as_they_read (1.850 s)
+unmark: src/chatddx/bench/test/test_writes.py::test_a_person_writes_expectations_and_hears_what_the_lints_say (0.085 s)
+================= 1227 passed, 34 skipped in 202.61s (0:03:22) =================

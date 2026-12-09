@@ -1,6 +1,6 @@
-2026-12-09T16:12:33Z cae774f ./dev/check.sh dev
+2026-12-09T18:23:09Z 7434522 ./dev/check.sh dev
 • dev
-1..75
+1..79
 ok 1 agent says how to use it
 ok 2 session-start checks a fresh session and says nothing when it passes
 ok 3 session-start refuses work for what fails, with what it said
@@ -65,14 +65,18 @@ ok 61 merge refuses a branch not based on the tip of main, and stamps nothing
 ok 62 merge refuses a branch checked out in another worktree
 ok 63 operator refuses outside a git repository
 ok 64 operator says how to use it
-ok 65 stamped tells STAMPED as it is set
-ok 66 stamped tells what refs/stamped holds for the branch while HEAD is on it
-ok 67 stamped fails, saying why, when HEAD isn't on what refs/stamped holds
-ok 68 stamped guesses where HEAD left main without refs/stamped
-ok 69 stamped fails, saying why, with nothing to guess
-ok 70 stamped tells nothing outside a git checkout
-ok 71 write writes all, in order, the prose against the commit stamped
-ok 72 write writes those named alone, in its own order
-ok 73 write refuses a write it doesn't have, and writes nothing
-ok 74 write guesses the commit stamped as where HEAD left main
-ok 75 write stops when there is no commit to stamp against
+ok 65 the app's host is reached as settings.toml says, the arguments as given
+ok 66 -t asks ssh for a terminal
+ok 67 each of Kompismoln's apps is named
+ok 68 an app settings.toml doesn't name is refused
+ok 69 stamped tells STAMPED as it is set
+ok 70 stamped tells what refs/stamped holds for the branch while HEAD is on it
+ok 71 stamped fails, saying why, when HEAD isn't on what refs/stamped holds
+ok 72 stamped guesses where HEAD left main without refs/stamped
+ok 73 stamped fails, saying why, with nothing to guess
+ok 74 stamped tells nothing outside a git checkout
+ok 75 write writes all, in order, the prose against the commit stamped
+ok 76 write writes those named alone, in its own order
+ok 77 write refuses a write it doesn't have, and writes nothing
+ok 78 write guesses the commit stamped as where HEAD left main
+ok 79 write stops when there is no commit to stamp against

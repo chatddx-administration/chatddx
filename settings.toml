@@ -162,6 +162,12 @@ told_at_fetch = ["pending"]
 # holds nothing these fail on; the rest is CI's (docs/parts/dev.md, "CI").
 refused_at_merge = ["python-tests", "dev", "docs"]
 
+# What dev/remote.sh reaches: each of Kompismoln's apps by the ssh arguments that reach its host as root, where the
+# operator's chatddx runs as the services do (docs/parts/deploy.md, "On Kompismoln").
+[remote]
+chatddx = ["root@helsinki"]
+chatddx-dev = ["root@stationary"]
+
 # What chatddx.settings.PARTS holds: each part of the project at its stage, as AGENTS.md's "Development stages" names
 # them; its class, the vocabulary it speaks: datamodel, the glossary's terms, ux, what people see and do, or machinery,
 # what makes it run; its doc, if it has one; and the code that makes it, which no other part's code holds.
@@ -239,6 +245,7 @@ code = [
   "dev/check.sh",
   "dev/dev-db.sh",
   "dev/operator.sh",
+  "dev/remote.sh",
   "dev/settings.sh",
   "dev/stamped.sh",
   "dev/write.sh",

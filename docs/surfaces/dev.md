@@ -158,6 +158,9 @@ What a check that runs says is also logged to dev/state/logs/<check>.log, as dev
 * `$CHATDDX_DEV`
 * `$MAIN`
 
+## `remote.sh`
+`dev/remote.sh`
+
 ## `setting`
 `dev/settings.sh:setting`
 

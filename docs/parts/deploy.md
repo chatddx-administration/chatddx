@@ -191,6 +191,8 @@ revision its input is locked to.
   `nixos/nginx.nix` (ACME, the firewall) and `nixos/postgresql.nix` (PostgreSQL 17, its directory kept across the
   ephemeral root, a daily dump into the home); and `chatddx-worlds`, a oneshot before `chatddx-migrate` that copies the
   repository's `worlds/` into the home, since `worlds/kompismoln` refers to the sample's vignettes and `_data`.
+- **From a development shell**: `./dev/remote.sh <app>` runs the operator's `chatddx` on the app's host over ssh, as
+  root, its output back on stdout, as an export is brought into a checkout (`docs/parts/dev.md`, "Remote").
 - **One chatddx to a database server**: the migrations name the writer's and the reader's roles, which are the server's,
   not the database's. chatddx and chatddx-dev are on different hosts.
 - **Shared engines**: both send to pelle, malborg and aquaman, and each holds an endpoint to its capacity on its own, so
