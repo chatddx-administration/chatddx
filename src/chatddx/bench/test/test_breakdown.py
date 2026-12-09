@@ -35,11 +35,14 @@ def test_a_configuration_s_baselines_are_broken_down_by_each_gathering_in_the_or
         assert 0.0 <= point.failed <= 1.0
     assert held.timeline[0].paired == {}
     for at, g in enumerate(held.timeline):
-        shown = bench.baseline(g.point.started, cases)
+        shown = bench.begun(g.point.started, cases)
         assert (
             shown is not None and shown.gathered == g and shown.configuration == thread
         )
+        assert shown.shape == "baseline" and shown.within == set(cases)
         assert shown.before == (held.timeline[at - 1] if at else None)
+        assert set(shown.views) <= set(held.views)
+        assert all(any(v in t.values for t in held.timeline) for v in shown.views)
         assert {c.case for c in shown.cases} >= set(cases)
         assert (
             sum(not c.answered for c in shown.cases if c.case in cases)

@@ -207,6 +207,15 @@
 {%- if value is none -%}—{%- elif unit == "@" -%}@{{ value | int }}{%- else -%}{{ "%.2f" | format(value) }}{%- endif -%}
 {%- endmacro %}
 
+{% macro similarity(level, heading=false) -%}
+{%- set said = {"identical": ("≡", _("alike to the letter")), "equal": ("=", _("alike once spacing, case and formatting are set aside")), "similar": ("≈", _("worded otherwise but of the same value")), "different": ("≠", _("of another value"))} -%}
+{%- if heading -%}
+<abbr class="cursor-help no-underline" title="{{ _("How the repeat answered against the original") }}:{% for mark, meaning in said.values() %}&#10;{{ mark }} {{ meaning }}{% endfor %}">{{ _("Similarity") }}</abbr>
+{%- elif level -%}
+<abbr class="cursor-help no-underline" title="{{ said[level][1] | upfirst }}">{{ said[level][0] }}</abbr>
+{%- else -%}—{%- endif -%}
+{%- endmacro %}
+
 {% macro refusal(typed, request) %}
 {% if typed %}
 <div role="alert" class="mb-6 rounded-lg border border-destructive/30 bg-destructive/10 p-3 text-sm">

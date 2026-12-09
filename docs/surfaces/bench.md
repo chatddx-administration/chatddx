@@ -40,14 +40,18 @@ Finds:
 
 `APPENDICES = ("‹appendix 1›", "‹appendix 2›")`
 
-## `Baseline` `@dataclass(frozen=True)`
-`src/chatddx/bench/breakdown.py:Baseline`
+## `Begun` `@dataclass(frozen=True)`
+`src/chatddx/bench/breakdown.py:Begun`
 
-One baseline gathering of a configuration as a page shows it: itself as its
-breakdown has it, the one before it, its runs, and each case it sent or the
-baseline holds now, those the baseline holds first.
+One gathering of a configuration as a page shows it, `shape` the one it was
+made in, if any, and `within` the cases it is held against: itself, the one before
+it in its shape on cases within those, its runs, and each case it sent or holds,
+those it holds first, on the views both the version it ran and the
+configuration's head offer that any of its gatherings has a value on.
 
 * `configuration: int`
+* `shape: Shape | None`
+* `within: frozenset[str]`
 * `views: tuple[View, ...]`
 * `gathered: Gathered`
 * `before: Gathered | None`
@@ -77,16 +81,19 @@ Raises:
 2. `NotFound`: `"no case {missing[0]} for {seen.person.login}"`
 3. `Invalid`: `"run %(run)s is out of date: run its configuration instead, once that is updated", run=str(run.run)`
 
-## `Bench.baseline`
-`src/chatddx/bench/breakdown.py:baseline`
+## `Bench.begun`
+`src/chatddx/bench/breakdown.py:begun`
 
-The person's baseline gathering begun by `started` on the cases, with the
-configuration's gathering before it, None if it is no such gathering. Costs what
-`breakdown` costs.
+The person's gathering begun by `started` under the configuration, else under
+the one `started` ran: a baseline where its runs make one on the `baseline` cases,
+else a review where they make one, else its runs as they are, each an original;
+with the configuration's gathering before it in its shape, None if `started` began
+none under it. Costs what `breakdown` costs.
 
 * `started: UUID`
-* `cases: Collection[str]`
-* ∟`Baseline | None`
+* `baseline: Collection[str]`
+* `configuration: int | None = None`
+* ∟`Begun | None`
 
 ## `Bench.behind_own`
 `src/chatddx/bench/updating.py:behind_own`
@@ -250,11 +257,12 @@ a seed and its configuration's edit.
 `src/chatddx/bench/gathering.py:gatherings`
 
 Each case's latest gathering under each configuration the person varied and ran
-it under, by case and the configuration's thread, the latest run first. Reads the
-person's runs, their catalog rows and each one's trial.
+it under, by case and the configuration's thread: the run that began it, and its
+runs, the latest first. Reads the person's runs, their catalog rows and each one's
+trial.
 
 * `cases: Collection[str]`
-* ∟`dict[tuple[str, int], list[RunStarted]]`
+* ∟`dict[tuple[str, int], tuple[UUID, list[RunStarted]]]`
 
 ## `Bench.latest_starts`
 `src/chatddx/bench/gathering.py:latest_starts`
@@ -674,6 +682,15 @@ Raises:
 ## `Conflict` `(Worded, ValueError)`
 `src/chatddx/bench/errors.py:Conflict`
 
+## `digests`
+`src/chatddx/bench/observed.py:digests`
+
+A digest of what the response answered, and one of it with spacing, case and
+formatting set aside, both None where it answered nothing.
+
+* `response: dict[str, JsonValue] | None`
+* ∟`tuple[str | None, str | None]`
+
 ## `Drafts`
 `src/chatddx/bench/composing.py:Drafts`
 
@@ -756,16 +773,16 @@ from the gathering before it on the cases both sent, case by case.
 ## `GatheredCase` `@dataclass(frozen=True)`
 `src/chatddx/bench/breakdown.py:GatheredCase`
 
-A baseline case in one gathering: the language it went in, whether its
-replicate answered without failing, whether its repeat answered alike to the
-letter, None where either said nothing, and by view its replicate's value, its
-repeat's and the gathering before's.
+A case in one gathering: the language it went in, whether a replicate of it
+answered without failing, and by view how alike its repeat answered to the
+replicate it repeats, none where either said nothing, each replicate's value, its
+repeat's and the gathering before's mean.
 
 * `case: str`
 * `language: str | None`
 * `answered: bool`
-* `alike: bool | None`
-* `replicate: dict[View, Scored]`
+* `similarity: dict[View, Similarity]`
+* `replicates: dict[View, tuple[Scored, ...]]`
 * `repeat: dict[View, Scored]`
 * `before: dict[View, float]`
 
@@ -1035,10 +1052,11 @@ A finished run as a breakdown reads it, `digest` its version's skeleton and
 ## `Scored` `@dataclass(frozen=True)`
 `src/chatddx/bench/breakdown.py:Scored`
 
-A case's value under a view, with the score it is read from.
+A case's value under a view in one replicate, with the score it is read from.
 
 * `value: float`
 * `score: UUID`
+* `replicate: int`
 
 ## `ScorerStarted` `@dataclass(frozen=True)`
 `src/chatddx/bench/runs.py:ScorerStarted`
@@ -1463,8 +1481,9 @@ Raises:
 ## `Sent` `@dataclass(frozen=True)`
 `src/chatddx/bench/observed.py:Sent`
 
-An item of a run as a breakdown reads it, `said` None where it answered
-nothing.
+An item of a run as a breakdown reads it, `said` a digest of what it answered
+and `read` one of it with spacing, case and formatting set aside, both None where it
+answered nothing.
 
 * `case: str`
 * `replicate: int`
@@ -1472,6 +1491,17 @@ nothing.
 * `seconds: float`
 * `tokens: int | None`
 * `said: str | None`
+* `read: str | None`
+
+## `Shape`
+`src/chatddx/bench/breakdown.py:Shape`
+
+`type Shape = Literal["baseline", "review"]`
+
+## `Similarity`
+`src/chatddx/bench/breakdown.py:Similarity`
+
+`type Similarity = Literal["identical", "equal", "similar", "different"]`
 
 ## `Started` `@dataclass(frozen=True)`
 `src/chatddx/bench/model.py:Started`

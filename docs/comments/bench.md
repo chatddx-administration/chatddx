@@ -13,6 +13,14 @@ Written by `chatddx-dev index` from the comments in `[parts.bench]`'s code in `s
 - A comment in or above no name is under its file alone, and comments on lines one after another are one.
 - A stamp pending is a git conflict, from `<<<<<<< signed` to `=======` as last stamped and on to the `>>>>>>>` closing it as written now, till it is stamped.
 
+## `src/chatddx/bench/breakdown.py:_held`
+
+```
+# Policy: a start is held in a shape only as it could have been made in it, its runs of
+# the cases within alone, each on as many seeds as a seeding holds and of no parts
+# replaced; held in none, each of its runs is an original.
+```
+
 ## `src/chatddx/bench/components.py:_carried`
 
 ```
@@ -57,6 +65,14 @@ Written by `chatddx-dev index` from the comments in `[parts.bench]`'s code in `s
 ```
 # Policy: a thread is behind what it was made from for these reasons, the last three of
 # which leave it unusable until it is updated.
+```
+
+## `src/chatddx/bench/observed.py:_as_read`
+
+```
+# Policy: text read as JSON is held as what it parses to, so that spacing and key order
+# drop out; other text is held with its runs of whitespace as one space and its case
+# folded.
 ```
 
 ## `src/chatddx/bench/observed.py:_RAN`

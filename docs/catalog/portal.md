@@ -1850,6 +1850,14 @@ Written in Review: read here, not written
 ```
 
 ```
+alike once spacing, case and formatting are set aside
+```
+
+```
+alike to the letter
+```
+
+```
 can't be shown
 ```
 
@@ -1923,6 +1931,10 @@ greedy, %(num)s replicates
 halting
 ```
 
+```
+How the repeat answered against the original
+```
+
 `outcome`
 
 ```
@@ -1980,6 +1992,10 @@ Nothing is saved yet
 ```
 
 ```
+of another value
+```
+
+```
 out of date
 ```
 
@@ -2029,6 +2045,10 @@ seed %(seeds)s
 
 ```
 seeds %(seeds)s
+```
+
+```
+Similarity
 ```
 
 ```
@@ -2087,6 +2107,10 @@ What it was made from has moved on
 
 ```
 What you typed is kept below, and what was refused is marked there: set it right and send it again.
+```
+
+```
+worded otherwise but of the same value
 ```
 
 ```

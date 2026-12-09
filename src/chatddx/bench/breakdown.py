@@ -1,20 +1,25 @@
 import math
 from collections import Counter
-from collections.abc import Callable, Collection, Sequence
+from collections.abc import Callable, Collection, Sequence, Set as AbstractSet
 from dataclasses import dataclass
 from datetime import datetime
 from statistics import mean, stdev
+from typing import Literal
 from uuid import UUID
 
 from chatddx.factors.base import resolve
 from chatddx.factors.gatherer import gather
-from chatddx.factors.gathering import BASELINE, Center
+from chatddx.factors.gathering import BASELINE, REVIEW, Center, Seeding
 from chatddx.factors.request import Skeleton
 
-from .observed import Observed, Ran, observed
+from .observed import Observed, Ran, Sent, observed
 from .seen import Seen
 
 type View = tuple[str, int]
+type Similarity = Literal["identical", "equal", "similar", "different"]
+type Shape = Literal["baseline", "review"]
+
+_SHAPES: dict[Shape, tuple[Seeding, ...]] = {"baseline": BASELINE, "review": REVIEW}
 
 
 @dataclass(frozen=True)
@@ -83,6 +88,15 @@ class Breakdown:
     left: dict[UUID, frozenset[str]]
 
 
+@dataclass(frozen=True)
+class _Start:
+    ran: tuple[Ran, ...]
+    replicates: tuple[Observed, ...]
+    repeats: dict[UUID, Observed]
+    point: Point
+    left: dict[UUID, frozenset[str]]
+
+
 def breakdown(
     seen: Seen, thread: int, cases: Collection[str], peers: Collection[int] = ()
 ) -> Breakdown:
@@ -94,14 +108,26 @@ def breakdown(
     within = set(cases)
     offered = _offered(seen)
     views = offered(_head(seen, thread))
-    starts = _baselines(seen, observed(seen, seen.runs()), within)
-    mine = sorted(
-        (p for p in starts if p.ran[0].configuration == thread),
-        key=lambda s: s.point.at,
-    )
-    timeline: list[Gathered] = []
+    starts = _starts(seen, observed(seen, seen.runs()), within, "baseline")
+    mine = [s for s in starts if s.ran[0].configuration == thread]
+    timeline = _timeline(views, mine)
     left = {r: by for s in mine for r, by in s.left.items()}
-    for s in mine:
+    found: list[Peer] = []
+    for other in peers:
+        if other == thread:
+            continue
+        theirs = [s for s in starts if s.ran[0].configuration == other]
+        shared = tuple(v for v in offered(_head(seen, other)) if v in views)
+        if theirs and shared:
+            latest = max(theirs, key=lambda s: s.ran[0].at)
+            found.append(Peer(other, latest.point, shared))
+            left |= latest.left
+    return Breakdown(views, timeline, tuple(found), left)
+
+
+def _timeline(views: Sequence[View], starts: Sequence[_Start]) -> tuple[Gathered, ...]:
+    timeline: list[Gathered] = []
+    for s in sorted(starts, key=lambda s: s.point.at):
         digest = s.ran[0].digest
         assert digest is not None
         values = {
@@ -123,39 +149,30 @@ def breakdown(
                 paired={} if before is None else _paired(views, before.values, values),
             )
         )
-    found: list[Peer] = []
-    for other in peers:
-        if other == thread:
-            continue
-        theirs = [s for s in starts if s.ran[0].configuration == other]
-        shared = tuple(v for v in offered(_head(seen, other)) if v in views)
-        if theirs and shared:
-            latest = max(theirs, key=lambda s: s.ran[0].at)
-            found.append(Peer(other, latest.point, shared))
-            left |= latest.left
-    return Breakdown(views, tuple(timeline), tuple(found), left)
+    return tuple(timeline)
 
 
 @dataclass(frozen=True)
 class Scored:
-    """A case's value under a view, with the score it is read from."""
+    """A case's value under a view in one replicate, with the score it is read from."""
 
     value: float
     score: UUID
+    replicate: int
 
 
 @dataclass(frozen=True)
 class GatheredCase:
-    """A baseline case in one gathering: the language it went in, whether its
-    replicate answered without failing, whether its repeat answered alike to the
-    letter, None where either said nothing, and by view its replicate's value, its
-    repeat's and the gathering before's."""
+    """A case in one gathering: the language it went in, whether a replicate of it
+    answered without failing, and by view how alike its repeat answered to the
+    replicate it repeats, none where either said nothing, each replicate's value, its
+    repeat's and the gathering before's mean."""
 
     case: str
     language: str | None
     answered: bool
-    alike: bool | None
-    replicate: dict[View, Scored]
+    similarity: dict[View, Similarity]
+    replicates: dict[View, tuple[Scored, ...]]
     repeat: dict[View, Scored]
     before: dict[View, float]
 
@@ -168,12 +185,16 @@ class GatheredRun:
 
 
 @dataclass(frozen=True)
-class Baseline:
-    """One baseline gathering of a configuration as a page shows it: itself as its
-    breakdown has it, the one before it, its runs, and each case it sent or the
-    baseline holds now, those the baseline holds first."""
+class Begun:
+    """One gathering of a configuration as a page shows it, `shape` the one it was
+    made in, if any, and `within` the cases it is held against: itself, the one before
+    it in its shape on cases within those, its runs, and each case it sent or holds,
+    those it holds first, on the views both the version it ran and the
+    configuration's head offer that any of its gatherings has a value on."""
 
     configuration: int
+    shape: Shape | None
+    within: frozenset[str]
     views: tuple[View, ...]
     gathered: Gathered
     before: Gathered | None
@@ -181,76 +202,148 @@ class Baseline:
     cases: tuple[GatheredCase, ...]
 
 
-def baseline(seen: Seen, started: UUID, cases: Collection[str]) -> Baseline | None:
-    """The person's baseline gathering begun by `started` on the cases, with the
-    configuration's gathering before it, None if it is no such gathering. Costs what
-    `breakdown` costs."""
-    within = set(cases)
-    starts = _baselines(seen, observed(seen, seen.runs()), within)
-    found = next((s for s in starts if s.point.started == started), None)
-    if found is None or (thread := found.ran[0].configuration) is None:
+def begun(
+    seen: Seen,
+    started: UUID,
+    baseline: Collection[str],
+    configuration: int | None = None,
+) -> Begun | None:
+    """The person's gathering begun by `started` under the configuration, else under
+    the one `started` ran: a baseline where its runs make one on the `baseline` cases,
+    else a review where they make one, else its runs as they are, each an original;
+    with the configuration's gathering before it in its shape, None if `started` began
+    none under it. Costs what `breakdown` costs."""
+    found = observed(seen, seen.runs())
+    together = [o for o in found if o.ran.started_with == started]
+    thread = configuration
+    if thread is None:
+        thread = next(
+            (o.ran.configuration for o in together if o.ran.run == started), None
+        )
+    own = [o for o in together if o.ran.configuration == thread]
+    if not own or thread is None:
         return None
-    held = breakdown(seen, thread, cases)
-    at = next(i for i, g in enumerate(held.timeline) if g.point.started == started)
-    before = held.timeline[at - 1] if at else None
+    sent = frozenset(c for o in own for c in o.ran.cases)
+    shape: Shape | None = None
+    within = sent
+    held = _held(own, sent, None, seen)
+    shaped: tuple[tuple[Shape, frozenset[str]], ...] = (
+        ("baseline", frozenset(baseline)),
+        ("review", sent),
+    )
+    for k, w in shaped:
+        if (h := _held(own, w, k, seen)) is not None:
+            shape, within, held = k, w, h
+            break
+    if held is None:
+        return None
+    starts = (
+        [held]
+        if shape is None
+        else [
+            s
+            for s in _starts(seen, found, within, shape)
+            if s.ran[0].configuration == thread
+        ]
+    )
+    offered = _offered(seen)
+    head = offered(_head(seen, thread))
+    timeline = _timeline(head, starts)
+    at = next(i for i, g in enumerate(timeline) if g.point.started == started)
+    ran = offered(resolve(seen.store.get, timeline[at].digest, Skeleton))
+    valued = {v for g in timeline for v in g.values}
+    views = tuple(v for v in head if v in ran and v in valued)
+    before = timeline[at - 1] if at else None
     runs = sorted(
-        [GatheredRun(o.ran.run, o.ran.language, False) for o in found.replicates]
-        + [
-            GatheredRun(o.ran.run, o.ran.language, True) for o in found.repeats.values()
-        ],
+        [GatheredRun(o.ran.run, o.ran.language, False) for o in held.replicates]
+        + [GatheredRun(o.ran.run, o.ran.language, True) for o in held.repeats.values()],
         key=lambda r: (r.language or "", r.repeat),
     )
     rows: list[GatheredCase] = []
-    sent = {i.case for o in found.replicates for i in o.ran.items}
-    for case in sorted(sent | within):
-        replicate = next((o for o in found.replicates if case in o.ran.cases), None)
-        repeat = None if replicate is None else found.repeats.get(replicate.ran.run)
-        said = None if replicate is None else _said(replicate, case)
-        again = None if repeat is None else _said(repeat, case)
+    for case in sorted({i.case for o in held.replicates for i in o.ran.items} | within):
+        original = next((o for o in held.replicates if case in o.ran.cases), None)
+        repeat = None if original is None else held.repeats.get(original.ran.run)
+        mine = {} if original is None else _scored(original, case)
+        theirs = {} if repeat is None else _scored(repeat, case)
         rows.append(
             GatheredCase(
                 case=case,
-                language=None if replicate is None else replicate.ran.language,
-                answered=replicate is not None
-                and any(i.case == case and not i.failed for i in replicate.ran.items),
-                alike=None if said is None or again is None else said == again,
-                replicate={} if replicate is None else _scored(replicate, case),
-                repeat={} if repeat is None else _scored(repeat, case),
+                language=None if original is None else original.ran.language,
+                answered=original is not None
+                and any(i.case == case and not i.failed for i in original.ran.items),
+                similarity={}
+                if original is None or repeat is None
+                else {
+                    v: s
+                    for v in views
+                    if (s := _similarity(original, repeat, case, v, mine, theirs))
+                },
+                replicates=mine,
+                repeat={v: by[0] for v, by in theirs.items()},
                 before={}
                 if before is None
                 else {v: by[case] for v, by in before.values.items() if case in by},
             )
         )
-    return Baseline(
+    return Begun(
         thread,
-        held.views,
-        held.timeline[at],
+        shape,
+        within,
+        views,
+        timeline[at],
         before,
         tuple(runs),
         tuple(sorted(rows, key=lambda r: r.case not in within)),
     )
 
 
-def _said(o: Observed, case: str) -> str | None:
-    return next((i.said for i in o.ran.items if i.case == case), None)
+def _said(o: Observed, case: str, replicate: int) -> Sent | None:
+    return next(
+        (
+            i
+            for i in o.ran.items
+            if i.case == case and i.replicate == replicate and i.said
+        ),
+        None,
+    )
 
 
-def _scored(o: Observed, case: str) -> dict[View, Scored]:
-    return {
-        (s.scorer, view): Scored(value, s.score)
-        for s in o.scores
-        for c, replicate, view, value in s.values
-        if c == case and replicate == 0 and value is not None
-    }
+def _repeated(original: Observed, repeat: Observed) -> int:
+    return len(original.ran.seeds) - len(repeat.ran.seeds)
 
 
-@dataclass(frozen=True)
-class _Start:
-    ran: tuple[Ran, ...]
-    replicates: tuple[Observed, ...]
-    repeats: dict[UUID, Observed]
-    point: Point
-    left: dict[UUID, frozenset[str]]
+def _similarity(
+    original: Observed,
+    repeat: Observed,
+    case: str,
+    view: View,
+    mine: dict[View, tuple[Scored, ...]],
+    theirs: dict[View, tuple[Scored, ...]],
+) -> Similarity | None:
+    at = _repeated(original, repeat)
+    said, again = _said(original, case, at), _said(repeat, case, 0)
+    if said is None or again is None:
+        return None
+    if said.said == again.said:
+        return "identical"
+    if said.read == again.read:
+        return "equal"
+    one = next((s for s in mine.get(view, ()) if s.replicate == at), None)
+    other = next((s for s in theirs.get(view, ()) if s.replicate == 0), None)
+    if one is None or other is None:
+        return None
+    return "similar" if one.value == other.value else "different"
+
+
+def _scored(o: Observed, case: str) -> dict[View, tuple[Scored, ...]]:
+    found: dict[View, list[Scored]] = {}
+    for s in o.scores:
+        for c, replicate, view, value in s.values:
+            if c == case and value is not None:
+                found.setdefault((s.scorer, view), []).append(
+                    Scored(value, s.score, replicate)
+                )
+    return {v: tuple(sorted(by, key=lambda s: s.replicate)) for v, by in found.items()}
 
 
 def _head(seen: Seen, thread: int) -> Skeleton:
@@ -272,21 +365,36 @@ def _offered(seen: Seen) -> Callable[[Skeleton], tuple[View, ...]]:
     return offered
 
 
-def _baselines(seen: Seen, found: Sequence[Observed], within: set[str]) -> list[_Start]:
+def _starts(
+    seen: Seen, found: Sequence[Observed], within: AbstractSet[str], shape: Shape | None
+) -> list[_Start]:
     starts: dict[tuple[int, UUID], list[Observed]] = {}
     for o in found:
-        r = o.ran
-        if r.configuration is None or r.replaced:
-            continue
-        starts.setdefault((r.configuration, r.started_with), []).append(o)
-    made: list[_Start] = []
-    for each in starts.values():
-        if not all(set(o.ran.cases) <= within and len(o.ran.seeds) == 1 for o in each):
-            continue
+        if o.ran.configuration is not None:
+            starts.setdefault((o.ran.configuration, o.ran.started_with), []).append(o)
+    return [s for each in starts.values() if (s := _held(each, within, shape, seen))]
+
+
+# Policy: a start is held in a shape only as it could have been made in it, its runs of
+# the cases within alone, each on as many seeds as a seeding holds and of no parts
+# replaced; held in none, each of its runs is an original.
+def _held(
+    each: list[Observed], within: AbstractSet[str], shape: Shape | None, seen: Seen
+) -> _Start | None:
+    if not all(set(o.ran.cases) <= within for o in each):
+        return None
+    if shape is None:
+        replicates = tuple(sorted(each, key=lambda o: o.ran.at))
+        repeats: dict[UUID, Observed] = {}
+    else:
+        seedings = _SHAPES[shape]
+        sizes = {s.seeds for s in seedings}
+        if not all(len(o.ran.seeds) in sizes and not o.ran.replaced for o in each):
+            return None
         by_run = {o.ran.run: o for o in each}
         held = gather(
             Center(component=each[0].ran.skeleton),
-            BASELINE,
+            seedings,
             [
                 (o.ran.skeleton, o.ran.run, o.ran.trial)
                 for o in sorted(each, key=lambda o: o.ran.at)
@@ -294,7 +402,7 @@ def _baselines(seen: Seen, found: Sequence[Observed], within: set[str]) -> list[
             seen.store.get,
         )
         if held is None:
-            continue
+            return None
         fills = held.fills()
         replicates = tuple(by_run[g["original"].run] for g in fills if "original" in g)
         repeats = {
@@ -302,25 +410,22 @@ def _baselines(seen: Seen, found: Sequence[Observed], within: set[str]) -> list[
             for g in fills
             if "original" in g and "repeat" in g
         }
-        if not replicates:
-            continue
-        made.append(
-            _Start(
-                tuple(o.ran for o in each),
-                replicates,
-                repeats,
-                _point(each, replicates, repeats, within),
-                {o.ran.run: o.unscored for o in each if o.unscored},
-            )
-        )
-    return made
+    if not replicates:
+        return None
+    return _Start(
+        tuple(o.ran for o in each),
+        replicates,
+        repeats,
+        _point(each, replicates, repeats, within),
+        {o.ran.run: o.unscored for o in each if o.unscored},
+    )
 
 
 def _point(
     each: list[Observed],
     replicates: tuple[Observed, ...],
     repeats: dict[UUID, Observed],
-    within: set[str],
+    within: AbstractSet[str],
 ) -> Point:
     first = min((o.ran for o in each), key=lambda r: r.at)
     means: dict[View, list[float]] = {}
@@ -335,15 +440,17 @@ def _point(
         repeat = repeats.get(o.ran.run)
         if repeat is None:
             continue
-        theirs = _values(repeat)
-        for at, value in mine.items():
-            if at in theirs:
-                spread.setdefault(at[1], []).append(abs(value - theirs[at]))
-        said = {i.case: i.said for i in repeat.ran.items}
+        offset = _repeated(o, repeat)
+        for k in range(len(repeat.ran.seeds)):
+            again = _values(repeat, k)
+            for at, value in _values(o, offset + k).items():
+                if at in again:
+                    spread.setdefault(at[1], []).append(abs(value - again[at]))
+        said = {(i.case, i.replicate + offset): i.said for i in repeat.ran.items}
         for i in o.ran.items:
-            if i.said is not None and said.get(i.case) is not None:
+            if i.said is not None and said.get((i.case, i.replicate)) is not None:
                 alike[1] += 1
-                alike[0] += i.said == said[i.case]
+                alike[0] += i.said == said[(i.case, i.replicate)]
     items = [i for o in each for i in o.ran.items]
     tokens = [i.tokens for i in items if i.tokens is not None]
     return Point(
@@ -364,13 +471,13 @@ def _point(
     )
 
 
-def _values(o: Observed) -> dict[tuple[str, View], float]:
-    return {
-        (case, (s.scorer, view)): value
-        for s in o.scores
-        for case, replicate, view, value in s.values
-        if replicate == 0 and value is not None
-    }
+def _values(o: Observed, replicate: int | None = None) -> dict[tuple[str, View], float]:
+    found: dict[tuple[str, View], list[float]] = {}
+    for s in o.scores:
+        for case, at, view, value in s.values:
+            if value is not None and replicate in (None, at):
+                found.setdefault((case, (s.scorer, view)), []).append(value)
+    return {k: mean(xs) for k, xs in found.items()}
 
 
 def _by_case(starts: Sequence[_Start]) -> dict[View, dict[str, list[float]]]:

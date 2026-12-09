@@ -570,6 +570,10 @@ so each response names the exact engine; for a remote engine its model's name.
 :Session — A person signed in: a token, carried as a bearer or a cookie, of which only a digest is kept. It lasts 12
 hours, or until they sign out or are made inactive. `src/chatddx/store/people.py:People.open_session`
 
+:Similarity — How alike a repeat answered to its original, under a view: ≡ to the letter, its text and tool calls; =
+once spacing, case and formatting are set aside, JSON read as what it parses to; ≈ worded otherwise, of the same value;
+≠ of another value. The same four marks wherever it is shown. `src/chatddx/bench/breakdown.py:Similarity`
+
 :Skeleton — What trials and judges reference: everything a request sends but the slots' fills, the model and the seed.
 Compiled from a recipe, or written by hand. `src/chatddx/factors/request.py:Skeleton`
 

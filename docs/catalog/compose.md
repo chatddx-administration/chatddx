@@ -780,6 +780,10 @@ Versions
 ## `src/chatddx/portal/templates/gathering.html`
 
 ```
+%(configuration)s, version %(n)s, on %(cases)s
+```
+
+```
 %(configuration)s, version %(n)s, on its baseline
 ```
 
@@ -812,10 +816,6 @@ a language unknown
 ```
 
 ```
-A value leads to its score, where its answer is read against the expectation.
-```
-
-```
 Baseline
 ```
 
@@ -837,10 +837,6 @@ Case
 
 ```
 cases
-```
-
-```
-Its repeats: how far, on average, each case's repeat was from its replicate, and %(alike)s of %(compared)s answered alike to the letter.
 ```
 
 ```
@@ -873,6 +869,14 @@ Repeats
 
 ```
 Replicate
+```
+
+```
+Replicates
+```
+
+```
+Review run
 ```
 
 ```
@@ -909,8 +913,4 @@ up to date
 
 ```
 View
-```
-
-```
-Δ is against the run before, case by case on the cases both sent.
 ```

@@ -9,7 +9,7 @@ function row(metric: number, values: number[], shown: number | null): Schemas["F
     cases: values.map((_, i) => i),
     values,
     synthetic: values.map(() => false),
-    shown: shown === null ? null : { value: shown, synthetic: false, replicates: [] },
+    shown: shown === null ? null : { value: shown, synthetic: false, replicates: [], gathering: null },
   };
 }
 
@@ -52,6 +52,7 @@ describe("how a case fares", () => {
       value: 0.5,
       synthetic: false,
       replicates: [replicate(1, 0), replicate(0, 1), replicate(1, 2), replicate(null, 3), replicate(1, 4)],
+      gathering: null,
     };
     expect(ticks(shown)).toEqual([
       { value: 1, href: "/s/0", n: 1, offset: -1 },

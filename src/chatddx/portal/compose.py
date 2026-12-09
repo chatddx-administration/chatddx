@@ -139,9 +139,13 @@ def compose(
 
 @router.get("/gatherings/{started}")
 def gathered(
-    request: Request, bench: BenchDep, started: UUID, view: int = 0
+    request: Request,
+    bench: BenchDep,
+    started: UUID,
+    view: int = 0,
+    configuration: int | None = None,
 ) -> Response:
-    held = api_breakdown.gathering(bench, started)
+    held = api_breakdown.gathering(bench, started, configuration)
     at = view if 0 <= view < len(held.views) else 0
     return page(
         request,
@@ -150,6 +154,8 @@ def gathered(
         held=held,
         at=at,
         titles={r.case: display_case(bench.titled_case(r.case)) for r in held.rows},
+        reviewed={c: f.id for f in bench.families() for c in f.cases},
+        replicated=any(len(by) > 1 for r in held.rows for by in r.replicates),
         units=[unit_in(bench, v.scorer, v.view) for v in held.views],
     )
 

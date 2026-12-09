@@ -66,7 +66,7 @@ def fared(
     ]
     cases.append(schemas.FaredCase(case=case, family=family, title=picked.title))
     at = {c.case: i for i, c in enumerate(cases)}
-    measured = _measured(bench, {c.case for c in cases}, metrics)
+    measured, started = _measured(bench, {c.case for c in cases}, metrics)
     seed = state(request).synthetic
     rows: list[schemas.FaredRow] = []
     for m, metric in enumerate(metrics):
@@ -107,7 +107,12 @@ def fared(
                     shown=None
                     if here is None
                     else schemas.FaredShown(
-                        value=here[0], synthetic=here[1], replicates=here[2]
+                        value=here[0],
+                        synthetic=here[1],
+                        replicates=here[2],
+                        gathering=None
+                        if here[1] or (begun := started.get((case, t.id))) is None
+                        else f"/gatherings/{begun}?configuration={t.id}",
                     ),
                 )
             )
@@ -182,10 +187,11 @@ type _Key = tuple[str, int, str, int]
 
 def _measured(
     bench: Bench, cases: set[str], metrics: list[_Metric]
-) -> dict[_Key, list[schemas.FaredReplicate]]:
+) -> tuple[dict[_Key, list[schemas.FaredReplicate]], dict[tuple[str, int], UUID]]:
     wanted = {(m.scorer.digest, m.view) for m in metrics}
     found: dict[_Key, list[schemas.FaredReplicate]] = {}
-    for (one, configuration), runs in bench.gatherings(cases).items():
+    held = bench.gatherings(cases)
+    for (one, configuration), (_, runs) in held.items():
         for r in reversed(runs):
             for score, scorer in _latest_scores(bench, r.run).items():
                 for item in bench.store.score(score).items:
@@ -195,7 +201,7 @@ def _measured(
                     found.setdefault(
                         (one, configuration, scorer, item.view), []
                     ).append(schemas.FaredReplicate(value=item.value, href=href))
-    return found
+    return found, {at: started for at, (started, _) in held.items()}
 
 
 def _latest_scores(bench: Bench, run: UUID) -> dict[UUID, str]:

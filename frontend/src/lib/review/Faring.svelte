@@ -169,7 +169,7 @@
                     {@const shown = row.shown}
                     {@const configuration = got.configurations[row.configuration]}
                     {@const behind = !!configuration?.behind.length}
-                    {@const first = shown?.replicates.find((r) => r.href !== null)?.href}
+                    {@const gathering = shown?.gathering}
                     <span
                       class="truncate text-sm"
                       title={behind ? configuration?.behind.map(said).join("; ") : undefined}
@@ -275,7 +275,7 @@
                     </div>
                     <span class="text-right text-sm font-medium tabular-nums" class:text-warning={behind}>
                       {#if !shown}<span class="text-muted-foreground">—</span>
-                      {:else if first}<a href={first}>{shown.value.toFixed(2)}</a>
+                      {:else if gathering}<a href={gathering}>{shown.value.toFixed(2)}</a>
                       {:else}{shown.value.toFixed(2)}{/if}
                     </span>
                   {/each}

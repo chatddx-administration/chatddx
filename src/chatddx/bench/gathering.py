@@ -53,10 +53,11 @@ def gathering(
 # the case.
 def gatherings(
     seen: Seen, cases: Collection[str]
-) -> dict[tuple[str, int], list[RunStarted]]:
+) -> dict[tuple[str, int], tuple[UUID, list[RunStarted]]]:
     """Each case's latest gathering under each configuration the person varied and ran
-    it under, by case and the configuration's thread, the latest run first. Reads the
-    person's runs, their catalog rows and each one's trial."""
+    it under, by case and the configuration's thread: the run that began it, and its
+    runs, the latest first. Reads the person's runs, their catalog rows and each one's
+    trial."""
     runs = seen.runs()
     abouts = read.abouts(seen.rows, [Subject(run=r.run) for r in runs])
     latest: dict[tuple[str, int], tuple[datetime, UUID]] = {}
@@ -73,7 +74,7 @@ def gatherings(
             if at not in latest or latest[at][0] < r.at:
                 latest[at] = (r.at, first)
     return {
-        at: sorted(together[(*at, first)], key=lambda r: r.at, reverse=True)
+        at: (first, sorted(together[(*at, first)], key=lambda r: r.at, reverse=True))
         for at, (_, first) in latest.items()
     }
 

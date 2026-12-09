@@ -133,17 +133,23 @@ scores are the same.
 
 A judge's configuration is written and saved there too.
 
-## A baseline run
+## A gathering
 
 Drafted: `/gatherings/{started}` (`src/chatddx/portal/templates/gathering.html`), from `GET /api/gatherings/{started}`
-(`src/chatddx/bench/breakdown.py:baseline`), is one baseline gathering of a configuration, the page a column leads to:
+(`src/chatddx/bench/breakdown.py:begun`), is one gathering of a configuration, the page a column leads to, and Review's
+value: the runs the run `started` began under the configuration, `?configuration=` naming it where they began under
+several, as a Review run does, else the one `started` ran. It is held in the first shape its runs make, a baseline on
+the World's baseline cases, then a review on the cases it sent, else as they are, each run an original, with no run
+before it:
 
-- **The run**: the baseline's tag and cases, the languages its cases went in, how many it left unanswered, whether it is
-  scored as things are now, its runs, each the original or the repeat in its language, each leading to its page, and the
-  run before it.
-- **How it fared**: by view, its mean, 95% interval and cases, how far its repeats were from its replicates, and its Δ
-  from the run before; a view picked shows below.
-- **By case**, under the view picked: each case it sent or the baseline holds now, those first, the language it went in,
-  its replicate's value and its repeat's, each leading to its score, where Review's replicates and repeats are read,
-  whether the repeat answered alike to the letter, the run before's value and the Δ from it; a case unanswered is
-  marked.
+- **The run**: for a baseline its tag, and its cases, the languages its cases went in, how many it left unanswered,
+  whether it is scored as things are now, its runs, each the original or the repeat in its language, each leading to its
+  page, and the configuration's run before it in its shape, on cases among its own.
+- **How it fared**: by view the configuration supports, offered both by the version it ran and by the latest and holding
+  a value in any of its runs, its mean over its cases, each case's the mean of its replicates, its 95% interval and
+  cases, how far its repeats were from the replicates they repeat, and its Δ from the run before; a view picked shows
+  below.
+- **By case**, under the view picked: each case it sent or holds, those it holds first, each leading to it in Review,
+  the language it went in, each replicate's value and its repeat's, each leading to its score, where Review's replicates
+  and repeats are read, its similarity, how alike the repeat answered to the replicate it repeats (`:Similarity`), the
+  run before's mean and the Δ from it; a case unanswered is marked.

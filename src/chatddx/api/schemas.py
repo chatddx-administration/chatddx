@@ -903,6 +903,9 @@ class FaredShown(_Schema):
     replicates: list[FaredReplicate] = Field(
         description="each replicate the value is the mean of, as they ran"
     )
+    gathering: str | None = Field(
+        description="the page of the gathering it is read from, null where drawn"
+    )
 
 
 class FaredRow(_Schema):
@@ -1472,6 +1475,7 @@ class BrokenGathering(_Schema):
 class GatheredValue(_Schema):
     value: float
     score: UUID = Field(description="the score it is read from")
+    replicate: int = Field(description="its replicate in its run, from 0")
 
 
 class GatheredRun(_Schema):
@@ -1480,30 +1484,43 @@ class GatheredRun(_Schema):
     repeat: bool = Field(description="whether it is the repeat, else the original")
 
 
+type Similarity = Literal["identical", "equal", "similar", "different"]
+
+
 class GatheredCase(_Schema):
     case: str
     language: str | None = Field(description="the language it went in")
     answered: bool = Field(description="whether its replicate answered without failing")
-    alike: bool | None = Field(
-        description="whether its repeat answered alike to the letter; null where "
-        + "either said nothing"
+    similarity: list[Similarity | None] = Field(
+        description="by view, how alike its repeat answered: to the letter, once "
+        + "spacing, case and formatting are set aside, worded otherwise but of the "
+        + "same value, or of another value; null where either said nothing or isn't "
+        + "scored"
     )
-    replicate: list[GatheredValue | None] = Field(description="by view")
+    replicates: list[list[GatheredValue]] = Field(
+        description="by view, each replicate's"
+    )
     repeat: list[GatheredValue | None] = Field(description="by view")
     before: list[float | None] = Field(
-        description="by view, the gathering before's value"
+        description="by view, the gathering before's mean"
     )
 
 
 class Gathering(_Schema):
     configuration: int
     name: str
-    tag: str
-    cases: int = Field(description="the World's baseline cases now")
+    shape: Literal["baseline", "review"] | None = Field(
+        description="the shape it was made in, if any"
+    )
+    tag: str | None = Field(description="the World's baseline tag, for a baseline")
+    cases: int = Field(
+        description="the cases it is held against: for a baseline the World's "
+        + "baseline cases now, else those it sent"
+    )
     views: list[BrokenView]
     gathering: BrokenGathering
     before: BrokenGathering | None = Field(
-        description="the configuration's baseline gathering before it"
+        description="the configuration's gathering before it in its shape"
     )
     runs: list[GatheredRun]
     rows: list[GatheredCase] = Field(

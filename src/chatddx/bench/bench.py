@@ -1,6 +1,6 @@
 from typing import final
 
-from .breakdown import baseline, breakdown
+from .breakdown import begun, breakdown
 from .cases import case, replacement, type_case
 from .components import check, edit, fork, new
 from .composing import compose, drafted, preview
@@ -72,4 +72,4 @@ class Bench(Seen):
     latest_starts = latest_starts
     observed = observed
     breakdown = breakdown
-    baseline = baseline
+    begun = begun

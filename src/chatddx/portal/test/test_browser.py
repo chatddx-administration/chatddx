@@ -1586,9 +1586,9 @@ def test_how_a_case_fares_is_drawn_below_its_review_once_scrolled_to(
     expect(faring.get_by_role("figure").first).to_be_visible(timeout=30_000)
     strip = faring.get_by_role("img", name=re.compile(rf"^{LINES}: \d\.\d\d, above"))
     expect(strip.first).to_be_visible()
-    expect(
-        faring.get_by_role("link", name=re.compile(r"^\d\.\d\d$")).first
-    ).to_have_attribute("href", re.compile(r"^/scores/"))
+    value = faring.get_by_role("link", name=re.compile(r"^\d\.\d\d$")).first
+    expect(value).to_have_attribute("href", re.compile(r"^/gatherings/"))
+    gathering = value.get_attribute("href")
     expect(faring.get_by_text("Other cases, drawn")).to_have_count(0)
     standing = faring.get_by_role("list", name="Configurations", exact=True)
     expect(
@@ -1599,6 +1599,12 @@ def test_how_a_case_fares_is_drawn_below_its_review_once_scrolled_to(
         faring.get_by_role("link", name=re.compile(r"^Replicate 1: \d\.\d\d$")).first
     ).to_have_attribute("href", re.compile(r"^/scores/"))
     expect(page.get_by_role("button", name="Run", exact=True)).to_be_enabled()
+    assert gathering is not None
+    _ = page.goto(gathering)
+    expect(page.get_by_role("heading", level=1)).to_contain_text(f"{LINES}, version")
+    expect(page.get_by_role("link", name=noted["name"]).first).to_have_attribute(
+        "href", re.compile(rf"^/review/{noted['id']}\?case=")
+    )
     assert errors == []
 
 

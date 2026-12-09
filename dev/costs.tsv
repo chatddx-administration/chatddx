@@ -3580,3 +3580,73 @@
 2026-12-09T01:37:56Z	container	0.7	0	0	376684b	pytest src/chatddx/runner/test/test_run.py -k interrupt_hangs_up
 2026-12-09T01:38:26Z	container	21.8	0	0	376684b	./dev/check.sh python-lint
 2026-12-09T01:38:32Z	container	5.3	0	0	376684b	pytest src/chatddx/runner
+2026-12-08T23:29:08Z	container	1.1	0	8	9e92b4a	./dev/check.sh stamps
+2026-12-08T23:29:09Z	container	2.2	0	8	9e92b4a	./dev/check.sh docs
+2026-12-08T23:29:11Z	container	4.6	0	8	9e92b4a	./dev/check.sh openapi
+2026-12-08T23:29:12Z	container	5.8	0	8	9e92b4a	./dev/check.sh pending
+2026-12-08T23:29:13Z	container	6.5	0	8	9e92b4a	./dev/check.sh locale
+2026-12-08T23:29:17Z	container	10.5	0	8	9e92b4a	./dev/check.sh format
+2026-12-08T23:29:23Z	container	3.4	0	8	9e92b4a	pnpm --dir frontend test
+2026-12-08T23:29:23Z	container	16.8	0	8	9e92b4a	./dev/check.sh frontend
+2026-12-08T23:29:26Z	container	19.9	0	8	9e92b4a	./dev/check.sh index
+2026-12-08T23:29:35Z	container	28.2	0	8	9e92b4a	./dev/check.sh python-lint
+2026-12-09T09:22:33Z	container	1.7	0	8	470f289	./dev/check.sh openapi
+2026-12-09T09:22:36Z	container	4.8	0	8	470f289	./dev/check.sh stamps
+2026-12-09T09:22:36Z	container	5.1	0	8	470f289	./dev/check.sh locale
+2026-12-09T09:22:36Z	container	4.4	0	8	470f289	./dev/check.sh docs
+2026-12-09T09:22:38Z	container	5.8	0	8	470f289	./dev/check.sh pending
+2026-12-09T09:22:45Z	container	13.9	0	8	470f289	./dev/check.sh format
+2026-12-09T09:22:48Z	container	2.7	0	8	470f289	pnpm --dir frontend test
+2026-12-09T09:22:48Z	container	16.6	0	8	470f289	./dev/check.sh frontend
+2026-12-09T09:22:50Z	container	18.5	0	8	470f289	./dev/check.sh index
+2026-12-09T09:23:01Z	container	29.6	0	8	470f289	./dev/check.sh python-lint
+2026-12-09T09:29:11Z	container	15.0	0	0	470f289	pytest -s src/chatddx/bench/test/test_zz_scratch.py
+2026-12-09T09:31:01Z	container	16.8	0	0	470f289	pytest src/chatddx/bench/test/test_breakdown.py src/chatddx/portal/test/test_running.py::test_a_configuration_s_baseline_is_run_from_compose
+2026-12-09T09:31:04Z	container	2.4	0	2	470f289	./dev/check.sh locale
+2026-12-09T09:31:13Z	container	11.0	0	2	470f289	./dev/check.sh index
+2026-12-09T09:31:19Z	container	17.3	0	2	470f289	./dev/check.sh python-lint
+2026-12-09T09:38:42Z	container	19.4	0	0	afb1352	pytest src/chatddx/bench/test/test_observed.py src/chatddx/bench/test/test_breakdown.py src/chatddx/portal/test/test_running.py::test_a_configuration_s_baseline_is_run_from_compose
+2026-12-09T09:39:05Z	container	0.5	1	5	afb1352	./dev/check.sh pending
+2026-12-09T09:39:06Z	container	1.9	0	5	afb1352	./dev/check.sh openapi
+2026-12-09T09:39:08Z	container	3.4	0	5	afb1352	./dev/check.sh locale
+2026-12-09T09:39:11Z	container	6.9	0	5	afb1352	./dev/check.sh format
+2026-12-09T09:39:17Z	container	13.0	0	5	afb1352	./dev/check.sh index
+2026-12-09T09:39:25Z	container	21.0	1	5	afb1352	./dev/check.sh python-lint
+2026-12-09T09:40:08Z	container	11.4	0	1	afb1352	./dev/check.sh index
+2026-12-09T09:40:15Z	container	17.7	0	1	afb1352	./dev/check.sh python-lint
+2026-12-09T09:40:31Z	container	15.8	0	0	afb1352	pytest src/chatddx/bench/test/test_observed.py src/chatddx/bench/test/test_breakdown.py
+2026-12-09T09:40:56Z	container	18.3	0	0	afb1352	pytest -s src/chatddx/bench/test/test_zz_scratch.py
+2026-12-09T09:41:25Z	container	0.5	0	2	afb1352	./dev/check.sh docs
+2026-12-09T09:41:27Z	container	2.7	0	2	afb1352	./dev/check.sh locale
+2026-12-09T09:41:36Z	container	11.0	0	2	afb1352	./dev/check.sh index
+2026-12-09T09:57:17Z	container	2.4	0	6	570a257	./dev/check.sh openapi
+2026-12-09T09:57:19Z	container	4.2	0	6	570a257	./dev/check.sh pending
+2026-12-09T09:57:19Z	container	4.4	0	6	570a257	./dev/check.sh locale
+2026-12-09T09:57:23Z	container	8.0	0	6	570a257	./dev/check.sh format
+2026-12-09T09:57:28Z	container	2.5	0	6	570a257	pnpm --dir frontend test
+2026-12-09T09:57:28Z	container	12.7	0	6	570a257	./dev/check.sh frontend
+2026-12-09T09:57:30Z	container	15.5	0	6	570a257	./dev/check.sh index
+2026-12-09T09:57:37Z	container	22.2	0	6	570a257	./dev/check.sh python-lint
+2026-12-09T10:06:08Z	container	7.0	1	0	570a257	pytest -x src/chatddx/portal/test/test_running.py::test_a_review_s_value_leads_to_its_gathering src/chatddx/portal/test/test_running.py::test_a_configuration_s_baseline_is_run_from_compose src/chatddx/bench/test/test_breakdown.py
+2026-12-09T10:07:01Z	container	25.5	0	0	570a257	pytest -x src/chatddx/portal/test/test_running.py::test_a_review_s_value_leads_to_its_gathering src/chatddx/portal/test/test_running.py::test_a_configuration_s_baseline_is_run_from_compose src/chatddx/bench/test/test_breakdown.py
+2026-12-09T10:07:13Z	container	1.6	1	0	570a257	pytest -s src/chatddx/portal/test/test_zz_scratch.py
+2026-12-09T10:07:27Z	container	7.2	0	0	570a257	pytest -s src/chatddx/portal/test/test_running.py::test_zz_scratch
+2026-12-09T10:08:27Z	container	0.7	0	6	570a257	./dev/check.sh docs
+2026-12-09T10:08:29Z	container	2.7	0	6	570a257	./dev/check.sh openapi
+2026-12-09T10:08:31Z	container	4.9	0	6	570a257	./dev/check.sh locale
+2026-12-09T10:08:35Z	container	9.1	0	6	570a257	./dev/check.sh format
+2026-12-09T10:08:37Z	container	11.0	1	6	570a257	./dev/check.sh frontend
+2026-12-09T10:08:42Z	container	15.5	0	6	570a257	./dev/check.sh index
+2026-12-09T10:08:49Z	container	23.1	0	6	570a257	./dev/check.sh python-lint
+2026-12-09T10:08:56Z	container	2.5	0	3	570a257	./dev/check.sh locale
+2026-12-09T10:09:02Z	container	2.2	0	3	570a257	pnpm --dir frontend test
+2026-12-09T10:09:02Z	container	8.5	0	3	570a257	./dev/check.sh frontend
+2026-12-09T10:09:05Z	container	11.8	0	3	570a257	./dev/check.sh index
+2026-12-09T10:11:24Z	container	135.0	0	0	570a257	pytest -n 4
+2026-12-09T10:11:24Z	container	135.4	0	0	570a257	./dev/check.sh python-tests
+2026-12-09T10:11:37Z	container	4.8	0	0	570a257	pytest -m browser src/chatddx/portal/test/test_browser.py::test_how_a_case_fares_is_drawn_below_its_review_once_scrolled_to
+2026-12-09T10:12:01Z	container	0.5	0	4	570a257	./dev/check.sh docs
+2026-12-09T10:12:02Z	container	1.4	0	4	570a257	./dev/check.sh openapi
+2026-12-09T10:12:03Z	container	2.6	0	4	570a257	./dev/check.sh locale
+2026-12-09T10:12:06Z	container	4.9	0	4	570a257	./dev/check.sh format
+2026-12-09T10:12:12Z	container	10.8	0	4	570a257	./dev/check.sh index

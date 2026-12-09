@@ -89,6 +89,11 @@ msgstr "%(configuration)s, som den frågas nu"
 
 #: src/chatddx/portal/templates/gathering.html
 #, python-format
+msgid "%(configuration)s, version %(n)s, on %(cases)s"
+msgstr "%(configuration)s, version %(n)s, på %(cases)s"
+
+#: src/chatddx/portal/templates/gathering.html
+#, python-format
 msgid "%(configuration)s, version %(n)s, on its baseline"
 msgstr "%(configuration)s, version %(n)s, på referensfall"
 
@@ -1038,12 +1043,6 @@ msgstr "En rundtur, med fiktiva fall"
 msgid "A value given here is used in place of the one recommended."
 msgstr "Ett värde som anges här används i stället för det rekommenderade."
 
-#: src/chatddx/portal/templates/gathering.html
-msgid ""
-"A value leads to its score, where its answer is read against the "
-"expectation."
-msgstr "Ett värde leder till sin rättning, där svaret läses mot facit."
-
 #: frontend/src/lib/compose/Settings.svelte
 msgid "A value left out is the engine's."
 msgstr "Ett värde som utelämnas blir inferensserverns."
@@ -1883,6 +1882,10 @@ msgstr ""
 "Hur fallet klarar sig: för varje konfiguration, dess poäng på fallet "
 "ritad bland alla andra fall under den, fält för fält."
 
+#: src/chatddx/portal/templates/macros.html
+msgid "How the repeat answered against the original"
+msgstr "Hur upprepningen svarade jämfört med originalet"
+
 #: src/chatddx/portal/templates/landing.html
 msgid "How well does a language model reason about a patient?"
 msgstr "Hur väl resonerar en språkmodell kring en patient?"
@@ -1992,15 +1995,6 @@ msgid ""
 msgstr ""
 "Dess ursprung görs nu för %(now)s, där din görs för %(was)s: att "
 "uppdatera flyttar din till %(now)s."
-
-#: src/chatddx/portal/templates/gathering.html
-#, python-format
-msgid ""
-"Its repeats: how far, on average, each case's repeat was from its "
-"replicate, and %(alike)s of %(compared)s answered alike to the letter."
-msgstr ""
-"Dess upprepningar: hur långt varje falls upprepning i snitt låg från sitt"
-" replikat, och %(alike)s av %(compared)s svarade ordagrant lika."
 
 #: frontend/src/islands/scoring.ts
 msgid ""
@@ -2634,6 +2628,7 @@ msgid "Replicate %(n)s: %(value)s"
 msgstr "Replikat %(n)s: %(value)s"
 
 #: frontend/src/lib/compose/Cases.svelte frontend/src/lib/review/Faring.svelte
+#: src/chatddx/portal/templates/gathering.html
 #: src/chatddx/portal/templates/score.html
 msgid "Replicates"
 msgstr "Replikat"
@@ -2666,6 +2661,10 @@ msgstr "Återuppta"
 #: src/chatddx/portal/templates/review.html
 msgid "Review"
 msgstr "Granskning"
+
+#: src/chatddx/portal/templates/gathering.html
+msgid "Review run"
+msgstr "Granskningskörning"
 
 #: src/chatddx/portal/templates/run.html
 #: src/chatddx/portal/templates/world.html
@@ -2909,6 +2908,10 @@ msgstr "Logga in"
 #: src/chatddx/portal/templates/base.html
 msgid "Sign out"
 msgstr "Logga ut"
+
+#: src/chatddx/portal/templates/macros.html
+msgid "Similarity"
+msgstr "Likhet"
 
 #: src/chatddx/portal/templates/scoring.html
 msgid "Slots"
@@ -3671,6 +3674,14 @@ msgstr "ett ord saknas i %(text)s"
 msgctxt "change"
 msgid "added"
 msgstr "tillagt"
+
+#: src/chatddx/portal/templates/macros.html
+msgid "alike once spacing, case and formatting are set aside"
+msgstr "lika bortsett från blanksteg, versaler och formatering"
+
+#: src/chatddx/portal/templates/macros.html
+msgid "alike to the letter"
+msgstr "ordagrant lika"
 
 #: frontend/src/lib/compose/Cases.svelte
 #: src/chatddx/portal/templates/review.html
@@ -4469,6 +4480,10 @@ msgstr "inget är känt om resonemang %(level)s"
 #, python-format
 msgid "now made for %(now)s, was %(was)s"
 msgstr "görs nu för %(now)s, gjordes för %(was)s"
+
+#: src/chatddx/portal/templates/macros.html
+msgid "of another value"
+msgstr "av ett annat värde"
 
 #: src/chatddx/portal/templates/library.html
 #: src/chatddx/portal/templates/thread.html
@@ -5430,6 +5445,10 @@ msgstr "blanksteg översätts inte"
 msgid "whose work is shown"
 msgstr "vems arbete som visas"
 
+#: src/chatddx/portal/templates/macros.html
+msgid "worded otherwise but of the same value"
+msgstr "annorlunda formulerat men av samma värde"
+
 #: src/chatddx/portal/templates/case.html
 msgid "write yours"
 msgstr "skriv din"
@@ -5450,10 +5469,6 @@ msgstr "ja"
 #: src/chatddx/portal/templates/taken.html
 msgid "yours"
 msgstr "din"
-
-#: src/chatddx/portal/templates/gathering.html
-msgid "Δ is against the run before, case by case on the cases both sent."
-msgstr "Δ är mot körningen före, fall för fall på de fall båda skickade."
 
 #: frontend/src/lib/scorer/texts.ts
 msgid "‹the answer's schema›"

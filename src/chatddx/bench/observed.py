@@ -1,6 +1,6 @@
 import hashlib
 import json
-from collections.abc import Sequence
+from collections.abc import Callable, Sequence
 from dataclasses import dataclass
 from datetime import datetime
 from uuid import UUID
@@ -22,8 +22,9 @@ from .seen import Seen
 
 @dataclass(frozen=True)
 class Sent:
-    """An item of a run as a breakdown reads it, `said` None where it answered
-    nothing."""
+    """An item of a run as a breakdown reads it, `said` a digest of what it answered
+    and `read` one of it with spacing, case and formatting set aside, both None where it
+    answered nothing."""
 
     case: str
     replicate: int
@@ -31,6 +32,7 @@ class Sent:
     seconds: float
     tokens: int | None
     said: str | None
+    read: str | None
 
 
 @dataclass(frozen=True)
@@ -164,14 +166,15 @@ def _valued(seen: Seen, score: UUID) -> Valued | None:
 
 def _sent(item: RunItem) -> Sent:
     calls = [item.call, *(t.call for t in item.turns if t.call is not None)]
-    last = calls[-1]
+    said, read = digests(calls[-1].response)
     return Sent(
         case=item.key.case,
         replicate=item.key.replicate,
         failed=any(_failed(c) for c in calls),
         seconds=sum((c.finished_at - c.started_at).total_seconds() for c in calls),
         tokens=_tokens(calls),
-        said=_said(last.response),
+        said=said,
+        read=read,
     )
 
 
@@ -190,17 +193,26 @@ def _tokens(calls: Sequence[Call]) -> int | None:
     return sum(found) if found else None
 
 
+def digests(response: dict[str, JsonValue] | None) -> tuple[str | None, str | None]:
+    """A digest of what the response answered, and one of it with spacing, case and
+    formatting set aside, both None where it answered nothing."""
+    return _said(response, _as_said), _said(response, _as_read)
+
+
 # Policy: what an item answered is its last message's text and the names and arguments
 # of its tool calls, so that two answers alike to the letter share a digest whatever
 # else their responses hold, the calls' ids among it.
-def _said(response: dict[str, JsonValue] | None) -> str | None:
+def _said(
+    response: dict[str, JsonValue] | None,
+    kept_as: Callable[[JsonValue], JsonValue],
+) -> str | None:
     match response:
         case {"choices": [{"message": dict() as message}, *_]}:
             calls = message.get("tool_calls")
             kept = {
-                "content": message.get("content"),
+                "content": kept_as(message.get("content")),
                 "calls": [
-                    c.get("function") if isinstance(c, dict) else c
+                    _call(c.get("function"), kept_as) if isinstance(c, dict) else c
                     for c in (calls if isinstance(calls, list) else [])
                 ],
             }
@@ -208,3 +220,28 @@ def _said(response: dict[str, JsonValue] | None) -> str | None:
             return "sha256:" + hashlib.sha256(raw).hexdigest()
         case _:
             return None
+
+
+def _call(function: JsonValue, kept_as: Callable[[JsonValue], JsonValue]) -> JsonValue:
+    match function:
+        case {"arguments": str() as arguments, **rest}:
+            return {**rest, "arguments": kept_as(arguments)}
+        case _:
+            return function
+
+
+def _as_said(text: JsonValue) -> JsonValue:
+    return text
+
+
+# Policy: text read as JSON is held as what it parses to, so that spacing and key order
+# drop out; other text is held with its runs of whitespace as one space and its case
+# folded.
+def _as_read(text: JsonValue) -> JsonValue:
+    if not isinstance(text, str):
+        return text
+    try:
+        parsed: JsonValue = json.loads(text)
+    except ValueError:
+        return " ".join(text.split()).casefold()
+    return {"json": parsed}

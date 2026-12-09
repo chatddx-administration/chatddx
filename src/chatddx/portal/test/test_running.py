@@ -351,6 +351,35 @@ def by_configuration(
     return found
 
 
+@pytest.mark.usefixtures("fake")
+@pytest.mark.slow
+def test_a_review_s_value_leads_to_its_gathering(signed: TestClient) -> None:
+    [crlf] = signed.get("/api/families", params={"name": "crlf"}).json()
+    running(signed, crlf)
+    got = fared(signed, crlf)
+    led = {r["shown"]["gathering"] for r in got["rows"] if r["shown"]}
+    assert led and None not in led
+    for href in led:
+        held = signed.get(f"/api{href}").json()
+        assert held["configuration"] == int(href.rsplit("=", 1)[1])
+        assert held["shape"] == "review" and held["cases"] == 1
+        assert held["before"] is None
+        [row] = held["rows"]
+        assert row["case"] == crlf["case"] and row["answered"]
+        assert len(held["runs"]) == 2
+        replicates = [by for by in row["replicates"] if by]
+        assert replicates and all(
+            [v["replicate"] for v in by] == [0, 1, 2] for by in replicates
+        )
+        assert any(v is not None for v in row["repeat"])
+        assert all(v is None or v["replicate"] == 0 for v in row["repeat"])
+        page = html.unescape(shown(signed, href))
+        scored = set(re.findall(r'href="(/scores/[^"]+)"', page))
+        assert len(scored) >= 4
+        assert all(signed.get(u).status_code == 200 for u in scored)
+        assert f"/review/{crlf['id']}?case=" in page
+
+
 UNRUNNABLE = {"outdated", "untranslated", "refused"}
 
 
@@ -515,7 +544,12 @@ def test_a_configuration_s_baseline_is_run_from_compose(signed: TestClient) -> N
     got = signed.get(f"/api/gatherings/{second}")
     assert got.status_code == 200, got.json()
     held = got.json()
-    assert held["configuration"] == mine["id"] and held["gathering"] == gatherings[1]
+    assert held["configuration"] == mine["id"] and held["shape"] == "baseline"
+    views = [(v["scorer"], v["view"]) for v in broken["views"]]
+    at = [views.index((v["scorer"], v["view"])) for v in held["views"]]
+    assert at and at == sorted(at)
+    assert all(any(g["values"][i] for g in gatherings) for i in at)
+    assert held["gathering"]["estimates"] == [gatherings[1]["estimates"][i] for i in at]
     assert held["before"]["point"]["started"] == first
     assert {r["run"] for r in held["runs"]} == {r["id"] for r in fresh}
     assert sorted(r["repeat"] for r in held["runs"]) == [False, True] * (
@@ -523,15 +557,19 @@ def test_a_configuration_s_baseline_is_run_from_compose(signed: TestClient) -> N
     )
     assert [r["case"] for r in held["rows"]] == sorted(sent)
     for row in held["rows"]:
-        assert row["answered"] and row["alike"] is not None
-        assert len(row["replicate"]) == len(row["repeat"]) == len(broken["views"])
-        assert any(v is not None for v in row["replicate"])
+        assert row["answered"] and len(row["similarity"]) == len(held["views"])
+        assert any(s is not None for s in row["similarity"])
+        assert len(row["replicates"]) == len(row["repeat"]) == len(held["views"])
+        assert all(len(by) <= 1 for by in row["replicates"])
+        assert any(by for by in row["replicates"])
         assert any(v is not None for v in row["before"])
     page = html.unescape(shown(signed, f"/gatherings/{second}"))
     assert f"/gatherings/{first}" in page
     scored = re.findall(r'href="(/scores/[^"]+)"', page)
     assert scored and all(signed.get(u).status_code == 200 for u in set(scored))
     assert all(f"/runs/{r['id']}" in page for r in fresh)
+    reviewed = re.findall(r'href="(/review/[^"]+)"', page)
+    assert reviewed and all(signed.get(u).status_code == 200 for u in set(reviewed))
     unknown = "00000000-0000-0000-0000-000000000000"
     assert signed.get(f"/api/gatherings/{unknown}").status_code == 404
 

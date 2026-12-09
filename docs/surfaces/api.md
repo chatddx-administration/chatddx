@@ -686,6 +686,7 @@ Raises:
 * `value: float`
 * `synthetic: bool`
 * `replicates: list[FaredReplicate] = Field(…)`
+* `gathering: str | None = Field(…)`
 
 ## `Finding` `(_Schema)`
 `src/chatddx/api/schemas.py:Finding`
@@ -725,8 +726,8 @@ Raises:
 * `case: str`
 * `language: str | None = Field(description="the language it went in")`
 * `answered: bool = Field(description="whether its replicate answered without failing")`
-* `alike: bool | None = Field(…)`
-* `replicate: list[GatheredValue | None] = Field(description="by view")`
+* `similarity: list[Similarity | None] = Field(…)`
+* `replicates: list[list[GatheredValue]] = Field(…)`
 * `repeat: list[GatheredValue | None] = Field(description="by view")`
 * `before: list[float | None] = Field(…)`
 
@@ -742,14 +743,16 @@ Raises:
 
 * `value: float`
 * `score: UUID = Field(description="the score it is read from")`
+* `replicate: int = Field(description="its replicate in its run, from 0")`
 
 ## `Gathering` `(_Schema)`
 `src/chatddx/api/schemas.py:Gathering`
 
 * `configuration: int`
 * `name: str`
-* `tag: str`
-* `cases: int = Field(description="the World's baseline cases now")`
+* `shape: Literal['baseline', 'review'] | None = Field(…)`
+* `tag: str | None = Field(description="the World's baseline tag, for a baseline")`
+* `cases: int = Field(…)`
 * `views: list[BrokenView]`
 * `gathering: BrokenGathering`
 * `before: BrokenGathering | None = Field(…)`
@@ -759,20 +762,22 @@ Raises:
 ## `gathering` `@router.get("/gatherings/{started}", tags=["runs"], dependencies=[Depends(no_store)])`
 `src/chatddx/api/breakdown.py:gathering`
 
-The baseline gathering begun by the run `started`: itself as its configuration's
-breakdown has it, the gathering before it, its runs, each a replicate or a repeat,
-and each case it sent or the World's baseline holds now, those first: the language
-it went in, whether it was answered, and alike to the letter by its repeat, and by
-view its replicate's value and score, its repeat's, and the gathering before's
-value. Costs what the configuration's breakdown costs.
+The gathering begun by the run `started` under the configuration, else under
+the one `started` ran, a baseline, a review or its runs as they are: itself, the configuration's gathering before it in its shape, its runs,
+each an original or a repeat, and each case it sent or holds, those it holds
+first: the language it went in, whether it was answered, and by view how alike its
+repeat answered, each replicate's value and score, its repeat's, and the gathering
+before's mean, on the views both the version it ran and the configuration's head
+offer that any of its gatherings has a value on. Costs what the configuration's
+breakdown costs.
 
 * `bench: BenchDep`
 * `started: UUID`
+* `configuration: int | None = None`
 * ∟`schemas.Gathering`
 
 Raises:
-1. `NotFound`: `"this World names no baseline cases"`
-2. `NotFound`: `"no baseline of yours begun by run {started}"`
+1. `NotFound`: `"no gathering of yours begun by run {started}"`
 
 ## `Graded` `(_Schema)`
 `src/chatddx/api/schemas.py:Graded`
@@ -1989,6 +1994,11 @@ Raises:
 
 * `login: str`
 * `password: str`
+
+## `Similarity`
+`src/chatddx/api/schemas.py:Similarity`
+
+`type Similarity = Literal["identical", "equal", "similar", "different"]`
 
 ## `sse`
 `src/chatddx/api/events.py:sse`

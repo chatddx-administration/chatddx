@@ -1371,7 +1371,7 @@
           "runs"
         ],
         "summary": "Gathering",
-        "description": "The baseline gathering begun by the run `started`: itself as its configuration's\nbreakdown has it, the gathering before it, its runs, each a replicate or a repeat,\nand each case it sent or the World's baseline holds now, those first: the language\nit went in, whether it was answered, and alike to the letter by its repeat, and by\nview its replicate's value and score, its repeat's, and the gathering before's\nvalue. Costs what the configuration's breakdown costs.",
+        "description": "The gathering begun by the run `started` under the configuration, else under\nthe one `started` ran, a baseline, a review or its runs as they are: itself, the configuration's gathering before it in its shape, its runs,\neach an original or a repeat, and each case it sent or holds, those it holds\nfirst: the language it went in, whether it was answered, and by view how alike its\nrepeat answered, each replicate's value and score, its repeat's, and the gathering\nbefore's mean, on the views both the version it ran and the configuration's head\noffer that any of its gatherings has a value on. Costs what the configuration's\nbreakdown costs.",
         "operationId": "gathering_api_gatherings__started__get",
         "security": [
           {
@@ -1390,6 +1390,22 @@
               "type": "string",
               "format": "uuid",
               "title": "Started"
+            }
+          },
+          {
+            "name": "configuration",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Configuration"
             }
           }
         ],
@@ -5208,6 +5224,18 @@
             "type": "array",
             "title": "Replicates",
             "description": "each replicate the value is the mean of, as they ran"
+          },
+          "gathering": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Gathering",
+            "description": "the page of the gathering it is read from, null where drawn"
           }
         },
         "additionalProperties": false,
@@ -5215,7 +5243,8 @@
         "required": [
           "value",
           "synthetic",
-          "replicates"
+          "replicates",
+          "gathering"
         ],
         "title": "FaredShown"
       },
@@ -5320,23 +5349,11 @@
             "title": "Answered",
             "description": "whether its replicate answered without failing"
           },
-          "alike": {
-            "anyOf": [
-              {
-                "type": "boolean"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "title": "Alike",
-            "description": "whether its repeat answered alike to the letter; null where either said nothing"
-          },
-          "replicate": {
+          "similarity": {
             "items": {
               "anyOf": [
                 {
-                  "$ref": "#/components/schemas/GatheredValue"
+                  "$ref": "#/components/schemas/Similarity"
                 },
                 {
                   "type": "null"
@@ -5344,8 +5361,19 @@
               ]
             },
             "type": "array",
-            "title": "Replicate",
-            "description": "by view"
+            "title": "Similarity",
+            "description": "by view, how alike its repeat answered: to the letter, once spacing, case and formatting are set aside, worded otherwise but of the same value, or of another value; null where either said nothing or isn't scored"
+          },
+          "replicates": {
+            "items": {
+              "items": {
+                "$ref": "#/components/schemas/GatheredValue"
+              },
+              "type": "array"
+            },
+            "type": "array",
+            "title": "Replicates",
+            "description": "by view, each replicate's"
           },
           "repeat": {
             "items": {
@@ -5375,7 +5403,7 @@
             },
             "type": "array",
             "title": "Before",
-            "description": "by view, the gathering before's value"
+            "description": "by view, the gathering before's mean"
           }
         },
         "additionalProperties": false,
@@ -5384,8 +5412,8 @@
           "case",
           "language",
           "answered",
-          "alike",
-          "replicate",
+          "similarity",
+          "replicates",
           "repeat",
           "before"
         ],
@@ -5435,13 +5463,19 @@
             "format": "uuid",
             "title": "Score",
             "description": "the score it is read from"
+          },
+          "replicate": {
+            "type": "integer",
+            "title": "Replicate",
+            "description": "its replicate in its run, from 0"
           }
         },
         "additionalProperties": false,
         "type": "object",
         "required": [
           "value",
-          "score"
+          "score",
+          "replicate"
         ],
         "title": "GatheredValue"
       },
@@ -5455,14 +5489,38 @@
             "type": "string",
             "title": "Name"
           },
+          "shape": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "baseline",
+                  "review"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Shape",
+            "description": "the shape it was made in, if any"
+          },
           "tag": {
-            "type": "string",
-            "title": "Tag"
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Tag",
+            "description": "the World's baseline tag, for a baseline"
           },
           "cases": {
             "type": "integer",
             "title": "Cases",
-            "description": "the World's baseline cases now"
+            "description": "the cases it is held against: for a baseline the World's baseline cases now, else those it sent"
           },
           "views": {
             "items": {
@@ -5483,7 +5541,7 @@
                 "type": "null"
               }
             ],
-            "description": "the configuration's baseline gathering before it"
+            "description": "the configuration's gathering before it in its shape"
           },
           "runs": {
             "items": {
@@ -5506,6 +5564,7 @@
         "required": [
           "configuration",
           "name",
+          "shape",
           "tag",
           "cases",
           "views",
@@ -8838,6 +8897,15 @@
           "person"
         ],
         "title": "SignedIn"
+      },
+      "Similarity": {
+        "type": "string",
+        "enum": [
+          "identical",
+          "equal",
+          "similar",
+          "different"
+        ]
       },
       "StartedRuns": {
         "properties": {

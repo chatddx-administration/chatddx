@@ -88,38 +88,36 @@ def _owned(bench: Bench) -> dict[int, schemas.Thread]:
 
 
 @router.get("/gatherings/{started}", tags=["runs"], dependencies=[Depends(no_store)])
-def gathering(bench: BenchDep, started: UUID) -> schemas.Gathering:
-    """The baseline gathering begun by the run `started`: itself as its configuration's
-    breakdown has it, the gathering before it, its runs, each a replicate or a repeat,
-    and each case it sent or the World's baseline holds now, those first: the language
-    it went in, whether it was answered, and alike to the letter by its repeat, and by
-    view its replicate's value and score, its repeat's, and the gathering before's
-    value. Costs what the configuration's breakdown costs."""
-    tag = bench.inventory.baseline
-    cases = baseline_cases(bench)
-    if tag is None or not cases:
-        raise NotFound("this World names no baseline cases")
-    held = bench.baseline(started, cases)
+def gathering(
+    bench: BenchDep, started: UUID, configuration: int | None = None
+) -> schemas.Gathering:
+    """The gathering begun by the run `started` under the configuration, else under
+    the one `started` ran, a baseline, a review or its runs as they are: itself, the configuration's gathering before it in its shape, its runs,
+    each an original or a repeat, and each case it sent or holds, those it holds
+    first: the language it went in, whether it was answered, and by view how alike its
+    repeat answered, each replicate's value and score, its repeat's, and the gathering
+    before's mean, on the views both the version it ran and the configuration's head
+    offer that any of its gatherings has a value on. Costs what the configuration's
+    breakdown costs."""
+    held = bench.begun(started, baseline_cases(bench), configuration)
     if held is None:
-        raise NotFound(f"no baseline of yours begun by run {started}")
+        raise NotFound(f"no gathering of yours begun by run {started}")
     thread = held.configuration
     numbered = {e.id: e.version for e in edits(bench, thread)}
     shown = threads_detail(bench, thread)
     views = list(held.views)
 
-    def by_view(found: Mapping[View, Scored]) -> list[schemas.GatheredValue | None]:
-        return [
-            None
-            if (s := found.get(v)) is None
-            else schemas.GatheredValue(value=s.value, score=s.score)
-            for v in views
-        ]
+    def value(s: Scored) -> schemas.GatheredValue:
+        return schemas.GatheredValue(
+            value=s.value, score=s.score, replicate=s.replicate
+        )
 
     return schemas.Gathering(
         configuration=thread,
         name=shown.name or shown.title,
-        tag=tag,
-        cases=len(cases),
+        shape=held.shape,
+        tag=bench.inventory.baseline if held.shape == "baseline" else None,
+        cases=len(held.within),
         views=_views(bench, views),
         gathering=_gathered(held.gathered, numbered, views),
         before=None if held.before is None else _gathered(held.before, numbered, views),
@@ -132,9 +130,11 @@ def gathering(bench: BenchDep, started: UUID) -> schemas.Gathering:
                 case=c.case,
                 language=c.language,
                 answered=c.answered,
-                alike=c.alike,
-                replicate=by_view(c.replicate),
-                repeat=by_view(c.repeat),
+                similarity=[c.similarity.get(v) for v in views],
+                replicates=[[value(s) for s in c.replicates.get(v, ())] for v in views],
+                repeat=[
+                    None if (s := c.repeat.get(v)) is None else value(s) for v in views
+                ],
                 before=[c.before.get(v) for v in views],
             )
             for c in held.cases
