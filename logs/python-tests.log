@@ -1,4 +1,4 @@
-2026-12-09T18:24:09Z 7434522 ./dev/check.sh python-tests
+2026-12-09T19:43:18Z cbf69cb ./dev/check.sh python-tests
 • python-tests
 ============================= test session starts ==============================
 platform linux -- Python 3.13.18, pytest-9.1.1, pluggy-1.6.0
@@ -28,11 +28,12 @@ ssssssssssssss.......................................................... [ 39%]
 ........................................................................ [ 97%]
 .....................................                                    [100%]
 ================================= slow budget ==================================
-565.5 s in 1227 tests; slow from 0.437 s on
-the quick run takes 61.4 s of it, 11%
-set up once for many tests: tmp_path_factory 0.0 s, cheap_hashing 0.0 s, shipped_test_tools 0.0 s, unsynced_commits 0.0 s, copies 0.0 s, migrated 0.8 s, curated 5.0 s, plan 1.5 s, described 1.5 s, loaded 2.1 s, ran 5.4 s, sampled 10.7 s, pytestconfig 0.0 s, parsed 1.4 s, each 0.3 s
-waited for, made ahead: db 3.7 s
-mark slow: dev/src/chatddx_dev/index/test/test_frontend.py::test_a_module_s_facts_are_its_top_level_names_its_class_s_members_and_comments (2.222 s)
-mark slow: src/chatddx/curation/test/test_export.py::test_each_world_s_cases_are_written_as_they_read (1.850 s)
-unmark: src/chatddx/bench/test/test_writes.py::test_a_person_writes_expectations_and_hears_what_the_lints_say (0.085 s)
-================= 1227 passed, 34 skipped in 202.61s (0:03:22) =================
+498.5 s in 1227 tests; slow from 0.391 s on
+the quick run takes 49.0 s of it, 10%
+set up once for many tests: tmp_path_factory 0.0 s, cheap_hashing 0.0 s, shipped_test_tools 0.0 s, unsynced_commits 0.0 s, copies 0.0 s, migrated 0.9 s, curated 3.7 s, described 1.2 s, plan 1.1 s, loaded 1.6 s, ran 4.5 s, sampled 8.6 s, pytestconfig 0.0 s, parsed 1.8 s, each 0.1 s
+waited for, made ahead: db 4.3 s
+mark slow: src/chatddx/curation/test/test_export.py::test_each_world_s_cases_are_written_as_they_read (1.408 s)
+mark slow: src/chatddx/portal/test/test_groups.py::test_in_a_group_s_view_compose_lists_every_member_s_configurations (1.455 s)
+unmark: src/chatddx/portal/test/test_signing_in.py::test_a_page_escapes_what_it_shows (0.120 s)
+unmark: src/chatddx/worker/test/test_worker.py::test_a_run_halted_while_queued_is_finished_unsent_and_unscored (0.119 s)
+================= 1227 passed, 34 skipped in 184.68s (0:03:04) =================

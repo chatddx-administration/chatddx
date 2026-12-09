@@ -7,7 +7,7 @@ from jsonschema import validators
 from pydantic import JsonValue
 
 from chatddx.catalog import threads
-from chatddx.curation import Plan, load_cases
+from chatddx.curation import DataCase, Plan, load_cases
 from chatddx.curation.plan import PLANNED_TABLES
 from chatddx.factors.base import Fingerprint, StructuralError, resolve
 from chatddx.factors.facts import ModelFacts, Refusal
@@ -115,13 +115,20 @@ def test_kompismoln_s_facts_are_the_bundled_ones_as_its_engines_serve_them() -> 
     assert resolve(plan.registry.get, stored, ModelFacts) == qwen
 
 
-def test_kompismoln_s_data_is_the_sample_s_without_its_appendices_under_its_own_tags() -> (
+def _unnoted(case: DataCase) -> DataCase:
+    targets = case.targets
+    if isinstance(targets, dict):
+        targets = {k: v for k, v in targets.items() if k != "notes"}
+    return replace(case, tags=(), targets=targets)
+
+
+def test_kompismoln_s_data_is_the_sample_s_without_its_appendices_under_its_own_tags_and_notes() -> (
     None
 ):
     sample, kompismoln = load_cases(SAMPLE), load_cases(KOMPISMOLN)
     assert {id for id, c in sample.items() if c.appendices} == {"akm-01", "dutch-11"}
-    assert {id: replace(c, tags=()) for id, c in kompismoln.items()} == {
-        id: replace(c, tags=(), appendices={}, ordered=()) for id, c in sample.items()
+    assert {id: _unnoted(c) for id, c in kompismoln.items()} == {
+        id: _unnoted(replace(c, appendices={}, ordered=())) for id, c in sample.items()
     }
     assert sorted(
         p.name for p in KOMPISMOLN.iterdir() if p.resolve().parent != SAMPLE

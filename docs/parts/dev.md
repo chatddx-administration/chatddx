@@ -143,16 +143,19 @@ as it was.
 
 ## Remote
 
-`./dev/remote.sh [-t] <app> [argument]...` runs `chatddx` with the arguments on the host of one of Kompismoln's apps,
-over ssh, as `settings.toml`'s `[remote]` reaches it: as root, where the operator's `chatddx` runs as the services do,
-with their World, database and secrets (`docs/parts/deploy.md`, "The NixOS module"). Its output comes back on stdout, so
-that what a deployment holds is fed into the development shell's `chatddx`, as an export is:
+`./dev/remote.sh [argument]...` runs `chatddx` with the arguments on a deployment, as `CHATDDX_REMOTE` reaches it: the
+words of a command that runs on the deployment's host what follows it, `ssh <destination>` or, once it's built,
+`o11n ssh app-<app> <host>` (`docs/parts/deploy.md`, "On Kompismoln"), kept in `.env` beside the rest of a person's own.
+Its output comes back on stdout, so that what a deployment holds is fed into the development shell's `chatddx`, as an
+export is:
 
 ```sh
-./dev/remote.sh chatddx export-data alice --json | chatddx export-data --from - --data worlds/kompismoln/_data
+./dev/remote.sh export-data alice --json | chatddx export-data --from - --data worlds/kompismoln/_data
 ```
 
-`-t` asks for a terminal, for `repl`. What runs there is the revision the app's deploy locked, not the checkout's.
+With ssh as root it is the operator's `chatddx`, with the services' World, database and secrets (`docs/parts/deploy.md`,
+"The NixOS module"); `ssh -t` gives `repl` a terminal. What runs there is the revision the deploy locked, not the
+checkout's.
 
 ## Agent
 

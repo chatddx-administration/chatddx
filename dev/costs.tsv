@@ -3992,3 +3992,32 @@
 2026-12-09T18:27:01Z	container	171.8	0	10	7434522	./dev/check.sh browser
 2026-12-09T18:27:32Z	container	202.6	0	10	7434522	pytest -n 4
 2026-12-09T18:27:32Z	container	203.2	0	10	7434522	./dev/check.sh python-tests
+2026-12-09T19:21:28Z	container	0.7	0	3	5d45f43	./dev/check.sh docs
+2026-12-09T19:21:35Z	container	7.8	0	3	5d45f43	./dev/check.sh format
+2026-12-09T19:21:42Z	container	15.3	0	3	5d45f43	./dev/check.sh index
+2026-12-09T19:21:53Z	container	25.7	0	3	5d45f43	./dev/check.sh dev
+2026-12-09T19:29:02Z	container	0.7	0	4	b03f76c	./dev/check.sh docs
+2026-12-09T19:29:08Z	container	7.0	0	4	b03f76c	./dev/check.sh format
+2026-12-09T19:29:27Z	container	25.9	0	4	b03f76c	./dev/check.sh python-lint
+2026-12-09T19:32:45Z	container	197.4	1	0	b03f76c	pytest -n 4
+2026-12-09T19:32:45Z	container	197.9	1	0	b03f76c	./dev/check.sh python-tests
+2026-12-09T19:34:49Z	container	119.1	0	0	b03f76c	pytest -m browser
+2026-12-09T19:34:50Z	container	124.8	0	0	b03f76c	./dev/check.sh browser
+2026-12-09T19:34:57Z	container	0.1	1	0	5c22817	pytest src/chatddx/test/test_sample.py::test_kompismoln_s_data_is_the_sample_s_without_its_appendices_under_its_own_tags
+2026-12-09T19:42:23Z	container	4.1	0	0	dcb5f31	pytest src/chatddx/test/test_sample.py
+2026-12-09T19:42:55Z	container	0.8	0	4	cbf69cb	./dev/check.sh docs
+2026-12-09T19:43:01Z	container	7.4	0	4	cbf69cb	./dev/check.sh format
+2026-12-09T19:43:18Z	container	23.8	0	4	cbf69cb	./dev/check.sh python-lint
+2026-12-09T19:46:23Z	container	184.7	0	0	cbf69cb	pytest -n 4
+2026-12-09T19:46:23Z	container	185.3	0	0	cbf69cb	./dev/check.sh python-tests
+2026-12-09T19:48:24Z	container	116.9	0	0	cbf69cb	pytest -m browser
+2026-12-09T19:48:25Z	container	122.3	0	0	cbf69cb	./dev/check.sh browser
+2026-12-09T19:54:42Z	container	3.3	0	6	5601d4e	./dev/check.sh openapi
+2026-12-09T19:54:44Z	container	4.7	0	6	5601d4e	./dev/check.sh pending
+2026-12-09T19:54:44Z	container	5.0	0	6	5601d4e	./dev/check.sh locale
+2026-12-09T19:54:47Z	container	8.5	0	6	5601d4e	./dev/check.sh format
+2026-12-09T19:54:55Z	container	16.5	0	6	5601d4e	./dev/check.sh index
+2026-12-09T19:55:05Z	container	26.1	0	6	5601d4e	./dev/check.sh python-lint
+2026-12-09T19:55:23Z	container	3.9	0	0	5601d4e	pytest src/chatddx/curation/test/test_export.py::test_each_world_s_cases_are_written_as_they_read src/chatddx/portal/test/test_groups.py::test_in_a_group_s_view_compose_lists_every_member_s_configurations src/chatddx/portal/test/test_signing_in.py::test_a_page_escapes_what_it_shows src/chatddx/worker/test/test_worker.py::test_a_run_halted_while_queued_is_finished_unsent_and_unscored
+2026-12-09T19:55:25Z	container	1.4	0	0	5601d4e	pytest -m 'not slow' --collect-only
+2026-12-09T19:55:30Z	container	0.1	0	0	5601d4e	pytest -m 'not slow' --collect-only src/chatddx/portal/test/test_signing_in.py src/chatddx/worker/test/test_worker.py src/chatddx/portal/test/test_groups.py src/chatddx/curation/test/test_export.py

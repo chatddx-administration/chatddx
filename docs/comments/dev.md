@@ -193,10 +193,6 @@ Written by `chatddx-dev index` from the comments in `[parts.dev]`'s code in `set
 ## `dev/remote.sh`
 
 ```
-# shellcheck source=dev/settings.sh
-```
-
-```
 # Dependency: ssh joins the remote command's words with spaces for the host's shell, so each is quoted for it.
 ```
 

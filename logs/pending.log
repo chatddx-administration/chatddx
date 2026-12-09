@@ -1,11 +1,4 @@
-2026-12-09T18:24:09Z 7434522 ./dev/check.sh pending
+2026-12-09T19:54:39Z 5601d4e ./dev/check.sh pending
 • pending
-flag: docs/comments/curation.md: 2 stamps pending
-flag: docs/comments/dev.md: 1 stamp pending
-flag: docs/glossary.md: 1 stamp pending
-flag: docs/parts/curation.md: 2 stamps pending
-flag: docs/parts/deploy.md: 1 stamp pending
-flag: docs/parts/dev.md: 1 stamp pending
-flag: docs/surfaces/curation.md: 7 stamps pending
-flag: docs/surfaces/dev.md: 1 stamp pending
-flag: docs/whoopses/curation.md: 1 stamp pending
+ok
+ok

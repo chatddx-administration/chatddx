@@ -128,7 +128,6 @@ def test_signing_out_ends_the_session(client: TestClient) -> None:
     assert gone.status_code == 401
 
 
-@pytest.mark.slow
 def test_a_page_escapes_what_it_shows(
     client: TestClient, conn: Connection, alice: Person
 ) -> None:

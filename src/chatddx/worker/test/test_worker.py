@@ -192,7 +192,6 @@ def test_a_halt_stops_the_run_and_leaves_it_unscored(
 
 
 @pytest.mark.usefixtures("fake")
-@pytest.mark.slow
 def test_a_run_halted_while_queued_is_finished_unsent_and_unscored(
     conn: Connection, conninfo: str, world: Inventory, bench: Bench, alice: Person
 ) -> None:

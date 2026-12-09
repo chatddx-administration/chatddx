@@ -67,6 +67,7 @@ def test_a_merge_takes_what_either_changed_and_the_person_s_where_both_did() -> 
     assert clashes == ["/notes"]
 
 
+@pytest.mark.slow
 def test_each_world_s_cases_are_written_as_they_read() -> None:
     for path in sorted(WORLDS.glob("*/_data/cases-*.toml")):
         text = path.read_text()

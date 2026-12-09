@@ -285,12 +285,9 @@ class Appended(_Model):
 
 
 class Holding(_Model):
-    """What a person holds of the archive's cases, as an export reads it from the
-    store and merges it into a data set: each of their expectations by the archive
-    case's id with the appendices its case sends, by digest, its fork's base if any;
-    their appendices by digest; their cases with appendices; and what was left out.
-    `chatddx export-data --json` prints it and `--from` reads it, so that it can be
-    read where the store is and merged where the data set is."""
+    """What a person holds of the archive's cases, as `collect` reads it and `merge`
+    writes it: `chatddx export-data --json` prints it and `--from` reads it, so that
+    it can be read where the store is and merged where the data set is."""
 
     version: Literal[1] = FORMAT
     login: str

@@ -114,6 +114,9 @@ analysis needs frozen: languages and titles. Nothing plans it yet.
   for example for publication, isn't specified.
 
 - How scores are aggregated and exported together with the factors and the ledger for publication.
+- **A deployment is reached as root.** `./dev/remote.sh` reaches the operator's `chatddx` by ssh as root; how o11n would
+  reach it without root is a take (`docs/parts/deploy.md`, "On Kompismoln"), to be built with the runs' export, whose
+  reading the ledger decides the database role the forced command reads as.
 
 ### Scoring: coverage and judges
 

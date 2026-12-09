@@ -191,8 +191,20 @@ revision its input is locked to.
   `nixos/nginx.nix` (ACME, the firewall) and `nixos/postgresql.nix` (PostgreSQL 17, its directory kept across the
   ephemeral root, a daily dump into the home); and `chatddx-worlds`, a oneshot before `chatddx-migrate` that copies the
   repository's `worlds/` into the home, since `worlds/kompismoln` refers to the sample's vignettes and `_data`.
-- **From a development shell**: `./dev/remote.sh <app>` runs the operator's `chatddx` on the app's host over ssh, as
-  root, its output back on stdout, as an export is brought into a checkout (`docs/parts/dev.md`, "Remote").
+- **From a development shell**: `./dev/remote.sh` runs `chatddx` on a deployment as `CHATDDX_REMOTE` reaches it, its
+  output back on stdout, as an export is brought into a checkout (`docs/parts/dev.md`, "Remote"); today that is ssh as
+  root, to the operator's `chatddx`.
+- **Reaching it without root**, a take, not built: o11n runs one command on a host without root by a login whose sshd
+  `ForceCommand` runs that command alone, with no tty or forwarding, as its `logs` and `reach` services have
+  (Kompismoln/o11n, `nixos/services/reach.nix`), logged in to with `o11n ssh <entity> <host> <command>`, which acts as
+  the entity with its ssh-key from sops, so that only those who may act as it can. The app's principal has an ssh-key
+  already (`principal.hasPublicKey`), but o11n keeps an app's logins to sftp (`principal.hasSFTP`), and the principal is
+  the database's admin. Take: the module forces, for the principal's logins, a command of its own that runs the
+  read-only exports alone, `export-data <login> --json` and the runs' once there is one, with the services' environment;
+  the org turns `hasSFTP` off for the app and names who may act as it; and `CHATDDX_REMOTE` is
+  `o11n ssh app-<app> <host>`. Open: the database role it reads as, which peer authentication makes the admin unless an
+  ident map or a login of the writer's own makes it another; the reader can't read the ledger, which exporting runs
+  needs.
 - **One chatddx to a database server**: the migrations name the writer's and the reader's roles, which are the server's,
   not the database's. chatddx and chatddx-dev are on different hosts.
 - **Shared engines**: both send to pelle, malborg and aquaman, and each holds an endpoint to its capacity on its own, so

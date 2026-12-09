@@ -104,6 +104,7 @@ def test_a_group_left_falls_back_to_the_person_alone(
     assert 'action="/view"' not in page
 
 
+@pytest.mark.slow
 def test_in_a_group_s_view_compose_lists_every_member_s_configurations(
     signed: TestClient, as_bob: TestClient, ward: int
 ) -> None:
