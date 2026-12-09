@@ -1911,7 +1911,7 @@
           "families"
         ],
         "summary": "Fared",
-        "description": "How the case fares under each of the person's configurations on each view of the\nscorers under the schema, among how every family's case fares: each the mean of its\nlatest gathering's replicates under a configuration, as `bench.gatherings` has it,\nnone where they ran but weren't scored, and, in a World that draws them, drawn where\nnone ran; and, under each configuration, what keeps the case's latest gathering from\nbeing a whole 3+1 as things are now. Views in characters are left out, as they\naren't on the scale of the others.\n\nCosts a read of each of the person's runs and their scores, finished scores held\nonce read, and what `standing` costs; the drawing is local.",
+        "description": "How the case fares under each of the person's configurations on each view of the\nscorers under the schema, among how every family's case fares: each the mean of its\nlatest gathering's replicates under a configuration, items that send the same\nrequest averaged first, as `bench.begun` has it, none where they ran but weren't\nscored, and, in a World that draws them, drawn where\nnone ran; and, under each configuration, what keeps the case's latest gathering from\nbeing a whole 3+1 as things are now. Views in characters are left out, as they\naren't on the scale of the others.\n\nCosts a read of each of the person's runs and their scores, finished scores held\nonce read, and what `standing` costs; the drawing is local.",
         "operationId": "fared_api_families__family__fared_get",
         "security": [
           {
@@ -3805,7 +3805,7 @@
             },
             "type": "array",
             "title": "Means",
-            "description": "by view, its replicates' mean"
+            "description": "by view, its replicates' mean, a repeat averaged into the replicate it repeats"
           },
           "spread": {
             "items": {
@@ -5364,6 +5364,21 @@
             "title": "Similarity",
             "description": "by view, how alike its repeat answered: to the letter, once spacing, case and formatting are set aside, worded otherwise but of the same value, or of another value; null where either said nothing or isn't scored"
           },
+          "value": {
+            "items": {
+              "anyOf": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "type": "array",
+            "title": "Value",
+            "description": "by view, its replicates' mean, its repeat averaged into the replicate it repeats"
+          },
           "replicates": {
             "items": {
               "items": {
@@ -5413,6 +5428,7 @@
           "language",
           "answered",
           "similarity",
+          "value",
           "replicates",
           "repeat",
           "before"
@@ -5464,10 +5480,27 @@
             "title": "Score",
             "description": "the score it is read from"
           },
+          "run": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Run"
+          },
           "replicate": {
             "type": "integer",
             "title": "Replicate",
             "description": "its replicate in its run, from 0"
+          },
+          "seed": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Seed",
+            "description": "the seed it was sent with, None where greedy; items sent with the same seed send the same request, and are averaged before the rest"
           }
         },
         "additionalProperties": false,
@@ -5475,7 +5508,9 @@
         "required": [
           "value",
           "score",
-          "replicate"
+          "run",
+          "replicate",
+          "seed"
         ],
         "title": "GatheredValue"
       },

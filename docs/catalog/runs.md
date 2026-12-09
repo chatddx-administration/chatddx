@@ -73,14 +73,14 @@ Written by `chatddx-dev index` from the messages said in `[parts.runs]`'s code i
 Answer
 ```
 
+```
+Ended before this page opened: see the run's page once the run is done.
+```
+
 `job`
 
 ```
 finished
-```
-
-```
-It ended before this page followed it; its answer is on the run's page once it is done.
 ```
 
 ```
@@ -93,6 +93,10 @@ judges answered %(answered)s of %(asked)s
 
 ```
 judges answered %(answered)s of %(asked)s
+```
+
+```
+Reasoning
 ```
 
 ```
@@ -123,10 +127,6 @@ sent
 
 ```
 stopped
-```
-
-```
-Thinking
 ```
 
 ```
@@ -267,14 +267,14 @@ valid
 calling a tool
 ```
 
-```
-the run didn't finish
-```
-
 `in progress`
 
 ```
-thinking
+reasoning
+```
+
+```
+the run didn't finish
 ```
 
 `in progress`

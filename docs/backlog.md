@@ -128,7 +128,7 @@ when an item needs a judge.
 
 A finding for reasoning a parser missed, and the repl's word on it.
 
-- **No word on reasoning that wasn't heeded**, and no `[thinking in content]`: the runner can't tell reasoning a parser
+- **No word on reasoning that wasn't heeded**, and no `[reasoning in content]`: the runner can't tell reasoning a parser
   missed.
 - **No finding for reasoning that wasn't heeded**, as the old chatddx had.
 - **What the old bench had and this one doesn't**: what a run left unheeded (the old `outcome.py:unheeded`); the old
@@ -180,7 +180,8 @@ Checking pairs and loading facts warn where they now stay silent or warn wrongly
 unknown reasoning not, an unread recommendation found when facts load, a budget with reasoning off refused when
 compiled, and a default that lands on a refusal refused when facts load.
 
-- **A budget with reasoning off is compiled.** Qwen3's off with a budget turns thinking off and sets a thinking budget.
+- **A budget with reasoning off is compiled.** Qwen3's off with a budget turns reasoning off and sets a reasoning
+  budget.
 - **Unread recommendations.** A recommendation for a level that collapses, or lands on its nearest, is never compiled,
   and nothing reports it. Checking pairs still counts it as the model's.
 - A `sampling.recommended` entry for a level that collapses, or lands on its nearest, is never asked for by
@@ -202,8 +203,8 @@ can be done now; facts keyed by runtime wait for a second runtime.
 - **A model or a model on a runtime.** Some facts are really about a model on a runtime, such as harmony ignoring the
   response format. They live on the model for now; facts keyed by runtime can be added when a second runtime appears.
 
-- **The context and the thinking budget from the command line.** Done for vLLM 0.24 where every engine serving a model
-  says so: the context is the longest `--max-model-len` they serve, and a thinking budget is refused where none has
+- **The context and the reasoning budget from the command line.** Done for vLLM 0.24 where every engine serving a model
+  says so: the context is the longest `--max-model-len` they serve, and a reasoning budget is refused where none has
   `--reasoning-parser` or `--reasoning-config`.
 
 - **Defaults from the command line.** An engine's own default chat template arguments and generation config change the

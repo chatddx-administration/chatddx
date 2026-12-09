@@ -21,6 +21,14 @@ Written by `chatddx-dev index` from the comments in `[parts.bench]`'s code in `s
 # replaced; held in none, each of its runs is an original.
 ```
 
+## `src/chatddx/bench/breakdown.py:_merged`
+
+```
+# Policy: items that send the same request, as a repeat and the replicate it repeats do,
+# and a greedy run's replicates, are averaged first, so that a request counts once
+# however much it decides what is answered, and each answer still counts.
+```
+
 ## `src/chatddx/bench/components.py:_carried`
 
 ```

@@ -1,0 +1,85 @@
+{% extends "base.html" %}
+{% from "macros.html" import heading, section, facts, json, mean, similarity %}
+{% block title %}{{ _("Request") }} · ChatDDX{% endblock %}
+{% macro answered(answer) %}
+{% if answer.problem %}<p class="mb-2 text-sm text-warning">{{ answer.problem }}{% if answer.salvaged %} {{ _("(cut short)") }}{% endif %}</p>{% endif %}
+{% if answer.value is none %}
+<p class="text-sm text-muted-foreground">{{ _("No answer to show") }}.</p>
+{% elif answer.value is string %}
+<div class="whitespace-pre-wrap rounded-lg bg-muted/60 p-3 text-sm">{{ answer.value }}</div>
+{% else %}
+{{ json(answer.value) }}
+{% endif %}
+{% endmacro %}
+{% macro valued(sent) %}
+{%- if sent.scored is none -%}<span class="text-muted-foreground">{{ _("not scored by this scorer") }}</span>
+{%- else -%}<a href="{{ sent.scored.href }}">{{ mean(sent.scored.value, unit) }}</a>{% if sent.scored.elsewhere %} <span class="text-muted-foreground">{{ _("under another scoring") }}</span>{% endif %}
+{%- endif -%}
+{% endmacro %}
+{% block main %}
+<div class="mx-auto max-w-4xl px-4 py-8">
+  <nav aria-label="{{ _('Breadcrumb') }}" class="text-sm"><a href="/runs/{{ run }}">← {{ _("Run") }}</a></nav>
+  {{ heading(_("Request for %(case)s", case=title), _("The same request in other runs of yours: the same skeleton, engine, cleanup and case, under the same seed.")) }}
+
+  {% call section(_("Request")) %}
+  {{ facts([
+    (_("Case"), title),
+    (_("Configuration"), skeleton),
+    (_("Engine"), engine),
+    (_("Seed"), seed if seed is not none else _("none, it is greedy")),
+    (_("Replicate"), replicate),
+    (_("Started"), mine.at | when),
+  ]) }}
+  {% endcall %}
+
+  {% call section((_("the answer") | upfirst)) %}
+  {% if picked %}<p class="mb-2 text-sm">{{ picked.label }}: {{ valued(mine) }}</p>{% endif %}
+  {{ answered(mine.answer) }}
+  {% endcall %}
+
+  {% call section(_("Repeats")) %}
+  {% if views | length > 1 %}
+  <nav aria-label="{{ _('View') }}" class="mb-4 flex flex-wrap gap-x-3 gap-y-1 text-sm">
+    {% for v in views %}
+    <a class="view" href="?scorer={{ v.scorer | urlencode }}&amp;view={{ v.view }}"{% if v == picked %} aria-current="true"{% endif %}>{{ v.label }}</a>
+    {% endfor %}
+  </nav>
+  {% endif %}
+  {% if unshown %}<p class="mb-2 text-sm text-muted-foreground">{{ _("And %(count)s older.", count=unshown) }}</p>{% endif %}
+  {% if others %}
+  <table class="w-full text-sm">
+    <thead class="text-left text-xs uppercase tracking-wide text-muted-foreground">
+      <tr>
+        <th class="pb-2 pr-4 font-medium">{{ _("Run") }}</th>
+        <th class="pb-2 pr-4 font-medium">{{ _("Replicate") }}</th>
+        <th class="pb-2 pr-4 font-medium">{{ picked.label if picked else _("Value") }}</th>
+        <th class="pb-2 pr-4 font-medium">{{ similarity(none, heading=_("Similarity")) }}</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for o in others %}
+      <tr class="border-t border-border/60">
+        <td class="py-2 pr-4 align-top"><a href="/runs/{{ o.run }}">{{ o.at | when }}</a></td>
+        <td class="py-2 pr-4 align-top tabular-nums">{{ o.replicate }}</td>
+        <td class="py-2 pr-4 align-top tabular-nums">{{ valued(o) if picked else "—" }}</td>
+        <td class="py-2 pr-4 align-top">{{ similarity(o.similarity) }}</td>
+      </tr>
+      {% if o.diff %}
+      <tr>
+        <td colspan="4" class="pb-3">
+          <details>
+            <summary class="cursor-pointer text-sm text-muted-foreground">{{ _("Difference from the answer above") }}</summary>
+            <div class="mt-2 whitespace-pre-wrap rounded-lg bg-muted/60 p-3 text-sm">{% for piece in o.diff %}{% if piece.change == "removed" %}<del class="rounded-sm bg-destructive/15 text-destructive">{{ piece.text }}</del>{% elif piece.change == "added" %}<ins class="rounded-sm bg-success/20 no-underline">{{ piece.text }}</ins>{% else %}{{ piece.text }}{% endif %}{% endfor %}</div>
+          </details>
+        </td>
+      </tr>
+      {% endif %}
+      {% endfor %}
+    </tbody>
+  </table>
+  {% else %}
+  <p class="text-sm text-muted-foreground">{{ _("none yet") | upfirst }}.</p>
+  {% endif %}
+  {% endcall %}
+</div>
+{% endblock %}

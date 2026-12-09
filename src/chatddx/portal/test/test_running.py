@@ -3,6 +3,7 @@ import re
 import threading
 import time
 from concurrent.futures import ThreadPoolExecutor
+from statistics import mean
 from typing import Any
 from urllib.parse import parse_qs, urlencode, urlsplit
 
@@ -11,6 +12,7 @@ from fastapi.testclient import TestClient
 
 from chatddx import settings
 from chatddx.api.test.helpers import digest, thread
+from chatddx.bench import Bench
 from chatddx.inventory import Inventory
 from chatddx.portal.test.helpers import (
     compose_props,
@@ -19,11 +21,13 @@ from chatddx.portal.test.helpers import (
     started,
     world_served,
 )
+from chatddx.scripted import review
 from chatddx.store import Store
 from chatddx.store.store import Connection
+from chatddx.test.helpers import alices_bench
 from chatddx.test.world import LINES, LINES_GUIDED, OFF, faked
 
-__all__ = ["world_served"]
+__all__ = ["alices_bench", "world_served"]
 
 
 @pytest.mark.slow
@@ -316,12 +320,16 @@ def test_a_review_starts_nothing_over_the_quota(
     assert signed.get("/api/runs").json() == []
 
 
-def fared(signed: TestClient, family: dict[str, Any]) -> dict[str, Any]:
+def expectation_schema(signed: TestClient, family: dict[str, Any]) -> str:
     [case] = signed.get(f"/api/families/{family['id']}").json()["cases"]
     [expected] = [e for e in case["expectations"] if e["expectation"]]
+    return expected["expectation_schema"]
+
+
+def fared(signed: TestClient, family: dict[str, Any]) -> dict[str, Any]:
     query = {
         "case": family["case"],
-        "expectation_schema": expected["expectation_schema"],
+        "expectation_schema": expectation_schema(signed, family),
     }
     got = signed.get(f"/api/families/{family['id']}/fared", params=query)
     assert got.status_code == 200, got.json()
@@ -351,12 +359,16 @@ def by_configuration(
     return found
 
 
-@pytest.mark.usefixtures("fake")
 @pytest.mark.slow
-def test_a_review_s_value_leads_to_its_gathering(signed: TestClient) -> None:
+def test_a_review_s_value_leads_to_its_gathering(
+    signed: TestClient, bench: Bench
+) -> None:
     [crlf] = signed.get("/api/families", params={"name": "crlf"}).json()
-    running(signed, crlf)
+    schema = expectation_schema(signed, crlf)
+    _ = review(bench, crlf["case"], schema, gatherings=1, versions=1, seed=2, days=1)
+    bench.conn.commit()
     got = fared(signed, crlf)
+    told = asked = 0
     led = {r["shown"]["gathering"] for r in got["rows"] if r["shown"]}
     assert led and None not in led
     for href in led:
@@ -368,16 +380,42 @@ def test_a_review_s_value_leads_to_its_gathering(signed: TestClient) -> None:
         assert row["case"] == crlf["case"] and row["answered"]
         assert len(held["runs"]) == 2
         replicates = [by for by in row["replicates"] if by]
-        assert replicates and all(
-            [v["replicate"] for v in by] == [0, 1, 2] for by in replicates
-        )
+        assert any([v["replicate"] for v in by] == [0, 1, 2] for by in replicates)
+        assert all({v["replicate"] for v in by} <= {0, 1, 2} for by in replicates)
         assert any(v is not None for v in row["repeat"])
         assert all(v is None or v["replicate"] == 0 for v in row["repeat"])
         page = html.unescape(shown(signed, href))
         scored = set(re.findall(r'href="(/scores/[^"]+)"', page))
-        assert len(scored) >= 4
+        assert len(scored) == len(row["replicates"][0]) + bool(row["repeat"][0])
         assert all(signed.get(u).status_code == 200 for u in scored)
         assert f"/review/{crlf['id']}?case=" in page
+        requested = set(re.findall(r'href="(/requests/[^"]+)"', page))
+        assert bool(requested) == bool(row["similarity"][0])
+        assert all(signed.get(u).status_code == 200 for u in requested)
+        asked += bool(requested)
+        views = [(v["scorer"], v["view"]) for v in held["views"]]
+        for at, by in enumerate(row["replicates"]):
+            again = row["repeat"][at]
+            each = [*by, again] if again else by
+            sent: dict[int | None, list[float]] = {}
+            for v in each:
+                sent.setdefault(v["seed"], []).append(v["value"])
+            value = mean(mean(xs) for xs in sent.values())
+            assert row["value"][at] == pytest.approx(value)
+            told += all(
+                value != pytest.approx(mean(v["value"] for v in vs))
+                for vs in (each, by)
+            )
+        for r in got["rows"]:
+            m = got["metrics"][r["metric"]]
+            k = (m["scorer"], m["view"])
+            if r["shown"] and r["shown"]["gathering"] == href and k in views:
+                assert r["shown"]["value"] == pytest.approx(
+                    row["value"][views.index(k)]
+                )
+    # Non-evident: a mean by request only tells averaging a repeat into its replicate
+    # from counting it a fourth or leaving it out where all three differ.
+    assert told and asked
 
 
 UNRUNNABLE = {"outdated", "untranslated", "refused"}

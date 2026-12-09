@@ -28,7 +28,7 @@
     pick: (model: string) => void;
   } = $props();
 
-  const THINKING: [string, () => string][] = [
+  const REASONING_MODES: [string, () => string][] = [
     ["model", () => t("Model default")],
     ["level", () => t("Level")],
     ["hand", () => t("Manual")],
@@ -67,7 +67,7 @@
   const output = $derived(chunks.output ?? { kind: "chunk.output", contract: { kind: "text" } });
   const contract = $derived((output.contract ?? { kind: "text" }) as Record<string, unknown>);
   const reasoning = $derived(chunks.reasoning);
-  const thinking = $derived(reasoning === null ? "model" : reasoning.level != null ? "level" : "hand");
+  const reasoned = $derived(reasoning === null ? "model" : reasoning.level != null ? "level" : "hand");
   // Dependency: src/chatddx/factors/request.py:landings follows the level reasoning lands at, or else the default.
   const followed = $derived(
     known?.levels[String(reasoning?.level ?? "default")]?.lands ?? known?.levels.default?.lands ?? null,
@@ -99,7 +99,7 @@
     set("output", with_({ ...output, contract: shaped }, "json_schema", schema));
   }
 
-  function think(mode: string): void {
+  function reason(mode: string): void {
     if (mode === "model") return set("reasoning", null);
     const budget = reasoning?.thinking_token_budget;
     const base = with_({ kind: "chunk.reasoning" }, "thinking_token_budget", budget);
@@ -154,7 +154,7 @@
       </NativeSelect.Root>
       {#if known === null}
         <p class="mt-1 text-xs text-muted-foreground">
-          {t("No facts are known about it, so a thinking level and recommended sampling can't be worked out.")}
+          {t("No facts are known about it, so a reasoning level and recommended sampling can't be worked out.")}
         </p>
       {/if}
     </fieldset>
@@ -234,16 +234,16 @@
     </fieldset>
 
     <fieldset>
-      <legend class="mb-2 font-medium">{t("Thinking")}</legend>
+      <legend class="mb-2 font-medium">{t("Reasoning")}</legend>
       <div class="flex flex-wrap gap-x-4 gap-y-1">
-        {#each THINKING as [mode, name] (mode)}
+        {#each REASONING_MODES as [mode, name] (mode)}
           <label class="flex items-center gap-1.5">
             <input
               type="radio"
-              name="thinking"
-              checked={thinking === mode}
-              disabled={mode === "level" && thinking !== "level" && !levelled.length}
-              onchange={() => think(mode)}
+              name="reasoning"
+              checked={reasoned === mode}
+              disabled={mode === "level" && reasoned !== "level" && !levelled.length}
+              onchange={() => reason(mode)}
             />
             {name()}
           </label>
@@ -251,7 +251,7 @@
       </div>
       {#if reasoning}
         <div class="mt-3 grid gap-3 @xl:grid-cols-2">
-          {#if thinking === "level"}
+          {#if reasoned === "level"}
             <label class="grid gap-1">
               <span class="text-xs text-muted-foreground">{t("Level")}</span>
               <NativeSelect.Root
@@ -296,9 +296,9 @@
             </div>
           {/if}
           <!-- Policy: a budget the model's facts refuse, or at a level don't know, is offered only to be taken out, as it compiles to nothing else. -->
-          {#if (typeof known?.budget !== "string" && (thinking !== "level" || known?.budget === true)) || reasoning.thinking_token_budget != null}
+          {#if (typeof known?.budget !== "string" && (reasoned !== "level" || known?.budget === true)) || reasoning.thinking_token_budget != null}
             <label class="grid gap-1">
-              <span class="text-xs text-muted-foreground">{t("Thinking token budget")}</span>
+              <span class="text-xs text-muted-foreground">{t("Reasoning token budget")}</span>
               <input
                 type="number"
                 min="0"
@@ -506,12 +506,7 @@
               onchange={(e) =>
                 set("output", with_(output, "schema_ops", e.currentTarget.checked ? ["inline_refs@1"] : undefined))}
             />
-            <span>
-              {t("Inline the schema's references")}
-              <span class="block text-xs text-muted-foreground"
-                >{t("Its $refs replaced by what they point at before it is sent (inline_refs@1).")}</span
-              >
-            </span>
+            <span>{t("Inline the schema's $refs (inline_refs@1)")}</span>
           </label>
         {/if}
       </div>

@@ -16,7 +16,7 @@
     {% endif %}
     {% if queue.queued and not queue.workers %}<span class="text-warning">{{ _("No worker is running, so nothing queued is taken.") }}</span>{% endif %}
   </div>
-  <p class="mt-3 text-xs text-muted-foreground">{{ _("Pausing holds what is queued and queues the runs under way again after the items being sent. Stop takes what is queued out, its runs left unfinished to be resumed; once nothing is queued, Stop now halts the runs under way.") }}</p>
+  <p class="mt-3 text-xs text-muted-foreground">{{ _("Pause holds the queue. Stop empties it, leaving its runs to resume. Stop now halts what's running.") }}</p>
   {% endcall %}
   {{ tabs([("/runs", _("all") | upfirst, not left), ("/runs?left=true", _("Left to score"), left)]) }}
   {% call section(_("Left to score") if left else _("All runs")) %}

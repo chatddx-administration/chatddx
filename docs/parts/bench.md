@@ -124,15 +124,15 @@ bench.at(on_mistral).name  # 'mistral-small@remote'
 
 ```python
 on, _ = bench.thread("on", "reasoning")
-thinking = bench.variation("plan", {"reasoning": on.digest})
-thinking.label  # 'plan+reasoning=on'
-engine = bench.at(thinking).engine
-bench.request(thinking, engine, seed=7)["chat_template_kwargs"]
+reasoning = bench.variation("plan", {"reasoning": on.digest})
+reasoning.label  # 'plan+reasoning=on'
+engine = bench.at(reasoning).engine
+bench.request(reasoning, engine, seed=7)["chat_template_kwargs"]
 # {'enable_thinking': True}
-{part: at.level for part, at in bench.landed(thinking).items()}
+{part: at.level for part, at in bench.landed(reasoning).items()}
 # {'reasoning': 'on', 'sampling': 'on'}
-bench.findings(thinking, engine, seed=7)  # []
-bench.save(thinking, "plan-thinking").what  # 'created'
+bench.findings(reasoning, engine, seed=7)  # []
+bench.save(reasoning, "plan-reasoning").what  # 'created'
 ```
 
 ## Languages

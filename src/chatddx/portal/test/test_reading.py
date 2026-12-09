@@ -281,7 +281,7 @@ def test_the_world_says_which_handles_aren_t_served_now(signed: TestClient) -> N
         (UNKNOWN_MODEL, False),
     ):
         card = _card(page, f"handle-{threads[handle]}")
-        assert ("it isn't served now" in card) == swapped, handle
+        assert ("not served now" in card) == swapped, handle
 
 
 def _threads(client: TestClient, kind: str, name: str | None = None) -> Any:

@@ -76,7 +76,7 @@
     {#if before}
       <Changed before={before.data} after={version.data} />
     {:else}
-      <p class="text-xs text-muted-foreground">{t("It is the first.")}</p>
+      <p class="text-xs text-muted-foreground">{t("First version.")}</p>
     {/if}
   </div>
 {/if}

@@ -30,7 +30,7 @@
 {%- elif f.shape == "picks" %}
 <div class="grid gap-1.5">
   {% for held in (f.value or []) + [""] %}{{ pick(f.name, held, picked[f.name], true) }}{% endfor %}
-  <span class="text-xs text-muted-foreground">{{ _("One a line, in order; none takes one out, and the last adds one.") }}</span>
+  <span class="text-xs text-muted-foreground">{{ _("Pick — to remove one; the last adds one.") }}</span>
 </div>
 {%- elif f.shape == "chooses" %}
 <div class="grid gap-1.5">
@@ -40,7 +40,7 @@
     {% for o in f.options %}<option value="{{ o }}"{% if o == held %} selected{% endif %}>{{ o }}</option>{% endfor %}
   </select>
   {% endfor %}
-  <span class="text-xs text-muted-foreground">{{ _("One a line, in order; none takes one out, and the last adds one.") }}</span>
+  <span class="text-xs text-muted-foreground">{{ _("Pick — to remove one; the last adds one.") }}</span>
 </div>
 {%- elif f.shape == "choose" %}
 <select name="f.{{ f.name }}" aria-label="{{ label }}" class="{{ box }} h-9"{% if not f.nullable %} required{% endif %}>
@@ -56,7 +56,7 @@
 {% set shown = f.typed if f.typed is not none else (f.value or []) | join("\n") %}
 <textarea name="f.{{ f.name }}" aria-label="{{ label }}" rows="{{ [2, shown.count('\n') + 2] | max }}" class="{{ box }} font-mono text-xs">
 {{ shown }}</textarea>
-<span class="text-xs text-muted-foreground">{{ _("Whole numbers, one a line or apart by commas.") if f.whole else _("One a line; an empty line is none.") }}</span>
+<span class="text-xs text-muted-foreground">{{ _("Whole numbers, one per line or separated by commas.") if f.whole else _("One per line.") }}</span>
 {%- elif f.shape == "text" %}
 <textarea name="f.{{ f.name }}" aria-label="{{ label }}" rows="{{ [3, (f.value or '').count('\n') + 2] | max }}" class="{{ box }}">
 {{ f.value or "" }}</textarea>

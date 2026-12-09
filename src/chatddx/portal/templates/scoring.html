@@ -53,7 +53,7 @@
     <p class="mt-1 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-muted-foreground">
       <span>{{ _("a scorer grading against %(schema)s", schema=scorer.schema) if scorer else {"scorer": _("a scorer"), "judge": _("a judge")}.get(shown.word, shown.word) }}</span>
       <span>·</span><span>{{ _("saved %(at)s by %(by)s", at=shown.head.at | when, by=shown.head.by) }}</span>
-      <span>·</span><a href="/threads/{{ shown.id }}">{{ _("its page in the Library") }}</a>
+      <span>·</span><a href="/threads/{{ shown.id }}">{{ _("show in the Library") }}</a>
     </p>
     {% if shown.description %}<p class="mt-2 text-sm">{{ shown.description }}</p>{% endif %}
   </header>
@@ -221,7 +221,7 @@
     <div class="overflow-x-auto">
       <table class="w-full text-sm">
         <thead class="text-left text-xs text-muted-foreground">
-          <tr><th class="{{ th }}">{{ _("Scorer") }} · {{ _("View") }}</th><th class="{{ th }}">{{ _("Items judged") }}</th><th class="{{ th }}">{{ _("Agreement") }}</th><th class="{{ th }}">{{ _("A seed gave none") }}</th><th class="{{ th }}">{{ _("Mean") }}</th></tr>
+          <tr><th class="{{ th }}">{{ _("Scorer") }} · {{ _("View") }}</th><th class="{{ th }}">{{ _("Answers judged") }}</th><th class="{{ th }}"><abbr class="cursor-help no-underline" title="{{ _("The judge's seeds agree on an answer when each gave it the same value.") }}">{{ _("Agreement") }}</abbr></th><th class="{{ th }}">{{ _("A seed gave none") }}</th><th class="{{ th }}">{{ _("Mean") }}</th></tr>
         </thead>
         <tbody data-paged>
           {% for j in judge.judged %}
@@ -247,7 +247,7 @@
     </ul>
     {% endcall %}
     {% endif %}
-    <p class="mt-3 text-xs text-muted-foreground">{{ _("Over the latest score of your runs under each scorer asking any version of it: an item's seeds agree when each gave the same value, which its view's metric reads of their verdicts.") }}</p>
+    <p class="mt-3 text-xs text-muted-foreground">{{ _("From your runs' latest scores.") }}</p>
     {% else %}
     <p class="text-sm text-muted-foreground">{{ _("none yet") | upfirst }}.</p>
     {% endif %}

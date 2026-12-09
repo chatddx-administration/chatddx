@@ -17,7 +17,7 @@ Written by `chatddx-dev index` from the comments in `[parts.facts]`'s code in `s
 
 ```
 # Policy: a request has the model's context at most, less its prompt, which varies by
-# case, so what is told is what leaves no room whatever the prompt, and thinking with
+# case, so what is told is what leaves no room whatever the prompt, and reasoning with
 # no budget only where engines narrow the context, as elsewhere it rarely runs out.
 ```
 
@@ -54,6 +54,6 @@ Written by `chatddx-dev index` from the comments in `[parts.facts]`'s code in `s
 
 ```
 # Provenance: google/medgemma-2-E4B-it's model card at the revision aquaman serves, its
-# sampling, thinking, size, context and licence, with its chat template, which is
+# sampling, reasoning, size, context and licence, with its chat template, which is
 # google/gemma-4-E4B-it's to the byte. Its config.json and generation_config.json are gated.
 ```

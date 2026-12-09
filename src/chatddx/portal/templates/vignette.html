@@ -4,7 +4,7 @@
 {% block main %}
 <div class="mx-auto max-w-3xl px-4 py-8">
   <nav aria-label="{{ _('Breadcrumb') }}" class="text-sm"><a href="/cases/{{ case.id }}">← {{ case.name }}</a></nav>
-  {{ heading(case.name, _("Its vignette, %(id)s in %(source)s.", id=vignette.id, source=vignette.source)) }}
+  {{ heading(case.name, _("Vignette %(id)s from %(source)s", id=vignette.id, source=vignette.source)) }}
   {% if vignette.drifted %}
   <p role="alert" class="mb-6 rounded-lg border border-warning/30 bg-warning/10 px-4 py-3 text-sm text-warning">{{ _("This isn't the text the case was made from any more.") }}</p>
   {% endif %}

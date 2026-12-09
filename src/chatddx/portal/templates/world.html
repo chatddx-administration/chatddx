@@ -48,14 +48,13 @@
   {% endcall %}
 
   {% call section(_("Handles"), "handles") %}
-  <p class="mb-3 text-sm text-muted-foreground">{{ _("Names to pick a model by, which stay the same when ops put new weights under them.") }}</p>
   {% call paged(handles | length) %}
   <div class="space-y-2" data-paged>
     {% for h in handles %}
     <details id="handle-{{ h.thread }}" class="{{ card }}">
       <summary class="cursor-pointer text-sm"><span class="font-medium">{{ h.name }}</span>
         <span class="text-muted-foreground">{{ h.weights.name }}</span>
-        {% if h.endpoint is none %}<span class="text-warning">{{ _("no endpoint serves its weights, so it can't be picked") }}</span>{% elif h.offline %}<span class="text-warning">{{ _("it isn't served now") }}</span>{% endif %}</summary>
+        {% if h.endpoint is none %}<span class="text-warning">{{ _("no endpoint serves its weights, so it can't be picked") }}</span>{% elif h.offline %}<span class="text-warning">{{ _("not served now") }}</span>{% endif %}</summary>
       <div class="mt-3">
       {% set engine %}{% if h.engine %}<a href="#engine-{{ h.engine.thread }}">{{ h.engine.name }}</a>{% else %}—{% endif %}{% endset %}
       {% set host %}{% if h.host %}{{ to_host(h.host) }}{% elif h.endpoint %}{{ _("none: a remote engine") }}{% else %}—{% endif %}{% endset %}
@@ -103,7 +102,7 @@
             <tbody>
               {% for r in k.reasoning %}
               <tr>
-                <th scope="row" class="{{ row }}">{% if r.name == "budget" %}{{ _("thinking budget") }}{% else %}{{ level(r.name) }}{% endif %}{% if r.default %} {{ chip(_("default")) }}{% endif %}</th>
+                <th scope="row" class="{{ row }}">{% if r.name == "budget" %}{{ _("reasoning budget") }}{% else %}{{ level(r.name) }}{% endif %}{% if r.default %} {{ chip(_("default")) }}{% endif %}</th>
                 <td class="py-1 pr-4 align-top">{{ said(r) }}</td>
               </tr>
               {% endfor %}
@@ -276,7 +275,7 @@
       <p><span class="font-medium">{{ s.source.name }}</span> {{ chip(_("sensitive") if s.source.sensitive else _("not sensitive")) }}</p>
       <div class="mt-2">
       {% set where %}{% if s.source.kind == "directory" %}{% trans path=s.source.path, suffix=s.source.suffix %}<span class="font-mono text-xs">{{ path }}</span>, a vignette a <span class="font-mono text-xs">{{ suffix }}</span> file{% endtrans %}{% else %}{{ _("texts typed into the database") }}{% endif %}{% endset %}
-      {% set held %}{% if s.unread %}<span class="text-warning">{{ _("its directory can't be read: %(why)s", why=s.unread) }}</span>{% elif s.vignettes is not none %}{{ ngettext("%(num)s vignette", "%(num)s vignettes", s.vignettes) }}{% else %}{{ _("as many as are typed") }}{% endif %}{% endset %}
+      {% set held %}{% if s.unread %}<span class="text-warning">{{ _("the directory can't be read: %(why)s", why=s.unread) }}</span>{% elif s.vignettes is not none %}{{ ngettext("%(num)s vignette", "%(num)s vignettes", s.vignettes) }}{% else %}{{ _("as many as are typed") }}{% endif %}{% endset %}
       {% set cleared %}{% for e in s.cleared %}{{ to_endpoint(e) }}{{ ", " if not loop.last }}{% else %}—{% endfor %}{% endset %}
       {{ facts([
         (_("Where"), where),
@@ -294,7 +293,6 @@
   {% endcall %}
 
   {% call section(_("Bindings"), "bindings") %}
-  <p class="mb-3 text-sm text-muted-foreground">{{ _("So that a data set's configurations and judges run on models this portal serves.") }}</p>
   {% set judged %}{% for judge, handle in judges %}{% trans judge=judge, handle=bound(handle) %}<span class="font-medium">{{ judge }}</span> to {{ handle }}{% endtrans %}{{ ", " if not loop.last }}{% else %}—{% endfor %}{% endset %}
   {{ facts([
     (_("Configurations"), bound(configurations) if configurations else "—"),

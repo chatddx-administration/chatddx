@@ -122,7 +122,7 @@ Change what it is asked
 ```
 
 ```
-Its request was written by hand, not from a recipe: it is changed in the Library.
+Written by hand, not from a recipe: change it in the Library.
 ```
 
 ## `frontend/src/lib/kinds.ts`
@@ -290,19 +290,11 @@ Instructions
 ```
 
 ```
-its instructions
-```
-
-```
-its prompt
+No changes
 ```
 
 ```
 Not now
-```
-
-```
-Nothing changed yet.
 ```
 
 ```
@@ -326,7 +318,11 @@ Texts
 ```
 
 ```
-What %(judge)s is asked, written as you would have it. Saving keeps each text you change as a version of your own, the judge's request with them, and a judge of your own asked through it.
+the instructions
+```
+
+```
+the prompt
 ```
 
 ```
@@ -356,6 +352,10 @@ what it is told to answer
 ```
 
 ```
+a judge
+```
+
+```
 a new judge
 ```
 
@@ -375,10 +375,6 @@ at
 
 ```
 Expectation
-```
-
-```
-its judge
 ```
 
 ```
@@ -474,10 +470,6 @@ the weights it holds
 ```
 
 ```
-its configuration: %(problem)s
-```
-
-```
 the judge: %(problem)s
 ```
 
@@ -514,10 +506,6 @@ each of %(field)s › %(member)s
 ## `frontend/src/lib/scorer/texts.ts`
 
 ```
-its tools' guidance
-```
-
-```
 the answer
 ```
 
@@ -527,6 +515,10 @@ the answer's schema
 
 ```
 the appendices
+```
+
+```
+the tools' guidance
 ```
 
 ```
@@ -554,7 +546,7 @@ added
 ```
 
 ```
-Nothing of what it holds; only what is said of it, or its labels.
+No changes to the content.
 ```
 
 `change`
@@ -678,10 +670,6 @@ A function a model may call, such as a web search, to look up what it doesn't kn
 ```
 
 ```
-A model that grades what no pattern can, asked the same way each time.
-```
-
-```
 A vignette and the appendices sent with it, so that every model is asked the same.
 ```
 
@@ -760,11 +748,11 @@ For request options no other part covers, sent as written.
 ```
 
 ```
-Grades answers against expectations, so that configurations can be compared by numbers.
+Grades answers against expectations, by judged or pattern scoring, so that configurations can be compared by numbers.
 ```
 
 ```
-How much the model thinks before it answers, which can change the answer.
+How much the model reasons before it answers, which can change the answer.
 ```
 
 `kind`
@@ -830,10 +818,6 @@ Scoring
 ```
 
 ```
-Shipped with the data sets by developers and ops, so that everyone picks from the same; read here, not written.
-```
-
-```
 The first message, telling the model its role and its task.
 ```
 
@@ -843,6 +827,14 @@ The form expectations are written in, so that a scorer knows where to look.
 
 ```
 The last message, which puts the case to the model and asks for an answer.
+```
+
+```
+The model of judged scoring, grading what no pattern can, asked the same way each time.
+```
+
+```
+The reference for judged and pattern scoring of a case's answers.
 ```
 
 ```
@@ -883,10 +875,6 @@ trial
 
 ```
 Trials
-```
-
-```
-What a good answer to one case holds, so that answers to it can be graded.
 ```
 
 ```
@@ -1050,15 +1038,11 @@ fingerprint
 ```
 
 ```
+First version.
+```
+
+```
 id
-```
-
-```
-It is the first.
-```
-
-```
-its replacement, at the current vignette: <span class="font-mono text-xs">%(replacement)s</span>
 ```
 
 ```
@@ -1136,6 +1120,10 @@ the one picked
 ```
 
 ```
+the replacement at the current vignette: <span class="font-mono text-xs">%(replacement)s</span>
+```
+
+```
 version %(at)s of %(last)s
 ```
 
@@ -1164,12 +1152,6 @@ yours
 ```
 
 ## `src/chatddx/portal/templates/compare.html`
-
-`between the last two names`
-
-```
- and 
-```
 
 ```
 %(case)s: %(held)s of %(of)s
@@ -1213,10 +1195,6 @@ runs
 
 ```
 Scores
-```
-
-```
-Some ran under %(models)s at different engines: grouped under it, they aren't like for like.
 ```
 
 ```
@@ -1276,11 +1254,7 @@ Left empty, it is none.
 ```
 
 ```
-One a line, in order; none takes one out, and the last adds one.
-```
-
-```
-One a line; an empty line is none.
+One per line.
 ```
 
 ```
@@ -1292,7 +1266,11 @@ pick one
 ```
 
 ```
-Whole numbers, one a line or apart by commas.
+Pick — to remove one; the last adds one.
+```
+
+```
+Whole numbers, one per line or separated by commas.
 ```
 
 ## `src/chatddx/portal/templates/home.html`
@@ -1325,10 +1303,6 @@ A research rig for emergency care
 
 ```
 A run names the versions it ran under, so a result can always be traced back to what produced it.
-```
-
-```
-A run of four cases: its model, engine, seed and the rig's build, what was noted of it, and each item's outcome, valid, salvaged or errored.
 ```
 
 ```
@@ -1380,7 +1354,15 @@ Copyright Alexander Holmbäck and Olof Silfver, all rights reserved.
 ```
 
 ```
+Each model runs on the rig's own hosts with vLLM, versioned with the weights and engine it ran on.
+```
+
+```
 engines
+```
+
+```
+Enlarge the screenshot
 ```
 
 ```
@@ -1408,10 +1390,6 @@ How the case fares under every configuration
 ```
 
 ```
-How the case fares: for each configuration, its score on the case plotted among every other case's under it, field by field.
-```
-
-```
 How well does a language model reason about a patient?
 ```
 
@@ -1420,15 +1398,7 @@ Is the yardstick right?
 ```
 
 ```
-Local or remote models
-```
-
-```
 Log in
-```
-
-```
-Measuring the possible warnings of a case: how often each alternative of the pattern matched, and the answers it missed, most frequent first.
 ```
 
 ```
@@ -1436,7 +1406,7 @@ model weights
 ```
 
 ```
-Models run on the rig's own hosts with vLLM, or remotely behind OpenAI-compatible APIs, each pinned to the weights and engine it was served with.
+Models on your own hosts
 ```
 
 ```
@@ -1485,14 +1455,6 @@ The clinician tightens or widens it right where it is written, before asking how
 
 ```
 The environment a run took place in can then be rebuilt from the digests it names, and delivered with its results as a bundle anyone can check offline.
-```
-
-```
-The Review page: a fictional case of abdominal pain, its vignette beside the expectation written for it, with the latest version's change to the disposition highlighted.
-```
-
-```
-The versions of an expectation in the Library, each with its time, its author and its digest, below what the latest version changed.
 ```
 
 ```
@@ -1628,10 +1590,6 @@ Library
 ```
 
 ```
-Loaded with data sets: read here, not written
-```
-
-```
 name
 ```
 
@@ -1672,6 +1630,14 @@ Purpose
 ```
 
 ```
+Read-only: loaded from data sets
+```
+
+```
+Read-only: written in Review
+```
+
+```
 Restore
 ```
 
@@ -1707,10 +1673,6 @@ under any schema
 Update all
 ```
 
-```
-Written in Review: read here, not written
-```
-
 ## `src/chatddx/portal/templates/macros.html`
 
 ```
@@ -1719,6 +1681,10 @@ Written in Review: read here, not written
 
 ```
 %(cases)s with %(configuration)s on %(model)s (%(seeds)s)
+```
+
+```
+%(model)s has a newer version.
 ```
 
 ```
@@ -1838,6 +1804,10 @@ Written in Review: read here, not written
 ```
 
 ```
+%(paths)s changed both here and in the origin: updating keeps your change.
+```
+
+```
 %(shown)s of %(of)s
 ```
 
@@ -1942,22 +1912,6 @@ invalid
 ```
 
 ```
-It asks a judge that is behind.
-```
-
-```
-Its model, %(model)s, has a new version.
-```
-
-```
-Its origin has a newer version.
-```
-
-```
-Its origin is now made for %(now)s, where yours is made for %(was)s: updating moves yours to %(now)s.
-```
-
-```
 Job
 ```
 
@@ -1988,7 +1942,7 @@ none
 ```
 
 ```
-Nothing is saved yet
+Not saved
 ```
 
 ```
@@ -2048,10 +2002,6 @@ seeds %(seeds)s
 ```
 
 ```
-Similarity
-```
-
-```
 Started
 ```
 
@@ -2075,6 +2025,14 @@ Tabs
 The facts about %(model)s were corrected where they change what it sends.
 ```
 
+```
+The judge has a newer version.
+```
+
+```
+The origin has a newer version.
+```
+
 `after the button Compare`
 
 ```
@@ -2093,6 +2051,10 @@ unread
 
 ```
 Update
+```
+
+```
+Updating moves yours from %(was)s to %(now)s, as the origin did.
 ```
 
 `outcome`
@@ -2117,8 +2079,102 @@ worded otherwise but of the same value
 yes
 ```
 
+## `src/chatddx/portal/templates/request.html`
+
 ```
-Yours and its origin both change %(paths)s: updating keeps yours there.
+(cut short)
+```
+
+```
+And %(count)s older.
+```
+
+```
+Breadcrumb
+```
+
+```
+Case
+```
+
+```
+Configuration
+```
+
+```
+Difference from the answer above
+```
+
+```
+Engine
+```
+
+```
+No answer to show
+```
+
+```
+none yet
+```
+
+```
+none, it is greedy
+```
+
+```
+not scored by this scorer
+```
+
+```
+Repeats
+```
+
+```
+Replicate
+```
+
+```
+Request
+```
+
+```
+Request for %(case)s
+```
+
+```
+Run
+```
+
+```
+Seed
+```
+
+```
+Similarity
+```
+
+```
+Started
+```
+
+```
+the answer
+```
+
+```
+The same request in other runs of yours: the same skeleton, engine, cleanup and case, under the same seed.
+```
+
+```
+under another scoring
+```
+
+```
+Value
+```
+
+```
+View
 ```
 
 ## `src/chatddx/portal/templates/review.html`
@@ -2248,7 +2304,7 @@ shared with you
 ```
 
 ```
-Show in the Library
+show in the Library
 ```
 
 ```
@@ -2362,15 +2418,15 @@ Model
 ```
 
 ```
+No answer to show
+```
+
+```
 none yet
 ```
 
 ```
 not scored
-```
-
-```
-Nothing could be read.
 ```
 
 ```
@@ -2502,10 +2558,6 @@ each endpoint's
 ```
 
 ```
-Left empty, each endpoint's execution; a shuffled order's seed is drawn. The trials run as one start, queued as your job.
-```
-
-```
 order
 ```
 
@@ -2525,6 +2577,10 @@ Run the picked
 
 ```
 Score it once it is finished
+```
+
+```
+The trials are queued together as one job.
 ```
 
 ```
@@ -2604,11 +2660,11 @@ Pause
 ```
 
 ```
-paused
+Pause holds the queue. Stop empties it, leaving its runs to resume. Stop now halts what's running.
 ```
 
 ```
-Pausing holds what is queued and queues the runs under way again after the items being sent. Stop takes what is queued out, its runs left unfinished to be resumed; once nothing is queued, Stop now halts the runs under way.
+paused
 ```
 
 ```
@@ -2662,10 +2718,6 @@ Your runs, newest first, to follow what is under way and open what has finished.
 ```
 
 ```
-And %(count)s older.
-```
-
-```
 Answer
 ```
 
@@ -2706,15 +2758,7 @@ none
 ```
 
 ```
-none yet
-```
-
-```
 none, it is greedy
-```
-
-```
-not scored by this scorer
 ```
 
 ```
@@ -2731,10 +2775,6 @@ Rebuilt now, this isn't the request that was sent: what it pins, or the code, ha
 
 ```
 Repeats
-```
-
-```
-Replicate
 ```
 
 ```
@@ -2779,14 +2819,6 @@ Split
 
 ```
 the answer
-```
-
-```
-The same request in other runs of yours: the same skeleton, engine, cleanup and case, under the same seed.
-```
-
-```
-under another scoring
 ```
 
 ```
@@ -2856,6 +2888,10 @@ Answer
 ```
 
 ```
+Answers judged
+```
+
+```
 Ask its latest version
 ```
 
@@ -2919,6 +2955,10 @@ Expected
 Findings
 ```
 
+```
+From your runs' latest scores.
+```
+
 `after the button Ask its latest version`
 
 ```
@@ -2933,14 +2973,6 @@ in %(scorer)s's %(views)s, forking it
 
 ```
 in %(unit)s
-```
-
-```
-Items judged
-```
-
-```
-its page in the Library
 ```
 
 ```
@@ -2981,10 +3013,6 @@ none yet
 
 ```
 none you see
-```
-
-```
-Over the latest score of your runs under each scorer asking any version of it: an item's seeds agree when each gave the same value, which its view's metric reads of their verdicts.
 ```
 
 ```
@@ -3044,6 +3072,10 @@ Show
 ```
 
 ```
+show in the Library
+```
+
+```
 Slots
 ```
 
@@ -3053,6 +3085,10 @@ split %(split)s
 
 ```
 Texts
+```
+
+```
+The judge's seeds agree on an answer when each gave it the same value.
 ```
 
 ```
@@ -3256,15 +3292,15 @@ Findings
 ```
 
 ```
+First version.
+```
+
+```
 Fork it
 ```
 
 ```
 Fork it as it is
-```
-
-```
-It is the first.
 ```
 
 ```
@@ -3304,11 +3340,11 @@ Next version
 ```
 
 ```
-none of yours
+No changes to the content.
 ```
 
 ```
-Nothing of what it holds; only what is said of it, or its labels.
+none of yours
 ```
 
 ```
@@ -3415,22 +3451,10 @@ Another language
 another, such as de
 ```
 
-```
-cases you see are in it
-```
-
 `languages`
 
 ```
 Into
-```
-
-```
-it translates into it
-```
-
-```
-Its leading or trailing whitespace isn't its source's.
 ```
 
 ```
@@ -3462,7 +3486,15 @@ started from “%(similar)s”
 ```
 
 ```
+the language of the cases you see
+```
+
+```
 Translate into it
+```
+
+```
+translated
 ```
 
 ```
@@ -3510,15 +3542,15 @@ Breadcrumb
 ```
 
 ```
-Its vignette, %(id)s in %(source)s.
-```
-
-```
 the vignette
 ```
 
 ```
 This isn't the text the case was made from any more.
+```
+
+```
+Vignette %(id)s from %(source)s
 ```
 
 ## `src/chatddx/portal/templates/world.html`
@@ -3736,14 +3768,6 @@ Hosts
 ```
 
 ```
-it isn't served now
-```
-
-```
-its directory can't be read: %(why)s
-```
-
-```
 Judges
 ```
 
@@ -3769,10 +3793,6 @@ Model
 
 ```
 Models
-```
-
-```
-Names to pick a model by, which stay the same when ops put new weights under them.
 ```
 
 ```
@@ -3808,6 +3828,10 @@ not sensitive
 ```
 
 ```
+not served now
+```
+
+```
 Output contracts
 ```
 
@@ -3825,6 +3849,10 @@ Quantization
 
 ```
 Reasoning
+```
+
+```
+reasoning budget
 ```
 
 ```
@@ -3864,10 +3892,6 @@ serves %(model)s
 ```
 
 ```
-So that a data set's configurations and judges run on models this portal serves.
-```
-
-```
 Sources
 ```
 
@@ -3892,6 +3916,10 @@ texts typed into the database
 ```
 
 ```
+the directory can't be read: %(why)s
+```
+
+```
 The machines that run local engines, so that the files an engine pins can be found on them.
 ```
 
@@ -3901,10 +3929,6 @@ the model's %(config)s
 
 ```
 The World
-```
-
-```
-thinking budget
 ```
 
 ```

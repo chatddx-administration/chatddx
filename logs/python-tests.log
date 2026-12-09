@@ -1,4 +1,4 @@
-2026-12-09T10:09:09Z 570a257 ./dev/check.sh python-tests
+2026-12-09T14:28:10Z 920b292 ./dev/check.sh python-tests
 • python-tests
 ============================= test session starts ==============================
 platform linux -- Python 3.13.18, pytest-9.1.1, pluggy-1.6.0
@@ -7,15 +7,15 @@ configfile: pyproject.toml
 testpaths: dev/src, src
 plugins: xdist-3.8.0, anyio-4.15.1
 created: 4/4 workers
-4 workers [1256 items]
+4 workers [1257 items]
 
 ........................................................................ [  5%]
 ........................................................................ [ 11%]
 ........................................................................ [ 17%]
 ........................................................................ [ 22%]
 ........................................................................ [ 28%]
-...............................................sssssssssssssssssssssssss [ 34%]
-sssssssss............................................................... [ 40%]
+.................................................sssssssssssssssssssssss [ 34%]
+sssssssssss............................................................. [ 40%]
 ........................................................................ [ 45%]
 ........................................................................ [ 51%]
 ........................................................................ [ 57%]
@@ -26,13 +26,19 @@ sssssssss............................................................... [ 40%]
 ........................................................................ [ 85%]
 ........................................................................ [ 91%]
 ........................................................................ [ 97%]
-................................                                         [100%]
+.................................                                        [100%]
 ================================= slow budget ==================================
-369.2 s in 1222 tests; slow from 0.290 s on
-the quick run takes 36.2 s of it, 10%
-set up once for many tests: tmp_path_factory 0.0 s, cheap_hashing 0.0 s, shipped_test_tools 0.0 s, unsynced_commits 0.0 s, copies 0.0 s, migrated 0.6 s, curated 3.0 s, plan 0.8 s, described 0.9 s, loaded 1.1 s, ran 4.0 s, sampled 6.2 s, pytestconfig 0.0 s, parsed 1.0 s, each 0.1 s
-waited for, made ahead: db 4.2 s
-mark slow: src/chatddx/portal/test/test_groups.py::test_in_a_group_s_view_compose_lists_every_member_s_configurations (0.884 s)
-unmark: src/chatddx/repl/test/test_listing.py::test_judge_configurations_are_listed_apart (0.069 s)
-unmark: src/chatddx/repl/test/test_scoring.py::test_take_names_the_cases_shared_by_several_owners (0.086 s)
-================= 1222 passed, 34 skipped in 134.97s (0:02:14) =================
+380.9 s in 1223 tests; slow from 0.312 s on
+the quick run takes 37.3 s of it, 10%
+set up once for many tests: tmp_path_factory 0.0 s, cheap_hashing 0.0 s, shipped_test_tools 0.0 s, unsynced_commits 0.0 s, copies 0.0 s, migrated 0.7 s, curated 2.8 s, plan 0.9 s, described 0.7 s, loaded 1.2 s, ran 3.6 s, sampled 5.7 s, pytestconfig 0.0 s, parsed 1.5 s, each 0.5 s
+waited for, made ahead: db 5.9 s
+mark slow: src/chatddx/portal/test/test_groups.py::test_in_a_group_s_view_compose_lists_every_member_s_configurations (1.074 s)
+unmark: dev/src/chatddx_dev/stamp/test/test_stamp.py::test_docs_stamps_a_catalog_s_translations_since_the_commit_alone (0.103 s)
+unmark: src/chatddx/api/test/test_variations.py::test_a_judge_configuration_is_looked_at_as_a_judge (0.098 s)
+unmark: src/chatddx/bench/test/test_scorers.py::test_a_fork_keeps_its_origin_s_labels_and_renames_its_own_views (0.103 s)
+unmark: src/chatddx/bench/test/test_seen.py::test_a_run_s_scores_are_read_the_latest_every_one_or_one_by_id (0.075 s)
+unmark: src/chatddx/bench/test/test_writes.py::test_a_person_writes_expectations_and_hears_what_the_lints_say (0.087 s)
+unmark: src/chatddx/repl/test/test_choosing.py::test_set_model_swaps_the_model_keeping_every_pick_and_runs_under_its_handle (0.097 s)
+unmark: src/chatddx/repl/test/test_listing.py::test_judge_configurations_are_listed_apart (0.080 s)
+unmark: src/chatddx/store/test/test_catalog.py::test_languages_are_kept_on_digests (0.104 s)
+================= 1223 passed, 34 skipped in 133.01s (0:02:13) =================

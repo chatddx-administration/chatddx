@@ -189,7 +189,7 @@ EngineRef = Annotated[Digest, RefTo("engine.local", "engine.remote")]
 
 # Provenance: the vLLM releases whose source has --max-model-len bound a request and
 # thinking_token_budget refused without --reasoning-parser or --reasoning-config
-# (docs/vllm.md, "Thinking budget" and "Context bounds").
+# (docs/vllm.md, "Reasoning budget" and "Context bounds").
 BOUNDED = ("0.24.", "0.34.")
 
 

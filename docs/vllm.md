@@ -12,7 +12,7 @@ in the file linked before it.
 
 ## Both releases
 
-The request's bounds are what the facts about a model narrow by (see "Thinking budget" and "Context bounds";
+The request's bounds are what the facts about a model narrow by (see "Reasoning budget" and "Context bounds";
 `src/chatddx/factors/engine.py:BOUNDED`, docs/parts/facts.md).
 
 ### Token ids
@@ -83,7 +83,7 @@ bitmask applies from the first token
 
 - 0.34: `vllm/engine/arg_utils.py#L2240-L2241`, `vllm/v1/structured_output/__init__.py#L107-L113`, `#L301-L320`.
 
-### Thinking budget
+### Reasoning budget
 
 A request with `thinking_token_budget` is refused unless reasoning is set up: `--reasoning-parser` and/or
 `--reasoning-config` (https://github.com/vllm-project/vllm/blob/v0.24.0/vllm/v1/engine/input_processor.py#L102-L111).
@@ -172,7 +172,7 @@ https://github.com/vllm-project/vllm/blob/v0.24.0/vllm/entrypoints/openai/chat_c
 A `reasoning_effort` also sets the chat template's `enable_thinking` (true unless it is `none`), when the request's own
 `chat_template_kwargs` don't set it
 (https://github.com/vllm-project/vllm/blob/v0.24.0/vllm/entrypoints/openai/chat_completion/protocol.py#L492-L498). For
-Qwen3, `reasoning_effort: none` turns thinking off.
+Qwen3, `reasoning_effort: none` turns reasoning off.
 
 - 0.34: `vllm/entrypoints/openai/chat_completion/protocol.py#L666-L667`.
 
@@ -293,24 +293,24 @@ Beside them, `prompt_text`, with `return_prompt_text`; and the choice's `token_i
 ### Tools without a tool parser
 
 Harmony takes any `response_format` as a structural tag on the final channel, leaving the analysis channel free
-(`vllm/renderers/online_renderer.py#L535-L552`, `vllm/parser/harmony.py#L535-L579`), so gpt-oss thinks under a grammar.
+(`vllm/renderers/online_renderer.py#L535-L552`, `vllm/parser/harmony.py#L535-L579`), so gpt-oss reasons under a grammar.
 
 ### When the grammar starts
 
 With `--reasoning-parser`, the front end decides from the rendered prompt where the grammar starts
 (`vllm/entrypoints/openai/chat_completion/protocol.py#L626-L643`): `include_reasoning: false` starts it at the first
 token; otherwise it starts where the parser finds reasoning over (`vllm/parser/engine/parser_engine.py#L733-L752`), and
-the qwen3 and gemma4 parsers wait for the end of thinking only when the request's `enable_thinking` is true
-(`vllm/parser/qwen3.py#L203`, `vllm/parser/gemma4.py#L361`, `#L484`). A Gemma 4 that is let think, yet answers without
+the qwen3 and gemma4 parsers wait for the end of reasoning only when the request's `enable_thinking` is true
+(`vllm/parser/qwen3.py#L203`, `vllm/parser/gemma4.py#L361`, `#L484`). A Gemma 4 that is let reason, yet answers without
 opening its thought channel, is never held to the grammar: the parser's own note (`gemma4.py#L566-L570`) says it may.
 
-### Thinking budget
+### Reasoning budget
 
 `--reasoning-parser` alone sets reasoning up (`vllm/engine/arg_utils.py#L3148-L3153`), with the parser's own start and
-end of thinking (`vllm/parser/engine/parser_engine.py#L205-L211`). Spent, the budget forces the end of thinking, counted
-from its latest start, a chat template's in the prompt included
+end of reasoning (`vllm/parser/engine/parser_engine.py#L205-L211`). Spent, the budget forces the end of reasoning,
+counted from its latest start, a chat template's in the prompt included
 (`vllm/v1/worker/gpu/sample/thinking_budget.py#L136-L260`). Checked on Qwen3.8-27B-NVFP4 with
-`--reasoning-parser=qwen3`: a budget of 64 ended its thinking at token 63, and the answer followed whole.
+`--reasoning-parser=qwen3`: a budget of 64 ended its reasoning at token 63, and the answer followed whole.
 
 ### Required and named tool choices
 

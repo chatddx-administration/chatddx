@@ -76,7 +76,7 @@ export function misread(text: string, brackets: string | null): string | null {
   try {
     JSON.parse(brackets ? `${brackets[0]}${text}${brackets[1]}` : text);
   } catch (e) {
-    return t("It isn't JSON yet: %(error)s", { error: e instanceof Error ? e.message : String(e) });
+    return t("Not JSON yet: %(error)s", { error: e instanceof Error ? e.message : String(e) });
   }
   return null;
 }

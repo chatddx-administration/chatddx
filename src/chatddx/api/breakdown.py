@@ -109,7 +109,11 @@ def gathering(
 
     def value(s: Scored) -> schemas.GatheredValue:
         return schemas.GatheredValue(
-            value=s.value, score=s.score, replicate=s.replicate
+            value=s.value,
+            score=s.score,
+            run=s.run,
+            replicate=s.replicate,
+            seed=s.seed,
         )
 
     return schemas.Gathering(
@@ -131,6 +135,7 @@ def gathering(
                 language=c.language,
                 answered=c.answered,
                 similarity=[c.similarity.get(v) for v in views],
+                value=[c.value.get(v) for v in views],
                 replicates=[[value(s) for s in c.replicates.get(v, ())] for v in views],
                 repeat=[
                     None if (s := c.repeat.get(v)) is None else value(s) for v in views

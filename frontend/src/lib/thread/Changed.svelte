@@ -11,7 +11,7 @@
 </script>
 
 {#if found.length === 0}
-  <p class="text-sm text-muted-foreground">{t("Nothing of what it holds; only what is said of it, or its labels.")}</p>
+  <p class="text-sm text-muted-foreground">{t("No changes to the content.")}</p>
 {:else}
   <ul class="space-y-2 text-sm">
     {#each found as change (change.path)}

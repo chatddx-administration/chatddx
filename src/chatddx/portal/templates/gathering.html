@@ -72,8 +72,8 @@
           <th class="pb-2 pr-4 font-medium">{{ _("Case") }}</th>
           <th class="pb-2 pr-4 font-medium">{{ _("language") | upfirst }}</th>
           <th class="pb-2 pr-4 text-right font-medium">{{ _("Replicates") if replicated else _("Replicate") }}</th>
-          <th class="pb-2 pr-4 text-right font-medium">{{ _("Repeat") }}</th>
-          <th class="pb-2 pr-4 text-right font-medium">{{ similarity(none, heading=true) }}</th>
+          <th class="pb-2 pr-4 text-right font-medium">{{ similarity(none, heading=_("Repeat")) }}</th>
+          <th class="pb-2 pr-4 text-right font-medium">{{ _("Mean") }}</th>
           <th class="pb-2 pr-4 text-right font-medium">{{ _("Previous run") }}</th>
           <th class="pb-2 text-right font-medium">Δ</th>
         </tr>
@@ -81,15 +81,15 @@
       <tbody>
         {% for r in held.rows %}
         {% set mine = r.replicates[at] %}
-        {% set now = (mine | sum(attribute="value")) / (mine | length) if mine else none %}
+        {% set now = r.value[at] %}
         {% set again = r.repeat[at] %}
         {% set then = r.before[at] %}
         <tr class="border-t border-border/60">
           <th scope="row" class="py-1.5 pr-4 text-left align-top font-medium">{% if r.case in reviewed %}<a href="/review/{{ reviewed[r.case] }}?case={{ r.case | urlencode }}">{{ titles[r.case] }}</a>{% else %}{{ titles[r.case] }}{% endif %}{% if not r.answered %} <span class="font-normal text-destructive">{{ pgettext("a case", "unanswered") }}</span>{% endif %}</th>
           <td class="py-1.5 pr-4 align-top">{{ r.language | language if r.language else "—" }}</td>
           <td class="py-1.5 pr-4 text-right align-top font-mono">{% for m in mine %}<a href="/scores/{{ m.score }}/{{ r.case }}/{{ m.replicate }}/{{ view.view }}">{{ mean(m.value, unit) }}</a>{% if not loop.last %} · {% endif %}{% else %}—{% endfor %}</td>
-          <td class="py-1.5 pr-4 text-right align-top font-mono">{% if again %}<a href="/scores/{{ again.score }}/{{ r.case }}/{{ again.replicate }}/{{ view.view }}">{{ mean(again.value, unit) }}</a>{% else %}—{% endif %}</td>
-          <td class="py-1.5 pr-4 text-right align-top">{{ similarity(r.similarity[at]) }}</td>
+          <td class="py-1.5 pr-4 text-right align-top font-mono">{% if again %}<a href="/scores/{{ again.score }}/{{ r.case }}/{{ again.replicate }}/{{ view.view }}">{{ mean(again.value, unit) }}</a>{% if r.similarity[at] %} <a class="no-underline" href="/requests/{{ again.run }}/{{ r.case }}/{{ again.replicate }}?scorer={{ view.scorer | urlencode }}&amp;view={{ view.view }}">{{ similarity(r.similarity[at]) }}</a>{% endif %}{% else %}—{% endif %}</td>
+          <td class="py-1.5 pr-4 text-right align-top font-mono">{{ mean(now, unit) }}</td>
           <td class="py-1.5 pr-4 text-right align-top font-mono">{{ mean(then, unit) }}</td>
           <td class="py-1.5 text-right align-top font-mono">{{ "%+.2f" | format(now - then) if now is not none and then is not none else "—" }}</td>
         </tr>

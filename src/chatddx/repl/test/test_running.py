@@ -63,7 +63,7 @@ def test_run_streams_a_run_of_the_variation_and_scores_it(bench: Bench, say: Say
     written = say(f"use {LINES}", "run noted")
 
     assert f"trial: {LINES} × {QWEN_ARTIFACT} × noted (seed 7)" in written
-    assert "[thinking] I am the fake vLLM" in written
+    assert "[reasoning] I am the fake vLLM" in written
     assert re.search(
         r"Fake diagnosis \w\nFake diagnosis \w\nFake diagnosis \w", written
     )
@@ -335,7 +335,7 @@ def test_ctrl_c_stops_a_run_as_it_streams_and_it_is_recorded_as_stopped(
     press_at(monkeypatch, 5)
     written = pressing(say, f"use {LINES}", "run noted")
 
-    assert "[thinking] I am the fake" in written
+    assert "[reasoning] I am the fake" in written
     assert "(stopped)" in written
     assert "recorded as run 1 of trial" in written
 

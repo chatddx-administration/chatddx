@@ -23,8 +23,7 @@ SHELVES = (
                 + "asked the same."
             ),
             "expectation": N_(
-                "What a good answer to one case holds, so that answers to it can be "
-                + "graded."
+                "The reference for judged and pattern scoring of a case's answers."
             ),
         },
     ),
@@ -53,7 +52,7 @@ SHELVES = (
                 + "answer."
             ),
             "reasoning": N_(
-                "How much the model thinks before it answers, which can change the "
+                "How much the model reasons before it answers, which can change the "
                 + "answer."
             ),
             "sampling": N_(
@@ -75,11 +74,12 @@ SHELVES = (
         None,
         {
             "judge": N_(
-                "A model that grades what no pattern can, asked the same way each time."
+                "The model of judged scoring, grading what no pattern can, asked the "
+                + "same way each time."
             ),
             "scorer": N_(
-                "Grades answers against expectations, so that configurations can be "
-                + "compared by numbers."
+                "Grades answers against expectations, by judged or pattern scoring, so "
+                + "that configurations can be compared by numbers."
             ),
         },
     ),
@@ -95,10 +95,7 @@ SHELVES = (
     ),
     Shelf(
         N_("Operations"),
-        N_(
-            "Shipped with the data sets by developers and ops, so that everyone picks "
-            + "from the same; read here, not written."
-        ),
+        None,
         {
             "canary_set": N_(
                 "Fixed probes sent with a run, to catch an engine that changed between "

@@ -57,8 +57,9 @@ runs: `versions` versions of it, each its sampling with a temperature drawn, and
 `gatherings` gatherings of it spread over the last `days` days, as Run starts
 them: a baseline on the World's baseline cases as each version is saved, reviews of
 a case, and tries on a handful of cases. Each version is drawn a mean quality its
-answers are drawn around, against each case's expectation under the schema, and a
-few gatherings are broken by a server that hangs up, or left with a run
+answers are drawn around, moved by the configuration's skill, against each case's
+expectation under the schema, a request sent again answered alike as often as its
+model reproduces itself, and a few gatherings are broken by a server that hangs up, or left with a run
 unfinished. A configuration without a recipe is gathered at its head alone.
 
 Sends and scores every run in the calling thread, serving each one's fakes the
@@ -136,6 +137,7 @@ Raises:
 * `variation: TriedVariation`
 * `endpoint: str`
 * `fake: Served`
+* `traits: Traits`
 
 ## `placing`
 `src/chatddx/scripted/answering.py:placing`
@@ -167,8 +169,9 @@ Raises:
 Writes a review's worth of the case for the person: their expectation of it under
 the schema in `versions` versions, and `gatherings` evaluations of it, as Run starts
 them, spread over the last `days` days, each scored against one of the versions and
-answered by the fake vLLM as well as a quality drawn for its version has it. A few
-are broken by a server that hangs up, or left with a run unfinished.
+answered by the fake vLLM as well as a quality drawn for its version, moved by the
+configuration's skill, has it, a request sent again answered alike as often as its
+model reproduces itself. A few are broken by a server that hangs up, or left with a run unfinished.
 
 Sends and scores every run in the calling thread, serving each one's fakes the while,
 on ports of this machine's for endpoints the fake vLLM doesn't run; lifts the
@@ -214,6 +217,11 @@ Raises:
 `src/chatddx/scripted/__init__.py:RUNS`
 
 `RUNS = "_runs"`
+
+## `Said`
+`src/chatddx/scripted/answering.py:Said`
+
+`type Said = dict[tuple[str, int | None], dict[str, Any]]`
 
 ## `scripted_runs`
 `src/chatddx/scripted/read.py:scripted_runs`
@@ -264,14 +272,35 @@ neither can be served is left out. Binds a socket for each port it takes.
 * `get: Resolver`
 * ∟`tuple[Inventory, dict[str, Served], dict[str, str]]`
 
+## `Traits` `@dataclass(frozen=True)`
+`src/chatddx/scripted/answering.py:Traits`
+
+* `skill: float`
+* `reproduced: float`
+
+## `traits`
+`src/chatddx/scripted/answering.py:traits`
+
+* `configuration: str`
+* `endpoint: str`
+* ∟`Traits`
+
 ## `turn`
 `src/chatddx/scripted/answering.py:turn`
+
+The turn answering the item at the case and replicate as well as a quality drawn
+around the version's, moved by the configuration's skill; a request already in
+`said`, the answers its gathering gave so far, is answered again as the model
+reproduces itself.
 
 * `bench: Bench`
 * `running: Running`
 * `rng: random.Random`
 * `version: Quality`
 * `hang_up: bool`
+* `at: tuple[str, int]`
+* `placed: Placed`
+* `said: Said`
 * ∟`Turn`
 
 ## `variation`

@@ -53,9 +53,11 @@ def test_a_translation_is_changed_and_one_is_left_out(signed: TestClient) -> Non
     at = {json.loads(given[k][0]): k.removeprefix("s.") for k in given if k[:2] == "s."}
     output = "List the plausible diagnoses, one per line, most likely first."
     worked = "Acute coronary syndrome\nAortic dissection\nPulmonary embolism"
+    appendices = next(k for k in at if k.strip() == "Appendices:")
     changed = {
         **given,
         f"t.{at[INSTRUCTION]}": ["Du hjälper en läkare.\r\nLäs fallet."],
+        f"t.{at[appendices]}": [" Bilagor: "],
         f"out.{at[worked]}": ["1"],
     }
 
@@ -64,6 +66,7 @@ def test_a_translation_is_changed_and_one_is_left_out(signed: TestClient) -> Non
     swedish = into(signed, guided)["sv"]
     assert swedish[INSTRUCTION] == "Du hjälper en läkare.\nLäs fallet."
     assert worked not in swedish and output in swedish
+    assert swedish[appendices] == appendices.replace("Appendices:", "Bilagor:")
 
     page = shown(signed, f"{path}?into=sv")
     assert "Not translated yet" in page and "Akut koronart syndrom" in page
@@ -117,7 +120,8 @@ def test_a_language_is_added_with_the_texts_its_configurations_send(
 
     typed = {**given, "t.0": ["Hallo"]}
     assert signed.post(f"{path}/edit", data=typed).status_code == 303
-    assert list(into(signed, guided)["de"].values()) == ["Hallo"]
+    text = json.loads(given["s.0"][0])
+    assert into(signed, guided)["de"] == {text: text.replace(text.strip(), "Hallo")}
 
     for language in ("svenska!", ""):
         assert signed.get(path, params={"into": language}).status_code == 422

@@ -42,10 +42,6 @@ Independent of this one: not a fork of it, nor of its parts
 ```
 
 ```
-It holds no recipe, so its parts can't be changed here.
-```
-
-```
 Items ended
 ```
 
@@ -54,7 +50,7 @@ name
 ```
 
 ```
-Nothing to save: this is the configuration as it is.
+No changes
 ```
 
 ```
@@ -93,6 +89,10 @@ Saving it
 
 ```
 under way
+```
+
+```
+Written by hand, not from a recipe: change it in the Library.
 ```
 
 ```
@@ -356,7 +356,7 @@ Into %(language)s: %(text)s
 ```
 
 ```
-It still reads right
+Mark as up to date
 ```
 
 ```
@@ -426,11 +426,7 @@ Held to its schema by the engine, as response_format.
 ```
 
 ```
-Inline the schema's references
-```
-
-```
-Its $refs replaced by what they point at before it is sent (inline_refs@1).
+Inline the schema's $refs (inline_refs@1)
 ```
 
 ```
@@ -472,7 +468,7 @@ native
 ```
 
 ```
-No facts are known about it, so a thinking level and recommended sampling can't be worked out.
+No facts are known about it, so a reasoning level and recommended sampling can't be worked out.
 ```
 
 ```
@@ -481,6 +477,14 @@ presence penalty
 
 ```
 Read JSON out of the answer, checked against a schema
+```
+
+```
+Reasoning
+```
+
+```
+Reasoning token budget
 ```
 
 ```
@@ -535,14 +539,6 @@ The key for max output tokens
 
 ```
 The one the engine's API takes.
-```
-
-```
-Thinking
-```
-
-```
-Thinking token budget
 ```
 
 `a part of a response`
@@ -758,7 +754,7 @@ saved %(at)s by %(by)s
 ```
 
 ```
-Show in the Library
+show in the Library
 ```
 
 ```

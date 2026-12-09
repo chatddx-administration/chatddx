@@ -3,7 +3,7 @@
 # shell. Writes the writes named, or all of them, one after the other in the order of WRITES,
 # what follows from the code and the docs, and says what it wrote, stopping at the first that
 # fails. Each but costs and logs writes what the check of its name checks; stamps writes the
-# prose's against the commit dev/stamped.sh tells, or guesses.
+# prose's against the commit dev/stamped.sh tells, or guesses, failing where it refuses.
 set -euo pipefail
 . dev/stamped.sh
 

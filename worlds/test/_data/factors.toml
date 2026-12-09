@@ -161,7 +161,7 @@ sampling = "recommended"
 reasoning = "high"
 
 [recipe.budgeted]
-description = "Free text with a thinking budget, which only Qwen3's facts allow."
+description = "Free text with a reasoning budget, which only Qwen3's facts allow."
 tags = ["text", "reasoning"]
 prompt = "case"
 output = "lines"

@@ -775,13 +775,15 @@ from the gathering before it on the cases both sent, case by case.
 
 A case in one gathering: the language it went in, whether a replicate of it
 answered without failing, and by view how alike its repeat answered to the
-replicate it repeats, none where either said nothing, each replicate's value, its
-repeat's and the gathering before's mean.
+replicate it repeats, none where either said nothing, its value, its replicates'
+mean with those that send the same request averaged first, each replicate's value,
+its repeat's and the gathering before's value.
 
 * `case: str`
 * `language: str | None`
 * `answered: bool`
 * `similarity: dict[View, Similarity]`
+* `value: dict[View, float]`
 * `replicates: dict[View, tuple[Scored, ...]]`
 * `repeat: dict[View, Scored]`
 * `before: dict[View, float]`
@@ -956,8 +958,9 @@ Raises:
 ## `Point` `@dataclass(frozen=True)`
 `src/chatddx/bench/breakdown.py:Point`
 
-One baseline gathering of a configuration: `means` over its replicates alone,
-`spread` and `alike` its repeats against them, `missing` the baseline cases none
+One baseline gathering of a configuration: `means` over its replicates, those
+that send the same request averaged first, `spread` and `alike` its repeats
+against those, `missing` the baseline cases none
 of its replicates answered without failing.
 
 * `started: UUID`
@@ -994,8 +997,9 @@ of its replicates answered without failing.
 ## `Ran` `@dataclass(frozen=True)`
 `src/chatddx/bench/observed.py:Ran`
 
-A finished run as a breakdown reads it, `digest` its version's skeleton and
-`started_with` its own id where it began its start.
+A finished run as a breakdown reads it, `digest` its version's skeleton,
+`started_with` its own id where it began its start and `greedy` whether it sends
+without a seed, so that its replicates send the same request.
 
 * `run: UUID`
 * `at: datetime`
@@ -1004,6 +1008,7 @@ A finished run as a breakdown reads it, `digest` its version's skeleton and
 * `language: str | None`
 * `cases: tuple[str, ...]`
 * `seeds: tuple[int, ...]`
+* `greedy: bool`
 * `configuration: int | None`
 * `version: int | None`
 * `digest: str | None`
@@ -1052,11 +1057,14 @@ A finished run as a breakdown reads it, `digest` its version's skeleton and
 ## `Scored` `@dataclass(frozen=True)`
 `src/chatddx/bench/breakdown.py:Scored`
 
-A case's value under a view in one replicate, with the score it is read from.
+A case's value under a view in one replicate of a run, with the score it is
+read from and the seed it was sent with, None where greedy.
 
 * `value: float`
 * `score: UUID`
+* `run: UUID`
 * `replicate: int`
+* `seed: int | None`
 
 ## `ScorerStarted` `@dataclass(frozen=True)`
 `src/chatddx/bench/runs.py:ScorerStarted`
@@ -1502,6 +1510,19 @@ answered nothing.
 `src/chatddx/bench/breakdown.py:Similarity`
 
 `type Similarity = Literal["identical", "equal", "similar", "different"]`
+
+## `similarity`
+`src/chatddx/bench/breakdown.py:similarity`
+
+How alike two answers to one request are, each given by what
+`observed.digests` makes of it and its value under a view: None where either said
+nothing, or where they differ in words and either has no value.
+
+* `said: tuple[str | None, str | None] | None`
+* `again: tuple[str | None, str | None] | None`
+* `value: float | None`
+* `other: float | None`
+* ∟`Similarity | None`
 
 ## `Started` `@dataclass(frozen=True)`
 `src/chatddx/bench/model.py:Started`

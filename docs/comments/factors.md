@@ -81,7 +81,7 @@ Written by `chatddx-dev index` from the comments in `[parts.factors]`'s code in 
 ```
 # Provenance: the vLLM releases whose source has --max-model-len bound a request and
 # thinking_token_budget refused without --reasoning-parser or --reasoning-config
-# (docs/vllm.md, "Thinking budget" and "Context bounds").
+# (docs/vllm.md, "Reasoning budget" and "Context bounds").
 ```
 
 ## `src/chatddx/factors/engine.py:flag_value`
@@ -106,7 +106,7 @@ Written by `chatddx-dev index` from the comments in `[parts.factors]`'s code in 
 
 ```
 # Policy: the model's own context is kept only where its engines serve a shorter
-# one, so that a thinking budget is asked for where the context is narrowed.
+# one, so that a reasoning budget is asked for where the context is narrowed.
 ```
 
 ## `src/chatddx/factors/gatherer.py:gather`

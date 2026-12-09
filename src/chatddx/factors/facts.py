@@ -70,12 +70,12 @@ class ReasoningFacts(Frozen):
     def landing(self, effort: Effort) -> Landing:
         level = self.default if effort == "default" else effort
         if level is None:
-            raise Refused.of("no default reasoning level is known")
+            raise Refused.of("no facts about a default reasoning level")
         landed, fact, nearest = self._land(level)
         match fact:
             case None:
                 raise Refused.of(
-                    "nothing is known about reasoning %(level)s", level=repr(landed)
+                    "no facts about reasoning level %(level)s", level=repr(landed)
                 )
             case Refusal(refused=reason):
                 raise Refused(reason)
@@ -153,7 +153,7 @@ class ModelFacts(Component):
     output: OutputFacts = OutputFacts()
 
     # Policy: the model's own context is kept only where its engines serve a shorter
-    # one, so that a thinking budget is asked for where the context is narrowed.
+    # one, so that a reasoning budget is asked for where the context is narrowed.
     @model_validator(mode="after")
     def _narrowed_context(self) -> Self:
         own, served = self.own_context_length, self.context_length
@@ -166,7 +166,7 @@ class ModelFacts(Component):
     def check_budget(self) -> None:
         match self.reasoning.budget:
             case None:
-                raise Refused.of("nothing is known about a thinking budget")
+                raise Refused.of("no facts about a reasoning budget")
             case Refusal(refused=reason):
                 raise Refused(reason)
             case _:

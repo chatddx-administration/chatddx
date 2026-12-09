@@ -24,6 +24,7 @@ from .answering import (
     FIELDS,
     Placed,
     Quality,
+    Said,
     clock,
     pattern_of,
     placing,
@@ -55,8 +56,9 @@ def review(
     """Writes a review's worth of the case for the person: their expectation of it under
     the schema in `versions` versions, and `gatherings` evaluations of it, as Run starts
     them, spread over the last `days` days, each scored against one of the versions and
-    answered by the fake vLLM as well as a quality drawn for its version has it. A few
-    are broken by a server that hangs up, or left with a run unfinished.
+    answered by the fake vLLM as well as a quality drawn for its version, moved by the
+    configuration's skill, has it, a request sent again answered alike as often as its
+    model reproduces itself. A few are broken by a server that hangs up, or left with a run unfinished.
 
     Sends and scores every run in the calling thread, serving each one's fakes the while,
     on ports of this machine's for endpoints the fake vLLM doesn't run; lifts the
@@ -243,6 +245,7 @@ def _gather(
     left = leaving
     for p in placed:
         drawn: dict[str, tuple[int, ...]] = {}
+        said: Said = {}
         for s in REVIEW:
             each = drawn[s.name] = (
                 suggest_seeds(s.seeds)
@@ -259,7 +262,16 @@ def _gather(
             for _, running in started.runs:
                 first = first or running.started.run
                 turns = [
-                    turn(bench, running, rng, version, hang_up=broke and i == 0)
+                    turn(
+                        bench,
+                        running,
+                        rng,
+                        version,
+                        broke and i == 0,
+                        (case, i),
+                        p,
+                        said,
+                    )
                     for i in range(len(each))
                 ]
                 broke = False

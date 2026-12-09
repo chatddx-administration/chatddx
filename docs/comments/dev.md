@@ -213,11 +213,13 @@ Written by `chatddx-dev index` from the comments in `[parts.dev]`'s code in `set
 ```
 # shellcheck shell=bash
 # Usage: . dev/stamped.sh, from the repository's root, then stamped [guessed]: prints the commit stamps are made
-# against: $STAMPED, or else what refs/stamped/<branch> holds, as ./dev/operator.sh stamp sets it, while HEAD is on it.
-# Given guessed, it falls back to where HEAD left main, and fails, saying why, if there is none either. Outside a git
-# checkout it prints nothing.
+# against: $STAMPED, or else what refs/stamped/<branch> holds, as ./dev/operator.sh stamp sets it, and fails, saying
+# why, if HEAD isn't on it. Without refs/stamped/<branch>, given guessed, it falls back to where HEAD left main, and
+# fails, saying why, if there is none either. Outside a git checkout it prints nothing.
 # Policy: the guess errs on stamping again: main is stamped, as ./dev/operator.sh merge squashes onto it, and where HEAD
 # left it comes before anything stamped on the branch, so that what was stamped since is stamped again, not left out.
+# Policy: a refs/stamped/<branch> HEAD isn't on, as after an amend or a rebase, is refused rather than guessed past,
+# lest everything resolved since main be stamped again.
 ```
 
 ## `dev/test/stamped.bats:setup`
@@ -233,7 +235,7 @@ Written by `chatddx-dev index` from the comments in `[parts.dev]`'s code in `set
 # shell. Writes the writes named, or all of them, one after the other in the order of WRITES,
 # what follows from the code and the docs, and says what it wrote, stopping at the first that
 # fails. Each but costs and logs writes what the check of its name checks; stamps writes the
-# prose's against the commit dev/stamped.sh tells, or guesses.
+# prose's against the commit dev/stamped.sh tells, or guesses, failing where it refuses.
 ```
 
 ## `dev/write.sh:logs`

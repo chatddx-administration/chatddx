@@ -20,7 +20,7 @@ from chatddx.fake_vllm.served import Served
 from chatddx.fake_vllm.server import serving
 from chatddx.runner import Refused
 
-from .answering import Placed, Quality, clock, placing, send, turn
+from .answering import Placed, Quality, Said, clock, placing, send, turn
 from .fakes import standing_in
 
 type Sort = Literal["baseline", "review", "try"]
@@ -61,8 +61,9 @@ def composed(
     `gatherings` gatherings of it spread over the last `days` days, as Run starts
     them: a baseline on the World's baseline cases as each version is saved, reviews of
     a case, and tries on a handful of cases. Each version is drawn a mean quality its
-    answers are drawn around, against each case's expectation under the schema, and a
-    few gatherings are broken by a server that hangs up, or left with a run
+    answers are drawn around, moved by the configuration's skill, against each case's
+    expectation under the schema, a request sent again answered alike as often as its
+    model reproduces itself, and a few gatherings are broken by a server that hangs up, or left with a run
     unfinished. A configuration without a recipe is gathered at its head alone.
 
     Sends and scores every run in the calling thread, serving each one's fakes the
@@ -216,6 +217,7 @@ def _gather(
 ) -> bool:
     first: UUID | None = None
     drawn: dict[str, tuple[int, ...]] = {}
+    said: Said = {}
     for s in seedings:
         each = drawn[s.name] = (
             suggest_seeds(s.seeds)
@@ -238,8 +240,17 @@ def _gather(
             first = first or running.started.run
             trial = resolve(bench.store.get, running.started.trial, Trial)
             turns = [
-                turn(bench, running, rng, qualities[case], hang_up=breaking and i == 0)
-                for i, (case, _) in enumerate(
+                turn(
+                    bench,
+                    running,
+                    rng,
+                    qualities[case],
+                    breaking and i == 0,
+                    (case, replicate),
+                    p,
+                    said,
+                )
+                for i, (case, replicate) in enumerate(
                     _ONE_BY_ONE.schedule(trial.cases, len(trial.seeds))
                 )
             ]

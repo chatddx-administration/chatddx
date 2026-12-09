@@ -60,7 +60,7 @@ def test_the_library_shelves_every_kind_under_its_heading_with_what_it_is(
     listed = signed.get("/api/threads", params={"kind": "reasoning"}).json()
     mine = sum(t["owner"] == "alice" for t in listed)
     assert (
-        "reasoning How much the model thinks before it answers, which can change the "
+        "reasoning How much the model reasons before it answers, which can change the "
         + f"answer. {mine} yours · {len(listed) - mine} shared with you"
     ) in said(page)
 
@@ -77,7 +77,7 @@ def test_the_library_shelves_every_kind_under_its_heading_with_what_it_is(
 
     tab = shown(signed, "/library?kind=reasoning")
     assert 'href="/library?kind=reasoning" aria-current="page"' in tab
-    assert escape("How much the model thinks before it answers") in tab
+    assert escape("How much the model reasons before it answers") in tab
     assert re.findall(r'href="/library"( aria-current="page")?[^>]*>Overview', tab) == [
         "",
         "",
@@ -187,7 +187,7 @@ def test_a_thread_s_page_holds_its_versions_and_what_is_said(
     off = thread(signed, "reasoning", OFF)
     page = shown(signed, f"/threads/{off['id']}")
     assert "<h2>Edit</h2>" in page and "Fork it" in page
-    assert "Version 1 of 1" in page and "It is the first." in page
+    assert "Version 1 of 1" in page and "First version." in page
     assert f'action="/threads/{off["id"]}/edit"' in page
     assert 'href="/library" aria-current="page"' in page
 
@@ -312,7 +312,7 @@ def test_a_refused_form_is_shown_again_with_what_was_typed_and_why(
         "f.thinking_token_budget": ["64"],
     }
     got = signed.post(f"{path}/edit", data=typed)
-    assert got.status_code == 422 and "Nothing is saved yet" in got.text
+    assert got.status_code == 422 and "Not saved" in got.text
     assert '<dt class="text-destructive">chat template kwargs</dt>' in got.text
     assert "chat_template_kwargs isn&#39;t JSON" in got.text
     again = submitted(got.text, f"{path}/edit")
@@ -356,7 +356,7 @@ def test_a_refused_form_is_shown_again_with_what_was_typed_and_why(
     asked = {"kind": "translations", "configuration": lines["id"], "into": "swedish"}
     got = signed.get("/library/new", params=asked)
     assert got.status_code == 422 and "is not a language tag" in got.text
-    assert 'name="into"' in got.text and "Nothing is saved yet" not in got.text
+    assert 'name="into"' in got.text and "Not saved" not in got.text
 
 
 @pytest.mark.slow
@@ -813,7 +813,7 @@ def test_what_is_said_of_a_thread_is_changed_and_it_is_deleted_and_restored(
     path = f"/threads/{off['id']}"
     form = {
         "name": "quiet",
-        "description": "No thinking.",
+        "description": "No reasoning.",
         "tags": "b, a",
         "shared": "",
     }
@@ -822,7 +822,7 @@ def test_what_is_said_of_a_thread_is_changed_and_it_is_deleted_and_restored(
     said = signed.get(f"/api/threads/{off['id']}").json()
     assert (said["name"], said["description"], said["tags"]) == (
         "quiet",
-        "No thinking.",
+        "No reasoning.",
         ["a", "b"],
     )
 
@@ -902,7 +902,7 @@ def test_a_fork_is_updated_from_its_origin_once_that_moves_on(
     listed = said(shown(signed, "/library?kind=reasoning"))
     assert f"mine too forked from {OFF} alice" in listed
     assert f"{OFF} forked from archive/{OFF} alice" in listed
-    assert "Its origin has a newer version." not in page
+    assert "The origin has a newer version." not in page
 
     body = signed.get(f"/api/components/{off['head']['digest']}").json()["body"]
     edits = f"/api/threads/{off['id']}/edits"
@@ -910,13 +910,13 @@ def test_a_fork_is_updated_from_its_origin_once_that_moves_on(
     got = signed.post(edits, json={"head": off["head"]["id"], "component": moved})
     assert got.status_code == 201
     page = shown(signed, f"/threads/{fork}")
-    assert "Its origin has a newer version." in page
+    assert "The origin has a newer version." in page
     head = signed.get(f"/api/threads/{fork}").json()["head"]
     assert (
         signed.post(f"/threads/{fork}/update", data={"head": head["id"]}).status_code
         == 303
     )
-    assert "Its origin has a newer version." not in shown(signed, f"/threads/{fork}")
+    assert "The origin has a newer version." not in shown(signed, f"/threads/{fork}")
     assert "Version 2 of 2" in shown(signed, f"/threads/{fork}")
 
 
@@ -934,7 +934,7 @@ def test_a_thread_s_versions_are_stepped_through_by_link(signed: TestClient) -> 
     assert "Version 2 of 2" in latest and f'href="{path}?version=1"' in latest
     assert "/thinking_token_budget" in latest and f'action="{path}/edit"' in latest
     first = shown(signed, f"{path}?version=1")
-    assert "Version 1 of 2" in first and "It is the first." in first
+    assert "Version 1 of 2" in first and "First version." in first
     assert "Newer version: saved" in first and f'action="{path}/revert"' in first
     assert f'action="{path}/edit"' not in first
     for missing in (0, 3):

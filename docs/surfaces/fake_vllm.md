@@ -151,6 +151,19 @@ Raises:
 Raises:
 1. `Failure`: `message, "NotFoundError", 404, "model"`
 
+## `reasoned`
+`src/chatddx/fake_vllm/chat.py:reasoned`
+
+* `body: dict[str, Any]`
+* ∟`str`
+
+## `reasons`
+`src/chatddx/fake_vllm/chat.py:reasons`
+
+* `served: Served`
+* `body: dict[str, Any]`
+* ∟`bool`
+
 ## `Refused` `(ValueError)`
 `src/chatddx/fake_vllm/served.py:Refused`
 
@@ -372,19 +385,6 @@ Raises:
 
 * `body: dict[str, Any]`
 * ∟`float | None`
-
-## `thinking`
-`src/chatddx/fake_vllm/chat.py:thinking`
-
-* `body: dict[str, Any]`
-* ∟`str`
-
-## `thinks`
-`src/chatddx/fake_vllm/chat.py:thinks`
-
-* `served: Served`
-* `body: dict[str, Any]`
-* ∟`bool`
 
 ## `tool_choice`
 `src/chatddx/fake_vllm/chat.py:tool_choice`

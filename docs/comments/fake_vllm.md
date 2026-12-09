@@ -31,13 +31,13 @@ Written by `chatddx-dev index` from the comments in `[parts.fake_vllm]`'s code i
 
 ```
 # Accommodating for vLLM 0.34, whose gemma4 parser holds the answer to a grammar only once
-# the thinking ends, where a Gemma 4 may answer without thinking: the fake always does.
+# the reasoning ends, where a Gemma 4 may answer without reasoning: the fake always does.
 ```
 
 ## `src/chatddx/fake_vllm/chat.py:_WORD`
 
 ```
-# Accommodating for Qwen3's vocabulary, where a thinking tag is a token of its own,
+# Accommodating for Qwen3's vocabulary, where a reasoning tag is a token of its own,
 # which vLLM streams alone.
 ```
 

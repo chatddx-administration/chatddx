@@ -24,13 +24,7 @@ Written by `chatddx-dev index` from the messages said in `[parts.facts]`'s code 
 `facts.budget_over_room`
 
 ```
-a thinking budget of %(budget)s tokens leaves the answer none of the %(room)s tokens a request has
-```
-
-`facts.thinking_unbounded`
-
-```
-its engines serve the model a shorter context than its own, and with no thinking budget its thinking may take all of the %(room)s tokens a request has and leave no answer
+a reasoning budget of %(budget)s tokens leaves the answer none of the %(room)s tokens a request has
 ```
 
 `facts.output_over_context`
@@ -55,4 +49,10 @@ the configuration's reasoning settings match none of the model's reasoning level
 
 ```
 the configuration's sampling is what the facts recommend for %(others)s, not for %(name)s
+```
+
+`facts.reasoning_unbounded`
+
+```
+the model's engines serve it a shorter context than its own, and with no reasoning budget the reasoning may take all of the %(room)s tokens a request has and leave no answer
 ```

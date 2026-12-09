@@ -8,7 +8,6 @@
   {{ heading(_("Comparison"), _("To see how runs fare against each other, side by side over the items they all hold.")) }}
 
   {% call section(_("Scores")) %}
-  {% if grouped %}<p class="mb-3 rounded-lg bg-warning/10 p-3 text-sm">{{ _("Some ran under %(models)s at different engines: grouped under it, they aren't like for like.", models=grouped | join(pgettext("between the last two names", " and "))) }}</p>{% endif %}
   <div class="overflow-x-auto">
     <table class="w-full text-sm">
       <thead class="text-left text-xs text-muted-foreground">

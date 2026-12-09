@@ -33,6 +33,13 @@ Written by `chatddx-dev index` from the comments in `[parts.api]`'s code in `set
 # the request's to set right wherever it was given, so it is refused here once for every route.
 ```
 
+## `src/chatddx/api/faring.py:_mean`
+
+```
+# Dependency: items that send the same request averaged first, as
+# src/chatddx/bench/breakdown.py:_merged has it.
+```
+
 ## `src/chatddx/api/listening.py:_AGAIN`
 
 ```

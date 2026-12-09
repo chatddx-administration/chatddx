@@ -56,17 +56,17 @@ export function said(behind: Behind): string {
     case "refused":
       return why(behind.refusal);
     case "no_runs":
-      return t("it has no runs of the case yet");
+      return t("no runs of the case yet");
     case "not_whole":
-      return t("its latest runs of the case aren't three replicates and a repeat");
+      return t("the latest runs of the case aren't three replicates and a repeat");
     case "changed":
-      return t("its configuration has changed since it ran");
+      return t("the configuration has changed since the runs");
     case "halted":
-      return t("it was halted before it finished");
+      return t("a run was halted before it finished");
     case "unfinished":
-      return t("it stopped before it finished");
+      return t("a run stopped before it finished");
     case "unscored":
-      return t("it isn't scored against the expectation as it is");
+      return t("a run isn't scored against the current expectation");
   }
 }
 

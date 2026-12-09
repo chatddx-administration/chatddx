@@ -1,18 +1,15 @@
-from datetime import datetime
 from typing import NamedTuple
+from urllib.parse import urlencode
 from uuid import UUID
 
 from fastapi import APIRouter, Request, Response
 from pydantic import JsonValue
 
-from chatddx import settings
-from chatddx.bench import Bench, NotFound
+from chatddx.bench import NotFound
 from chatddx.factors.base import resolve
 from chatddx.factors.request import Skeleton
 from chatddx.factors.scoring import Expectation, Scorer, Scoring
 from chatddx.factors.trial import Trial
-from chatddx.ledger.record import ItemKey
-from chatddx.ledger.run import RunStarted
 from chatddx.ledger.score import ScoreItem
 from chatddx.scorers.answer import read
 from chatddx.scorers.scorer import Mark, Replayed, Verdicts, explain_view
@@ -20,6 +17,7 @@ from chatddx.scorers.shipped import function, unit_of
 
 from .judged import judged, verdicts_of
 from .pages import BenchDep, page
+from .requests import repeats
 from .titles import display_case
 
 router = APIRouter()
@@ -28,15 +26,6 @@ router = APIRouter()
 class Segment(NamedTuple):
     text: str
     marked: bool
-
-
-class Repeat(NamedTuple):
-    run: UUID
-    at: datetime
-    replicate: int
-    href: str | None
-    value: float | None
-    elsewhere: bool
 
 
 @router.get("/scores/{score}/{case}/{replicate}/{view}")
@@ -96,7 +85,7 @@ def scored(
         )
     )
     labels = bench.labels(scoring.scorer)
-    repeats = _repeats(bench, run, trial, skeleton, case, replicate, view, scoring)
+    repeated = repeats(bench, run, trial, skeleton, case, replicate)
     return page(
         request,
         "score.html",
@@ -122,8 +111,9 @@ def scored(
         siblings=_siblings(held.items, case, view),
         replicate=replicate,
         seed=None if skeleton.greedy else trial.seeds[replicate],
-        repeats=repeats[: settings.ROWS_PER_PAGE],
-        unshown=max(0, len(repeats) - settings.ROWS_PER_PAGE),
+        repeats=len(repeated),
+        requested=f"/requests/{run.run}/{case}/{replicate}?"
+        + urlencode({"scorer": scoring.scorer, "view": view}),
     )
 
 
@@ -185,54 +175,3 @@ def _siblings(items: tuple[ScoreItem, ...], case: str, view: int) -> list[int]:
     return sorted(
         i.key.replicate for i in items if i.key.case == case and i.view == view
     )
-
-
-# Policy: the person's own runs only, newest first, and each repeat under the same scorer,
-# its own scoring's score first, so that a value apart from this one is the run's rather
-# than another expectation's unless it says so.
-def _repeats(
-    bench: Bench,
-    run: RunStarted,
-    trial: Trial,
-    skeleton: Skeleton,
-    case: str,
-    replicate: int,
-    view: int,
-    scoring: Scoring,
-) -> list[Repeat]:
-    alike = trial.single(skeleton, case, replicate).digest
-    found: list[Repeat] = []
-    for other in sorted(bench.runs(reaching=case), key=lambda r: r.at, reverse=True):
-        held = resolve(bench.store.get, other.trial, Trial)
-        if held.skeleton != trial.skeleton or case not in held.cases:
-            continue
-        for at in range(len(held.seeds)):
-            if (other.run, at) == (run.run, replicate):
-                continue
-            if held.single(skeleton, case, at).digest == alike:
-                found.append(_repeat(bench, other, case, at, view, scoring))
-    return found
-
-
-def _repeat(
-    bench: Bench,
-    run: RunStarted,
-    case: str,
-    replicate: int,
-    view: int,
-    scoring: Scoring,
-) -> Repeat:
-    key = ItemKey(case=case, replicate=replicate)
-    scored: list[tuple[bool, UUID, ScoreItem]] = []
-    for started in bench.store.scores_of(run.run):
-        under = resolve(bench.store.get, started.scoring, Scoring)
-        if under.scorer != scoring.scorer:
-            continue
-        for item in bench.store.score(started.score).items:
-            if item.key == key and item.view == view:
-                scored.append((started.scoring != scoring.digest, started.score, item))
-    if not scored:
-        return Repeat(run.run, run.at, replicate, None, None, False)
-    elsewhere, score, item = min(scored, key=lambda s: s[0])
-    href = f"/scores/{score}/{case}/{replicate}/{view}"
-    return Repeat(run.run, run.at, replicate, href, item.value, elsewhere)

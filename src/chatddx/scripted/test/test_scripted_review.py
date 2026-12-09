@@ -1,3 +1,4 @@
+from collections import Counter
 from datetime import UTC, datetime, timedelta
 
 import pytest
@@ -35,6 +36,16 @@ def test_a_scripted_review_writes_versions_and_evaluations_over_past_weeks(
     assert max(r.at for r in runs) < now
     finished = bench.store.finished([r.run for r in runs])
     assert all(bench.scores_of(r) for r in runs if r.run in finished)
+    levels: dict[bool, Counter[str]] = {True: Counter(), False: Counter()}
+    begun = {(o.ran.started_with, o.ran.configuration): o for o in bench.observed(runs)}
+    for (first, configuration), o in begun.items():
+        held = bench.begun(first, [], configuration)
+        if held is not None:
+            for row in held.cases:
+                levels[o.ran.greedy].update(row.similarity.values())
+    assert set(levels[False]) == {"identical", "equal", "similar", "different"}
+    alike = {k: c["identical"] / c.total() for k, c in levels.items()}
+    assert alike[True] > alike[False] > 0
 
 
 def test_what_is_drawn_is_drawn_alike_every_time_and_by_its_inputs() -> None:

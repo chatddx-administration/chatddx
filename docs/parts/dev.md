@@ -20,7 +20,8 @@ In step with the code:
   and what the parts hold amiss (`docs/parts/index.md`).
 - `./dev/check.sh stamps`, `chatddx-dev stamp check`: no conflict in a doc that isn't a stamp, and
   `chatddx-dev stamp docs --check`: the stamps pending in the prose and the catalogs against the commit stamped, if
-  known.
+  known; it fails on a `refs/stamped/<branch>` HEAD isn't on, as after an amend or a rebase, as `stamps` of
+  `./dev/write.sh` does, lest everything resolved since main be stamped again (`dev/stamped.sh`).
 - `./dev/check.sh locale`, `chatddx locale check`: the catalogs against the code.
 
 Left to do:

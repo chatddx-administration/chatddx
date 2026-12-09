@@ -10,6 +10,7 @@ from pydantic import JsonValue
 from chatddx.catalog import Subject, read
 from chatddx.catalog.language import languages_of
 from chatddx.factors.base import resolve
+from chatddx.factors.request import Skeleton
 from chatddx.factors.scoring import Scoring
 from chatddx.factors.trial import Trial
 from chatddx.ledger import RunStarted
@@ -37,8 +38,9 @@ class Sent:
 
 @dataclass(frozen=True)
 class Ran:
-    """A finished run as a breakdown reads it, `digest` its version's skeleton and
-    `started_with` its own id where it began its start."""
+    """A finished run as a breakdown reads it, `digest` its version's skeleton,
+    `started_with` its own id where it began its start and `greedy` whether it sends
+    without a seed, so that its replicates send the same request."""
 
     run: UUID
     at: datetime
@@ -47,6 +49,7 @@ class Ran:
     language: str | None
     cases: tuple[str, ...]
     seeds: tuple[int, ...]
+    greedy: bool
     configuration: int | None
     version: int | None
     digest: str | None
@@ -133,6 +136,7 @@ def _ran(seen: Seen, runs: Sequence[RunStarted]) -> dict[UUID, Ran]:
                 language=languages[trial.skeleton],
                 cases=trial.cases,
                 seeds=trial.seeds,
+                greedy=resolve(seen.store.get, trial.skeleton, Skeleton).greedy,
                 configuration=None if edit is None else edit.thread,
                 version=None if edit is None else edit.id,
                 digest=None if edit is None else edit.digest,

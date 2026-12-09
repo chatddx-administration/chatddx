@@ -152,7 +152,7 @@ def test_a_variation_is_run_watched_halted_scored_again_and_run_again(
 
         expect(page.get_by_role("heading", name="Under way")).to_be_visible()
         expect(
-            page.get_by_text(re.compile(r"(thinking|writing), \d+ tokens"))
+            page.get_by_text(re.compile(r"(reasoning|writing), \d+ tokens"))
         ).to_be_visible()
         page.get_by_role("button", name="Halt").click()
         expect(page.get_by_role("heading", name="Items")).to_be_visible()
@@ -428,12 +428,12 @@ def test_a_configuration_s_settings_are_written_by_what_they_decide(
     expect(settings.get_by_label("The answer's schema")).to_be_visible()
     expect(settings.get_by_text("Answer tool name", exact=True)).to_be_visible()
 
-    expect(settings.get_by_text("Thinking token budget")).to_be_visible()
+    expect(settings.get_by_text("Reasoning token budget")).to_be_visible()
     model = settings.get_by_label("model", exact=True)
     gpt = model.locator("option", has_text="gpt-oss").first.get_attribute("value")
     assert gpt is not None
     _ = model.select_option(gpt)
-    expect(settings.get_by_text("Thinking token budget")).to_have_count(0)
+    expect(settings.get_by_text("Reasoning token budget")).to_have_count(0)
 
     page.get_by_label("Name", exact=True).fill("reasoned anew")
     alone = page.get_by_role("checkbox", name=re.compile("Independent of this one"))
@@ -1152,12 +1152,12 @@ def test_few_shot_messages_and_a_contract_are_written_in_forms_and_json_checked_
     _ = page.goto(f"/threads/{off['id']}")
     kwargs = page.get_by_label("chat template kwargs", exact=True)
     kwargs.fill('"enable_thinking": fals')
-    expect(page.get_by_text("It isn't JSON yet")).to_be_visible()
+    expect(page.get_by_text("Not JSON yet")).to_be_visible()
     page.get_by_role("button", name="Save it").click()
     expect(page.get_by_text("Version 1 of 1")).to_be_visible()
     assert len(page.request.get(f"/api/threads/{off['id']}/edits").json()) == 1
     kwargs.fill('"enable_thinking": false')
-    expect(page.get_by_text("It isn't JSON yet")).to_be_hidden()
+    expect(page.get_by_text("Not JSON yet")).to_be_hidden()
     _ = page.get_by_label("level", exact=True).select_option(label="—")
     page.get_by_role("button", name="Save it").click()
     expect(page.get_by_text("Version 2 of 2", exact=True)).to_be_visible()

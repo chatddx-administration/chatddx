@@ -200,11 +200,11 @@ def asks_to_reason(body: Mapping[str, JsonValue]) -> bool | None:
     """Whether the request asks the model to reason, None where it leaves that to the
     model's default."""
     kwargs = body.get("chat_template_kwargs")
-    thinking = kwargs.get("enable_thinking") if isinstance(kwargs, dict) else None
+    reasoning = kwargs.get("enable_thinking") if isinstance(kwargs, dict) else None
     effort = body.get("reasoning_effort")
-    if thinking is False or effort == "none":
+    if reasoning is False or effort == "none":
         return False
-    if thinking is True or effort is not None or "thinking_token_budget" in body:
+    if reasoning is True or effort is not None or "thinking_token_budget" in body:
         return True
     return None
 
@@ -357,9 +357,9 @@ def _runtime(
         and _thinks(body, local.argv)
     ):
         yield Finding.of(
-            "vllm.grammar_after_thinking",
-            "vLLM %(version)s constrains only after thinking with "
-            + "--reasoning-parser=gemma4, so an answer without thinking is unconstrained",
+            "vllm.grammar_after_reasoning",
+            "vLLM %(version)s constrains only after reasoning with "
+            + "--reasoning-parser=gemma4, so an answer without reasoning is unconstrained",
             subject=subject,
             version=version,
         )

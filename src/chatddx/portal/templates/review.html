@@ -89,7 +89,7 @@
   {% call pane(_("Case"), sticky=True) %}
   <header class="mb-3 flex flex-wrap items-baseline justify-between gap-x-2">
     <h1 class="text-xl font-bold tracking-tight">{{ family.name }}</h1>
-    <a href="/cases/{{ family.id }}" class="text-xs">{{ _("Show in the Library") }}</a>
+    <a href="/cases/{{ family.id }}" class="text-xs">{{ _("show in the Library") | upfirst }}</a>
   </header>
   <div id="review-vignette" class="leading-relaxed">
     <p class="text-sm text-muted-foreground">{{ _("needs scripts") | upfirst }}. {% trans family=family.id %}The vignette is also on <a href="/cases/{{ family }}/vignette">a page of its own</a>.{% endtrans %}</p>

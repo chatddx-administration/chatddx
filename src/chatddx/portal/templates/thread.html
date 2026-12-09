@@ -95,9 +95,9 @@
   <p class="mb-2 text-sm text-muted-foreground">{{ _("Against version %(n)s, the one it was saved over.", n=saved_on) }}</p>
   {% endif %}
   {% if changed is none %}
-  <p class="text-sm text-muted-foreground">{{ _("It is the first.") }}</p>
+  <p class="text-sm text-muted-foreground">{{ _("First version.") }}</p>
   {% elif not changed %}
-  <p class="text-sm text-muted-foreground">{{ _("Nothing of what it holds; only what is said of it, or its labels.") }}</p>
+  <p class="text-sm text-muted-foreground">{{ _("No changes to the content.") }}</p>
   {% else %}
   <ul class="space-y-2 text-sm">
     {% for c in changed %}

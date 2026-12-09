@@ -76,7 +76,7 @@ def _narrowed(about: ModelFacts, engines: Mapping[str, Component]) -> ModelFacts
         doc["reasoning"]["budget"] = {
             "refused": f"{', '.join(names)} serve{'s' if len(names) == 1 else ''} it "
             + "without --reasoning-parser or --reasoning-config, and vLLM "
-            + "refuses a thinking budget without one"
+            + "refuses a reasoning budget without one"
         }
     narrowed = ModelFacts.model_validate(doc)
     return about if narrowed.digest == about.digest else narrowed

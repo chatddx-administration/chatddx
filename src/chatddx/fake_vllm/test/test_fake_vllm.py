@@ -16,8 +16,8 @@ from chatddx.fake_vllm.chat import (
     accept,
     completion,
     instance,
+    reasoned,
     stream,
-    thinking,
 )
 from chatddx.fake_vllm.served import Refused, Served
 from chatddx.fake_vllm.test.helpers import (
@@ -143,7 +143,7 @@ def test_it_answers_as_the_model_it_serves_or_not_at_all() -> None:
 
 
 def test_qwen3_thinks_unless_told_not_to() -> None:
-    assert reply(qwen(), body()).reasoning == thinking(body())
+    assert reply(qwen(), body()).reasoning == reasoned(body())
     off = body(chat_template_kwargs={"enable_thinking": False})
     assert reply(qwen(), off).reasoning is None
     assert reply(qwen(), body(reasoning_effort="none")).reasoning is None
@@ -162,7 +162,7 @@ def test_the_server_s_template_kwargs_are_the_default_a_request_overrides() -> N
     assert reply(quiet, on).reasoning is not None
 
 
-def test_gpt_oss_always_thinks_and_harmony_takes_three_efforts() -> None:
+def test_gpt_oss_always_reasons_and_harmony_takes_three_efforts() -> None:
     off = body(GPT_OSS_MODEL, chat_template_kwargs={"enable_thinking": False})
     assert reply(gpt_oss(), off).reasoning is not None
     for effort in ("low", "medium", "high"):
@@ -176,13 +176,13 @@ def test_gpt_oss_always_thinks_and_harmony_takes_three_efforts() -> None:
     )
 
 
-def test_a_model_of_no_family_it_knows_doesn_t_think() -> None:
+def test_a_model_of_no_family_it_knows_doesn_t_reason() -> None:
     llama = "meta-llama/Llama-3.1-8B"
     assert reply(Served.of(llama), body(llama)).reasoning is None
 
 
 def test_it_thinks_about_the_fields_it_was_sent() -> None:
-    thought = thinking(
+    thought = reasoned(
         body(
             GPT_OSS_MODEL, reasoning_effort="low", temperature=1.0, response_format=HELD
         )
@@ -193,7 +193,9 @@ def test_it_thinks_about_the_fields_it_was_sent() -> None:
     assert "user (2 words)" in thought
 
 
-def test_a_thinking_budget_cuts_the_thinking_short_where_reasoning_is_set_up() -> None:
+def test_a_reasoning_budget_cuts_the_reasoning_short_where_reasoning_is_set_up() -> (
+    None
+):
     cut = reply(qwen(), body(thinking_token_budget=3, temperature=0))
     assert (cut.reasoning, cut.content, cut.finish) == ("I am the ", ANSWER, "stop")
     configured = Served.of(
@@ -207,7 +209,7 @@ def test_a_thinking_budget_cuts_the_thinking_short_where_reasoning_is_set_up() -
     assert refused.status == 400
 
 
-def test_max_tokens_are_spent_on_thinking_first() -> None:
+def test_max_tokens_are_spent_on_reasoning_first() -> None:
     cut = reply(qwen(), body(max_completion_tokens=5))
     assert (cut.reasoning, cut.content, cut.finish) == (
         "I am the fake vLLM, ",
@@ -217,20 +219,20 @@ def test_max_tokens_are_spent_on_thinking_first() -> None:
     assert reply(qwen(), body(max_tokens=5)) == cut
 
 
-def test_without_a_reasoning_parser_the_thinking_stays_in_the_content() -> None:
+def test_without_a_reasoning_parser_the_reasoning_stays_in_the_content() -> None:
     qwen_reply = reply(Served.of(QWEN_MODEL), body(temperature=0))
     assert qwen_reply.reasoning is None
     assert (
         qwen_reply.content
-        == f"<think>\n{thinking(body(temperature=0))}\n</think>\n\n{ANSWER}"
+        == f"<think>\n{reasoned(body(temperature=0))}\n</think>\n\n{ANSWER}"
     )
     harmony = body(GPT_OSS_MODEL, temperature=0)
     harmony_reply = reply(Served.of(GPT_OSS_MODEL), harmony)
     assert harmony_reply.reasoning is None
-    assert harmony_reply.content == f"analysis{thinking(harmony)}assistantfinal{ANSWER}"
+    assert harmony_reply.content == f"analysis{reasoned(harmony)}assistantfinal{ANSWER}"
 
 
-def test_without_a_reasoning_parser_a_grammar_leaves_no_room_to_think() -> None:
+def test_without_a_reasoning_parser_a_grammar_leaves_no_room_to_reason() -> None:
     no_reasoner = qwen(TOOLS[0], TOOLS[1], "hermes")
     held = reply(no_reasoner, body(response_format=HELD))
     assert (held.reasoning, json.loads(held.content)) == (None, {"ok": False})
@@ -418,7 +420,7 @@ def test_it_answers_whole_when_asked_not_to_stream() -> None:
     message = completion(gpt_oss(), harmony, reply(gpt_oss(), harmony))["choices"][0][
         "message"
     ]
-    assert (message["content"], message["reasoning"]) == (ANSWER, thinking(harmony))
+    assert (message["content"], message["reasoning"]) == (ANSWER, reasoned(harmony))
     assert "tool_calls" not in message
 
 
@@ -438,11 +440,11 @@ def deltas(chunks: list[Any]) -> list[dict[str, Any]]:
     return [c["choices"][0]["delta"] for c in chunks if c["choices"]]
 
 
-def test_it_streams_the_thinking_then_the_answer_then_the_usage() -> None:
+def test_it_streams_the_reasoning_then_the_answer_then_the_usage() -> None:
     request = body(stream_options={"include_usage": True}, temperature=0)
     chunks = streamed(qwen(), request)
     assert deltas(chunks)[0] == {"role": "assistant", "content": ""}
-    assert "".join(d.get("reasoning", "") for d in deltas(chunks)) == thinking(request)
+    assert "".join(d.get("reasoning", "") for d in deltas(chunks)) == reasoned(request)
     assert "".join(d.get("content", "") for d in deltas(chunks)) == ANSWER
     assert chunks[-2]["choices"][0]["finish_reason"] == "stop"
     assert chunks[-1]["usage"]["prompt_tokens"] == 2
@@ -603,14 +605,14 @@ def test_on_0_34_gemma4_holds_no_tool_choice_to_a_call() -> None:
         assert (loose.calls, loose.content, loose.finish) == ((), ANSWER, "stop")
 
 
-def test_on_0_34_gemma4_thinking_under_a_schema_answers_unconstrained() -> None:
-    thinking_on = body(
+def test_on_0_34_gemma4_reasoning_under_a_schema_answers_unconstrained() -> None:
+    reasoning_on = body(
         GEMMA_MODEL,
         response_format=HELD,
         chat_template_kwargs={"enable_thinking": True},
         temperature=0,
     )
-    unheld = reply(gemma(), thinking_on)
+    unheld = reply(gemma(), reasoning_on)
     assert (unheld.reasoning, unheld.content) == (None, ANSWER)
     held = reply(gemma(), body(GEMMA_MODEL, response_format=HELD))
     assert (held.reasoning, json.loads(held.content)) == (None, {"ok": False})

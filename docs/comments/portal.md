@@ -165,6 +165,14 @@ Written by `chatddx-dev index` from the comments in `[parts.portal]`'s code in `
 # their browser kept the session's cookie and says so if it didn't.
 ```
 
+## `src/chatddx/portal/requests.py:_value`
+
+```
+# Policy: a value is read from the latest score under the scorer picked, of the scoring
+# this request's own score is of where there is one, so that a value apart from this one
+# is the run's rather than another expectation's unless it says so.
+```
+
 ## `src/chatddx/portal/review.py:running_in_review`
 
 ```
@@ -183,14 +191,6 @@ Written by `chatddx-dev index` from the comments in `[parts.portal]`'s code in `
 ```
 # Accommodating for a job ending once its run's rows are written: asked before the run
 # is read.
-```
-
-## `src/chatddx/portal/scores.py:_repeats`
-
-```
-# Policy: the person's own runs only, newest first, and each repeat under the same scorer,
-# its own scoring's score first, so that a value apart from this one is the run's rather
-# than another expectation's unless it says so.
 ```
 
 ## `src/chatddx/portal/shelves.py:AUTHORED`
@@ -267,6 +267,13 @@ Written by `chatddx-dev index` from the comments in `[parts.portal]`'s code in `
 ```
 # Accommodating for the test World's shelves, which are shorter than a page: a page
 # as long as the shelf gives it its search box.
+```
+
+## `src/chatddx/portal/test/test_running.py:test_a_review_s_value_leads_to_its_gathering`
+
+```
+# Non-evident: a mean by request only tells averaging a repeat into its replicate
+# from counting it a fourth or leaving it out where all three differ.
 ```
 
 ## `src/chatddx/portal/threads.py:_checked`

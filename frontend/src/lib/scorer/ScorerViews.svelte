@@ -198,7 +198,7 @@
                 }
               }}
             >
-              {#if !judge && view.judge}<option value={view.judge}>{titles[view.judge] ?? t("its judge")}</option>{/if}
+              {#if !judge && view.judge}<option value={view.judge}>{titles[view.judge] ?? t("a judge")}</option>{/if}
               {#each judges as j (j.thread)}
                 <option value={j.digest}>{described(j)}</option>
               {/each}

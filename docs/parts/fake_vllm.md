@@ -67,8 +67,8 @@ round through `next_request`.
 - **Context.** `--max-model-len`, else the model's own from `CONTEXT`, else `DEFAULT_CONTEXT`. fake (vLLM reads it from
   the model's config) · `served.py:CONTEXT`, `Served.of` · `test_it_reads_vllm_serve_s_flags_as_vllm_does`
 - **Reasoning set-up.** `--reasoning-parser` and `--reasoning-config` count by being there; their values aren't read.
-  docs/vllm.md, "When the grammar starts" and "Thinking budget" · `Served.reasoning_parser`, `Served.reasoning_config` ·
-  see "Reasoning"
+  docs/vllm.md, "When the grammar starts" and "Reasoning budget" · `Served.reasoning_parser`, `Served.reasoning_config`
+  · see "Reasoning"
 - **Tool set-up.** `--enable-auto-tool-choice` and `--tool-call-parser`. Tools are parsed only with both; the first
   without the second won't start. The parser's name is read only on 0.34: `hermes` and `qwen3_coder` as having a
   structural tag, `gemma4` as constraining no call. docs/vllm.md, "Tools without a tool parser" and "Auto tool choice
@@ -82,9 +82,9 @@ round through `next_request`.
   model and the flags; `custom` gives `--fingerprint-value`; `none` gives none; any other mode won't start.
   docs/vllm.md, "Fingerprint" · `served.py:_fingerprint` · `test_its_fingerprint_follows_its_setup_and_mode`
 - **Model family.** Read from the model's name: `gpt-oss` is `harmony`, `qwen3` is `qwen3`, `mistral` is `mistral`,
-  `gemma-4` and `medgemma-2` are `gemma4`, anything else none. It decides who thinks and who passes vLLM's check without
-  a tool parser (docs/vllm.md, "Tools without a tool parser"). fake · `Served.family` ·
-  `test_gpt_oss_always_thinks_and_harmony_takes_three_efforts`, `test_a_model_of_no_family_it_knows_doesn_t_think`
+  `gemma-4` and `medgemma-2` are `gemma4`, anything else none. It decides who reasons and who passes vLLM's check
+  without a tool parser (docs/vllm.md, "Tools without a tool parser"). fake · `Served.family` ·
+  `test_gpt_oss_always_reasons_and_harmony_takes_three_efforts`, `test_a_model_of_no_family_it_knows_doesn_t_reason`
 - **Address.** `--host` (default `127.0.0.1`) and `--port` (default `12099`). fake defaults · `Served.of` ·
   `test_it_reads_vllm_serve_s_flags_as_vllm_does`
 - **Other flags.** Read and ignored. fake · `served.py:_options` · untested
@@ -94,34 +94,34 @@ round through `next_request`.
 
 ## Reasoning
 
-- **Who thinks.** Harmony always. Qwen3 unless `enable_thinking` is false, and Gemma 4 only if it is true, from the
+- **Who reasons.** Harmony always. Qwen3 unless `enable_thinking` is false, and Gemma 4 only if it is true, from the
   server's default kwargs, then a `reasoning_effort` (true unless `none`), then the request's `chat_template_kwargs`,
-  the last that sets it winning. No other family. docs/vllm.md, "Reasoning effort" · `chat.py:thinks` ·
+  the last that sets it winning. No other family. docs/vllm.md, "Reasoning effort" · `chat.py:reasons` ·
   `test_qwen3_thinks_unless_told_not_to`, `test_the_server_s_template_kwargs_are_the_default_a_request_overrides`,
-  `test_gpt_oss_always_thinks_and_harmony_takes_three_efforts`, `test_a_model_of_no_family_it_knows_doesn_t_think`
-- **No room to think under a grammar.** Without `--reasoning-parser`, a request held to a grammar (a `json_schema` or
-  `json_object` `response_format`, or `required` or named with a tool parser that constrains them) gets no thinking. On
-  0.34, so does one with `include_reasoning: false`, and Harmony thinks under a grammar with either parser.
+  `test_gpt_oss_always_reasons_and_harmony_takes_three_efforts`, `test_a_model_of_no_family_it_knows_doesn_t_reason`
+- **No room to reason under a grammar.** Without `--reasoning-parser`, a request held to a grammar (a `json_schema` or
+  `json_object` `response_format`, or `required` or named with a tool parser that constrains them) gets no reasoning. On
+  0.34, so does one with `include_reasoning: false`, and Harmony reasons under a grammar with either parser.
   docs/vllm.md, "When the grammar starts" · `chat.py:_held`, `chat.py:_constrained` ·
-  `test_without_a_reasoning_parser_a_grammar_leaves_no_room_to_think`,
+  `test_without_a_reasoning_parser_a_grammar_leaves_no_room_to_reason`,
   `test_on_0_34_without_reasoning_a_grammar_holds_from_the_first_token`
-- **Gemma 4 unheld.** On 0.34 with `--reasoning-parser`, a Gemma 4 let think under a `response_format` answers without
-  thinking, and so unconstrained: the text answer, no reasoning. docs/vllm.md, "When the grammar starts" ·
-  `chat.py:_unthought` · `test_on_0_34_gemma4_thinking_under_a_schema_answers_unconstrained`
-- **What it thinks.** One sentence naming each message's role and word count, and every field but `messages`, `model`,
-  `stream` and `stream_options`. fake · `chat.py:thinking`, `chat.py:_field` ·
+- **Gemma 4 unheld.** On 0.34 with `--reasoning-parser`, a Gemma 4 let reason under a `response_format` answers without
+  reasoning, and so unconstrained: the text answer, no reasoning. docs/vllm.md, "When the grammar starts" ·
+  `chat.py:_unthought` · `test_on_0_34_gemma4_reasoning_under_a_schema_answers_unconstrained`
+- **What it reasons.** One sentence naming each message's role and word count, and every field but `messages`, `model`,
+  `stream` and `stream_options`. fake · `chat.py:reasoned`, `chat.py:_field` ·
   `test_it_thinks_about_the_fields_it_was_sent`
 - **Harmony's efforts.** `reasoning_effort` `none` and anything but `high`, `medium`, `low` are refused. docs/vllm.md,
-  "Harmony's efforts" · `chat.py:check` · `test_gpt_oss_always_thinks_and_harmony_takes_three_efforts`
-- **Thinking budget.** Refused without `--reasoning-parser` or `--reasoning-config`; else the thinking is cut to
-  `thinking_token_budget` tokens and the answer follows whole. docs/vllm.md, "Thinking budget" · `chat.py:check`,
-  `chat.py:respond` · `test_a_thinking_budget_cuts_the_thinking_short_where_reasoning_is_set_up`
-- **Token limit.** `max_completion_tokens`, else `max_tokens`, spent on the thinking first, then the answer; a cut
-  finishes `length`. vLLM, unpinned · `chat.py:respond` · `test_max_tokens_are_spent_on_thinking_first`
+  "Harmony's efforts" · `chat.py:check` · `test_gpt_oss_always_reasons_and_harmony_takes_three_efforts`
+- **Reasoning budget.** Refused without `--reasoning-parser` or `--reasoning-config`; else the reasoning is cut to
+  `thinking_token_budget` tokens and the answer follows whole. docs/vllm.md, "Reasoning budget" · `chat.py:check`,
+  `chat.py:respond` · `test_a_reasoning_budget_cuts_the_reasoning_short_where_reasoning_is_set_up`
+- **Token limit.** `max_completion_tokens`, else `max_tokens`, spent on the reasoning first, then the answer; a cut
+  finishes `length`. vLLM, unpinned · `chat.py:respond` · `test_max_tokens_are_spent_on_reasoning_first`
 - **Where the reasoning goes.** Into `reasoning` with `--reasoning-parser`, or for Harmony with a tool parser. Otherwise
   into the content: `<think>\n…\n</think>\n\n` before the answer for Qwen3, `analysis…assistantfinal` for Harmony. The
   closing marker is left out when the tokens ran out before the answer. fake (unchecked, see "Not emulated") ·
-  `chat.py:respond` · `test_without_a_reasoning_parser_the_thinking_stays_in_the_content`
+  `chat.py:respond` · `test_without_a_reasoning_parser_the_reasoning_stays_in_the_content`
 - **`include_reasoning: false`.** Separated reasoning is left out. docs/vllm.md, "Leaving the reasoning out" ·
   `chat.py:respond` · `test_it_leaves_the_reasoning_out_when_asked_to`
 
@@ -215,13 +215,13 @@ round through `next_request`.
   reasoning token (`reasoning`), each content token and each runaway newline; for each call, a chunk with its index, id,
   type, name and empty arguments, then a chunk for each token of its arguments; a finish chunk with an empty delta; with
   `include_usage`, a usage chunk with no choices; then `data: [DONE]`. vLLM, unpinned · `chat.py:stream` ·
-  `test_it_streams_the_thinking_then_the_answer_then_the_usage`,
+  `test_it_streams_the_reasoning_then_the_answer_then_the_usage`,
   `test_it_streams_a_call_as_its_name_then_its_arguments`,
   `test_it_streams_calls_made_at_once_one_after_another_by_their_index`
 - **Streamed token ids.** `prompt_token_ids` on the opening chunk only; `token_ids` on each token's chunk. docs/vllm.md,
   "Token ids" · `chat.py:stream` · `test_it_streams_the_prompt_s_token_ids_in_its_first_chunk_only`
 - **Streamed fingerprint.** On the finish chunk, or on the usage chunk with `include_usage`. docs/vllm.md, "Fingerprint"
-  · `chat.py:stream` · `test_it_streams_the_thinking_then_the_answer_then_the_usage`
+  · `chat.py:stream` · `test_it_streams_the_reasoning_then_the_answer_then_the_usage`
 - **Continuous usage.** `continuous_usage_stats`, with `include_usage` only, puts the running usage on every chunk.
   vLLM, unpinned · `chat.py:stream` · `test_asked_for_it_it_counts_the_usage_on_every_chunk_as_it_goes`
 - **Runaway.** With `--runaway`, an answer that would finish `stop` goes on with newlines, a token each, until
@@ -318,7 +318,7 @@ other keys; the fake reads only `turn`.
    - a `vllm serve` flag: a field on `Served`, read in `Served.of` (`_one` and `_int` for values, `Refused` to stop the
      start);
    - a refusal from the request alone: `chat.py:validate`; one that depends on the set-up: `chat.py:check`;
-   - what the model thinks or answers: `chat.py:respond`, with a field on `Reply` when the response must carry it;
+   - what the model reasons or answers: `chat.py:respond`, with a field on `Reply` when the response must carry it;
    - a model's own behaviour: `Served.family` and the matches on it in `chat.py`;
    - a response field: `chat.py:completion`, and `chat.py:stream` for the same field streamed;
    - an endpoint: `server.py:got` for `GET`, `server.py:_Handler.do_POST` for `POST`;

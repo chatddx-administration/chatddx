@@ -11,6 +11,7 @@ from chatddx.factors.gathering import REVIEW
 from chatddx.factors.request import Skeleton
 from chatddx.factors.scoring import ExpectationSchema, Scorer, Scoring
 from chatddx.factors.select import field as field_of
+from chatddx.factors.trial import Trial
 from chatddx.inventory.synthetic import drawn
 from chatddx.scorers.shipped import unit_of
 
@@ -37,8 +38,9 @@ def fared(
 ) -> schemas.Fared:
     """How the case fares under each of the person's configurations on each view of the
     scorers under the schema, among how every family's case fares: each the mean of its
-    latest gathering's replicates under a configuration, as `bench.gatherings` has it,
-    none where they ran but weren't scored, and, in a World that draws them, drawn where
+    latest gathering's replicates under a configuration, items that send the same
+    request averaged first, as `bench.begun` has it, none where they ran but weren't
+    scored, and, in a World that draws them, drawn where
     none ran; and, under each configuration, what keeps the case's latest gathering from
     being a whole 3+1 as things are now. Views in characters are left out, as they
     aren't on the scale of the others.
@@ -78,8 +80,8 @@ def fared(
             for one in cases:
                 held = measured.get((one.case, t.id, metric.scorer.digest, metric.view))
                 if held is not None:
-                    if got := [r.value for r in held if r.value is not None]:
-                        values[at[one.case]] = (mean(got), False, held)
+                    if (got := _mean(held)) is not None:
+                        values[at[one.case]] = (got, False, [r for _, r in held])
                 elif seed is not None:
                     metric_name = metric.scorer.views[metric.view].metric
                     got = drawn(
@@ -185,23 +187,41 @@ def _metrics(bench: Bench, schema: str) -> list[_Metric]:
 type _Key = tuple[str, int, str, int]
 
 
+type _Measured = list[tuple[str, schemas.FaredReplicate]]
+
+
 def _measured(
     bench: Bench, cases: set[str], metrics: list[_Metric]
-) -> tuple[dict[_Key, list[schemas.FaredReplicate]], dict[tuple[str, int], UUID]]:
+) -> tuple[dict[_Key, _Measured], dict[tuple[str, int], UUID]]:
     wanted = {(m.scorer.digest, m.view) for m in metrics}
-    found: dict[_Key, list[schemas.FaredReplicate]] = {}
+    found: dict[_Key, _Measured] = {}
     held = bench.gatherings(cases)
     for (one, configuration), (_, runs) in held.items():
         for r in reversed(runs):
+            trial = resolve(bench.store.get, r.trial, Trial)
+            skeleton = resolve(bench.store.get, trial.skeleton, Skeleton)
             for score, scorer in _latest_scores(bench, r.run).items():
                 for item in bench.store.score(score).items:
                     if item.key.case != one or (scorer, item.view) not in wanted:
                         continue
                     href = f"/scores/{score}/{one}/{item.key.replicate}/{item.view}"
+                    request = trial.single(skeleton, one, item.key.replicate).digest
                     found.setdefault(
                         (one, configuration, scorer, item.view), []
-                    ).append(schemas.FaredReplicate(value=item.value, href=href))
+                    ).append(
+                        (request, schemas.FaredReplicate(value=item.value, href=href))
+                    )
     return found, {at: started for at, (started, _) in held.items()}
+
+
+# Dependency: items that send the same request averaged first, as
+# src/chatddx/bench/breakdown.py:_merged has it.
+def _mean(held: _Measured) -> float | None:
+    by: dict[str, list[float]] = {}
+    for request, r in held:
+        if r.value is not None:
+            by.setdefault(request, []).append(r.value)
+    return mean(mean(xs) for xs in by.values()) if by else None
 
 
 def _latest_scores(bench: Bench, run: UUID) -> dict[UUID, str]:

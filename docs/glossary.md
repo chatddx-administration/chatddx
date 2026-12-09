@@ -304,6 +304,10 @@ finished, to score again. `src/chatddx/store/queue.py:Job`
 :Judge — An LLM a view asks to grade, whose verdicts a judged metric turns into a value: a judge skeleton, a model, its
 own seeds and a fill rule. The scoring pins the engine it is sent to. `src/chatddx/factors/scoring.py:Judge`
 
+:Judged scoring — Scoring by a view whose metric is judged: its :Judge reads the answer, free text included, against the
+expectation's words and notes, and its verdicts are the value. Bedömning in Swedish; set against :Pattern scoring.
+`src/chatddx/scorers/scorer.py:Metric.judged`
+
 :Kind — What a component is, written into it and read first: `engine.local`, `chunk.prompt` and the rest.
 `src/chatddx/factors/kinds.py:KINDS`
 
@@ -411,6 +415,10 @@ optional part out; the model can't be taken out. `src/chatddx/api/schemas.py:Par
 time, by the output's contract or the tools, by sampling or reasoning, or what goes around other factors.
 `src/chatddx/factors/request.py:Passthrough`
 
+:Pattern scoring — Scoring by a view whose metric matches the expectation's word patterns in the answer's picked items,
+asking no model: mentions, first mention, reciprocal rank. Mönstermatchning in Swedish; set against :Judged scoring.
+`src/chatddx/scorers/patterns.py:Pattern`
+
 :Person — Someone who acts in chatddx, by an id the rest of the store refers to, with a login, a name, roles, and
 whether they are active. `src/chatddx/identity/identity.py:Person`
 
@@ -452,9 +460,9 @@ the person's own it picks from, none, or several to choose from. `src/chatddx/be
 typed vignettes or the queue; nothing connects as it yet. `chatddx_reader` in PostgreSQL, made at tier 1.
 `src/chatddx/store/migrations/0002-t1-factor.sql`
 
-:Reasoning — A chunk that sets how the model reasons: an effort, a thinking-token budget and chat-template arguments, or
-a reasoning level, worked out from the facts, with at most a budget beside it. A recipe without one leaves reasoning to
-the model. `src/chatddx/factors/request.py:Reasoning`
+:Reasoning — A chunk that sets how the model reasons: an effort, a reasoning-token budget and chat-template arguments,
+or a reasoning level, worked out from the facts, with at most a budget beside it. A recipe without one leaves reasoning
+to the model. `src/chatddx/factors/request.py:Reasoning`
 
 :Recipe — The chunks, purpose, appendix layout and model a skeleton is compiled from. Not a component: it is kept in its
 compilations. `src/chatddx/factors/request.py:Recipe`
@@ -465,7 +473,7 @@ chunk may ask for it. `src/chatddx/factors/facts.py:SamplingFacts.recommended`
 :Record — What the rig writes as a run or a score goes, its start, each item or canary call, and its finish; never
 changed. `src/chatddx/ledger/record.py:Record`
 
-:Refusal — A fact that says the model can't be asked for a level, a thinking budget or an output contract, and why.
+:Refusal — A fact that says the model can't be asked for a level, a reasoning budget or an output contract, and why.
 `src/chatddx/factors/facts.py:Refusal`
 
 :Repair — Moving a family to its vignette's new id or content: its cases rebuilt, its appendix threads moved, and on a
@@ -787,8 +795,8 @@ model may answer without calling the answer tool. (warning; trial, judge)
 with `include_reasoning` false, so the model can't reason first. (warning, or info when the request isn't known to
 reason; trial, judge)
 
-:vllm.grammar_after_thinking — A native contract on a vLLM 0.34 with `--reasoning-parser=gemma4`, the request letting
-the model think: the schema holds only once the thinking ends, and not at all if the model answers without thinking.
+:vllm.grammar_after_reasoning — A native contract on a vLLM 0.34 with `--reasoning-parser=gemma4`, the request letting
+the model reason: the schema holds only once the reasoning ends, and not at all if the model answers without reasoning.
 (warning; trial, judge)
 
 :language.unknown — The request's language, or some cases', is unknown. (info; trial)
@@ -818,11 +826,11 @@ judge)
 
 :facts.output_over_context — Max output tokens beyond the model's context, which vLLM refuses. (warning; trial, judge)
 
-:facts.thinking_unbounded — Thinking with no budget on a model whose engines serve it a shorter context than its own, so
-its thinking may leave no answer. (warning; trial, judge)
+:facts.reasoning_unbounded — Reasoning with no budget on a model whose engines serve it a shorter context than its own,
+so its reasoning may leave no answer. (warning; trial, judge)
 
-:facts.budget_over_room — A thinking budget that takes all of the tokens a request has, max output tokens or the model's
-context, so no answer follows. (warning; trial, judge)
+:facts.budget_over_room — A reasoning budget that takes all of the tokens a request has, max output tokens or the
+model's context, so no answer follows. (warning; trial, judge)
 
 ### Looking at translations
 

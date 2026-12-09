@@ -98,7 +98,7 @@
 
   function saves(): string {
     if (goes.to === "nothing" && goes.because === "nameless") return t("Give it a name to save it.");
-    if (goes.to === "nothing") return t("Nothing to save: this is the configuration as it is.");
+    if (goes.to === "nothing") return t("No changes");
     if (goes.to === "version" && goes.from === goes.version)
       return t("Brings version %(n)s of this configuration back as the latest.", { n: goes.version });
     if (goes.to === "version" && goes.from !== null)
@@ -385,5 +385,7 @@
     </div>
   </div>
 {:else}
-  <p class="mb-6 text-sm text-muted-foreground">{t("It holds no recipe, so its parts can't be changed here.")}</p>
+  <p class="mb-6 text-sm text-muted-foreground">
+    <a href="/threads/{configuration.id}">{t("Written by hand, not from a recipe: change it in the Library.")}</a>
+  </p>
 {/if}

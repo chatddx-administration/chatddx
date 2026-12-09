@@ -21,7 +21,6 @@
     {% else %}
     <div class="text-muted-foreground">—</div>
     {% endif %}
-    {% if e.uneven %}<p class="mt-0.5 text-xs text-warning">{{ _("Its leading or trailing whitespace isn't its source's.") }}</p>{% endif %}
   </div>
 </div>
 {% endmacro %}
@@ -31,7 +30,7 @@
 <nav aria-label="{{ _('Languages') }}" class="mb-3 flex flex-wrap items-center gap-x-2.5 gap-y-1 text-xs">
   <span class="text-muted-foreground">{{ pgettext("languages", "Into") }}</span>
   {% for language in t.languages + t.cased + ([t.into] if new else []) %}
-  {% set what = _("it translates into it") if language in t.languages else (_("cases you see are in it") if language in t.cased else _("not translated yet")) %}
+  {% set what = _("translated") if language in t.languages else (_("the language of the cases you see") if language in t.cased else _("not translated yet")) %}
   <a href="{{ base }}?into={{ language | urlencode }}{{ kept }}"{% if language == t.into %} aria-current="page"{% endif %} title="{{ what }}"
      class="view{{ '' if language in t.languages else ' italic' }}">{{ language | language }}<span class="sr-only">, {{ what }}</span></a>
   {% endfor %}

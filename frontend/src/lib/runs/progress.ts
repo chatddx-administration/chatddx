@@ -190,7 +190,7 @@ export function failed(progress: Progress): string | null {
 }
 
 export function streaming(kind: Kind | null): string {
-  if (kind === "reasoning") return tp("in progress", "thinking");
+  if (kind === "reasoning") return tp("in progress", "reasoning");
   if (kind === "tool_call") return tp("in progress", "calling a tool");
   return tp("in progress", "writing");
 }

@@ -24,7 +24,7 @@ VOCABULARY = 151936
 
 _TRANSPORT = frozenset({"messages", "model", "stream", "stream_options"})
 
-# Accommodating for Qwen3's vocabulary, where a thinking tag is a token of its own,
+# Accommodating for Qwen3's vocabulary, where a reasoning tag is a token of its own,
 # which vLLM streams alone.
 _WORD = re.compile(r"</?think>|(?:(?!</?think>)\S)+\s*|\s+")
 
@@ -197,7 +197,7 @@ def temperature(body: dict[str, Any]) -> float | None:
     return float(t)
 
 
-def thinks(served: Served, body: dict[str, Any]) -> bool:
+def reasons(served: Served, body: dict[str, Any]) -> bool:
     match served.family:
         case "harmony":
             return True
@@ -221,7 +221,7 @@ def _enable_thinking(served: Served, body: dict[str, Any]) -> Any:
     return kwargs.get("enable_thinking")
 
 
-def thinking(body: dict[str, Any]) -> str:
+def reasoned(body: dict[str, Any]) -> str:
     messages = [
         f"{m.get('role')} ({len(_text(m.get('content')).split())} words)"
         for m in cast(list[dict[str, Any]], body.get("messages") or [])
@@ -297,13 +297,13 @@ def _held(served: Served, body: dict[str, Any]) -> bool:
 
 
 # Accommodating for vLLM 0.34, whose gemma4 parser holds the answer to a grammar only once
-# the thinking ends, where a Gemma 4 may answer without thinking: the fake always does.
-def _unthought(served: Served, body: dict[str, Any], thinks: bool) -> bool:
+# the reasoning ends, where a Gemma 4 may answer without reasoning: the fake always does.
+def _unthought(served: Served, body: dict[str, Any], reasons: bool) -> bool:
     return (
         served.release == "0.34"
         and served.family == "gemma4"
         and served.reasoning_parser
-        and thinks
+        and reasons
         and _schema(body) is not None
     )
 
@@ -318,9 +318,9 @@ def _hides_ids(served: Served, body: dict[str, Any]) -> bool:
 def respond(served: Served, body: dict[str, Any], runaway: bool = False) -> Reply:
     t = temperature(body)
     turn = _turn(body, t is not None and t < GREEDY_TEMP)
-    thinker = thinks(served, body) and not _held(served, body)
+    thinker = reasons(served, body) and not _held(served, body)
     unthought = _unthought(served, body, thinker)
-    thought_text = thinking(body) if thinker and not unthought else None
+    thought_text = reasoned(body) if thinker and not unthought else None
     thought = _words(thought_text or "")
     tool = _tool(served, body)
     schema = _schema(body)

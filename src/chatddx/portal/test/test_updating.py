@@ -36,10 +36,10 @@ def test_what_is_out_of_date_is_tagged_and_updated_one_by_one_or_all(
     library = said(shown(signed, "/library?kind=configuration"))
     assert "Out of date" in library and "Update all" in library
     lab = said(shown(signed, f"/compose/{configuration['id']}"))
-    assert f"Its model, {QWEN_MODEL}, has a new version." in lab
+    assert f"{QWEN_MODEL} has a newer version." in lab
     assert "Can't be used." in lab
     scoring = said(shown(signed, f"/scoring/{mine}"))
-    assert f"Its model, {QWEN_MODEL}, has a new version." in scoring
+    assert f"{QWEN_MODEL} has a newer version." in scoring
     read_only = shown(signed, f"/threads/{theirs['id']}")
     assert "Out of date" in said(read_only)
     assert f"/threads/{theirs['id']}/update" not in read_only
@@ -79,8 +79,8 @@ def test_a_world_s_switch_of_model_is_named_and_updated_all_at_once(
     bench.conn.commit()
     assert "Update all" in said(shown(signed, "/library"))
     named = (
-        f"Its origin is now made for {GPT_OSS_MODEL}, where yours is made for "
-        + f"{QWEN_MODEL}: updating moves yours to {GPT_OSS_MODEL}."
+        f"Updating moves yours from {QWEN_MODEL} to {GPT_OSS_MODEL}, as the origin "
+        + "did."
     )
     assert named in said(shown(signed, f"/threads/{mine['id']}"))
     assert named in said(shown(signed, f"/compose/{mine['id']}"))

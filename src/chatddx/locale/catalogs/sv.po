@@ -14,11 +14,6 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Generated-By: Babel 2.18.0\n"
 
-#: src/chatddx/portal/templates/compare.html
-msgctxt "between the last two names"
-msgid " and "
-msgstr " och "
-
 #: frontend/src/lib/review/Measuring.svelte
 #, python-format
 msgid "%(answers)s answers, scored %(scored)s times."
@@ -218,6 +213,11 @@ msgid "%(missing)s of %(of)s case unanswered"
 msgid_plural "%(missing)s of %(of)s cases unanswered"
 msgstr[0] "%(missing)s av %(of)s fall obesvarade"
 msgstr[1] "%(missing)s av %(of)s fall obesvarade"
+
+#: src/chatddx/portal/templates/macros.html
+#, python-format
+msgid "%(model)s has a newer version."
+msgstr "%(model)s har en nyare version."
 
 #: src/chatddx/portal/fields.py src/chatddx/portal/templates/compare.html
 #: src/chatddx/portal/templates/run.html
@@ -618,6 +618,13 @@ msgctxt "a part replaced"
 msgid "%(part)s: %(title)s"
 msgstr "%(part)s: %(title)s"
 
+#: src/chatddx/portal/templates/macros.html
+#, python-format
+msgid "%(paths)s changed both here and in the origin: updating keeps your change."
+msgstr ""
+"%(paths)s ändrades både här och i grundversionen: att uppdatera behåller "
+"din ändring."
+
 #: frontend/src/lib/editors/ExpectationEditor.svelte
 #: frontend/src/lib/editors/Saving.svelte
 #, python-format
@@ -784,6 +791,7 @@ msgstr "%(value)s: %(num)s fall, %(drawn)s av dem dragna: %(names)s"
 msgid "%(view)s for %(case)s"
 msgstr "%(view)s till %(case)s"
 
+#: src/chatddx/portal/templates/request.html
 #: src/chatddx/portal/templates/run.html
 #: src/chatddx/portal/templates/score.html
 msgid "(cut short)"
@@ -792,7 +800,7 @@ msgstr "(avkortat)"
 #: src/chatddx/portal/templates/library.html
 msgctxt "after a kind's word"
 msgid ", loaded with data sets"
-msgstr ", laddat med datamängder"
+msgstr ", hämtat från datafiler"
 
 #: src/chatddx/portal/templates/library.html
 msgctxt "after a tag"
@@ -958,12 +966,6 @@ msgstr[1] ""
 "Ett medelvärde tas över de %(num)s poster som varje körning har, med hur "
 "många av dem det har ett värde för."
 
-#: src/chatddx/portal/shelves.py
-msgid "A model that grades what no pattern can, asked the same way each time."
-msgstr ""
-"En modell som bedömer det inget mönster kan, tillfrågad på samma sätt "
-"varje gång."
-
 #: src/chatddx/portal/templates/updated.html
 msgid "A new version of each"
 msgstr "En ny version av var och en"
@@ -991,15 +993,6 @@ msgid ""
 msgstr ""
 "En körning namnger de versioner den kördes under, så att ett resultat "
 "alltid kan spåras tillbaka till det som gav det."
-
-#: src/chatddx/portal/templates/landing.html
-msgid ""
-"A run of four cases: its model, engine, seed and the rig's build, what "
-"was noted of it, and each item's outcome, valid, salvaged or errored."
-msgstr ""
-"En körning av fyra fall: dess modell, inferensserver, seed och riggens "
-"bygge, vad som noterades om den, och varje posts utfall, giltigt, räddat "
-"eller med fel."
 
 #: src/chatddx/portal/templates/landing.html
 msgid ""
@@ -1120,7 +1113,7 @@ msgstr "Alla körningar"
 msgid "Analyze"
 msgstr "Analysera"
 
-#: src/chatddx/portal/templates/score.html
+#: src/chatddx/portal/templates/request.html
 #, python-format
 msgid "And %(count)s older."
 msgstr "Och %(count)s tidigare."
@@ -1139,6 +1132,10 @@ msgstr "Svar"
 #: frontend/src/lib/compose/Settings.svelte
 msgid "Answer tool name"
 msgstr "Svarsverktygets namn"
+
+#: src/chatddx/portal/templates/scoring.html
+msgid "Answers judged"
+msgstr "Bedömda svar"
 
 #: frontend/src/lib/compose/Preview.svelte
 #: frontend/src/lib/compose/Texts.svelte
@@ -1243,14 +1240,11 @@ msgstr ""
 msgid "Bindings"
 msgstr "Bindningar"
 
-#: frontend/src/lib/plan/labs.ts
-msgid "Blood gas"
-msgstr "Blodgas"
-
 #: src/chatddx/portal/templates/begun.html
 #: src/chatddx/portal/templates/case.html
 #: src/chatddx/portal/templates/compare.html
 #: src/chatddx/portal/templates/gathering.html
+#: src/chatddx/portal/templates/request.html
 #: src/chatddx/portal/templates/run.html
 #: src/chatddx/portal/templates/score.html
 #: src/chatddx/portal/templates/starting.html
@@ -1306,11 +1300,8 @@ msgstr "Kanarieanrop"
 msgid "Capacity"
 msgstr "Kapacitet"
 
-#: frontend/src/lib/plan/labs.ts
-msgid "Cardiac markers"
-msgstr "Hjärtmarkörer"
-
 #: frontend/src/islands/Home.svelte src/chatddx/portal/templates/gathering.html
+#: src/chatddx/portal/templates/request.html
 #: src/chatddx/portal/templates/review.html
 #: src/chatddx/portal/templates/run.html
 #: src/chatddx/portal/templates/scoring.html
@@ -1397,10 +1388,6 @@ msgstr ""
 msgid "Close"
 msgstr "Stäng"
 
-#: frontend/src/lib/plan/labs.ts
-msgid "Coagulation"
-msgstr "Koagulation"
-
 #: src/chatddx/portal/templates/macros.html
 msgid "Compare"
 msgstr "Jämför"
@@ -1418,10 +1405,6 @@ msgstr "Jämförelse"
 msgid "Compiles it again as it is written now, saved or not"
 msgstr "Sammanställer det igen som det är skrivet nu, sparat eller inte"
 
-#: frontend/src/lib/plan/labs.ts
-msgid "Complete blood count"
-msgstr "Blodstatus"
-
 #: src/chatddx/portal/templates/base.html
 #: src/chatddx/portal/templates/compose.html
 msgid "Compose"
@@ -1429,6 +1412,7 @@ msgstr "Komponera"
 
 #: frontend/src/islands/Home.svelte frontend/src/lib/review/Faring.svelte
 #: src/chatddx/portal/templates/compose.html
+#: src/chatddx/portal/templates/request.html
 #: src/chatddx/portal/templates/run.html
 msgid "Configuration"
 msgstr "Konfiguration"
@@ -1526,6 +1510,10 @@ msgstr "Beskrivning"
 msgid "Detail"
 msgstr "Info"
 
+#: src/chatddx/portal/templates/request.html
+msgid "Difference from the answer above"
+msgstr "Skillnad mot svaret ovan"
+
 #: frontend/src/lib/plan/ManagementPlan.svelte
 msgid "Differential diagnoses"
 msgstr "Differentialdiagnoser"
@@ -1591,6 +1579,14 @@ msgstr ""
 "Var och en jämför det den väljer ur ett svar med det den väljer ur facit,"
 " med ett mått från %(code)s i version %(version)s."
 
+#: src/chatddx/portal/templates/landing.html
+msgid ""
+"Each model runs on the rig's own hosts with vLLM, versioned with the "
+"weights and engine it ran on."
+msgstr ""
+"Varje modell körs på riggens egna servrar med vLLM, versionshanterad med "
+"de vikter och den inferensserver den kördes med."
+
 #: src/chatddx/portal/templates/scoring.html
 msgid ""
 "Each one you see, yours first: the scorers by the expectation schema they"
@@ -1612,13 +1608,13 @@ msgstr "Redigera"
 msgid "Effort"
 msgstr "Ansträngning"
 
-#: frontend/src/lib/plan/labs.ts
-msgid "Electrolytes"
-msgstr "Elektrolyter"
-
 #: frontend/src/lib/plan/ManagementSection.svelte
 msgid "Empirical treatment"
 msgstr "Empirisk behandling"
+
+#: frontend/src/islands/RunLive.svelte
+msgid "Ended before this page opened: see the run's page once the run is done."
+msgstr "Avslutades innan sidan öppnades: se körningens sida när körningen är klar."
 
 #: src/chatddx/portal/templates/scoring.html
 #: src/chatddx/portal/templates/world.html
@@ -1629,10 +1625,15 @@ msgstr "Ändpunkt"
 msgid "Endpoints"
 msgstr "Ändpunkter"
 
+#: src/chatddx/portal/templates/request.html
 #: src/chatddx/portal/templates/run.html
 #: src/chatddx/portal/templates/world.html
 msgid "Engine"
 msgstr "Inferensserver"
+
+#: src/chatddx/portal/templates/landing.html
+msgid "Enlarge the screenshot"
+msgstr "Förstora skärmbilden"
 
 #: frontend/src/islands/Home.svelte
 msgid ""
@@ -1775,6 +1776,12 @@ msgstr "Anmärkningar"
 msgid "Finished"
 msgstr "Avslutad"
 
+#: frontend/src/lib/review/Expected.svelte
+#: src/chatddx/portal/templates/case.html
+#: src/chatddx/portal/templates/thread.html
+msgid "First version."
+msgstr "Första versionen."
+
 #: src/chatddx/portal/shelves.py
 msgid ""
 "Fixed probes sent with a run, to catch an engine that changed between "
@@ -1805,6 +1812,10 @@ msgstr "Formaterat"
 msgid "Found"
 msgstr "Hittade"
 
+#: src/chatddx/portal/templates/scoring.html
+msgid "From your runs' latest scores."
+msgstr "Från dina körningars senaste rättningar."
+
 #: frontend/src/lib/compose/Settings.svelte
 msgid ""
 "Further keys of the request, as they are sent; the keys the rest sets are"
@@ -1815,15 +1826,13 @@ msgstr "Fler nycklar i anropet, som de skickas; nycklar som resten sätter avvis
 msgid "Give it a name to save it."
 msgstr "Ge den ett namn för att spara den."
 
-#: frontend/src/lib/plan/labs.ts
-msgid "Glucose/Metabolism"
-msgstr "Glukos/metabolism"
-
 #: src/chatddx/portal/shelves.py
 msgid ""
-"Grades answers against expectations, so that configurations can be "
-"compared by numbers."
-msgstr "Rättar svar mot facit, så att konfigurationer kan jämföras med siffror."
+"Grades answers against expectations, by judged or pattern scoring, so "
+"that configurations can be compared by numbers."
+msgstr ""
+"Rättar svar mot facit, genom bedömning eller mönstermatchning, så att "
+"konfigurationer kan jämföras med siffror."
 
 #: src/chatddx/portal/templates/run.html
 msgid "Halt"
@@ -1867,20 +1876,12 @@ msgid "Hosts"
 msgstr "Värdar"
 
 #: src/chatddx/portal/shelves.py
-msgid "How much the model thinks before it answers, which can change the answer."
-msgstr "Hur mycket modellen tänker innan den svarar, vilket kan ändra svaret."
+msgid "How much the model reasons before it answers, which can change the answer."
+msgstr "Hur mycket modellen resonerar innan den svarar, vilket kan ändra svaret."
 
 #: src/chatddx/portal/templates/landing.html
 msgid "How the case fares under every configuration"
 msgstr "Hur fallet klarar sig under varje konfiguration"
-
-#: src/chatddx/portal/templates/landing.html
-msgid ""
-"How the case fares: for each configuration, its score on the case plotted"
-" among every other case's under it, field by field."
-msgstr ""
-"Hur fallet klarar sig: för varje konfiguration, dess poäng på fallet "
-"ritad bland alla andra fall under den, fält för fält."
 
 #: src/chatddx/portal/templates/macros.html
 msgid "How the repeat answered against the original"
@@ -1898,13 +1899,9 @@ msgstr "I synk"
 msgid "Independent of this one: not a fork of it, nor of its parts"
 msgstr "Fristående från denna: inte en gren av den, inte heller av dess delar"
 
-#: frontend/src/lib/plan/labs.ts
-msgid "Inflammatory markers"
-msgstr "Inflammationsmarkörer"
-
 #: frontend/src/lib/compose/Settings.svelte
-msgid "Inline the schema's references"
-msgstr "Infoga schemats referenser"
+msgid "Inline the schema's $refs (inline_refs@1)"
+msgstr "Infoga schemats $refs (inline_refs@1)"
 
 #: frontend/src/lib/scorer/JudgeTexts.svelte
 msgid "Instructions"
@@ -1924,38 +1921,6 @@ msgstr "Till %(language)s: %(text)s"
 msgid "Is the yardstick right?"
 msgstr "Stämmer måttstocken?"
 
-#: src/chatddx/portal/templates/macros.html
-msgid "It asks a judge that is behind."
-msgstr "Den frågar en bedömare som ligger efter."
-
-#: frontend/src/islands/RunLive.svelte
-msgid ""
-"It ended before this page followed it; its answer is on the run's page "
-"once it is done."
-msgstr ""
-"Den avslutades innan den här sidan följde den; dess svar finns på "
-"körningens sida när den är klar."
-
-#: frontend/src/islands/Compose.svelte
-msgid "It holds no recipe, so its parts can't be changed here."
-msgstr "Den har inget recept, så dess delar kan inte ändras här."
-
-#: frontend/src/lib/review/Expected.svelte
-#: src/chatddx/portal/templates/case.html
-#: src/chatddx/portal/templates/thread.html
-msgid "It is the first."
-msgstr "Detta är den första."
-
-#: frontend/src/lib/library/editors.ts
-#: frontend/src/lib/schema/SchemaField.svelte
-#, python-format
-msgid "It isn't JSON yet: %(error)s"
-msgstr "Det är inte JSON än: %(error)s"
-
-#: frontend/src/lib/compose/Said.svelte
-msgid "It still reads right"
-msgstr "Den stämmer fortfarande"
-
 #: src/chatddx/portal/templates/run.html
 msgid "Items"
 msgstr "Poster"
@@ -1963,51 +1928,6 @@ msgstr "Poster"
 #: frontend/src/islands/Compose.svelte frontend/src/islands/RunLive.svelte
 msgid "Items ended"
 msgstr "Avslutade poster"
-
-#: src/chatddx/portal/templates/scoring.html
-msgid "Items judged"
-msgstr "Bedömda poster"
-
-#: frontend/src/lib/compose/Settings.svelte
-msgid ""
-"Its $refs replaced by what they point at before it is sent "
-"(inline_refs@1)."
-msgstr "Dess $refs ersätts med det de pekar på innan det skickas (inline_refs@1)."
-
-#: src/chatddx/portal/templates/translations.html
-msgid "Its leading or trailing whitespace isn't its source's."
-msgstr "Dess inledande eller avslutande blanksteg är inte källans."
-
-#: src/chatddx/portal/templates/macros.html
-#, python-format
-msgid "Its model, %(model)s, has a new version."
-msgstr "Dess modell, %(model)s, har en ny version."
-
-#: src/chatddx/portal/templates/macros.html
-msgid "Its origin has a newer version."
-msgstr "Dess ursprung har en nyare version."
-
-#: src/chatddx/portal/templates/macros.html
-#, python-format
-msgid ""
-"Its origin is now made for %(now)s, where yours is made for %(was)s: "
-"updating moves yours to %(now)s."
-msgstr ""
-"Dess ursprung görs nu för %(now)s, där din görs för %(was)s: att "
-"uppdatera flyttar din till %(now)s."
-
-#: frontend/src/islands/scoring.ts
-msgid ""
-"Its request was written by hand, not from a recipe: it is changed in the "
-"Library."
-msgstr ""
-"Dess förfrågan skrevs för hand, inte från ett recept: den ändras i "
-"Biblioteket."
-
-#: src/chatddx/portal/templates/vignette.html
-#, python-format
-msgid "Its vignette, %(id)s in %(source)s."
-msgstr "Dess vinjett, %(id)s i %(source)s."
 
 #: src/chatddx/portal/templates/macros.html
 #: src/chatddx/portal/templates/run.html
@@ -2077,14 +1997,6 @@ msgstr "Utelämna %(name)s"
 msgid "Leave out stop sequence %(n)s"
 msgstr "Utelämna stoppsekvens %(n)s"
 
-#: src/chatddx/portal/templates/runner.html
-msgid ""
-"Left empty, each endpoint's execution; a shuffled order's seed is drawn. "
-"The trials run as one start, queued as your job."
-msgstr ""
-"Lämnat tomt, varje ändpunkts utförande; för en blandad ordning dras ett "
-"seed. Försöken körs som en start, köade som ditt jobb."
-
 #: src/chatddx/portal/templates/fields.html
 msgid "Left empty, it is none."
 msgstr "Lämnat tomt är det inget."
@@ -2114,25 +2026,13 @@ msgstr "Bibliotek"
 msgid "Licence"
 msgstr "Licens"
 
-#: frontend/src/lib/plan/labs.ts
-msgid "Liver function"
-msgstr "Leverfunktion"
-
-#: src/chatddx/portal/templates/library.html
-msgid "Loaded with data sets: read here, not written"
-msgstr "Laddat med datamängder: läses här, skrivs inte"
-
-#: src/chatddx/portal/templates/landing.html
-msgid "Local or remote models"
-msgstr "Lokala eller fjärranslutna modeller"
-
 #: src/chatddx/portal/templates/landing.html
 msgid "Log in"
 msgstr "Logga in"
 
 #: src/chatddx/portal/templates/sign-in.html
 msgid "Login"
-msgstr "Inloggningsnamn"
+msgstr "Inloggad som"
 
 #: frontend/src/lib/plan/DiagnosisCard.svelte
 msgctxt "probability"
@@ -2150,6 +2050,10 @@ msgstr "Handläggning"
 #: frontend/src/lib/compose/Settings.svelte
 msgid "Manual"
 msgstr "Manuellt"
+
+#: frontend/src/lib/compose/Said.svelte
+msgid "Mark as up to date"
+msgstr "Markera som aktuell"
 
 #: frontend/src/lib/schema/form.ts
 msgctxt "a field"
@@ -2171,14 +2075,6 @@ msgstr "Mät"
 #: src/chatddx/portal/templates/review.html
 msgid "Measuring"
 msgstr "Mäter"
-
-#: src/chatddx/portal/templates/landing.html
-msgid ""
-"Measuring the possible warnings of a case: how often each alternative of "
-"the pattern matched, and the answers it missed, most frequent first."
-msgstr ""
-"Ett falls eventuella varningar mäts: hur ofta varje alternativ i mönstret"
-" matchade, och de svar det missade, det vanligaste först."
 
 #: frontend/src/lib/plan/ManagementPlan.svelte
 msgid "Medical sources"
@@ -2215,14 +2111,8 @@ msgid "Models"
 msgstr "Modeller"
 
 #: src/chatddx/portal/templates/landing.html
-msgid ""
-"Models run on the rig's own hosts with vLLM, or remotely behind OpenAI-"
-"compatible APIs, each pinned to the weights and engine it was served "
-"with."
-msgstr ""
-"Modeller körs på riggens egna servrar med vLLM, eller på distans bakom "
-"OpenAI-kompatibla API:er, var och en fastlåst vid de vikter och den "
-"inferensserver den serverades med."
+msgid "Models on your own hosts"
+msgstr "Modeller på egna servrar"
 
 #: frontend/src/lib/scorer/ScorerViews.svelte
 msgid "Move it down"
@@ -2240,14 +2130,6 @@ msgstr "Flytta din hit"
 msgctxt "a field"
 msgid "Must not be missed"
 msgstr "Får ej missas"
-
-#: src/chatddx/portal/templates/world.html
-msgid ""
-"Names to pick a model by, which stay the same when ops put new weights "
-"under them."
-msgstr ""
-"Namn att välja en modell med, som står kvar när drift lägger nya vikter "
-"under dem."
 
 #: src/chatddx/portal/templates/review.html
 msgid "Needs repairing"
@@ -2269,7 +2151,8 @@ msgstr "Nästa"
 msgid "Next version"
 msgstr "Nästa version"
 
-#: frontend/src/islands/Home.svelte
+#: frontend/src/islands/Home.svelte src/chatddx/portal/templates/request.html
+#: src/chatddx/portal/templates/run.html
 msgid "No answer to show"
 msgstr "Inget svar att visa"
 
@@ -2281,6 +2164,16 @@ msgstr "Inget fall att granska taggat %(tags)s."
 #: src/chatddx/portal/templates/review.html
 msgid "No case to review."
 msgstr "Inget fall att granska."
+
+#: frontend/src/islands/Compose.svelte
+#: frontend/src/lib/scorer/JudgeTexts.svelte
+msgid "No changes"
+msgstr "Inga ändringar"
+
+#: frontend/src/lib/thread/Changed.svelte
+#: src/chatddx/portal/templates/thread.html
+msgid "No changes to the content."
+msgstr "Inga ändringar i innehållet."
 
 #: src/chatddx/portal/templates/macros.html
 msgid "No endpoint here serves its engine."
@@ -2295,15 +2188,21 @@ msgstr[1] "Inget eget facit: %(num)s"
 
 #: frontend/src/lib/compose/Settings.svelte
 msgid ""
-"No facts are known about it, so a thinking level and recommended sampling"
-" can't be worked out."
+"No facts are known about it, so a reasoning level and recommended "
+"sampling can't be worked out."
 msgstr ""
-"Inga fakta är kända om den, så en tankenivå och rekommenderad sampling "
-"kan inte räknas ut."
+"Inga fakta är kända om den, så en resoneringsgrad och rekommenderad "
+"sampling kan inte räknas ut."
 
 #: src/chatddx/portal/templates/runs.html
 msgid "No worker is running, so nothing queued is taken."
-msgstr "Ingen arbetare körs, så inget köat tas."
+msgstr "Ingen arbetare körs, så inget köat betas av."
+
+#: frontend/src/lib/library/editors.ts
+#: frontend/src/lib/schema/SchemaField.svelte
+#, python-format
+msgid "Not JSON yet: %(error)s"
+msgstr "Inte JSON än: %(error)s"
 
 #: frontend/src/lib/compose/JsonField.svelte
 msgid "Not JSON yet: it is kept as it was till it is."
@@ -2318,6 +2217,10 @@ msgstr "Inte som en rättare läser den"
 msgid "Not now"
 msgstr "Inte nu"
 
+#: src/chatddx/portal/templates/macros.html
+msgid "Not saved"
+msgstr "Ej sparat"
+
 #: src/chatddx/portal/templates/translations.html
 msgid "Not sent by the configurations holding it"
 msgstr "Skickas inte av konfigurationerna som håller den"
@@ -2326,32 +2229,9 @@ msgstr "Skickas inte av konfigurationerna som håller den"
 msgid "Not updated"
 msgstr "Inte uppdaterat"
 
-#: frontend/src/lib/scorer/JudgeTexts.svelte
-msgid "Nothing changed yet."
-msgstr "Inget ändrat än."
-
-#: src/chatddx/portal/templates/run.html
-msgid "Nothing could be read."
-msgstr "Inget kunde läsas."
-
 #: src/chatddx/portal/templates/landing.html
 msgid "Nothing is overwritten"
 msgstr "Inget skrivs över"
-
-#: src/chatddx/portal/templates/macros.html
-msgid "Nothing is saved yet"
-msgstr "Inget är sparat än"
-
-#: frontend/src/lib/thread/Changed.svelte
-#: src/chatddx/portal/templates/thread.html
-msgid "Nothing of what it holds; only what is said of it, or its labels."
-msgstr ""
-"Inget av det det innehåller; bara vad som sägs om det, eller dess "
-"etiketter."
-
-#: frontend/src/islands/Compose.svelte
-msgid "Nothing to save: this is the configuration as it is."
-msgstr "Inget att spara: det här är konfigurationen som den är."
 
 #: frontend/src/lib/compose/Breakdown.svelte
 #: frontend/src/lib/review/Faring.svelte
@@ -2363,12 +2243,8 @@ msgid "Older"
 msgstr "Äldre"
 
 #: src/chatddx/portal/templates/fields.html
-msgid "One a line, in order; none takes one out, and the last adds one."
-msgstr "En per rad, i ordning; inget tar bort en, och den sista lägger till en."
-
-#: src/chatddx/portal/templates/fields.html
-msgid "One a line; an empty line is none."
-msgstr "En per rad; en tom rad är inget."
+msgid "One per line."
+msgstr "En per rad."
 
 #: src/chatddx/portal/templates/case.html
 #: src/chatddx/portal/templates/compose.html
@@ -2386,7 +2262,7 @@ msgstr "Drift"
 
 #: src/chatddx/portal/templates/thread.html
 msgid "Origin"
-msgstr "Ursprung"
+msgstr "Grundversion"
 
 #: frontend/src/lib/compose/Preview.svelte
 #: frontend/src/lib/compose/Texts.svelte
@@ -2426,16 +2302,6 @@ msgstr "Svarsformens kontrakt"
 #: frontend/src/lib/compose/Texts.svelte
 msgid "Output guidance"
 msgstr "Vägledning för svaret"
-
-#: src/chatddx/portal/templates/scoring.html
-msgid ""
-"Over the latest score of your runs under each scorer asking any version "
-"of it: an item's seeds agree when each gave the same value, which its "
-"view's metric reads of their verdicts."
-msgstr ""
-"Över den senaste rättningen av dina körningar under varje rättare som "
-"frågar någon version av den: en posts seeds är överens när vart och ett "
-"gav samma värde, vilket dess vys mått läser ur deras omdömen."
 
 #: src/chatddx/portal/templates/library.html
 msgid "Overview"
@@ -2478,15 +2344,11 @@ msgstr "Pausa"
 
 #: src/chatddx/portal/templates/runs.html
 msgid ""
-"Pausing holds what is queued and queues the runs under way again after "
-"the items being sent. Stop takes what is queued out, its runs left "
-"unfinished to be resumed; once nothing is queued, Stop now halts the runs"
-" under way."
+"Pause holds the queue. Stop empties it, leaving its runs to resume. Stop "
+"now halts what's running."
 msgstr ""
-"Att pausa håller kvar det köade och köar de pågående körningarna igen "
-"efter posterna som skickas. Stoppa tar ut det köade, och dess körningar "
-"lämnas oavslutade för att återupptas; när inget längre är köat avbryter "
-"Stoppa nu de pågående körningarna."
+"Pausa håller kön. Stoppa tömmer den och dess körningar kan återupptas. "
+"Stoppa nu avbryter det som körs."
 
 #: src/chatddx/portal/templates/begun.html
 msgid "Pick another"
@@ -2507,6 +2369,10 @@ msgstr "Välj dess facitschema först, så visar formuläret vad det innehåller
 #: src/chatddx/portal/templates/library.html
 msgid "Pick none"
 msgstr "Välj inga"
+
+#: src/chatddx/portal/templates/fields.html
+msgid "Pick — to remove one; the last adds one."
+msgstr "Välj — för att ta bort en; den sista lägger till en."
 
 #: src/chatddx/portal/templates/library.html
 msgid "Picked"
@@ -2569,13 +2435,26 @@ msgstr "Läs ut JSON ur svaret, kontrollerat mot ett schema"
 msgid "Read with"
 msgstr "Läst med"
 
+#: src/chatddx/portal/templates/library.html
+msgid "Read-only: loaded from data sets"
+msgstr "Skrivskyddat: hämtad från datafiler"
+
+#: src/chatddx/portal/templates/library.html
+msgid "Read-only: written in Review"
+msgstr "Skrivskyddat: ändras i Granskning"
+
 #: src/chatddx/portal/templates/score.html
 msgid "Reading"
 msgstr "Läsning"
 
+#: frontend/src/islands/RunLive.svelte frontend/src/lib/compose/Settings.svelte
 #: src/chatddx/portal/templates/world.html
 msgid "Reasoning"
 msgstr "Resonemang"
+
+#: frontend/src/lib/compose/Settings.svelte
+msgid "Reasoning token budget"
+msgstr "Tokenbudget för resonerande"
 
 #: src/chatddx/portal/templates/score.html
 msgid ""
@@ -2602,23 +2481,20 @@ msgstr "Registrerat"
 msgid "Reload the page to see how far it has come."
 msgstr "Ladda om sidan för att se hur långt den har kommit."
 
-#: frontend/src/lib/plan/labs.ts
-msgid "Renal function"
-msgstr "Njurfunktion"
-
 #: src/chatddx/portal/templates/gathering.html
 msgid "Repeat"
 msgstr "Upprepning"
 
 #: frontend/src/lib/compose/Breakdown.svelte
 #: src/chatddx/portal/templates/gathering.html
+#: src/chatddx/portal/templates/request.html
 #: src/chatddx/portal/templates/score.html
 msgid "Repeats"
 msgstr "Upprepningar"
 
 #: src/chatddx/portal/templates/gathering.html
+#: src/chatddx/portal/templates/request.html
 #: src/chatddx/portal/templates/run.html
-#: src/chatddx/portal/templates/score.html
 msgid "Replicate"
 msgstr "Replikat"
 
@@ -2636,11 +2512,17 @@ msgstr "Replikat"
 #: frontend/src/islands/Compose.svelte frontend/src/lib/compose/Preview.svelte
 #: frontend/src/lib/scorer/JudgeFields.svelte
 #: src/chatddx/portal/templates/compose.html
+#: src/chatddx/portal/templates/request.html
 #: src/chatddx/portal/templates/score.html
 #: src/chatddx/portal/templates/scoring.html
 #: src/chatddx/portal/templates/thread.html
 msgid "Request"
 msgstr "Förfrågan"
+
+#: src/chatddx/portal/templates/request.html
+#, python-format
+msgid "Request for %(case)s"
+msgstr "Förfrågan för %(case)s"
 
 #: src/chatddx/portal/templates/run.html
 msgid "Response"
@@ -2673,6 +2555,7 @@ msgstr "Rigg"
 
 #: src/chatddx/portal/templates/gathering.html
 #: src/chatddx/portal/templates/macros.html
+#: src/chatddx/portal/templates/request.html
 #: src/chatddx/portal/templates/run.html
 #: src/chatddx/portal/templates/score.html
 #: src/chatddx/portal/templates/scoring.html
@@ -2858,6 +2741,7 @@ msgstr "Rättning"
 msgid "Secret variable"
 msgstr "Hemlighetens variabel"
 
+#: src/chatddx/portal/templates/request.html
 #: src/chatddx/portal/templates/score.html
 msgid "Seed"
 msgstr "Seed"
@@ -2876,14 +2760,6 @@ msgstr "Delad med"
 msgid "Shared with %(parts)s."
 msgstr "Delas med %(parts)s."
 
-#: src/chatddx/portal/shelves.py
-msgid ""
-"Shipped with the data sets by developers and ops, so that everyone picks "
-"from the same; read here, not written."
-msgstr ""
-"Levereras med datamängderna av utvecklare och drift, så att alla väljer "
-"ur samma; läses här, skrivs inte."
-
 #: frontend/src/lib/review/Measuring.svelte
 #: src/chatddx/portal/templates/begun.html
 #: src/chatddx/portal/templates/scoring.html
@@ -2895,11 +2771,6 @@ msgstr "Visa"
 msgid "Show %(more)s more"
 msgstr "Visa %(more)s till"
 
-#: src/chatddx/portal/templates/compose.html
-#: src/chatddx/portal/templates/review.html
-msgid "Show in the Library"
-msgstr "Visa i Biblioteket"
-
 #: frontend/src/lib/api/client.ts src/chatddx/portal/templates/error.html
 #: src/chatddx/portal/templates/sign-in.html
 msgid "Sign in"
@@ -2909,30 +2780,13 @@ msgstr "Logga in"
 msgid "Sign out"
 msgstr "Logga ut"
 
-#: src/chatddx/portal/templates/macros.html
+#: src/chatddx/portal/templates/request.html
 msgid "Similarity"
 msgstr "Likhet"
 
 #: src/chatddx/portal/templates/scoring.html
 msgid "Slots"
 msgstr "Luckor"
-
-#: src/chatddx/portal/templates/world.html
-msgid ""
-"So that a data set's configurations and judges run on models this portal "
-"serves."
-msgstr ""
-"Så att en datamängds konfigurationer och bedömare körs på modeller som "
-"den här portalen tillhandahåller."
-
-#: src/chatddx/portal/templates/compare.html
-#, python-format
-msgid ""
-"Some ran under %(models)s at different engines: grouped under it, they "
-"aren't like for like."
-msgstr ""
-"Några kördes under %(models)s på olika inferensservrar: grupperade under "
-"den är de inte jämförbara."
 
 #: src/chatddx/portal/templates/world.html
 msgid "Sources"
@@ -2943,6 +2797,7 @@ msgid "Split"
 msgstr "Uppdelning"
 
 #: src/chatddx/portal/templates/macros.html
+#: src/chatddx/portal/templates/request.html
 #: src/chatddx/portal/templates/run.html
 msgid "Started"
 msgstr "Startad"
@@ -3029,16 +2884,6 @@ msgstr "Text, som den läggs till vinjetten"
 msgid "Texts"
 msgstr "Texter"
 
-#: src/chatddx/portal/templates/landing.html
-msgid ""
-"The Review page: a fictional case of abdominal pain, its vignette beside "
-"the expectation written for it, with the latest version's change to the "
-"disposition highlighted."
-msgstr ""
-"Granskningssidan: ett fiktivt fall av buksmärta, dess vinjett bredvid "
-"facit som skrivits för det, med den senaste versionens ändring av "
-"fortsatt disposition markerad."
-
 #: src/chatddx/portal/templates/world.html
 msgid "The World"
 msgstr "Miljön"
@@ -3096,6 +2941,16 @@ msgstr "Formen facit skrivs i, så att en rättare vet var den ska titta."
 msgid "The home page's script isn't built."
 msgstr "Startsidans skript är inte byggt."
 
+#: src/chatddx/portal/templates/macros.html
+msgid "The judge has a newer version."
+msgstr "Bedömaren har en nyare version."
+
+#: src/chatddx/portal/templates/scoring.html
+msgid "The judge's seeds agree on an answer when each gave it the same value."
+msgstr ""
+"Bedömarens seeds är överens om ett svar när vart och ett gav det samma "
+"värde."
+
 #: frontend/src/lib/compose/Settings.svelte
 msgid "The key for max output tokens"
 msgstr "Nyckeln för högsta antal utdatatokens"
@@ -3119,11 +2974,27 @@ msgctxt "whoops"
 msgid "The model has no handle and can't be used."
 msgstr "Modellen saknar alias och går inte att använda."
 
+#: src/chatddx/portal/shelves.py
+msgid ""
+"The model of judged scoring, grading what no pattern can, asked the same "
+"way each time."
+msgstr ""
+"Modellen för bedömning, som bedömer det inget mönster kan, tillfrågad på "
+"samma sätt varje gång."
+
 #: frontend/src/lib/compose/Settings.svelte
 msgid "The one the engine's API takes."
 msgstr "Den som inferensserverns API tar emot."
 
-#: src/chatddx/portal/templates/score.html
+#: src/chatddx/portal/templates/macros.html
+msgid "The origin has a newer version."
+msgstr "Orginalet har en nyare version."
+
+#: src/chatddx/portal/shelves.py
+msgid "The reference for judged and pattern scoring of a case's answers."
+msgstr "Referensen för bedömning och mönstermatchning av ett falls svar."
+
+#: src/chatddx/portal/templates/request.html
 msgid ""
 "The same request in other runs of yours: the same skeleton, engine, "
 "cleanup and case, under the same seed."
@@ -3148,14 +3019,9 @@ msgstr ""
 "Verktygen en konfiguration erbjuder och hur de används, så att en modell "
 "kan slå upp saker."
 
-#: src/chatddx/portal/templates/landing.html
-msgid ""
-"The versions of an expectation in the Library, each with its time, its "
-"author and its digest, below what the latest version changed."
-msgstr ""
-"Versionerna av ett facit i Biblioteket, var och en med sin tid, sin "
-"författare och sin kontrollsumma, under vad den senaste versionen "
-"ändrade."
+#: src/chatddx/portal/templates/runner.html
+msgid "The trials are queued together as one job."
+msgstr "Försöken köas tillsammans som ett jobb."
 
 #: src/chatddx/portal/templates/review.html
 #, python-format
@@ -3165,14 +3031,6 @@ msgid ""
 msgstr ""
 "Vinjetten finns också på <a href=\"/cases/%(family)s/vignette\">en egen "
 "sida</a>."
-
-#: frontend/src/islands/RunLive.svelte frontend/src/lib/compose/Settings.svelte
-msgid "Thinking"
-msgstr "Tänkande"
-
-#: frontend/src/lib/compose/Settings.svelte
-msgid "Thinking token budget"
-msgstr "Tokenbudget för tänkande"
 
 #: frontend/src/lib/review/Faring.svelte
 msgid ""
@@ -3209,10 +3067,6 @@ msgstr "Det här är inte längre texten fallet gjordes av."
 #: src/chatddx/portal/templates/landing.html
 msgid "This site holds fictional cases only."
 msgstr "Den här webbplatsen innehåller bara fiktiva fall."
-
-#: frontend/src/lib/plan/labs.ts
-msgid "Thyroid"
-msgstr "Sköldkörtel"
 
 #: src/chatddx/portal/templates/scoring.html
 #, python-format
@@ -3319,6 +3173,14 @@ msgstr "Uppdatera sammanställer det som det är skrivet nu, sparat eller inte."
 msgid "Updated"
 msgstr "Uppdaterat"
 
+#: src/chatddx/portal/templates/macros.html
+#, python-format
+msgid "Updating moves yours from %(was)s to %(now)s, as the origin did."
+msgstr ""
+"Att uppdatera flyttar din från %(was)s till %(now)s, som grundversionen "
+"gjorde."
+
+#: src/chatddx/portal/templates/request.html
 #: src/chatddx/portal/templates/score.html
 msgid "Value"
 msgstr "Värde"
@@ -3352,6 +3214,7 @@ msgstr "Versioner"
 #: frontend/src/lib/compose/Breakdown.svelte
 #: frontend/src/lib/review/Faring.svelte
 #: src/chatddx/portal/templates/gathering.html
+#: src/chatddx/portal/templates/request.html
 #: src/chatddx/portal/templates/scoring.html
 msgid "View"
 msgstr "Vy"
@@ -3361,24 +3224,14 @@ msgstr "Vy"
 msgid "Views"
 msgstr "Vyer"
 
+#: src/chatddx/portal/templates/vignette.html
+#, python-format
+msgid "Vignette %(id)s from %(source)s"
+msgstr "Vinjett %(id)s från %(source)s"
+
 #: src/chatddx/portal/templates/world.html
 msgid "Weights"
 msgstr "Vikter"
-
-#: frontend/src/lib/scorer/JudgeTexts.svelte
-#, python-format
-msgid ""
-"What %(judge)s is asked, written as you would have it. Saving keeps each "
-"text you change as a version of your own, the judge's request with them, "
-"and a judge of your own asked through it."
-msgstr ""
-"Det %(judge)s frågas, skrivet som du vill ha det. Att spara behåller "
-"varje text du ändrar som en egen version, bedömarens förfrågan med dem, "
-"och en egen bedömare som frågas genom den."
-
-#: src/chatddx/portal/shelves.py
-msgid "What a good answer to one case holds, so that answers to it can be graded."
-msgstr "Vad ett bra svar på ett fall innehåller, så att svar på det kan rättas."
 
 #: src/chatddx/portal/templates/world.html
 msgid ""
@@ -3456,7 +3309,7 @@ msgstr ""
 "godkänd för; ingen visas här."
 
 #: src/chatddx/portal/templates/fields.html
-msgid "Whole numbers, one a line or apart by commas."
+msgid "Whole numbers, one per line or separated by commas."
 msgstr "Heltal, ett per rad eller åtskilda med kommatecken."
 
 #: src/chatddx/portal/templates/landing.html
@@ -3507,13 +3360,13 @@ msgstr "Skriv den som JSON"
 msgid "Writes “%(name)s”, a new thread of your own."
 msgstr "Skriver ”%(name)s”, en ny egen tråd."
 
+#: frontend/src/islands/Compose.svelte frontend/src/islands/scoring.ts
+msgid "Written by hand, not from a recipe: change it in the Library."
+msgstr "Skriven för hand, inte från ett recept: ändra den i Biblioteket."
+
 #: frontend/src/islands/Home.svelte
 msgid "Written in"
 msgstr "Skrivet på"
-
-#: src/chatddx/portal/templates/library.html
-msgid "Written in Review: read here, not written"
-msgstr "Skrivs i Granskning: läses här, skrivs inte"
 
 #: src/chatddx/portal/templates/sign-in.html
 msgid "Wrong login or password."
@@ -3557,13 +3410,6 @@ msgstr ""
 "Dina körningar, nyaste först, för att följa det som pågår och öppna det "
 "som är klart."
 
-#: src/chatddx/portal/templates/macros.html
-#, python-format
-msgid "Yours and its origin both change %(paths)s: updating keeps yours there."
-msgstr ""
-"Både din och dess ursprung ändrar %(paths)s: att uppdatera behåller din "
-"där."
-
 #: src/chatddx/factors/lint.py
 #, python-format
 msgctxt "expectation.unchecked"
@@ -3576,6 +3422,7 @@ msgctxt "refusal"
 msgid "a '(' in %(text)s is never closed"
 msgstr "ett '(' i %(text)s stängs aldrig"
 
+#: frontend/src/lib/scorer/ScorerViews.svelte
 #: src/chatddx/portal/templates/scoring.html
 msgid "a judge"
 msgstr "en bedömare"
@@ -3606,6 +3453,16 @@ msgctxt "refusal"
 msgid "a pattern names at least one word"
 msgstr "ett mönster namnger minst ett ord"
 
+#: src/chatddx/facts/lint.py
+#, python-format
+msgctxt "facts.budget_over_room"
+msgid ""
+"a reasoning budget of %(budget)s tokens leaves the answer none of the "
+"%(room)s tokens a request has"
+msgstr ""
+"en resoneringsbudget på %(budget)s tokens lämnar inget till svaret av de "
+"%(room)s tokens en förfrågan har"
+
 #: src/chatddx/factors/request.py
 msgctxt "refusal"
 msgid ""
@@ -3627,6 +3484,18 @@ msgid_plural "a run holds at most %(num)s items, not %(given)s"
 msgstr[0] "en körning rymmer högst %(num)s post, inte %(given)s"
 msgstr[1] "en körning rymmer högst %(num)s poster, inte %(given)s"
 
+#: frontend/src/lib/review/faring.ts
+msgid "a run isn't scored against the current expectation"
+msgstr "en körning är inte rättad mot den nuvarande förväntan"
+
+#: frontend/src/lib/review/faring.ts
+msgid "a run stopped before it finished"
+msgstr "en körning stoppades innan den blev klar"
+
+#: frontend/src/lib/review/faring.ts
+msgid "a run was halted before it finished"
+msgstr "en körning avbröts innan den blev klar"
+
 #: src/chatddx/portal/templates/scoring.html
 msgid "a scorer"
 msgstr "en rättare"
@@ -3635,16 +3504,6 @@ msgstr "en rättare"
 #, python-format
 msgid "a scorer grading against %(schema)s"
 msgstr "en rättare som rättar mot %(schema)s"
-
-#: src/chatddx/facts/lint.py
-#, python-format
-msgctxt "facts.budget_over_room"
-msgid ""
-"a thinking budget of %(budget)s tokens leaves the answer none of the "
-"%(room)s tokens a request has"
-msgstr ""
-"en tankebudget på %(budget)s tokens lämnar inget till svaret av de "
-"%(room)s tokens en förfrågan har"
 
 #: src/chatddx/factors/request.py
 #, python-format
@@ -3821,10 +3680,6 @@ msgstr "fallet %(case)s har flera facit att välja mellan, i trådarna %(threads
 #: src/chatddx/portal/templates/run.html
 msgid "cases"
 msgstr "fall"
-
-#: src/chatddx/portal/templates/translations.html
-msgid "cases you see are in it"
-msgstr "fall du har tillgång till är på det"
 
 #: src/chatddx/factors/lint.py
 #, python-format
@@ -4087,89 +3942,6 @@ msgctxt "outcome"
 msgid "invalid"
 msgstr "ogiltig"
 
-#: frontend/src/lib/review/faring.ts
-msgid "it has no runs of the case yet"
-msgstr "den har inga körningar av fallet än"
-
-#: frontend/src/lib/review/faring.ts
-msgid "it isn't scored against the expectation as it is"
-msgstr "den är inte rättad mot förväntan som den är nu"
-
-#: src/chatddx/portal/templates/world.html
-msgid "it isn't served now"
-msgstr "den tillhandahålls inte just nu"
-
-#: frontend/src/lib/review/faring.ts
-msgid "it stopped before it finished"
-msgstr "den stannade innan den blev klar"
-
-#: src/chatddx/portal/templates/translations.html
-msgid "it translates into it"
-msgstr "den översätter till det"
-
-#: frontend/src/lib/review/faring.ts
-msgid "it was halted before it finished"
-msgstr "den avbröts innan den blev klar"
-
-#: frontend/src/lib/review/faring.ts
-msgid "its configuration has changed since it ran"
-msgstr "dess konfiguration har ändrats sedan den kördes"
-
-#: frontend/src/lib/scorer/rewriting.ts
-#, python-format
-msgid "its configuration: %(problem)s"
-msgstr "dess konfiguration: %(problem)s"
-
-#: src/chatddx/portal/templates/world.html
-#, python-format
-msgid "its directory can't be read: %(why)s"
-msgstr "dess katalog kan inte läsas: %(why)s"
-
-#: src/chatddx/facts/lint.py
-#, python-format
-msgctxt "facts.thinking_unbounded"
-msgid ""
-"its engines serve the model a shorter context than its own, and with no "
-"thinking budget its thinking may take all of the %(room)s tokens a "
-"request has and leave no answer"
-msgstr ""
-"dess inferensserver ger modellen en kortare kontext än dess egen, och "
-"utan tankebudget kan tänkandet ta alla %(room)s tokens en förfrågan har "
-"och inte lämna något svar"
-
-#: frontend/src/lib/scorer/JudgeTexts.svelte
-msgid "its instructions"
-msgstr "dess instruktioner"
-
-#: frontend/src/lib/scorer/ScorerViews.svelte
-msgid "its judge"
-msgstr "dess bedömare"
-
-#: frontend/src/lib/review/faring.ts
-msgid "its latest runs of the case aren't three replicates and a repeat"
-msgstr "dess senaste körningar av fallet är inte tre replikat och en upprepning"
-
-#: src/chatddx/portal/templates/scoring.html
-msgid "its page in the Library"
-msgstr "dess sida i Biblioteket"
-
-#: frontend/src/lib/scorer/JudgeTexts.svelte
-msgid "its prompt"
-msgstr "dess prompt"
-
-#: src/chatddx/portal/templates/case.html
-#, python-format
-msgid ""
-"its replacement, at the current vignette: <span class=\"font-mono text-"
-"xs\">%(replacement)s</span>"
-msgstr ""
-"dess ersättning, vid den nuvarande vinjetten: <span class=\"font-mono "
-"text-xs\">%(replacement)s</span>"
-
-#: frontend/src/lib/scorer/texts.ts
-msgid "its tools' guidance"
-msgstr "dess verktygs vägledning"
-
 #: frontend/src/lib/kinds.ts src/chatddx/portal/shelves.py
 msgctxt "kind"
 msgid "judge"
@@ -4323,11 +4095,6 @@ msgctxt "refusal"
 msgid "no configuration can run %(case)s now"
 msgstr "ingen konfiguration kan köra %(case)s nu"
 
-#: src/chatddx/factors/facts.py
-msgctxt "refusal"
-msgid "no default reasoning level is known"
-msgstr "ingen standardnivå för resonemang är känd"
-
 #: src/chatddx/bench/seen.py
 #, python-format
 msgctxt "refusal"
@@ -4348,6 +4115,22 @@ msgctxt "facts.missing"
 msgid "no facts about %(name)s, so model-level checks were skipped"
 msgstr "inga fakta om %(name)s, så kontrollerna på modellnivå hoppades över"
 
+#: src/chatddx/factors/facts.py
+msgctxt "refusal"
+msgid "no facts about a default reasoning level"
+msgstr "fakta saknas för resoneringsgrad"
+
+#: src/chatddx/factors/facts.py
+msgctxt "refusal"
+msgid "no facts about a reasoning budget"
+msgstr "fakta saknas för resoneringsbudget"
+
+#: src/chatddx/factors/facts.py
+#, python-format
+msgctxt "refusal"
+msgid "no facts about reasoning level %(level)s"
+msgstr "fakta saknas för resoneringsgrad %(level)s"
+
 #: src/chatddx/portal/templates/world.html
 msgid "no handle here holds it"
 msgstr "inget alias här pekar på den"
@@ -4361,6 +4144,10 @@ msgstr "ingen person %(login)s"
 #: frontend/src/islands/Home.svelte
 msgid "no run was started"
 msgstr "ingen körning startades"
+
+#: frontend/src/lib/review/faring.ts
+msgid "no runs of the case yet"
+msgstr "inga körningar av fallet än"
 
 #: src/chatddx/factors/facts.py
 #, python-format
@@ -4412,8 +4199,8 @@ msgstr "inga av dina"
 
 #: frontend/src/lib/review/Faring.svelte
 #: src/chatddx/portal/templates/compare.html
+#: src/chatddx/portal/templates/request.html
 #: src/chatddx/portal/templates/run.html
-#: src/chatddx/portal/templates/score.html
 #: src/chatddx/portal/templates/scoring.html
 msgid "none yet"
 msgstr "inga än"
@@ -4426,6 +4213,7 @@ msgstr "inga än"
 msgid "none you see"
 msgstr "inga som du har tillgång till"
 
+#: src/chatddx/portal/templates/request.html
 #: src/chatddx/portal/templates/score.html
 msgid "none, it is greedy"
 msgstr "inget, den har temparatur=0"
@@ -4452,7 +4240,7 @@ msgstr "hittades inte"
 msgid "not scored"
 msgstr "inte rättad"
 
-#: src/chatddx/portal/templates/score.html
+#: src/chatddx/portal/templates/request.html
 msgid "not scored by this scorer"
 msgstr "inte rättad av den här rättaren"
 
@@ -4460,21 +4248,14 @@ msgstr "inte rättad av den här rättaren"
 msgid "not sensitive"
 msgstr "inte känslig"
 
+#: src/chatddx/portal/templates/world.html
+msgid "not served now"
+msgstr "tillhandahålls inte just nu"
+
 #: frontend/src/lib/compose/Preview.svelte
 #: src/chatddx/portal/templates/translations.html
 msgid "not translated yet"
 msgstr "inte översatt än"
-
-#: src/chatddx/factors/facts.py
-msgctxt "refusal"
-msgid "nothing is known about a thinking budget"
-msgstr "inget är känt om en tankebudget"
-
-#: src/chatddx/factors/facts.py
-#, python-format
-msgctxt "refusal"
-msgid "nothing is known about reasoning %(level)s"
-msgstr "inget är känt om resonemang %(level)s"
 
 #: src/chatddx/portal/templates/updated.html
 #, python-format
@@ -4602,10 +4383,19 @@ msgctxt "a part of a response"
 msgid "reasoning"
 msgstr "resonemang"
 
+#: frontend/src/lib/runs/progress.ts
+msgctxt "in progress"
+msgid "reasoning"
+msgstr "resonerar"
+
 #: frontend/src/lib/kinds.ts src/chatddx/portal/shelves.py
 msgctxt "kind"
 msgid "reasoning"
 msgstr "resonemang"
+
+#: src/chatddx/portal/templates/world.html
+msgid "reasoning budget"
+msgstr "resoneringsbudget"
 
 #: src/chatddx/portal/templates/world.html
 #, python-format
@@ -4822,6 +4612,12 @@ msgstr "delat med dig"
 msgid "show every one"
 msgstr "visa alla"
 
+#: src/chatddx/portal/templates/compose.html
+#: src/chatddx/portal/templates/review.html
+#: src/chatddx/portal/templates/scoring.html
+msgid "show in the Library"
+msgstr "visa i Biblioteket"
+
 #: src/chatddx/factors/request.py
 #, python-format
 msgctxt "refusal"
@@ -4904,6 +4700,7 @@ msgstr "texter skrivna i databasen"
 
 #: frontend/src/lib/compose/Preview.svelte
 #: frontend/src/lib/compose/Settings.svelte frontend/src/lib/scorer/texts.ts
+#: src/chatddx/portal/templates/request.html
 #: src/chatddx/portal/templates/run.html
 #: src/chatddx/portal/templates/score.html
 msgid "the answer"
@@ -4932,6 +4729,10 @@ msgstr "bilagorna"
 msgctxt "tools.code"
 msgid "the code tool %(tool)s ran with isn't recorded"
 msgstr "koden verktyget %(tool)s kördes med är inte registrerad"
+
+#: frontend/src/lib/review/faring.ts
+msgid "the configuration has changed since the runs"
+msgstr "konfigurationen har ändrats sedan körningarna"
 
 #: src/chatddx/facts/lint.py
 msgctxt "facts.reasoning_unmatched"
@@ -4962,11 +4763,20 @@ msgstr ""
 "konfigurationens verktyg skulle få innehåll från källan %(sources)s, som "
 "är känslig, och verktyg kan inte godkännas än"
 
+#: src/chatddx/portal/templates/world.html
+#, python-format
+msgid "the directory can't be read: %(why)s"
+msgstr "katalogen kan inte läsas: %(why)s"
+
 #: src/chatddx/ledger/run.py
 #, python-format
 msgctxt "engine.system_drift"
 msgid "the engine said %(ways)s system fingerprints"
 msgstr "inferensservern angav %(ways)s systemsignatur"
+
+#: frontend/src/lib/scorer/JudgeTexts.svelte
+msgid "the instructions"
+msgstr "instruktionerna"
 
 #: src/chatddx/factors/lint.py
 #, python-format
@@ -4989,6 +4799,10 @@ msgid_plural "the language of %(unknown)s of %(num)s cases is unknown"
 msgstr[0] "språket i %(unknown)s av %(num)s fall är okänt"
 msgstr[1] "språket i %(unknown)s av %(num)s fall är okänt"
 
+#: src/chatddx/portal/templates/translations.html
+msgid "the language of the cases you see"
+msgstr "språket för fallen du har tillgång till"
+
 #: src/chatddx/ledger/run.py
 #, python-format
 msgctxt "tools.unanswered"
@@ -5001,10 +4815,26 @@ msgstr[1] ""
 "det sista svaret anropar fortfarande %(tools)s efter %(rounds)s av "
 "%(num)s omgångar"
 
+#: frontend/src/lib/review/faring.ts
+msgid "the latest runs of the case aren't three replicates and a repeat"
+msgstr "de senaste körningarna av fallet är inte tre replikat och en upprepning"
+
 #: src/chatddx/portal/templates/world.html
 #, python-format
 msgid "the model's %(config)s"
 msgstr "modellens %(config)s"
+
+#: src/chatddx/facts/lint.py
+#, python-format
+msgctxt "facts.reasoning_unbounded"
+msgid ""
+"the model's engines serve it a shorter context than its own, and with no "
+"reasoning budget the reasoning may take all of the %(room)s tokens a "
+"request has and leave no answer"
+msgstr ""
+"inferensservrarna ger modellen en kortare kontext än modellens egen, och "
+"utan resoneringsbudget kan resonerandet ta alla %(room)s tokens en "
+"förfrågan har och inte lämna något svar"
 
 #: src/chatddx/portal/templates/case.html
 msgid "the one picked"
@@ -5019,6 +4849,19 @@ msgid ""
 msgstr ""
 "parametrarna för verktyget %(tool)s har $ref, som den här inferensservern"
 " inte kan läsa"
+
+#: frontend/src/lib/scorer/JudgeTexts.svelte
+msgid "the prompt"
+msgstr "prompten"
+
+#: src/chatddx/portal/templates/case.html
+#, python-format
+msgid ""
+"the replacement at the current vignette: <span class=\"font-mono text-"
+"xs\">%(replacement)s</span>"
+msgstr ""
+"ersättningen vid den nuvarande vinjetten: <span class=\"font-mono text-"
+"xs\">%(replacement)s</span>"
 
 #: src/chatddx/factors/lint.py
 #, python-format
@@ -5103,6 +4946,10 @@ msgstr ""
 "förfrågningsmallen är gjord för %(worked)s, men bedömarens modell är "
 "%(serves)s"
 
+#: frontend/src/lib/scorer/texts.ts
+msgid "the tools' guidance"
+msgstr "verktygens vägledning"
+
 #: frontend/src/lib/review/Vignette.svelte frontend/src/lib/scorer/texts.ts
 #: src/chatddx/portal/templates/vignette.html
 msgid "the vignette"
@@ -5132,15 +4979,6 @@ msgstr "hela svaret"
 #: src/chatddx/portal/templates/scoring.html
 msgid "the whole expectation"
 msgstr "hela facit"
-
-#: frontend/src/lib/runs/progress.ts
-msgctxt "in progress"
-msgid "thinking"
-msgstr "tänker"
-
-#: src/chatddx/portal/templates/world.html
-msgid "thinking budget"
-msgstr "tankebudget"
 
 #: src/chatddx/catalog/threads.py
 #, python-format
@@ -5203,6 +5041,10 @@ msgstr "top p"
 msgid "translate it to run the baseline"
 msgstr "översätt den för att köra referensfallen"
 
+#: src/chatddx/portal/templates/translations.html
+msgid "translated"
+msgstr "översatt"
+
 #: frontend/src/lib/kinds.ts src/chatddx/portal/shelves.py
 msgctxt "kind"
 msgid "translations"
@@ -5240,7 +5082,7 @@ msgstr "under %(model)s"
 msgid "under %(schema)s"
 msgstr "under %(schema)s"
 
-#: src/chatddx/portal/templates/score.html
+#: src/chatddx/portal/templates/request.html
 msgid "under another scoring"
 msgstr "under en annan rättning"
 
@@ -5290,13 +5132,13 @@ msgstr ""
 
 #: src/chatddx/factors/lint.py
 #, python-format
-msgctxt "vllm.grammar_after_thinking"
+msgctxt "vllm.grammar_after_reasoning"
 msgid ""
-"vLLM %(version)s constrains only after thinking with --reasoning-"
-"parser=gemma4, so an answer without thinking is unconstrained"
+"vLLM %(version)s constrains only after reasoning with --reasoning-"
+"parser=gemma4, so an answer without reasoning is unconstrained"
 msgstr ""
-"vLLM %(version)s styr först efter tänkandet med --reasoning-"
-"parser=gemma4, så ett svar utan tänkande är ostyrt"
+"vLLM %(version)s styr först efter resonerandet med --reasoning-"
+"parser=gemma4, så ett svar utan resonerande är ostyrt"
 
 #: src/chatddx/factors/lint.py
 #, python-format

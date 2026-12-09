@@ -36,8 +36,7 @@
   {#if stale}
     <p class="text-xs text-warning">
       {upFirst(t("out of date"))}.
-      <button type="button" class="underline" onclick={() => settle(language, text)}>{t("It still reads right")}</button
-      >
+      <button type="button" class="underline" onclick={() => settle(language, text)}>{t("Mark as up to date")}</button>
     </p>
   {/if}
   {#if also.length}

@@ -102,11 +102,6 @@ def comparing(
         (i for i, v in enumerate(compared.views) if f"{v.scorer}:{v.view}" == picked),
         None,
     )
-    engines: dict[str, set[str]] = {}
-    for r in compared.runs:
-        if r.model is not None:
-            engines.setdefault(r.model, set()).add(r.engine)
-    grouped = sorted(h for h, held in engines.items() if len(held) > 1)
     return page(
         request,
         "compare.html",
@@ -115,7 +110,6 @@ def comparing(
         titles={case: display_case(bench.titled_case(case)) for case in cases},
         by=picked,
         at=at,
-        grouped=grouped,
         units=[unit_in(bench, v.scorer, v.view) for v in compared.views],
         kept="?" + urlencode([("run", str(r)) for r in run]),
     )

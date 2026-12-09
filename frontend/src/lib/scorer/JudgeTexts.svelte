@@ -103,9 +103,9 @@
   });
 
   function saves(): string {
-    if (!changed.length) return t("Nothing changed yet.");
+    if (!changed.length) return t("No changes");
     const said = changed.map((p) =>
-      p === "output" ? t("what it is told to answer") : p === "prompt" ? t("its prompt") : t("its instructions"),
+      p === "output" ? t("what it is told to answer") : p === "prompt" ? t("the prompt") : t("the instructions"),
     );
     return t("Saves %(parts)s as your own.", { parts: displayList(said) });
   }
@@ -122,10 +122,6 @@
 
 <section class="space-y-3 rounded-lg border border-dashed border-primary/40 p-2.5" aria-label={t("Texts")}>
   <p class="text-muted-foreground">
-    {t(
-      "What %(judge)s is asked, written as you would have it. Saving keeps each text you change as a version of your own, the judge's request with them, and a judge of your own asked through it.",
-      { judge: given.name },
-    )}
     {t("A scorer asks the version of a judge it names until it follows another.")}
   </p>
   <div class="grid gap-3 lg:grid-cols-2">

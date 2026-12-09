@@ -118,15 +118,15 @@
   {% if proposal %}
   <ul class="mt-2 space-y-1">
     {% for r in proposal.reasons %}<li>
-      {%- if r == "origin" %}{{ _("Its origin has a newer version.") }}
+      {%- if r == "origin" %}{{ _("The origin has a newer version.") }}
       {%- elif r == "facts" %}{{ _("The facts about %(model)s were corrected where they change what it sends.", model=proposal.about) }}
-      {%- elif r == "model" %}{{ _("Its model, %(model)s, has a new version.", model=proposal.about) }}
-      {%- elif r == "judge" %}{{ _("It asks a judge that is behind.") }}
+      {%- elif r == "model" %}{{ _("%(model)s has a newer version.", model=proposal.about) }}
+      {%- elif r == "judge" %}{{ _("The judge has a newer version.") }}
       {%- else %}{{ _("No endpoint here serves its engine.") }}{% endif -%}
     </li>{% endfor %}
-    {% if proposal.remodelled %}<li>{{ _("Its origin is now made for %(now)s, where yours is made for %(was)s: updating moves yours to %(now)s.", now=proposal.remodelled.now, was=proposal.remodelled.was) }}</li>{% endif %}
+    {% if proposal.remodelled %}<li>{{ _("Updating moves yours from %(was)s to %(now)s, as the origin did.", now=proposal.remodelled.now, was=proposal.remodelled.was) }}</li>{% endif %}
     {% for part, base, fork in changes %}<li>{% trans part=part, fork=fork, base=base %}<span class="font-medium">{{ part }}</span>: yours keeps {{ fork }} over {{ base }}{% endtrans %}</li>{% endfor %}
-    {% if proposal.clashes %}<li>{{ _("Yours and its origin both change %(paths)s: updating keeps yours there.", paths=proposal.clashes | map("replace", "/recipe/", "") | join(", ")) }}</li>{% endif %}
+    {% if proposal.clashes %}<li>{{ _("%(paths)s changed both here and in the origin: updating keeps your change.", paths=proposal.clashes | map("replace", "/recipe/", "") | join(", ")) }}</li>{% endif %}
   </ul>
   {% endif %}
   {% if thread.outdated %}<p class="mt-2">{{ _("can't be used") | upfirst }}.</p>{% endif %}
@@ -207,10 +207,10 @@
 {%- if value is none -%}—{%- elif unit == "@" -%}@{{ value | int }}{%- else -%}{{ "%.2f" | format(value) }}{%- endif -%}
 {%- endmacro %}
 
-{% macro similarity(level, heading=false) -%}
+{% macro similarity(level, heading=none) -%}
 {%- set said = {"identical": ("≡", _("alike to the letter")), "equal": ("=", _("alike once spacing, case and formatting are set aside")), "similar": ("≈", _("worded otherwise but of the same value")), "different": ("≠", _("of another value"))} -%}
 {%- if heading -%}
-<abbr class="cursor-help no-underline" title="{{ _("How the repeat answered against the original") }}:{% for mark, meaning in said.values() %}&#10;{{ mark }} {{ meaning }}{% endfor %}">{{ _("Similarity") }}</abbr>
+<abbr class="cursor-help no-underline" title="{{ _("How the repeat answered against the original") }}:{% for mark, meaning in said.values() %}&#10;{{ mark }} {{ meaning }}{% endfor %}">{{ heading }}</abbr>
 {%- elif level -%}
 <abbr class="cursor-help no-underline" title="{{ said[level][1] | upfirst }}">{{ said[level][0] }}</abbr>
 {%- else -%}—{%- endif -%}
@@ -219,7 +219,7 @@
 {% macro refusal(typed, request) %}
 {% if typed %}
 <div role="alert" class="mb-6 rounded-lg border border-destructive/30 bg-destructive/10 p-3 text-sm">
-  <p class="font-medium text-destructive">{{ _("Nothing is saved yet") if request.method == "POST" else _("can't be shown") | upfirst }}</p>
+  <p class="font-medium text-destructive">{{ _("Not saved") if request.method == "POST" else _("can't be shown") | upfirst }}</p>
   {% for refused in typed.refused %}<p class="mt-1 [overflow-wrap:anywhere]">{{ refused }}</p>{% endfor %}
   {% if request.method == "POST" and typed.kept %}<p class="mt-1 text-muted-foreground">{{ _("What you typed is kept below, and what was refused is marked there: set it right and send it again.") }}</p>{% endif %}
 </div>

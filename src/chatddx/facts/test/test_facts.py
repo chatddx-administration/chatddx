@@ -42,9 +42,9 @@ def facts() -> Facts:
 
 def test_reasoning_levels_land_where_the_facts_say(facts: Facts) -> None:
     qwen, gpt_oss = facts.models[QWEN_MODEL], facts.models[GPT_OSS_MODEL]
-    thinking = Writes(chat_template_kwargs={"enable_thinking": True})
-    assert qwen.reasoning.landing("default") == Landing(level="on", writes=thinking)
-    assert qwen.reasoning.landing("xhigh") == Landing(level="on", writes=thinking)
+    reasoning = Writes(chat_template_kwargs={"enable_thinking": True})
+    assert qwen.reasoning.landing("default") == Landing(level="on", writes=reasoning)
+    assert qwen.reasoning.landing("xhigh") == Landing(level="on", writes=reasoning)
     assert qwen.reasoning.landing("off").writes == Writes(
         chat_template_kwargs={"enable_thinking": False}
     )
@@ -63,10 +63,10 @@ def test_reasoning_levels_land_where_the_facts_say(facts: Facts) -> None:
         assert (landing.level, landing.writes.effort) == (landed, landed)
         assert len(landing.nearest) == 1
     assert "always reasons" in gpt_oss.reasoning.landing("off").nearest[0]
-    with pytest.raises(Refused, match="no thinking budget"):
+    with pytest.raises(Refused, match="no reasoning budget"):
         gpt_oss.check_budget()
     unknown = ModelFacts(model="m")
-    with pytest.raises(Refused, match="nothing is known"):
+    with pytest.raises(Refused, match="no facts about reasoning level"):
         _ = unknown.reasoning.landing("high")
     assert qwen.reasons_by_default() is True
     assert unknown.reasons_by_default() is None
@@ -116,7 +116,7 @@ def test_the_engines_serving_a_model_narrow_its_facts_where_all_of_them_do(
     assert again == alone
     assert alone.reasoning.budget == Refusal(
         refused="pelle serves it without --reasoning-parser or --reasoning-config, and "
-        + "vLLM refuses a thinking budget without one"
+        + "vLLM refuses a reasoning budget without one"
     )
     parsing = given("--max_model_len=16384", "--reasoning-parser", "qwen3")
     both = served(QWEN_MODEL, pelle=bare, other=parsing)
@@ -285,7 +285,7 @@ def test_facts_check_pairs(facts: Facts) -> None:
     assert told(max_completion_tokens=8192, thinking_token_budget=8192) == [
         (
             "facts.budget_over_room",
-            "a thinking budget of 8192 tokens leaves the answer none of the 8192 "
+            "a reasoning budget of 8192 tokens leaves the answer none of the 8192 "
             + "tokens a request has",
         )
     ]
@@ -299,9 +299,9 @@ def test_facts_check_pairs(facts: Facts) -> None:
     served = Facts.of([narrowed])
     assert told() == [
         (
-            "facts.thinking_unbounded",
-            "its engines serve the model a shorter context than its own, and with no "
-            + "thinking budget its thinking may take all of the 16384 tokens a "
+            "facts.reasoning_unbounded",
+            "the model's engines serve it a shorter context than its own, and with no "
+            + "reasoning budget the reasoning may take all of the 16384 tokens a "
             + "request has and leave no answer",
         )
     ]

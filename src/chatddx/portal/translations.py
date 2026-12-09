@@ -29,10 +29,6 @@ class Entry:
     held: bool
     started: str | None = None
 
-    @property
-    def uneven(self) -> bool:
-        return bool(self.translation) and edges(self.text) != edges(self.translation)
-
 
 @dataclass(frozen=True)
 class Translating:
@@ -153,8 +149,10 @@ def posted(form: FormData) -> dict[str, str]:
         given = form.get(f"t.{at}", "")
         # Accommodating for browsers, which send a textarea's line breaks as CRLF.
         translation = given.replace("\r\n", "\n") if isinstance(given, str) else ""
-        if translation and not form.get(f"out.{at}"):
-            entries[str(json.loads(str(form.get(key))))] = translation
+        if translation.strip() and not form.get(f"out.{at}"):
+            text = str(json.loads(str(form.get(key))))
+            lead, trail = edges(text)
+            entries[text] = lead + translation.strip() + trail
     return entries
 
 

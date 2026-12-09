@@ -52,25 +52,25 @@ the vignette at the source differs from the case's
 `refusal`
 
 ```
-no default reasoning level is known
+no facts about a default reasoning level
+```
+
+`refusal`
+
+```
+no facts about a reasoning budget
+```
+
+`refusal`
+
+```
+no facts about reasoning level %(level)s
 ```
 
 `refusal`
 
 ```
 no sampling is recommended for reasoning %(level)s
-```
-
-`refusal`
-
-```
-nothing is known about a thinking budget
-```
-
-`refusal`
-
-```
-nothing is known about reasoning %(level)s
 ```
 
 ## `src/chatddx/factors/lint.py`
@@ -165,10 +165,10 @@ view %(view)s picks %(selector)s from the expectation, but its schema has no %(s
 vLLM %(version)s constrains from the first token without --reasoning-parser or with include_reasoning false, so no reasoning comes first
 ```
 
-`vllm.grammar_after_thinking`
+`vllm.grammar_after_reasoning`
 
 ```
-vLLM %(version)s constrains only after thinking with --reasoning-parser=gemma4, so an answer without thinking is unconstrained
+vLLM %(version)s constrains only after reasoning with --reasoning-parser=gemma4, so an answer without reasoning is unconstrained
 ```
 
 `vllm.native_tools_uncallable`

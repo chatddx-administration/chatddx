@@ -41,7 +41,10 @@ if (target && held) {
   else {
     const said = document.createElement("p");
     said.className = "text-xs text-muted-foreground";
-    said.textContent = t("Its request was written by hand, not from a recipe: it is changed in the Library.");
+    const library = document.createElement("a");
+    library.href = `/threads/${props.judge.thread}`;
+    library.textContent = t("Written by hand, not from a recipe: change it in the Library.");
+    said.append(library);
     target.replaceChildren(said);
   }
 }

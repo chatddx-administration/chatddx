@@ -13,7 +13,7 @@ export const SLOTS: Record<string, string> = {
 
 export const INSERTS: Record<string, string> = {
   output_guidance: t("what it is told to answer"),
-  tool_guidance: t("its tools' guidance"),
+  tool_guidance: t("the tools' guidance"),
   schema: t("the answer's schema"),
 };
 

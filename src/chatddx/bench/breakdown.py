@@ -34,8 +34,9 @@ class Estimate:
 
 @dataclass(frozen=True)
 class Point:
-    """One baseline gathering of a configuration: `means` over its replicates alone,
-    `spread` and `alike` its repeats against them, `missing` the baseline cases none
+    """One baseline gathering of a configuration: `means` over its replicates, those
+    that send the same request averaged first, `spread` and `alike` its repeats
+    against those, `missing` the baseline cases none
     of its replicates answered without failing."""
 
     started: UUID
@@ -154,24 +155,29 @@ def _timeline(views: Sequence[View], starts: Sequence[_Start]) -> tuple[Gathered
 
 @dataclass(frozen=True)
 class Scored:
-    """A case's value under a view in one replicate, with the score it is read from."""
+    """A case's value under a view in one replicate of a run, with the score it is
+    read from and the seed it was sent with, None where greedy."""
 
     value: float
     score: UUID
+    run: UUID
     replicate: int
+    seed: int | None
 
 
 @dataclass(frozen=True)
 class GatheredCase:
     """A case in one gathering: the language it went in, whether a replicate of it
     answered without failing, and by view how alike its repeat answered to the
-    replicate it repeats, none where either said nothing, each replicate's value, its
-    repeat's and the gathering before's mean."""
+    replicate it repeats, none where either said nothing, its value, its replicates'
+    mean with those that send the same request averaged first, each replicate's value,
+    its repeat's and the gathering before's value."""
 
     case: str
     language: str | None
     answered: bool
     similarity: dict[View, Similarity]
+    value: dict[View, float]
     replicates: dict[View, tuple[Scored, ...]]
     repeat: dict[View, Scored]
     before: dict[View, float]
@@ -278,6 +284,11 @@ def begun(
                     for v in views
                     if (s := _similarity(original, repeat, case, v, mine, theirs))
                 },
+                value={}
+                if original is None
+                else {
+                    v: x for (c, v), x in _merged(original, repeat).items() if c == case
+                },
                 replicates=mine,
                 repeat={v: by[0] for v, by in theirs.items()},
                 before={}
@@ -322,17 +333,34 @@ def _similarity(
 ) -> Similarity | None:
     at = _repeated(original, repeat)
     said, again = _said(original, case, at), _said(repeat, case, 0)
-    if said is None or again is None:
-        return None
-    if said.said == again.said:
-        return "identical"
-    if said.read == again.read:
-        return "equal"
     one = next((s for s in mine.get(view, ()) if s.replicate == at), None)
     other = next((s for s in theirs.get(view, ()) if s.replicate == 0), None)
-    if one is None or other is None:
+    return similarity(
+        None if said is None else (said.said, said.read),
+        None if again is None else (again.said, again.read),
+        None if one is None else one.value,
+        None if other is None else other.value,
+    )
+
+
+def similarity(
+    said: tuple[str | None, str | None] | None,
+    again: tuple[str | None, str | None] | None,
+    value: float | None,
+    other: float | None,
+) -> Similarity | None:
+    """How alike two answers to one request are, each given by what
+    `observed.digests` makes of it and its value under a view: None where either said
+    nothing, or where they differ in words and either has no value."""
+    if said is None or again is None or None in (said[0], again[0]):
         return None
-    return "similar" if one.value == other.value else "different"
+    if said[0] == again[0]:
+        return "identical"
+    if said[1] == again[1]:
+        return "equal"
+    if value is None or other is None:
+        return None
+    return "similar" if value == other else "different"
 
 
 def _scored(o: Observed, case: str) -> dict[View, tuple[Scored, ...]]:
@@ -341,7 +369,7 @@ def _scored(o: Observed, case: str) -> dict[View, tuple[Scored, ...]]:
         for c, replicate, view, value in s.values:
             if c == case and value is not None:
                 found.setdefault((s.scorer, view), []).append(
-                    Scored(value, s.score, replicate)
+                    Scored(value, s.score, o.ran.run, replicate, _seed(o, replicate))
                 )
     return {v: tuple(sorted(by, key=lambda s: s.replicate)) for v, by in found.items()}
 
@@ -434,10 +462,9 @@ def _point(
     languages: Counter[str | None] = Counter()
     for o in replicates:
         languages.update({o.ran.language: len(o.ran.cases)})
-        mine = _values(o)
-        for (_, view), value in mine.items():
-            means.setdefault(view, []).append(value)
         repeat = repeats.get(o.ran.run)
+        for (_, view), value in _merged(o, repeat).items():
+            means.setdefault(view, []).append(value)
         if repeat is None:
             continue
         offset = _repeated(o, repeat)
@@ -471,20 +498,38 @@ def _point(
     )
 
 
-def _values(o: Observed, replicate: int | None = None) -> dict[tuple[str, View], float]:
-    found: dict[tuple[str, View], list[float]] = {}
-    for s in o.scores:
-        for case, at, view, value in s.values:
-            if value is not None and replicate in (None, at):
-                found.setdefault((case, (s.scorer, view)), []).append(value)
-    return {k: mean(xs) for k, xs in found.items()}
+def _values(o: Observed, replicate: int) -> dict[tuple[str, View], float]:
+    return {
+        (case, (s.scorer, view)): value
+        for s in o.scores
+        for case, at, view, value in s.values
+        if value is not None and at == replicate
+    }
+
+
+def _seed(o: Observed, replicate: int) -> int | None:
+    return None if o.ran.greedy else o.ran.seeds[replicate]
+
+
+# Policy: items that send the same request, as a repeat and the replicate it repeats do,
+# and a greedy run's replicates, are averaged first, so that a request counts once
+# however much it decides what is answered, and each answer still counts.
+def _merged(o: Observed, repeat: Observed | None) -> dict[tuple[str, View], float]:
+    found: dict[tuple[str, View], dict[int | None, list[float]]] = {}
+    for x in [o] if repeat is None else [o, repeat]:
+        for s in x.scores:
+            for case, at, view, value in s.values:
+                if value is not None:
+                    by = found.setdefault((case, (s.scorer, view)), {})
+                    by.setdefault(_seed(x, at), []).append(value)
+    return {k: mean(mean(xs) for xs in by.values()) for k, by in found.items()}
 
 
 def _by_case(starts: Sequence[_Start]) -> dict[View, dict[str, list[float]]]:
     found: dict[View, dict[str, list[float]]] = {}
     for s in starts:
         for o in s.replicates:
-            for (case, view), value in _values(o).items():
+            for (case, view), value in _merged(o, s.repeats.get(o.ran.run)).items():
                 found.setdefault(view, {}).setdefault(case, []).append(value)
     return found
 

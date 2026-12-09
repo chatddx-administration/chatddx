@@ -48,6 +48,22 @@ Take, the moves it asks for:
    bench's (`src/chatddx/bench/model.py:KINDS`), so it has no Library tab, no `kind` of the API's threads and no page,
    and nothing plans one.
 
+## A request
+
+Drafted: `/requests/{run}/{case}/{replicate}` (`src/chatddx/portal/requests.py`;
+`src/chatddx/portal/test/test_scores.py`) is the request a run sent for a case and replicate, and every other run of the
+person's that sent the same one: the same skeleton, engine, cleanup and case under the same seed, as their trials'
+single items share a digest (`src/chatddx/factors/trial.py:Trial.single`). A score leads to it from its Repeats, with
+how many there are:
+
+- **The request**: its case, configuration, engine, seed and replicate, and when it was sent.
+- **The answer**: what it answered, and its value under the view picked.
+- **Repeats**: a page of the latest, oldest first, and how many older ones there are; each run leading to its page, its
+  replicate, its value under the view picked leading to its score, read from the latest score under that scorer, of this
+  request's scoring where there is one, its similarity to this answer (`:Similarity`), and, where it isn't alike to the
+  letter, its answer against this one, word by word. The view is picked among those of the scorers that scored this run,
+  the score's own when led there from one.
+
 ## The look
 
 The pages are HTML documents, and their look follows from what each element does: `frontend/src/portal.css` styles a

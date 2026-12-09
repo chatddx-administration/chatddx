@@ -40,7 +40,7 @@ describe("a JSON box", () => {
   it("says what keeps what is typed in it from being sent, and nothing while it holds what it is to", () => {
     expect(misread("", "{}")).toBeNull();
     expect(misread('"enable_thinking": false', "{}")).toBeNull();
-    expect(misread('"enable_thinking": fals', "{}")).toMatch(/^It isn't JSON yet: /);
+    expect(misread('"enable_thinking": fals', "{}")).toMatch(/^Not JSON yet: /);
     expect(misread('"a", "b"', "[]")).toBeNull();
     expect(misread("null", null)).toBeNull();
   });

@@ -26,15 +26,15 @@ Written by `chatddx-dev index` from the messages said in `[parts.schema]`'s code
 ```
 
 ```
-It isn't JSON yet: %(error)s
-```
-
-```
 Leave out %(name)s
 ```
 
 ```
 none expected
+```
+
+```
+Not JSON yet: %(error)s
 ```
 
 ## `frontend/src/lib/schema/form.ts`

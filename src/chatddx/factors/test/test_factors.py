@@ -1620,7 +1620,7 @@ def test_skeleton_and_engine_compatibility(reg: Registry) -> None:
         return reg.add(Skeleton(messages=(user,), body=body, contract=contract))
 
     native = skeleton(NativeOutput(), response_format=response_format)
-    thinking = skeleton(
+    reasoning = skeleton(
         NativeOutput(),
         response_format=response_format,
         chat_template_kwargs={"enable_thinking": True},
@@ -1644,7 +1644,7 @@ def test_skeleton_and_engine_compatibility(reg: Registry) -> None:
         return {f.code: f.level for f in lint(reg, [trial])}
 
     assert findings(native, bare) == {"vllm.grammar_before_reasoning": "info"}
-    assert findings(thinking, bare) == {"vllm.grammar_before_reasoning": "warning"}
+    assert findings(reasoning, bare) == {"vllm.grammar_before_reasoning": "warning"}
     assert findings(silent, bare) == {}
     assert findings(native, parsers) == {}
     assert findings(tool, bare) == {"vllm.tools_refused": "warning"}
@@ -1734,7 +1734,7 @@ def test_vllm_034_is_linted_as_its_source_reads(reg: Registry) -> None:
     loose = local(*tools, "qwen3_coder", env={"VLLM_ENFORCE_STRICT_TOOL_CALLING": "0"})
     unread = local(*tools, "pythonic", "--reasoning-parser=qwen3")
     bare = local()
-    thinking_by_default = local(
+    reasoning_by_default = local(
         "--reasoning-parser=gemma4",
         "--default-chat-template-kwargs",
         '{"enable_thinking": true}',
@@ -1754,7 +1754,7 @@ def test_vllm_034_is_linted_as_its_source_reads(reg: Registry) -> None:
         return reg.add(Skeleton(messages=(user,), body=body, contract=contract))
 
     native = skeleton(NativeOutput(), response_format=response_format)
-    thinking = skeleton(
+    reasoning = skeleton(
         NativeOutput(),
         response_format=response_format,
         chat_template_kwargs={"enable_thinking": True},
@@ -1786,12 +1786,12 @@ def test_vllm_034_is_linted_as_its_source_reads(reg: Registry) -> None:
         return {f.code: f.level for f in lint(reg, [trial])}
 
     assert findings(native, gemma) == {}
-    assert findings(thinking, gemma) == {"vllm.grammar_after_thinking": "warning"}
-    assert findings(effort, gemma) == {"vllm.grammar_after_thinking": "warning"}
-    assert findings(native, thinking_by_default) == {
-        "vllm.grammar_after_thinking": "warning"
+    assert findings(reasoning, gemma) == {"vllm.grammar_after_reasoning": "warning"}
+    assert findings(effort, gemma) == {"vllm.grammar_after_reasoning": "warning"}
+    assert findings(native, reasoning_by_default) == {
+        "vllm.grammar_after_reasoning": "warning"
     }
-    assert findings(thinking, qwen) == {}
+    assert findings(reasoning, qwen) == {}
     assert findings(unshown, gemma) == {"vllm.grammar_before_reasoning": "warning"}
     assert findings(native, bare) == {"vllm.grammar_before_reasoning": "info"}
     assert findings(tool, gemma) == {"vllm.tool_unconstrained": "warning"}

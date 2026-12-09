@@ -64,7 +64,7 @@ Discard what you changed?
 ```
 
 ```
-It is the first.
+First version.
 ```
 
 ```
@@ -302,27 +302,19 @@ This isn't the text the case was made from any more.
 ## `frontend/src/lib/review/faring.ts`
 
 ```
-it has no runs of the case yet
+a run isn't scored against the current expectation
 ```
 
 ```
-it isn't scored against the expectation as it is
+a run stopped before it finished
 ```
 
 ```
-it stopped before it finished
+a run was halted before it finished
 ```
 
 ```
-it was halted before it finished
-```
-
-```
-its configuration has changed since it ran
-```
-
-```
-its latest runs of the case aren't three replicates and a repeat
+no runs of the case yet
 ```
 
 ```
@@ -331,6 +323,14 @@ no translation into %(language)s
 
 ```
 out of date
+```
+
+```
+the configuration has changed since the runs
+```
+
+```
+the latest runs of the case aren't three replicates and a repeat
 ```
 
 ```

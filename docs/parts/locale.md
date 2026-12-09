@@ -80,6 +80,11 @@ each code path that says it.
 - **Its case is the running text's**, raised to start a heading, a label or a sentence by the portal's `upfirst` filter
   and the islands' `upFirst()` (`src/chatddx/locale/locale.py:upfirst`), and its ending punctuation, or an ellipsis,
   where it is shown, so that `cases` is one message as a heading and in a list.
+- **It says what it is about**, not "it", "its" or "yours" for a subject said elsewhere on the page, in either case,
+  which is read twice to be understood; a lone `yours` names whose, as `%(owner)s's` does, and is kept; a message that
+  only restates its page is dropped, and one that explains is collapsed into what it is (`Read-only: written in Review`,
+  `No changes`). Checked, built: `chatddx locale check` fails on a message starting with one of them
+  (`src/chatddx/locale/locale.py:leaning`).
 - **A context says what tells scenarios said alike apart** for a translator, never where a message comes from: two
   translations that differ, by gender, number or meaning, are two scenarios (`Unanswered` of cases, `unanswered` of a
   case).
@@ -129,8 +134,8 @@ each code path that says it.
   - a state of work in progress one of a set, its words put together with `, ` where several hold at once
     (`queued, 2 ahead, halting`): a job's `queued`, `%(num)s ahead`, `paused`, `halting`, `under way`, `unfinished` and,
     in the context `job`, `finished`, `stopped` and `failed`; and, in the context `in progress`, what is being done:
-    `sending`, `scoring`, `waiting`, `thinking`, `writing`, `calling a tool`, `saving` and `reading`, raised and ended
-    with `…` where it stands alone, and a count beside it in a message of its own (`thinking, 12 tokens`);
+    `sending`, `scoring`, `waiting`, `reasoning`, `writing`, `calling a tool`, `saving` and `reading`, raised and ended
+    with `…` where it stands alone, and a count beside it in a message of its own (`reasoning, 12 tokens`);
   - whether what is shown is current one of `up to date`, `out of date`, `latest version` and `an earlier version`, said
     beside what it is of (`%(name)s, an earlier version` put together with `, `), and why it is out of date or what
     brings it up to date in a message of its own (`out of date: update it on its page`), and that a version was saved

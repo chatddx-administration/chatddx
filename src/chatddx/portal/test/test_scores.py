@@ -1,3 +1,4 @@
+import html
 import re
 
 import pytest
@@ -9,6 +10,11 @@ from chatddx.portal.test.helpers import settled, shown, started, world_served
 __all__ = ["world_served"]
 
 _LINK = re.compile(r'href="(/scores/[^/"]+/[^/"]+/\d+/\d+)"')
+_REQUEST = re.compile(r'href="(/requests/[^"]+)"')
+
+
+def _requests(page: str) -> list[str]:
+    return [html.unescape(r) for r in _REQUEST.findall(page)]
 
 
 @pytest.mark.usefixtures("fake")
@@ -28,7 +34,9 @@ def test_a_score_on_the_run_page_leads_to_what_its_metric_read(
 
 @pytest.mark.usefixtures("fake")
 @pytest.mark.slow
-def test_a_score_links_to_its_repeats_both_ways(signed: TestClient) -> None:
+def test_a_score_leads_to_its_request_which_leads_to_its_repeats_both_ways(
+    signed: TestClient,
+) -> None:
     three = started(signed, seeds=[11, 12, 13])
     one = started(signed, seeds=[13])
     for run in (three, one):
@@ -44,10 +52,19 @@ def test_a_score_links_to_its_repeats_both_ways(signed: TestClient) -> None:
     fourth = f"/scores/{again['score']}/{case}/0/0"
 
     page = shown(signed, third)
-    assert f'href="{fourth}"' in page and f'href="/runs/{one}"' in page
-    assert f'href="{third}"' in shown(signed, fourth)
-    unrepeated = shown(signed, f"/scores/{first['score']}/{case}/0/0")
-    assert "None yet." in unrepeated and f'href="/runs/{one}"' not in unrepeated
+    assert "<h2>Repeats</h2>" not in page
+    [request] = _requests(page)
+    assert request.startswith(f"/requests/{three}/{case}/2?")
+    requested = shown(signed, request)
+    assert f'href="{fourth}"' in requested and f'href="/runs/{one}"' in requested
+    assert re.search(r'title="(Alike|Worded|Of another)[^"]*">[≡=≈≠]<', requested)
+    back = shown(signed, _requests(shown(signed, fourth))[0])
+    assert f'href="{third}"' in back and f'href="/runs/{three}"' in back
+
+    alone = shown(signed, _requests(shown(signed, third.replace("/2/", "/0/")))[0])
+    assert "None yet." in alone and f'href="/runs/{one}"' not in alone
+    missing = signed.get(f"/requests/{three}/{case}/3")
+    assert missing.status_code == 404
 
 
 @pytest.mark.usefixtures("fake")

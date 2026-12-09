@@ -63,7 +63,7 @@ describe("how a case fares", () => {
   });
 
   it("says why a configuration is behind, a refusal as the server worded it", () => {
-    expect(said({ why: "changed" })).toBe("its configuration has changed since it ran");
+    expect(said({ why: "changed" })).toBe("the configuration has changed since the runs");
     const refusal = {
       detail: "tools can't be cleared yet",
       code: "refused" as const,

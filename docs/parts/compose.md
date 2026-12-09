@@ -33,12 +33,12 @@ query (`schemas.Varying`, its parts, `head`, `under`, `tag`).
   - **Its settings**: the chunks that hold no text, by what each decides rather than by its fields
     (`frontend/src/lib/compose/Settings.svelte`), with what the model's facts work out of them
     (`src/chatddx/portal/compose.py:_facts`):
-    - **Model**, picked, saying whether its facts work out thinking levels and recommended sampling.
+    - **Model**, picked, saying whether its facts work out reasoning levels and recommended sampling.
     - **The answer**, the output's contract: native, a tool call or text, a contract its facts refuse saying why, its
       default marked; the schema the first two need, and that text may have, to read JSON out of it.
-    - **Thinking**, the reasoning: as the model does (none), by level, saying where the level lands, or by hand, with an
-      effort and chat template arguments; a thinking token budget either way, unless its facts refuse one.
-    - **Sampling**: recommended for the level thinking lands at, the values it recommends as placeholders, or the
+    - **Reasoning**: as the model does (none), by level, saying where the level lands, or by hand, with an effort and
+      chat template arguments; a reasoning token budget either way, unless its facts refuse one.
+    - **Sampling**: recommended for the level reasoning lands at, the values it recommends as placeholders, or the
       engine's; the values given in place of them, max output tokens and stop sequences.
     - **Tools**, by name and description, the person's own or the Archive's, offered only once there are any.
     - **Advanced**, folded: the passthrough, the key for max output tokens and the schema's inlined references.
@@ -110,7 +110,8 @@ on the baseline cases (`frontend/src/lib/compose/Breakdown.svelte`), from `GET /
   95% interval by Student's t over them (`src/chatddx/bench/breakdown.py:estimate`), linking to its page, ringed where
   it isn't scored as things are now and red where a baseline case as it is now went unanswered, left out, failed or not
   reached. Its difference from the run before, case by case on the cases both sent, is its Δ, on hover and among the
-  numbers. A gathering's repeat adds no draw of its own, its seed being its replicate's.
+  numbers. A gathering's items that send the same request, its repeat and the replicate it repeats, or every item of a
+  greedy configuration's, are averaged first, so that a request counts once (`src/chatddx/bench/breakdown.py:_merged`).
 - **Its peers**, beside it: the latest baseline of this configuration and of each of the person's others that shares the
   view.
 - **The numbers**, folded: each view's estimate and Δ by run; and by run, how far its repeat's values were from its
@@ -146,10 +147,11 @@ before it:
   whether it is scored as things are now, its runs, each the original or the repeat in its language, each leading to its
   page, and the configuration's run before it in its shape, on cases among its own.
 - **How it fared**: by view the configuration supports, offered both by the version it ran and by the latest and holding
-  a value in any of its runs, its mean over its cases, each case's the mean of its replicates, its 95% interval and
-  cases, how far its repeats were from the replicates they repeat, and its Δ from the run before; a view picked shows
-  below.
+  a value in any of its runs, its mean over its cases, each case's the mean of its replicates, those that send the same
+  request averaged first, its 95% interval and cases, how far its repeats were from the replicates they repeat, and its
+  Δ from the run before; a view picked shows below.
 - **By case**, under the view picked: each case it sent or holds, those it holds first, each leading to it in Review,
   the language it went in, each replicate's value and its repeat's, each leading to its score, where Review's replicates
-  and repeats are read, its similarity, how alike the repeat answered to the replicate it repeats (`:Similarity`), the
-  run before's mean and the Δ from it; a case unanswered is marked.
+  and repeats are read, beside the repeat's its similarity to the replicate it repeats (`:Similarity`), leading to their
+  request (`docs/parts/portal.md`, "A request"), its mean, the run before's and the Δ from it; a case unanswered is
+  marked.

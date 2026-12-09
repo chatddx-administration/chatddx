@@ -85,10 +85,10 @@ checks what the docs refer to.
 
 `chatddx portal` serves the portal and the API under `/api/`, and `chatddx worker` beside it sends and scores the runs
 queued; `chatddx run` serves both with a worker in the same process, for development. Both connect to PostgreSQL 16 as
-the :Writer, migrated by `chatddx migrate` as the :Admin (database). Engines are local vLLM servers on the inventory's
-hosts or remote OpenAI-compatible APIs, each served at an :Endpoint, and `chatddx fake-engines` stands in for a World's
-on one machine. A host runs the rig from the NixOS module (`nix/module.nix`); containers for a Kubernetes cluster are in
-docs/parts/deploy.md.
+the :Writer, migrated by `chatddx migrate` as the :Admin (database). Models run locally: engines are vLLM servers on the
+inventory's hosts, each served at an :Endpoint; a remote OpenAI-compatible API is an engine only where a World names
+one, and isn't put forward. `chatddx fake-engines` stands in for a World's engines on one machine. A host runs the rig
+from the NixOS module (`nix/module.nix`); containers for a Kubernetes cluster are in docs/parts/deploy.md.
 
 ## People and their edges
 

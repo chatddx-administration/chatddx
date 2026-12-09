@@ -45,7 +45,7 @@
 
   <h3>{{ _("Changes") }}</h3>
   {% if changed is none %}
-  <p class="text-sm text-muted-foreground">{{ _("It is the first.") }}</p>
+  <p class="text-sm text-muted-foreground">{{ _("First version.") }}</p>
   {% else %}
   <ul class="space-y-1 text-sm">
     {% for c in changed %}<li><span class="font-mono text-xs text-muted-foreground">{{ c.path }}</span> <span class="font-mono text-xs"><del class="bg-destructive/10 text-destructive">{{ c.before | pretty }}</del> → <ins class="bg-success/15 text-success no-underline">{{ c.after | pretty }}</ins></span></li>{% endfor %}
@@ -75,7 +75,7 @@
         {% endfor %}
       </ul>
       {% else %}
-      <p class="mt-1">{% trans replacement=c.replacement | short %}its replacement, at the current vignette: <span class="font-mono text-xs">{{ replacement }}</span>{% endtrans %}
+      <p class="mt-1">{% trans replacement=c.replacement | short %}the replacement at the current vignette: <span class="font-mono text-xs">{{ replacement }}</span>{% endtrans %}
         {% if c.stored %}<span class="text-muted-foreground">{{ pgettext("a replacement", "stored") }}</span>{% else %}
         <form method="post" action="/cases/{{ case.id }}/replacement" class="ml-2 inline"><input type="hidden" name="case" value="{{ c.case }}"><input type="hidden" name="version" value="{{ at }}"><button class="small">{{ _("Store its replacement") }}</button></form>{% endif %}
       </p>

@@ -52,8 +52,9 @@ TypeScript and Svelte:
 * ∟`None`
 
 Raises:
-1. `SystemExit`: `"locale: messages said alike: one message for one scenario, raised with upfirst where it starts a heading, a label or a sentence, or a context for what tells them apart"`
-2. `SystemExit`: `"locale: {shown} behind the code: run chatddx locale write"`
+1. `SystemExit`: `"locale: messages starting with It, Its or Yours: say what they are about, or drop them"`
+2. `SystemExit`: `"locale: messages said alike: one message for one scenario, raised with upfirst where it starts a heading, a label or a sentence, or a context for what tells them apart"`
+3. `SystemExit`: `"locale: {shown} behind the code: run chatddx locale write"`
 
 ## `CHOSEN`
 `src/chatddx/locale/locale.py:CHOSEN`
@@ -112,6 +113,16 @@ Raises:
 
 * `message: str`
 * ∟`str`
+
+## `leaning`
+`src/chatddx/locale/locale.py:leaning`
+
+A catalog's messages that start with "it", "its" or "yours" in either case,
+which lean on a subject said elsewhere on the page, a lone "yours" aside. Costs a
+pass over the catalog.
+
+* `catalog: Catalog`
+* ∟`list[Message]`
 
 ## `Locale` `@dataclass(frozen=True)`
 `src/chatddx/locale/locale.py:Locale`

@@ -42,7 +42,7 @@ LABEL = "dim"
 REFUSED = "red"
 VALID = "green"
 LATER = "yellow"
-_THINKING = "#5f87af"
+_REASONING = "#5f87af"
 
 STYLES: dict[Outcome, str] = {
     "stopped": REFUSED,
@@ -138,12 +138,12 @@ class Transcript:
     def event(self, event: RunEvent) -> None:
         match event:
             case Streamed(delta=Delta(kind=kind, text=text)) if kind != self.kind:
-                self.begin({"reasoning": "thinking", "content": None}.get(kind, text))
+                self.begin({"reasoning": "reasoning", "content": None}.get(kind, text))
                 self.kind = kind
                 if kind != "tool_call":
-                    self.write(text, _THINKING if kind == "reasoning" else "")
+                    self.write(text, _REASONING if kind == "reasoning" else "")
             case Streamed(delta=Delta(kind=kind, text=text)):
-                self.write(text, _THINKING if kind == "reasoning" else "")
+                self.write(text, _REASONING if kind == "reasoning" else "")
             case ToolRan(run=ran):
                 self.begin("result")
                 self.write(ran.result if ran.error is None else f"error: {ran.error}")
@@ -178,8 +178,8 @@ class Transcript:
                     self.begin(name)
                     self.write(arguments)
                 case Part(kind, text) if text.strip():
-                    self.begin("thinking" if kind == "reasoning" else None)
-                    self.write(text.rstrip(), _THINKING if kind == "reasoning" else "")
+                    self.begin("reasoning" if kind == "reasoning" else None)
+                    self.write(text.rstrip(), _REASONING if kind == "reasoning" else "")
                 case _:
                     pass
 

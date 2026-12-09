@@ -55,7 +55,8 @@ other runs reaching a case are plotted there while Review's Run mends the case's
 Below the page, read once scrolled near, then again while a run of the case is under way: where each configuration
 stands, then, by field and view, each configuration's mean on this case among every other case's latest under it. A
 configuration behind marks its value, which leads to the gathering it is read from (`docs/parts/compose.md`, "A
-gathering"), and each replicate the mean is made of is a point linking to its score.
+gathering"), and each replicate the mean is made of, those sending the same request averaged first, as a repeat and the
+replicate it repeats, or a greedy configuration's replicates, is a point linking to its score.
 
 ## Measuring the yardstick
 

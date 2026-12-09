@@ -59,7 +59,7 @@ def _model(subject: str, skeleton: Skeleton, model: ModelFacts) -> Iterable[Find
 
 
 # Policy: a request has the model's context at most, less its prompt, which varies by
-# case, so what is told is what leaves no room whatever the prompt, and thinking with
+# case, so what is told is what leaves no room whatever the prompt, and reasoning with
 # no budget only where engines narrow the context, as elsewhere it rarely runs out.
 def _room(subject: str, skeleton: Skeleton, model: ModelFacts) -> Iterable[Finding]:
     context = model.context_length
@@ -82,7 +82,7 @@ def _room(subject: str, skeleton: Skeleton, model: ModelFacts) -> Iterable[Findi
     if isinstance(budget, int) and budget >= room:
         yield Finding.of(
             "facts.budget_over_room",
-            "a thinking budget of %(budget)s tokens leaves the answer none of the "
+            "a reasoning budget of %(budget)s tokens leaves the answer none of the "
             + "%(room)s tokens a request has",
             subject=subject,
             budget=budget,
@@ -98,9 +98,9 @@ def _room(subject: str, skeleton: Skeleton, model: ModelFacts) -> Iterable[Findi
         and model.reasoning.budget == "thinking_token_budget"
     ):
         yield Finding.of(
-            "facts.thinking_unbounded",
-            "its engines serve the model a shorter context than its own, and with no "
-            + "thinking budget its thinking may take all of the %(room)s tokens a "
+            "facts.reasoning_unbounded",
+            "the model's engines serve it a shorter context than its own, and with no "
+            + "reasoning budget the reasoning may take all of the %(room)s tokens a "
             + "request has and leave no answer",
             subject=subject,
             room=room,

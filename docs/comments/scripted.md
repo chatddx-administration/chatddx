@@ -13,6 +13,14 @@ Written by `chatddx-dev index` from the comments in `[parts.scripted]`'s code in
 - A comment in or above no name is under its file alone, and comments on lines one after another are one.
 - A stamp pending is a git conflict, from `<<<<<<< signed` to `=======` as last stamped and on to the `>>>>>>>` closing it as written now, till it is stamped.
 
+## `src/chatddx/scripted/answering.py:_again`
+
+```
+# Policy: a request answered before is answered alike as often as its model reproduces
+# itself; else alike but spaced otherwise, with its filler reordered, or drawn anew, a
+# quarter, a quarter and half the rest of the time; whether it is spaced otherwise.
+```
+
 ## `src/chatddx/scripted/answering.py:_answer`
 
 ```
@@ -31,6 +39,14 @@ Written by `chatddx-dev index` from the comments in `[parts.scripted]`'s code in
 ```
 # Policy: the person's configurations as Run takes them, each with the fake that serves
 # its endpoint, and why each other one is left out.
+```
+
+## `src/chatddx/scripted/answering.py:traits`
+
+```
+# Policy: a configuration as much better or worse than the quality drawn for a case as
+# its name draws it, and a model as likely to answer a request sent again alike as its
+# endpoint's name draws it, the same every time.
 ```
 
 ## `src/chatddx/scripted/composed.py:_gather`

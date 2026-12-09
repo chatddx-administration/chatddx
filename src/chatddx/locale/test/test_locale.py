@@ -12,6 +12,7 @@ from chatddx.locale import (
     Proof,
     check,
     display_language,
+    leaning,
     localized,
     localizing,
     pending,
@@ -489,3 +490,26 @@ def test_messages_said_alike_are_one_scenario_said_twice() -> None:
         [("", "Cases"), ("", "cases")],
     ]
     assert upfirst("cases") == "Cases" and upfirst("") == ""
+
+
+def test_a_message_starting_with_a_pronoun_leans_on_what_is_said_elsewhere() -> None:
+    held = Catalog()
+    for message in (
+        "Its origin has a newer version.",
+        "The origin has a newer version.",
+        "It is the first.",
+        "Yours keeps it.",
+        "it isn't served now",
+        "yours",
+        "Itself",
+        "Italic",
+    ):
+        _ = held.add(message)
+    _ = held.add(("Its %(num)s case", "Its %(num)s cases"))
+    assert [m.id for m in leaning(held)] == [
+        "Its origin has a newer version.",
+        "It is the first.",
+        "Yours keeps it.",
+        "it isn't served now",
+        ("Its %(num)s case", "Its %(num)s cases"),
+    ]

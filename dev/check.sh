@@ -124,7 +124,7 @@ inputs() {
       echo "${paths[*]}"
       git ls-tree "$tree" -- dev/check.sh dev/settings.sh "${paths[@]}"
     } | git hash-object --stdin
-    [[ $1 != stamps ]] || stamped || true
+    [[ $1 != stamps ]] || stamped 2>/dev/null || true
     [[ $1 != docs ]] || git rev-parse --verify --quiet origin/main || true
   fi
   rm -f "$index"

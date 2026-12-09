@@ -1,4 +1,4 @@
-2026-12-09T00:50:46Z bef86ce ./dev/check.sh dev
+2026-12-09T14:21:22Z 3d02e50 ./dev/check.sh dev
 • dev
 1..75
 ok 1 agent says how to use it
@@ -67,7 +67,7 @@ ok 63 operator refuses outside a git repository
 ok 64 operator says how to use it
 ok 65 stamped tells STAMPED as it is set
 ok 66 stamped tells what refs/stamped holds for the branch while HEAD is on it
-ok 67 stamped tells nothing but guessed when HEAD isn't on what refs/stamped holds
+ok 67 stamped fails, saying why, when HEAD isn't on what refs/stamped holds
 ok 68 stamped guesses where HEAD left main without refs/stamped
 ok 69 stamped fails, saying why, with nothing to guess
 ok 70 stamped tells nothing outside a git checkout

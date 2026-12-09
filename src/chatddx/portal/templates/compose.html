@@ -31,7 +31,7 @@
   <header class="mb-4">
     <div class="flex flex-wrap items-baseline justify-between gap-x-2">
       <h1 class="text-xl font-bold tracking-tight">{{ named(configuration) }}</h1>
-      <a href="/threads/{{ configuration.id }}" class="text-xs">{{ _("Show in the Library") }}</a>
+      <a href="/threads/{{ configuration.id }}" class="text-xs">{{ _("show in the Library") | upfirst }}</a>
     </div>
     {% set last = versions | length - 1 %}
     <nav class="mt-3 flex flex-wrap items-center gap-2 text-sm" aria-label="{{ _('Versions') }}">

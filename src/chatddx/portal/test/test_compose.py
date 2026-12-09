@@ -201,7 +201,7 @@ def test_a_fork_is_updated_from_its_origin_on_its_page(signed: TestClient) -> No
         forks, json={"name": "terse", "parts": {"reasoning": off["head"]["digest"]}}
     ).json()
     path = f"/compose/{fork['id']}"
-    assert "Its origin has a newer version." not in shown(signed, path)
+    assert "The origin has a newer version." not in shown(signed, path)
 
     greedy = thread(signed, "sampling", "greedy")["head"]["digest"]
     edits = f"/api/threads/{mine['id']}/edits"
@@ -210,9 +210,9 @@ def test_a_fork_is_updated_from_its_origin_on_its_page(signed: TestClient) -> No
     )
     assert got.status_code == 201
     page = shown(signed, path)
-    assert "Its origin has a newer version." in page
+    assert "The origin has a newer version." in page
     assert f"reasoning</span>: yours keeps {OFF} over —" in page
-    assert "Its origin has a newer version." not in shown(
+    assert "The origin has a newer version." not in shown(
         signed, f"/compose/{mine['id']}"
     )
 
@@ -221,7 +221,7 @@ def test_a_fork_is_updated_from_its_origin_on_its_page(signed: TestClient) -> No
         f"/threads/{fork['id']}/update", data={"head": head["id"], "next": path}
     )
     assert (got.status_code, got.headers["location"]) == (303, path)
-    assert "Its origin has a newer version." not in shown(signed, path)
+    assert "The origin has a newer version." not in shown(signed, path)
     followed = signed.get(f"/api/threads/{fork['id']}/variation").json()
     assert {p["part"]: p["digest"] for p in followed["parts"]}["sampling"] == greedy
 

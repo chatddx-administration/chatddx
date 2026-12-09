@@ -782,7 +782,7 @@ Finds:
 13. `vllm.native_tools_uncallable`: `"vLLM %(version)s constrains tool_choice auto to response_format, so no tool can be called"` (through `_pair`)
 14. `vllm.tool_unconstrained`: `"vLLM %(version)s doesn't constrain tool_choice %(choice)s with --tool-call-parser=%(parser)s, so the tool may go uncalled"` (through `_pair`)
 15. `vllm.grammar_before_reasoning`: `"vLLM %(version)s constrains from the first token without --reasoning-parser or with include_reasoning false, so no reasoning comes first"` (`{"warning" if reasons else "info"}`, through `_pair`)
-16. `vllm.grammar_after_thinking`: `"vLLM %(version)s constrains only after thinking with --reasoning-parser=gemma4, so an answer without thinking is unconstrained"` (through `_pair`)
+16. `vllm.grammar_after_reasoning`: `"vLLM %(version)s constrains only after reasoning with --reasoning-parser=gemma4, so an answer without reasoning is unconstrained"` (through `_pair`)
 17. `trial.engine_unmatched`: `"the skeleton is worked out for %(worked)s, but the engine serves %(serves)s"` (through `_made_for`)
 18. `judge.model_unmatched`: `"the skeleton is worked out for %(worked)s, but the judge's model is %(serves)s"` (through `_made_for`)
 19. `language.unknown`: `"the request's language is unknown"` (`info`, through `_languages`)
@@ -894,7 +894,7 @@ Raises:
 * ∟`None`
 
 Raises:
-1. `Refused`: `"nothing is known about a thinking budget"`
+1. `Refused`: `"no facts about a reasoning budget"`
 2. `Refused`: `reason`
 
 ## `ModelFacts.reasons_by_default`
@@ -1186,9 +1186,9 @@ Raises:
 * ∟`Landing`
 
 Raises:
-1. `Refused`: `"no default reasoning level is known"`
+1. `Refused`: `"no facts about a default reasoning level"`
 2. `ValueError`: `"{' -> '.join([*path, level])}: the collapses go round"` (through `ReasoningFacts._land`)
-3. `Refused`: `"nothing is known about reasoning %(level)s", level=repr(landed)`
+3. `Refused`: `"no facts about reasoning level %(level)s", level=repr(landed)`
 4. `Refused`: `reason`
 
 ## `ReasoningFacts.realized`

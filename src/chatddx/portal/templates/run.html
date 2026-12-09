@@ -134,7 +134,7 @@
   <h3>{{ _("the answer") | upfirst }}</h3>
   {% if answer.problem %}<p class="mb-2 text-sm text-warning">{{ answer.problem }}{% if answer.salvaged %} {{ _("(cut short)") }}{% endif %}</p>{% endif %}
   {% if answer.value is none %}
-  <p class="text-sm text-muted-foreground">{{ _("Nothing could be read.") }}</p>
+  <p class="text-sm text-muted-foreground">{{ _("No answer to show") }}.</p>
   {% elif answer.value is string %}
   <div class="whitespace-pre-wrap rounded-lg bg-muted/60 p-3 text-sm">{{ answer.value }}</div>
   {% elif plan and answer.value is mapping %}

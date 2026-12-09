@@ -61,7 +61,7 @@ def test_replay_shows_a_run_again_as_it_streamed(say: Say):
         line for line in live[start + 1 : end] if not line.startswith("judging")
     ]
     assert replayed[3:] == streamed
-    assert "[thinking] I am the fake vLLM" in replayed[3]
+    assert "[reasoning] I am the fake vLLM" in replayed[3]
 
 
 @pytest.mark.usefixtures("fake")

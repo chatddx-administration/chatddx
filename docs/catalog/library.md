@@ -46,7 +46,7 @@ the whole expectation
 ## `frontend/src/lib/library/editors.ts`
 
 ```
-It isn't JSON yet: %(error)s
+Not JSON yet: %(error)s
 ```
 
 ```

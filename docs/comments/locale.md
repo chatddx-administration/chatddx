@@ -55,6 +55,12 @@ Written by `chatddx-dev index` from the comments in `[parts.locale]`'s code in `
 # separated by ", ", each said by its name where the message is said.
 ```
 
+## `src/chatddx/locale/locale.py:_LEANING`
+
+```
+# Policy: a pronoun whose subject is said elsewhere on the page, not "Itself" or "Italic".
+```
+
 ## `src/chatddx/locale/locale.py:_LISTED_PARAMS`
 
 ```

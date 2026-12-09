@@ -174,8 +174,10 @@ def test_a_configuration_is_updated_to_the_facts_corrected_where_they_reach_it(
     _ = correct_facts(bench, QWEN_MODEL, reasoning=unknown)
     refused = bench.proposal(mine)
     assert refused is not None and (refused.digest, refused.compilation) == (None, None)
-    assert "no default reasoning" in str(refused.refused)
-    with pytest.raises(ValueError, match="can't be updated: .*no default"):
+    assert "no facts about a default reasoning level" in str(refused.refused)
+    with pytest.raises(
+        ValueError, match="can't be updated: .*no facts about a default"
+    ):
         _ = bench.update(mine, updated.edit.id)
 
 

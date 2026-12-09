@@ -213,7 +213,7 @@ Raises:
 * `started: UUID = Field(description="the gathering's first run")`
 * `at: datetime`
 * `version: int = Field(description="the configuration's version, from 1")`
-* `means: list[float | None] = Field(description="by view, its replicates' mean")`
+* `means: list[float | None] = Field(…)`
 * `spread: list[float | None] = Field(…)`
 * `alike: int = Field(description="answers its repeats gave alike to the letter")`
 * `compared: int = Field(description="answers its repeats were compared on")`
@@ -616,8 +616,9 @@ Raises:
 
 How the case fares under each of the person's configurations on each view of the
 scorers under the schema, among how every family's case fares: each the mean of its
-latest gathering's replicates under a configuration, as `bench.gatherings` has it,
-none where they ran but weren't scored, and, in a World that draws them, drawn where
+latest gathering's replicates under a configuration, items that send the same
+request averaged first, as `bench.begun` has it, none where they ran but weren't
+scored, and, in a World that draws them, drawn where
 none ran; and, under each configuration, what keeps the case's latest gathering from
 being a whole 3+1 as things are now. Views in characters are left out, as they
 aren't on the scale of the others.
@@ -727,6 +728,7 @@ Raises:
 * `language: str | None = Field(description="the language it went in")`
 * `answered: bool = Field(description="whether its replicate answered without failing")`
 * `similarity: list[Similarity | None] = Field(…)`
+* `value: list[float | None] = Field(…)`
 * `replicates: list[list[GatheredValue]] = Field(…)`
 * `repeat: list[GatheredValue | None] = Field(description="by view")`
 * `before: list[float | None] = Field(…)`
@@ -743,7 +745,9 @@ Raises:
 
 * `value: float`
 * `score: UUID = Field(description="the score it is read from")`
+* `run: UUID`
 * `replicate: int = Field(description="its replicate in its run, from 0")`
+* `seed: int | None = Field(…)`
 
 ## `Gathering` `(_Schema)`
 `src/chatddx/api/schemas.py:Gathering`

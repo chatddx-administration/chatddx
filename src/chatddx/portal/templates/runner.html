@@ -31,7 +31,7 @@
       </select></label>
     <label class="flex h-9 items-center gap-2"><input type="checkbox" name="score" value="true" checked> {{ _("Score it once it is finished") }}</label>
   </div>
-  <p class="text-xs text-muted-foreground">{{ _("Left empty, each endpoint's execution; a shuffled order's seed is drawn. The trials run as one start, queued as your job.") }}</p>
+  <p class="text-xs text-muted-foreground">{{ _("The trials are queued together as one job.") }}</p>
   <div><button class="run">{{ _("Run the picked") if optional else npgettext("trials", "Run it", "Run them", trials | length) }}</button></div>
 </form>
 {% endmacro %}

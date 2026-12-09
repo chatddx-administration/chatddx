@@ -4,7 +4,6 @@
   import PillIcon from "@lucide/svelte/icons/pill";
   import { Badge } from "$lib/components/ui/badge";
   import { t } from "$lib/locale";
-  import { groupLabs } from "./labs";
   import type { Management, Priority } from "./types";
 
   let { management }: { management: Management } = $props();
@@ -30,8 +29,6 @@
       </div>
       <div class="space-y-4 text-sm">
         {#each management.workup as item, i (i)}
-          {@const investigations = item.investigations ?? []}
-          {@const labs = item.type?.toLowerCase().includes("lab") ? groupLabs(investigations) : null}
           <div>
             <div class="mb-1 flex items-center gap-2">
               <span class="font-semibold text-foreground">{item.type}</span>
@@ -40,21 +37,9 @@
               {/if}
             </div>
             <div class="space-y-0.5">
-              {#if labs?.grouped.length}
-                {#each labs.grouped as [group, tests] (group)}
-                  <p class="text-muted-foreground">
-                    <span class="font-medium text-foreground">{group}:</span>
-                    {tests.join(", ")}
-                  </p>
-                {/each}
-                {#if labs.ungrouped.length}
-                  <p class="text-muted-foreground">{labs.ungrouped.join(", ")}</p>
-                {/if}
-              {:else}
-                {#each investigations as investigation, j (j)}
-                  <p class="text-muted-foreground">{investigation}</p>
-                {/each}
-              {/if}
+              {#each item.investigations ?? [] as investigation, j (j)}
+                <p class="text-muted-foreground">{investigation}</p>
+              {/each}
             </div>
           </div>
         {/each}

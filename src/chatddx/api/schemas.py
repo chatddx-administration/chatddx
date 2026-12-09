@@ -1444,7 +1444,10 @@ class BrokenPoint(_Schema):
     started: UUID = Field(description="the gathering's first run")
     at: datetime
     version: int = Field(description="the configuration's version, from 1")
-    means: list[float | None] = Field(description="by view, its replicates' mean")
+    means: list[float | None] = Field(
+        description="by view, its replicates' mean, a repeat averaged into the "
+        + "replicate it repeats"
+    )
     spread: list[float | None] = Field(
         description="by view, how far its repeats' values were from its replicates'"
     )
@@ -1475,7 +1478,12 @@ class BrokenGathering(_Schema):
 class GatheredValue(_Schema):
     value: float
     score: UUID = Field(description="the score it is read from")
+    run: UUID
     replicate: int = Field(description="its replicate in its run, from 0")
+    seed: int | None = Field(
+        description="the seed it was sent with, None where greedy; items sent with the "
+        + "same seed send the same request, and are averaged before the rest"
+    )
 
 
 class GatheredRun(_Schema):
@@ -1496,6 +1504,10 @@ class GatheredCase(_Schema):
         + "spacing, case and formatting are set aside, worded otherwise but of the "
         + "same value, or of another value; null where either said nothing or isn't "
         + "scored"
+    )
+    value: list[float | None] = Field(
+        description="by view, its replicates' mean, its repeat averaged into the "
+        + "replicate it repeats"
     )
     replicates: list[list[GatheredValue]] = Field(
         description="by view, each replicate's"

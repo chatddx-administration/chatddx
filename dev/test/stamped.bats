@@ -35,19 +35,19 @@ committed() {
   [ "$output" = "$stamp" ]
 }
 
-@test "stamped tells nothing but guessed when HEAD isn't on what refs/stamped holds" {
+@test "stamped fails, saying why, when HEAD isn't on what refs/stamped holds" {
   committed stamp
   git update-ref refs/stamped/feat HEAD
-  git switch -q main
-  committed ahead
-  git switch -q feat
-  git rebase -q main
-  run stamped
-  [ "$status" -eq 0 ]
-  [ -z "$output" ]
+  stamp=$(git rev-parse --short HEAD)
+  git commit -q --amend -m amended
   run stamped guessed
+  [ "$status" -eq 1 ]
+  [[ $output == "refs/stamped/feat holds $stamp stamp, which HEAD isn't on, as after an amend or a rebase: "* ]]
+  run stamped
+  [ "$status" -eq 1 ]
+  STAMPED=given run stamped guessed
   [ "$status" -eq 0 ]
-  [ "$output" = "$(git rev-parse main)" ]
+  [ "$output" = given ]
 }
 
 @test "stamped guesses where HEAD left main without refs/stamped" {
@@ -65,7 +65,7 @@ committed() {
   git branch -q -m main trunk
   run stamped guessed
   [ "$status" -eq 1 ]
-  [ "$output" = "no commit to stamp against: no refs/stamped/feat HEAD is on, nor a main HEAD shares history with" ]
+  [ "$output" = "no commit to stamp against: no refs/stamped/feat, nor a main HEAD shares history with" ]
 }
 
 @test "stamped tells nothing outside a git checkout" {

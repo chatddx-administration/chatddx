@@ -119,7 +119,7 @@
             {#if item.why}<span class="text-muted-foreground">{item.why}</span>{/if}
           </summary>
           {#if item.text.reasoning}
-            <p class="mt-2 text-xs font-medium text-muted-foreground">{t("Thinking")}</p>
+            <p class="mt-2 text-xs font-medium text-muted-foreground">{t("Reasoning")}</p>
             <div class="mt-1 max-h-48 overflow-y-auto whitespace-pre-wrap font-mono text-xs text-muted-foreground">
               {item.text.reasoning}
             </div>
@@ -135,7 +135,7 @@
             </p>{/if}
           {#if item.phase === "ended" && !item.text.content && !item.text.reasoning}
             <p class="mt-2 text-xs text-muted-foreground">
-              {t("It ended before this page followed it; its answer is on the run's page once it is done.")}
+              {t("Ended before this page opened: see the run's page once the run is done.")}
             </p>
           {/if}
         </details>

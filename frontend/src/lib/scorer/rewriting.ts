@@ -41,7 +41,8 @@ export async function rewritten(
   const made = configuration
     ? await written(configuration, { parts })
     : await written({ thread: null, name: requested }, { recipe: { ...judge.texts.recipe, ...parts } });
-  if ("problem" in made) return { problem: t("its configuration: %(problem)s", { problem: made.problem }) };
+  if ("problem" in made)
+    return { problem: t("%(part)s: %(problem)s", { part: configuration?.name ?? requested, problem: made.problem }) };
   now.configuration = { thread: made.thread, head: made.head, mine: true, name: configuration?.name ?? requested };
   now.recipe = { ...judge.texts.recipe, ...parts };
   const body = { ...judge.body, skeleton: made.digest };

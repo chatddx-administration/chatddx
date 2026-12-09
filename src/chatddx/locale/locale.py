@@ -35,6 +35,7 @@ __all__ = [
     "display_language",
     "display_list",
     "gettext",
+    "leaning",
     "localized",
     "localizing",
     "ngettext",
@@ -66,6 +67,8 @@ _CALLED = re.compile(
 )
 _FILLED = re.compile(r"%\(\w+\)s|%%")
 _ENDING = re.compile(r"[\s.…:;,!?]+$")
+# Policy: a pronoun whose subject is said elsewhere on the page, not "Itself" or "Italic".
+_LEANING = re.compile(r"(?i:it|its|it's)\b|(?i:yours)\b.")
 # Policy: a parameter named so holds a language's tag, and one named languages tags
 # separated by ", ", each said by its name where the message is said.
 _LANGUAGE_PARAMS = ("language", "into")
@@ -458,7 +461,14 @@ def _po(catalog: Catalog) -> str:
 
 
 def check() -> None:
-    alike = said_alike(extracted())
+    held = extracted()
+    if leant := leaning(held):
+        print("\n".join(f"  {m.id!r}" for m in leant), file=sys.stderr)
+        raise SystemExit(
+            "locale: messages starting with It, Its or Yours: say what they are "
+            + "about, or drop them"
+        )
+    alike = said_alike(held)
     if alike:
         print("\n".join(_alike(group) for group in alike), file=sys.stderr)
         raise SystemExit(
@@ -489,6 +499,17 @@ def said_alike(catalog: Catalog) -> list[list[Message]]:
         context = None if m.context in (_REFUSAL, _WHOOPS) else m.context
         groups.setdefault((words, context), []).append(m)
     return [g for g in groups.values() if len(g) > 1]
+
+
+def leaning(catalog: Catalog) -> list[Message]:
+    """A catalog's messages that start with "it", "its" or "yours" in either case,
+    which lean on a subject said elsewhere on the page, a lone "yours" aside. Costs a
+    pass over the catalog."""
+    return [
+        m
+        for m in catalog
+        if m.id and _LEANING.match(m.id if isinstance(m.id, str) else m.id[0])
+    ]
 
 
 def _alike(group: list[Message]) -> str:
