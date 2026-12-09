@@ -52,10 +52,11 @@ Finds:
 
 Raises:
 1. `Failure`: `""auto" tool choice requires --enable-auto-tool-choice and --tool-call-parser to be set"`
-2. `Failure`: `"tool_choice="{choice}" requires --tool-call-parser to be set"`
-3. `Failure`: `"Harmony does not support reasoning_effort='none'"`
-4. `Failure`: `"reasoning_effort={effort!r} is not supported by Harmony. Supported values are: {', '.join(_HARMONY_EFFORTS)}."`
-5. `Failure`: `"thinking_token_budget is set but reasoning_config is not configured. Please set --reasoning-parser and/or --reasoning-config to use thinking_token_budget."`
+2. `Failure`: `"tool_choice=function "{name}" requires --tool-call-parser to be set"`
+3. `Failure`: `"tool_choice="{choice}" requires --tool-call-parser to be set"`
+4. `Failure`: `"Harmony does not support reasoning_effort='none'"`
+5. `Failure`: `"reasoning_effort={effort!r} is not supported by Harmony. Supported values are: {', '.join(_HARMONY_EFFORTS)}."`
+6. `Failure`: `"thinking_token_budget is set but reasoning_config is not configured. Please set --reasoning-parser and/or --reasoning-config to use thinking_token_budget."`
 
 ## `CLOSURE`
 `src/chatddx/fake_vllm/served.py:CLOSURE`
@@ -148,10 +149,24 @@ Raises:
 * ∟`Served`
 
 Raises:
-1. `Failure`: `` "The model `{model}` does not exist.", "NotFoundError", 404, "model" ``
+1. `Failure`: `message, "NotFoundError", 404, "model"`
 
 ## `Refused` `(ValueError)`
 `src/chatddx/fake_vllm/served.py:Refused`
+
+## `release_of`
+`src/chatddx/fake_vllm/served.py:release_of`
+
+* `version: str`
+* ∟`str`
+
+Raises:
+1. `Refused`: `"the fake vLLM is {' or '.join(RELEASES)}, not {version}"`
+
+## `RELEASES`
+`src/chatddx/fake_vllm/served.py:RELEASES`
+
+`RELEASES = ("0.24", "0.34")`
 
 ## `Reply` `@dataclass(frozen=True)`
 `src/chatddx/fake_vllm/chat.py:Reply`
@@ -180,6 +195,7 @@ Raises:
 * `delay: float`
 * `runaway: bool`
 * `script: Script | None = None`
+* `release: str = "0.24"`
 * ∟`None`
 
 Raises:
@@ -264,6 +280,7 @@ among those it was told to leave unscripted, such as a run's canaries.
 * `host: str`
 * `port: int`
 * `api_keys: tuple[str, ...] = ()`
+* `release: str = "0.24"`
 
 ## `Served.family` `@property`
 `src/chatddx/fake_vllm/served.py:Served.family`
@@ -280,6 +297,7 @@ among those it was told to leave unscripted, such as a run's canaries.
 
 * `model: str`
 * `argv: Sequence[str] = ()`
+* `release: str = "0.24"`
 * ∟`"Served"`
 
 Raises:
@@ -295,6 +313,21 @@ Raises:
 `src/chatddx/fake_vllm/served.py:Served.parses_tools`
 
 * ∟`bool`
+
+## `Served.tagged` `@property`
+`src/chatddx/fake_vllm/served.py:Served.tagged`
+
+* ∟`bool`
+
+## `Served.unconstrained` `@property`
+`src/chatddx/fake_vllm/served.py:Served.unconstrained`
+
+* ∟`bool`
+
+## `Served.version` `@property`
+`src/chatddx/fake_vllm/served.py:Served.version`
+
+* ∟`str`
 
 ## `server`
 `src/chatddx/fake_vllm/server.py:server`
@@ -328,6 +361,11 @@ Raises:
 * `body: dict[str, Any]`
 * `reply: Reply`
 * ∟`Iterator[tuple[str, int]]`
+
+## `TAGGED_034`
+`src/chatddx/fake_vllm/served.py:TAGGED_034`
+
+`TAGGED_034 = frozenset({"hermes", "qwen3_coder"})`
 
 ## `temperature`
 `src/chatddx/fake_vllm/chat.py:temperature`
@@ -382,22 +420,26 @@ Raises:
 6. `Refused`: `"{where} is a table of a name and arguments"` (through `_call`)
 7. `Refused`: `"{where} is a count, not {value!r}"` (through `_count`)
 
+## `UNCONSTRAINED_034`
+`src/chatddx/fake_vllm/served.py:UNCONSTRAINED_034`
+
+`UNCONSTRAINED_034 = frozenset({"gemma4"})`
+
 ## `validate`
 `src/chatddx/fake_vllm/chat.py:validate`
 
+Refuses what the release refuses of the request alone. On 0.34, first rewrites an
+empty `tools` in `body` to none, as vLLM does.
+
 * `body: dict[str, Any]`
+* `release: str = "0.24"`
 * ∟`None`
 
 Raises:
 1. `Failure`: `` "`tools` must not be an empty array. Either provide at least one tool or omit the field entirely." ``
 2. `Failure`: `` "When using `tool_choice`, `tools` must be set.", param="tool_choice" ``
-3. `Failure`: `` "The tool specified in `tool_choice` does not match any of the specified `tools`", param="tool_choice" ``
+3. `Failure`: `` "The {which} specified in `tool_choice` does not match any of the specified `tools`", param="tool_choice" ``
 4. `Failure`: `` "Invalid value for `tool_choice`: {choice}! Only named tools, "none", "auto" or "required" are supported.", param="tool_choice" ``
-
-## `VERSION`
-`src/chatddx/fake_vllm/served.py:VERSION`
-
-`VERSION = "0.24.0+fake"`
 
 ## `VOCABULARY`
 `src/chatddx/fake_vllm/chat.py:VOCABULARY`

@@ -776,17 +776,24 @@ Finds:
 7. `expectation.invalid`: `"{_where(error)}: {error.message}{more}"` (through `_expectation`)
 8. `schema.ref_unverified`: `"the schema has $ref, which this engine isn't known to resolve; inline_refs@1 removes them"` (through `_pair`)
 9. `schema.ref_unverified`: `"the parameters of tool %(tool)s have $ref, which this engine isn't known to resolve"` (through `_pair`)
-10. `vllm.temperature_clamped`: `"vLLM 0.24 raises temperature %(temperature)s to 0.01"` (through `_pair`)
-11. `vllm.thinking_budget_refused`: `"vLLM 0.24 refuses thinking_token_budget without --reasoning-parser or --reasoning-config"` (through `_pair`)
-12. `vllm.tools_refused`: `"vLLM 0.24 refuses tool_choice %(choice)s without --enable-auto-tool-choice and --tool-call-parser; for harmony and Mistral models it goes out unconstrained instead"` (through `_pair`)
-13. `vllm.native_tools_uncallable`: `"with tool_choice auto, vLLM 0.24 constrains the whole answer to response_format, so no tool can be called"` (through `_pair`)
-14. `vllm.grammar_before_reasoning`: `"without --reasoning-parser, vLLM 0.24 constrains the answer from its first token, so a model can't reason first"` (`{"warning" if reasons else "info"}`, through `_pair`)
-15. `trial.engine_unmatched`: `"the skeleton is worked out for %(worked)s, but the engine serves %(serves)s"` (through `_made_for`)
-16. `judge.model_unmatched`: `"the skeleton is worked out for %(worked)s, but the judge's model is %(serves)s"` (through `_made_for`)
-17. `language.unknown`: `"the request's language is unknown"` (`info`, through `_languages`)
-18. `language.unknown`: `"the language of %(unknown)s of %(num)s cases is unknown"` (`info`, through `_languages`)
-19. `language.mixed`: `"the request is %(language)s, but %(num)s of %(cases)s cases is %(languages)s" / "the request is %(language)s, but %(num)s of %(cases)s cases are %(languages)s"` (through `_languages`)
-20. `judge.greedy_seeds`: `"the judge is greedy, so its %(num)s seeds send the same request"` (through `_judge`)
+10. `vllm.temperature_clamped`: `"vLLM %(version)s raises temperature %(temperature)s to 0.01"` (through `_pair`)
+11. `vllm.thinking_budget_refused`: `"vLLM %(version)s refuses thinking_token_budget without --reasoning-parser or --reasoning-config"` (through `_pair`)
+12. `vllm.tools_refused`: `"vLLM %(version)s refuses tool_choice %(choice)s without --enable-auto-tool-choice and --tool-call-parser, or doesn't constrain it for harmony and Mistral"` (through `_pair`)
+13. `vllm.native_tools_uncallable`: `"vLLM %(version)s constrains tool_choice auto to response_format, so no tool can be called"` (through `_pair`)
+14. `vllm.tool_unconstrained`: `"vLLM %(version)s doesn't constrain tool_choice %(choice)s with --tool-call-parser=%(parser)s, so the tool may go uncalled"` (through `_pair`)
+15. `vllm.grammar_before_reasoning`: `"vLLM %(version)s constrains from the first token without --reasoning-parser or with include_reasoning false, so no reasoning comes first"` (`{"warning" if reasons else "info"}`, through `_pair`)
+16. `vllm.grammar_after_thinking`: `"vLLM %(version)s constrains only after thinking with --reasoning-parser=gemma4, so an answer without thinking is unconstrained"` (through `_pair`)
+17. `trial.engine_unmatched`: `"the skeleton is worked out for %(worked)s, but the engine serves %(serves)s"` (through `_made_for`)
+18. `judge.model_unmatched`: `"the skeleton is worked out for %(worked)s, but the judge's model is %(serves)s"` (through `_made_for`)
+19. `language.unknown`: `"the request's language is unknown"` (`info`, through `_languages`)
+20. `language.unknown`: `"the language of %(unknown)s of %(num)s cases is unknown"` (`info`, through `_languages`)
+21. `language.mixed`: `"the request is %(language)s, but %(num)s of %(cases)s cases is %(languages)s" / "the request is %(language)s, but %(num)s of %(cases)s cases are %(languages)s"` (through `_languages`)
+22. `judge.greedy_seeds`: `"the judge is greedy, so its %(num)s seeds send the same request"` (through `_judge`)
+
+## `LINTED`
+`src/chatddx/factors/engine.py:LINTED`
+
+`LINTED = ("0.24", "0.34")`
 
 ## `LocalEngine` `(Component)`
 `src/chatddx/factors/engine.py:LocalEngine`
@@ -1906,17 +1913,17 @@ Raises:
 * `id: str`
 * `fingerprint: Fingerprint`
 
-## `vllm_024`
-`src/chatddx/factors/engine.py:vllm_024`
-
-* `engine: Component`
-* ∟`LocalEngine | None`
-
 ## `vllm_bounded`
 `src/chatddx/factors/engine.py:vllm_bounded`
 
 * `engine: Component`
 * ∟`LocalEngine | None`
+
+## `vllm_linted`
+`src/chatddx/factors/engine.py:vllm_linted`
+
+* `engine: Component`
+* ∟`tuple[str, LocalEngine] | None`
 
 ## `Wild` `@dataclass(frozen=True)`
 `src/chatddx/factors/select.py:Wild`

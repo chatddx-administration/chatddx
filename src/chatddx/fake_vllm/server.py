@@ -11,7 +11,7 @@ from typing import Any, cast, override
 
 from .chat import Failure, Reply, accept, completion, respond, scripted, stream
 from .script import Script
-from .served import VERSION, Refused, Served
+from .served import Refused, Served
 
 _LOG = logging.getLogger(__name__)
 
@@ -42,7 +42,7 @@ def got(served: Sequence[Served], path: str) -> tuple[int, Any]:
         case "/v1/models":
             return 200, models(served)
         case "/version":
-            return 200, {"version": VERSION}
+            return 200, {"version": served[0].version}
         case "/health":
             return 200, None
         case _:
@@ -253,9 +253,10 @@ def run(
     delay: float,
     runaway: bool,
     script: Script | None = None,
+    release: str = "0.24",
 ) -> None:
     try:
-        served = Served.of(model, argv)
+        served = Served.of(model, argv, release)
     except Refused as e:
         raise SystemExit(f"the fake vLLM won't start: {e}") from None
     run_all([served], delay, runaway, script)
@@ -275,7 +276,7 @@ def run_all(
         host, port = fake.server_address[:2]
         names = ", ".join(s.names)
         print(
-            f"the fake vLLM {VERSION}, serving {s.model} as {names} "
+            f"the fake vLLM {s.version}, serving {s.model} as {names} "
             + f"at http://{host!s}:{port}/v1"
         )
     first, *others = fakes

@@ -45,8 +45,16 @@
     ["repetition_penalty", () => t("repetition penalty"), "0.01"],
   ];
   const ANSWERS: [string, () => string, () => string][] = [
-    ["native", () => t("JSON"), () => t("Held to its schema by the engine, as response_format.")],
-    ["tool", () => t("A tool call"), () => t("A call to an answer tool, its parameters the schema.")],
+    [
+      "native",
+      () => upFirst(tp("an output", "native")),
+      () => t("Held to its schema by the engine, as response_format."),
+    ],
+    [
+      "tool",
+      () => upFirst(tp("a part of a response", "tool call")),
+      () => t("A call to an answer tool, its parameters the schema."),
+    ],
     [
       "text",
       () => upFirst(tp("an output", "text")),

@@ -1026,10 +1026,6 @@ msgstr ""
 msgid "A seed gave none"
 msgstr "Ett seed gav inget"
 
-#: frontend/src/lib/compose/Settings.svelte
-msgid "A tool call"
-msgstr "Ett verktygsanrop"
-
 #: src/chatddx/portal/templates/landing.html
 msgid "A tour of the portal"
 msgstr "En rundtur i portalen"
@@ -2018,10 +2014,6 @@ msgstr ""
 #, python-format
 msgid "Its vignette, %(id)s in %(source)s."
 msgstr "Dess vinjett, %(id)s i %(source)s."
-
-#: frontend/src/lib/compose/Settings.svelte
-msgid "JSON"
-msgstr "JSON"
 
 #: src/chatddx/portal/templates/macros.html
 #: src/chatddx/portal/templates/run.html
@@ -4278,6 +4270,11 @@ msgstr "modellvikter"
 msgid "name"
 msgstr "namn"
 
+#: frontend/src/lib/compose/Settings.svelte
+msgctxt "an output"
+msgid "native"
+msgstr "inbyggt"
+
 #: src/chatddx/portal/templates/compose.html
 #: src/chatddx/portal/templates/home.html
 #: src/chatddx/portal/templates/review.html
@@ -5159,7 +5156,7 @@ msgstr ""
 "verktyget %(tool)s kördes med version %(ran)s av %(entry_point)s, inte "
 "versionen det fäster (%(pinned)s)"
 
-#: src/chatddx/portal/runs.py
+#: frontend/src/lib/compose/Settings.svelte src/chatddx/portal/runs.py
 msgctxt "a part of a response"
 msgid "tool call"
 msgstr "verktygsanrop"
@@ -5266,10 +5263,78 @@ msgstr "uppdaterad"
 msgid "update it on its page"
 msgstr "uppdatera den på sin sida"
 
+#: src/chatddx/factors/lint.py
+#, python-format
+msgctxt "vllm.grammar_before_reasoning"
+msgid ""
+"vLLM %(version)s constrains from the first token without --reasoning-"
+"parser or with include_reasoning false, so no reasoning comes first"
+msgstr ""
+"vLLM %(version)s styr från första token utan --reasoning-parser eller med"
+" include_reasoning false, så inget resonemang kommer först"
+
+#: src/chatddx/factors/lint.py
+#, python-format
+msgctxt "vllm.grammar_after_thinking"
+msgid ""
+"vLLM %(version)s constrains only after thinking with --reasoning-"
+"parser=gemma4, so an answer without thinking is unconstrained"
+msgstr ""
+"vLLM %(version)s styr först efter tänkandet med --reasoning-"
+"parser=gemma4, så ett svar utan tänkande är ostyrt"
+
+#: src/chatddx/factors/lint.py
+#, python-format
+msgctxt "vllm.native_tools_uncallable"
+msgid ""
+"vLLM %(version)s constrains tool_choice auto to response_format, so no "
+"tool can be called"
+msgstr ""
+"vLLM %(version)s styr tool_choice auto till response_format, så inget "
+"verktyg kan anropas"
+
+#: src/chatddx/factors/lint.py
+#, python-format
+msgctxt "vllm.tool_unconstrained"
+msgid ""
+"vLLM %(version)s doesn't constrain tool_choice %(choice)s with --tool-"
+"call-parser=%(parser)s, so the tool may go uncalled"
+msgstr ""
+"vLLM %(version)s styr inte tool_choice %(choice)s med --tool-call-"
+"parser=%(parser)s, så verktyget kanske inte anropas"
+
 #: src/chatddx/portal/templates/world.html
 #, python-format
 msgid "vLLM %(version)s on %(gpu)s"
 msgstr "vLLM %(version)s på %(gpu)s"
+
+#: src/chatddx/factors/lint.py
+#, python-format
+msgctxt "vllm.temperature_clamped"
+msgid "vLLM %(version)s raises temperature %(temperature)s to 0.01"
+msgstr "vLLM %(version)s höjer temperaturen %(temperature)s till 0.01"
+
+#: src/chatddx/factors/lint.py
+#, python-format
+msgctxt "vllm.thinking_budget_refused"
+msgid ""
+"vLLM %(version)s refuses thinking_token_budget without --reasoning-parser"
+" or --reasoning-config"
+msgstr ""
+"vLLM %(version)s vägrar thinking_token_budget utan --reasoning-parser "
+"eller --reasoning-config"
+
+#: src/chatddx/factors/lint.py
+#, python-format
+msgctxt "vllm.tools_refused"
+msgid ""
+"vLLM %(version)s refuses tool_choice %(choice)s without --enable-auto-"
+"tool-choice and --tool-call-parser, or doesn't constrain it for harmony "
+"and Mistral"
+msgstr ""
+"vLLM %(version)s vägrar tool_choice %(choice)s utan --enable-auto-tool-"
+"choice och --tool-call-parser, eller styr det inte för harmony och "
+"Mistral"
 
 #: src/chatddx/portal/templates/world.html
 #, python-format
@@ -5279,33 +5344,6 @@ msgid ""
 msgstr ""
 "vLLM %(version)s, från <span class=\"font-mono text-"
 "xs\">%(closure)s</span>"
-
-#: src/chatddx/factors/lint.py
-#, python-format
-msgctxt "vllm.temperature_clamped"
-msgid "vLLM 0.24 raises temperature %(temperature)s to 0.01"
-msgstr "vLLM 0.24 höjer temperaturen %(temperature)s till 0.01"
-
-#: src/chatddx/factors/lint.py
-msgctxt "vllm.thinking_budget_refused"
-msgid ""
-"vLLM 0.24 refuses thinking_token_budget without --reasoning-parser or "
-"--reasoning-config"
-msgstr ""
-"vLLM 0.24 vägrar thinking_token_budget utan --reasoning-parser eller "
-"--reasoning-config"
-
-#: src/chatddx/factors/lint.py
-#, python-format
-msgctxt "vllm.tools_refused"
-msgid ""
-"vLLM 0.24 refuses tool_choice %(choice)s without --enable-auto-tool-"
-"choice and --tool-call-parser; for harmony and Mistral models it goes out"
-" unconstrained instead"
-msgstr ""
-"vLLM 0.24 vägrar tool_choice %(choice)s utan --enable-auto-tool-choice "
-"och --tool-call-parser; för harmony- och Mistral-modeller går den ut "
-"obegränsad i stället"
 
 #: frontend/src/lib/runs/outcomes.ts src/chatddx/portal/templates/macros.html
 msgctxt "outcome"
@@ -5391,24 +5429,6 @@ msgstr "blanksteg översätts inte"
 #: src/chatddx/portal/templates/base.html
 msgid "whose work is shown"
 msgstr "vems arbete som visas"
-
-#: src/chatddx/factors/lint.py
-msgctxt "vllm.native_tools_uncallable"
-msgid ""
-"with tool_choice auto, vLLM 0.24 constrains the whole answer to "
-"response_format, so no tool can be called"
-msgstr ""
-"med tool_choice auto begränsar vLLM 0.24 hela svaret till "
-"response_format, så inget verktyg kan anropas"
-
-#: src/chatddx/factors/lint.py
-msgctxt "vllm.grammar_before_reasoning"
-msgid ""
-"without --reasoning-parser, vLLM 0.24 constrains the answer from its "
-"first token, so a model can't reason first"
-msgstr ""
-"utan --reasoning-parser begränsar vLLM 0.24 svaret från dess första "
-"token, så en modell kan inte resonera först"
 
 #: src/chatddx/portal/templates/case.html
 msgid "write yours"

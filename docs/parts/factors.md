@@ -71,7 +71,7 @@ recipe, the compiler (`src/chatddx/rig.py:rig`), the facts when they were used a
 
 The keys a request's body may hold fall into four sets in `src/chatddx/factors/request.py`: `RUNTIME_KEYS`, the rig's
 own as it renders and sends; `OUTPUT_KEYS`, the contract's and the tools'; `MANAGED_KEYS`, sampling's and reasoning's;
-and `BYPASS_KEYS`, which would go around the other factors (`docs/vllm.md`, "vLLM 0.24 discoveries", item 12). A
+and `BYPASS_KEYS`, which would go around the other factors (docs/vllm.md, "Request keys around the settings"). A
 passthrough may set none of them; a skeleton's body and a canary's no runtime key.
 
 A skeleton holds itself to what compiling makes, so a hand-written one is held to it too: its slots by its :Purpose,
@@ -94,9 +94,9 @@ template's hash, and its own arguments and environment. A remote engine pins onl
 component holds where an engine is, which is its :Endpoint.
 
 `LocalEngine.argv` may not set what the start-up sets or the engine pins (`OWNED_FLAGS`), pull arguments the digest
-doesn't pin from a file (`UNPINNED_FLAGS`), abbreviate either, or hold a bare argument (`docs/vllm.md`, "vLLM 0.24
-discoveries", items 8 and 11). `check_chat_template` checks a template against its engine where the file is, which today
-is the o11n import (`src/chatddx/importers/o11n.py:imported`).
+doesn't pin from a file (`UNPINNED_FLAGS`), abbreviate either, or hold a bare argument (docs/vllm.md, "Flag spelling and
+config files" and "The bare argument"). `check_chat_template` checks a template against its engine where the file is,
+which today is the o11n import (`src/chatddx/importers/o11n.py:imported`).
 
 `model_of` gives an engine's model, or a model itself, whose name keys its facts (`LocalModel.name`).
 
@@ -158,7 +158,8 @@ trials, so the same runs gather alike.
 `lint` checks components, each kind its own way (`src/chatddx/factors/lint.py`). Its findings, and where it is called,
 are in `docs/glossary.md`, "Lints". Its caller gives it what this package can't know: the language of a skeleton or a
 case (`languages`), whether an engine's model reasons by default (`reasons`), and the engine each judge is linted on
-(`engines`). Its vLLM lints know vLLM 0.24 only; on any other engine, a skeleton's checks against it give
+(`engines`). Its vLLM lints know vLLM 0.24 and 0.34 (`src/chatddx/factors/engine.py:LINTED`), each as docs/vllm.md reads
+it, and of 0.34's tool parsers only those it has read; on any other engine, a skeleton's checks against it give
 `schema.ref_unverified` alone.
 
 ## Errors and findings

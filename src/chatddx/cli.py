@@ -26,6 +26,7 @@ from chatddx.factors.request import Skeleton
 from chatddx.factors.trial import Trial
 from chatddx.facts import BUNDLED, Facts
 from chatddx.fake_vllm.script import Script
+from chatddx.fake_vllm.served import RELEASES
 from chatddx.fake_vllm.server import run, run_all
 from chatddx.identity import Role
 from chatddx.importers.o11n import (
@@ -544,7 +545,14 @@ def _fake_vllm(args: argparse.Namespace) -> None:
         script = None if args.script is None else Script.load(args.script)
     except (OSError, ValueError) as e:
         raise SystemExit(f"fake-vllm: {e}") from None
-    run(args.model, args.argv, delay=args.delay, runaway=args.runaway, script=script)
+    run(
+        args.model,
+        args.argv,
+        delay=args.delay,
+        runaway=args.runaway,
+        script=script,
+        release=args.release,
+    )
 
 
 def _fake_engines(args: argparse.Namespace) -> None:
@@ -897,7 +905,13 @@ def main(argv: Sequence[str] | None = None) -> None:
 
     fake = commands.add_parser(
         "fake-vllm",
-        help="serve a fake vLLM 0.24 for a model, set up by vllm serve's own flags",
+        help="serve a fake vLLM for a model, set up by vllm serve's own flags",
+    )
+    _ = fake.add_argument(
+        "--release",
+        choices=RELEASES,
+        default="0.24",
+        help="the vLLM release it answers as (0.24)",
     )
     _ = fake.add_argument(
         "--delay", type=float, default=0.03, help="seconds between streamed tokens"

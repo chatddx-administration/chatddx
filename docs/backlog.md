@@ -153,8 +153,8 @@ caught when the run is checked, and a source a scripted run can send tools on.
 ### What reaches vLLM: argv and passthrough
 
 What an engine's command line and a passthrough may hold, checked against pinned lists of vLLM 0.24's `serve` flags,
-each with whether it takes a value, and its request keys (docs/vllm.md, item 12). The flag list also lets the fake take
-the first entry off docs/vllm.md, "Not emulated".
+each with whether it takes a value, and its request keys (docs/vllm.md, "Request keys around the settings"). The flag
+list also lets the fake take the first entry off docs/parts/fake_vllm.md, "Not emulated".
 
 Decided: a passthrough's refusals stay, and a key vLLM 0.24 doesn't take gets a warning lint, on local engines only.
 

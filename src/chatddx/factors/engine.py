@@ -189,7 +189,7 @@ EngineRef = Annotated[Digest, RefTo("engine.local", "engine.remote")]
 
 # Provenance: the vLLM releases whose source has --max-model-len bound a request and
 # thinking_token_budget refused without --reasoning-parser or --reasoning-config
-# (docs/vllm.md, "Bounds").
+# (docs/vllm.md, "Thinking budget" and "Context bounds").
 BOUNDED = ("0.24.", "0.34.")
 
 
@@ -203,13 +203,15 @@ def vllm_bounded(engine: Component) -> LocalEngine | None:
     return None
 
 
-def vllm_024(engine: Component) -> LocalEngine | None:
-    if (
-        isinstance(engine, LocalEngine)
-        and engine.runtime.server == "vllm"
-        and engine.runtime.version.startswith("0.24.")
-    ):
-        return engine
+# Provenance: the vLLM releases whose source docs/vllm.md reads topic by topic.
+LINTED = ("0.24", "0.34")
+
+
+def vllm_linted(engine: Component) -> tuple[str, LocalEngine] | None:
+    if isinstance(engine, LocalEngine) and engine.runtime.server == "vllm":
+        release = ".".join(engine.runtime.version.split(".")[:2])
+        if release in LINTED:
+            return release, engine
     return None
 
 

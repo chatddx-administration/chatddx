@@ -1,12 +1,4 @@
-2026-12-07T21:08:24Z 7f96b02 ./dev/check.sh pending
+2026-12-09T01:33:23Z 376684b ./dev/check.sh pending
 • pending
-flag: docs/catalog/bench.md: 1 stamp pending
-flag: docs/catalog/portal.md: 1 stamp pending
-flag: docs/comments/runner.md: 1 stamp pending
-flag: docs/comments/settings.md: 1 stamp pending
-flag: docs/comments/worker.md: 1 stamp pending
-flag: docs/surfaces/api.md: 2 stamps pending
-flag: docs/surfaces/bench.md: 4 stamps pending
-flag: docs/surfaces/runner.md: 3 stamps pending
-flag: docs/surfaces/settings.md: 1 stamp pending
-flag: docs/surfaces/worker.md: 1 stamp pending
+ok
+ok

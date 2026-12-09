@@ -130,6 +130,6 @@ docs/surfaces/*. All findings are listed in docs/glossary.md, "Findings".
 - docs/parts/bench.md: the bench, which every edge goes through.
 - docs/backlog.md: open work, a section for each pull request.
 - docs/migrations.md: the database's migrations, by schema and tier.
-- docs/vllm.md: vLLM, and what the fake pins of it.
+- docs/vllm.md: vLLM, as each release chatddx runs has it.
 - docs/reduce.md: continuous surface reduction, when asked to `reduce <thing>`.
 - docs/nixos-test-procedure.md: testing the NixOS module from a cloud session.

@@ -27,6 +27,13 @@ Written by `chatddx-dev index` from the comments in `[parts.fake_vllm]`'s code i
 # (src/chatddx/factors/request.py:compile_request).
 ```
 
+## `src/chatddx/fake_vllm/chat.py:_unthought`
+
+```
+# Accommodating for vLLM 0.34, whose gemma4 parser holds the answer to a grammar only once
+# the thinking ends, where a Gemma 4 may answer without thinking: the fake always does.
+```
+
 ## `src/chatddx/fake_vllm/chat.py:_WORD`
 
 ```
@@ -71,11 +78,26 @@ Written by `chatddx-dev index` from the comments in `[parts.fake_vllm]`'s code i
 # (worlds/sample/engines.toml).
 ```
 
+## `src/chatddx/fake_vllm/served.py:RELEASES`
+
+```
+# Dependency: the vLLM releases docs/vllm.md reads topic by topic, as the lints do
+# (src/chatddx/factors/engine.py:LINTED).
+```
+
 ## `src/chatddx/fake_vllm/served.py:Served.parses_tools`
 
 ```
 # Accommodating for vLLM, where a tool parser exists only with both flags, whatever
 # the error messages name.
+```
+
+## `src/chatddx/fake_vllm/served.py:TAGGED_034`
+
+```
+# Dependency: the tool parsers read at 0.34 (docs/vllm.md, "Required and named tool
+# choices" and "Auto tool choice beside a response format"), as the lints know them
+# (src/chatddx/factors/lint.py:_TAGGED_034).
 ```
 
 ## `src/chatddx/fake_vllm/server.py:_Handler._authorized`

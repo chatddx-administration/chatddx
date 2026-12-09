@@ -1,3 +1,4 @@
+import json
 import re
 from collections.abc import Callable, Iterable, Mapping, Sequence
 
@@ -15,8 +16,9 @@ from .engine import (
     LocalEngine,
     LocalModel,
     flag_names,
+    flag_value,
     model_of,
-    vllm_024,
+    vllm_linted,
 )
 from .facts import ModelFacts
 from .request import Compilation, NativeOutput, Output, Skeleton, ToolOutput
@@ -207,12 +209,50 @@ def asks_to_reason(body: Mapping[str, JsonValue]) -> bool | None:
     return None
 
 
+# Provenance: docs/vllm.md, "Required and named tool choices" and "Auto tool choice
+# beside a response format", at 0.34, for the tool parsers read there; the others' are
+# left unlinted. A parser with a structural tag holds a call to its own syntax, and lets
+# auto call beside a response_format, unless the engine sets
+# VLLM_ENFORCE_STRICT_TOOL_CALLING off; gemma4 holds required and named to nothing.
+_TAGGED_034 = frozenset({"hermes", "qwen3_coder"})
+_UNCONSTRAINED_034 = frozenset({"gemma4"})
+
+
+def _untagged(local: LocalEngine, parser: str | None) -> bool:
+    strict = local.env.get("VLLM_ENFORCE_STRICT_TOOL_CALLING", "True")
+    return parser in _UNCONSTRAINED_034 or (
+        parser in _TAGGED_034 and strict.lower() not in ("true", "1")
+    )
+
+
+# Accommodating for vLLM 0.34, where reasoning_effort sets enable_thinking unless the
+# request's chat_template_kwargs do, and the server's --default-chat-template-kwargs
+# lie under both (docs/vllm.md, "Reasoning effort").
+def _thinks(body: Mapping[str, JsonValue], argv: tuple[str, ...]) -> bool:
+    kwargs = body.get("chat_template_kwargs")
+    if isinstance(kwargs, dict) and "enable_thinking" in kwargs:
+        return kwargs["enable_thinking"] is True
+    if (effort := body.get("reasoning_effort")) is not None:
+        return effort != "none"
+    try:
+        defaults = json.loads(
+            flag_value(argv, "--default-chat-template-kwargs") or "{}"
+        )
+    except json.JSONDecodeError:
+        return False
+    match defaults:
+        case {"enable_thinking": True}:
+            return True
+        case _:
+            return False
+
+
 def _runtime(
     subject: str, skeleton: Skeleton, engine: Component, by_default: bool | None
 ) -> Iterable[Finding]:
     constrained = isinstance(skeleton.contract, NativeOutput | ToolOutput)
-    local = vllm_024(engine)
-    if local is None:
+    linted = vllm_linted(engine)
+    if linted is None:
         if constrained and _has_ref(skeleton.output_schema):
             yield Finding.of(
                 "schema.ref_unverified",
@@ -230,53 +270,99 @@ def _runtime(
             )
         return
 
+    version, local = linted
     flags = flag_names(local.argv)
-    t = skeleton.body.get("temperature")
+    body = skeleton.body
+    t = body.get("temperature")
     if isinstance(t, int | float) and 0 < t < 0.01:
         yield Finding.of(
             "vllm.temperature_clamped",
-            "vLLM 0.24 raises temperature %(temperature)s to 0.01",
+            "vLLM %(version)s raises temperature %(temperature)s to 0.01",
             subject=subject,
+            version=version,
             temperature=t,
         )
-    if "thinking_token_budget" in skeleton.body and not flags & REASONING_FLAGS:
+    if "thinking_token_budget" in body and not flags & REASONING_FLAGS:
         yield Finding.of(
             "vllm.thinking_budget_refused",
-            "vLLM 0.24 refuses thinking_token_budget without --reasoning-parser or "
-            + "--reasoning-config",
+            "vLLM %(version)s refuses thinking_token_budget without "
+            + "--reasoning-parser or --reasoning-config",
             subject=subject,
+            version=version,
         )
-    if "tools" in skeleton.body and not (
+    parser = None
+    if "tools" in body and not (
         {"--enable-auto-tool-choice", "--tool-call-parser"} <= flags
     ):
         constrained = False
         yield Finding.of(
             "vllm.tools_refused",
-            "vLLM 0.24 refuses tool_choice %(choice)s without "
-            + "--enable-auto-tool-choice and --tool-call-parser; for harmony and "
-            + "Mistral models it goes out unconstrained instead",
+            "vLLM %(version)s refuses tool_choice %(choice)s without "
+            + "--enable-auto-tool-choice and --tool-call-parser, or doesn't constrain "
+            + "it for harmony and Mistral",
             subject=subject,
-            choice=_choice(skeleton.body.get("tool_choice")),
+            version=version,
+            choice=_choice(body.get("tool_choice")),
         )
-    if isinstance(skeleton.contract, NativeOutput) and skeleton.tools:
+    elif "tools" in body:
+        parser = flag_value(local.argv, "--tool-call-parser")
+    if (
+        isinstance(skeleton.contract, NativeOutput)
+        and skeleton.tools
+        and (version == "0.24" or _untagged(local, parser))
+    ):
         yield Finding.of(
             "vllm.native_tools_uncallable",
-            "with tool_choice auto, vLLM 0.24 constrains the whole answer to "
-            + "response_format, so no tool can be called",
+            "vLLM %(version)s constrains tool_choice auto to response_format, so no "
+            + "tool can be called",
             subject=subject,
+            version=version,
         )
-    if constrained and "--reasoning-parser" not in flags:
-        reasons = asks_to_reason(skeleton.body)
+    if (
+        isinstance(skeleton.contract, ToolOutput)
+        and version == "0.34"
+        and parser in _UNCONSTRAINED_034
+    ):
+        constrained = False
+        yield Finding.of(
+            "vllm.tool_unconstrained",
+            "vLLM %(version)s doesn't constrain tool_choice %(choice)s with "
+            + "--tool-call-parser=%(parser)s, so the tool may go uncalled",
+            subject=subject,
+            version=version,
+            parser=parser,
+            choice=_choice(body.get("tool_choice")),
+        )
+    unparsed = "--reasoning-parser" not in flags or (
+        version == "0.34" and body.get("include_reasoning") is False
+    )
+    if constrained and unparsed:
+        reasons = asks_to_reason(body)
         if reasons is None and "--default-chat-template-kwargs" not in flags:
             reasons = by_default
         if reasons is not False:
             yield Finding.of(
                 "vllm.grammar_before_reasoning",
-                "without --reasoning-parser, vLLM 0.24 constrains the answer from its "
-                + "first token, so a model can't reason first",
+                "vLLM %(version)s constrains from the first token without "
+                + "--reasoning-parser or with include_reasoning false, so no reasoning "
+                + "comes first",
                 level="warning" if reasons else "info",
                 subject=subject,
+                version=version,
             )
+    elif (
+        isinstance(skeleton.contract, NativeOutput)
+        and version == "0.34"
+        and flag_value(local.argv, "--reasoning-parser") == "gemma4"
+        and _thinks(body, local.argv)
+    ):
+        yield Finding.of(
+            "vllm.grammar_after_thinking",
+            "vLLM %(version)s constrains only after thinking with "
+            + "--reasoning-parser=gemma4, so an answer without thinking is unconstrained",
+            subject=subject,
+            version=version,
+        )
 
 
 def _languages(c: Trial, languages: Languages) -> Iterable[Finding]:

@@ -19,7 +19,7 @@ from chatddx.fake_vllm.chat import (
     stream,
     thinking,
 )
-from chatddx.fake_vllm.served import VERSION, Refused, Served
+from chatddx.fake_vllm.served import Refused, Served
 from chatddx.fake_vllm.test.helpers import (
     QWEN_ARGV,
     SCHEMA,
@@ -116,7 +116,7 @@ def test_it_won_t_start_where_vllm_won_t_or_where_it_can_t_follow() -> None:
 
 def test_its_fingerprint_follows_its_setup_and_mode() -> None:
     fingerprint = Served.of(QWEN_MODEL).system_fingerprint
-    assert fingerprint is not None and fingerprint.startswith(f"vllm-{VERSION}-")
+    assert fingerprint is not None and fingerprint.startswith("vllm-0.24.0+fake-")
     assert Served.of(QWEN_MODEL, ["--port", "1"]).system_fingerprint != fingerprint
     assert (
         Served.of(QWEN_MODEL, ["--fingerprint-mode", "none"]).system_fingerprint is None
@@ -548,3 +548,92 @@ def test_a_tool_round_goes_from_the_toolset_to_the_answer_tool() -> None:
     [answer] = tool_calls(completion(qwen(), second, reply(qwen(), second)))
     assert (lookup.name, answer.name) == ("lookup", "final_result")
     assert lookup.id != answer.id
+
+
+GEMMA_MODEL = "google/medgemma-2-E4B-it"
+GEMMA_ARGV = ("--reasoning-parser", "gemma4", *TOOLS[:1], TOOLS[1], "gemma4")
+
+
+def gemma(*argv: str) -> Served:
+    return Served.of(GEMMA_MODEL, argv or GEMMA_ARGV, "0.34")
+
+
+def test_it_answers_as_vllm_0_34_or_0_24_only() -> None:
+    assert gemma().version == "0.34.0+fake"
+    with pytest.raises(Refused, match="not 0.32"):
+        _ = Served.of(QWEN_MODEL, QWEN_ARGV, "0.32.1")
+
+
+def test_on_0_34_its_refusals_read_as_0_34_s() -> None:
+    assert refusal(gemma(), body("other")).message == (
+        f"The model `other` does not exist. Valid aliases: {GEMMA_MODEL}."
+    )
+    stray = refusal(
+        gemma(), body(GEMMA_MODEL, tools=[function("x")], tool_choice=named("y"))
+    )
+    assert stray.message == (
+        "The tool `y` specified in `tool_choice` does not match any of the "
+        + "specified `tools`"
+    )
+    unparsed = refusal(
+        Served.of(GEMMA_MODEL, (), "0.34"),
+        body(GEMMA_MODEL, tools=[function("x")], tool_choice=named("x")),
+    )
+    assert unparsed.message == (
+        'tool_choice=function "x" requires --tool-call-parser to be set'
+    )
+
+
+def test_on_0_34_no_tools_are_taken_as_none() -> None:
+    for choice in ("auto", "required"):
+        empty = reply(gemma(), body(GEMMA_MODEL, tools=[], tool_choice=choice))
+        assert empty.calls == ()
+    assert refusal(
+        gemma(), body(GEMMA_MODEL, tools=[], tool_choice=named("x"))
+    ).message.startswith("The tool `x` specified")
+
+
+def test_on_0_34_gemma4_holds_no_tool_choice_to_a_call() -> None:
+    tools = [function("final_result", SCHEMA)]
+    off = {"chat_template_kwargs": {"enable_thinking": False}, "temperature": 0}
+    for choice in (named("final_result"), "required"):
+        loose = reply(
+            gemma(), body(GEMMA_MODEL, tools=tools, tool_choice=choice, **off)
+        )
+        assert (loose.calls, loose.content, loose.finish) == ((), ANSWER, "stop")
+
+
+def test_on_0_34_gemma4_thinking_under_a_schema_answers_unconstrained() -> None:
+    thinking_on = body(
+        GEMMA_MODEL,
+        response_format=HELD,
+        chat_template_kwargs={"enable_thinking": True},
+        temperature=0,
+    )
+    unheld = reply(gemma(), thinking_on)
+    assert (unheld.reasoning, unheld.content) == (None, ANSWER)
+    held = reply(gemma(), body(GEMMA_MODEL, response_format=HELD))
+    assert (held.reasoning, json.loads(held.content)) == (None, {"ok": False})
+
+
+def test_on_0_34_a_tagged_parser_calls_beside_a_response_format() -> None:
+    qwen_034 = Served.of(QWEN_MODEL, QWEN_ARGV, "0.34")
+    tools = [function("lookup")]
+    first = reply(qwen_034, body(tools=tools, response_format=HELD))
+    assert [c.name for c in first.calls] == ["lookup"]
+    then = reply(
+        qwen_034, body(tools=tools, response_format=HELD, messages=called("lookup"))
+    )
+    assert (then.calls, json.loads(then.content)) == ((), {"ok": False})
+
+
+def test_on_0_34_without_reasoning_a_grammar_holds_from_the_first_token() -> None:
+    qwen_034 = Served.of(QWEN_MODEL, QWEN_ARGV, "0.34")
+    asked = body(response_format=HELD, include_reasoning=False, return_token_ids=True)
+    held = reply(qwen_034, asked)
+    assert (held.reasoning, json.loads(held.content)) == (None, {"ok": False})
+    response = completion(qwen_034, asked, held)
+    assert response["choices"][0]["token_ids"] is None
+    assert response["prompt_token_ids"]
+    harmony = Served.of(GPT_OSS_MODEL, GPT_OSS_ARGV, "0.34")
+    assert reply(harmony, body(GPT_OSS_MODEL, response_format=HELD)).reasoning

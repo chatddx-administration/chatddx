@@ -424,7 +424,7 @@ def test_a_configuration_s_settings_are_written_by_what_they_decide(
         settings.get_by_label("Manual", exact=True).check()
     expect(settings.get_by_text("Effort")).to_be_visible()
     with page.expect_response(re.compile(r"/drafts$")):
-        settings.get_by_label("A tool call").check()
+        settings.get_by_label("Tool call").check()
     expect(settings.get_by_label("The answer's schema")).to_be_visible()
     expect(settings.get_by_text("Answer tool name", exact=True)).to_be_visible()
 

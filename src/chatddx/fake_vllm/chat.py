@@ -79,7 +79,10 @@ def pick(served: Sequence[Served], body: dict[str, Any]) -> Served:
     for s in served:
         if model in s.names:
             return s
-    raise Failure(f"The model `{model}` does not exist.", "NotFoundError", 404, "model")
+    message = f"The model `{model}` does not exist."
+    if served[0].release == "0.34":
+        message += f" Valid aliases: {', '.join(n for s in served for n in s.names)}."
+    raise Failure(message, "NotFoundError", 404, "model")
 
 
 def tool_choice(body: dict[str, Any]) -> Any:
@@ -101,8 +104,15 @@ def _functions(body: dict[str, Any]) -> list[dict[str, Any]]:
     return [t.get("function") or {} for t in tools]
 
 
-def validate(body: dict[str, Any]) -> None:
-    if body.get("tools") == []:
+def validate(body: dict[str, Any], release: str = "0.24") -> None:
+    """Refuses what the release refuses of the request alone. On 0.34, first rewrites an
+    empty `tools` in `body` to none, as vLLM does."""
+    if body.get("tools") == [] and release == "0.34":
+        if not isinstance(body.get("tool_choice"), dict):
+            body["tools"] = None
+            if body.get("tool_choice") in ("auto", "required"):
+                body["tool_choice"] = "none"
+    elif body.get("tools") == []:
         raise Failure(
             "`tools` must not be an empty array. Either provide at least one tool or "
             + "omit the field entirely."
@@ -114,9 +124,12 @@ def validate(body: dict[str, Any]) -> None:
                 "When using `tool_choice`, `tools` must be set.", param="tool_choice"
             )
         if isinstance(choice, dict):
-            if _named(choice) not in [f.get("name") for f in _functions(body)]:
+            if (name := _named(choice)) not in [
+                f.get("name") for f in _functions(body)
+            ]:
+                which = f"tool `{name}`" if release == "0.34" else "tool"
                 raise Failure(
-                    "The tool specified in `tool_choice` does not match any of the "
+                    f"The {which} specified in `tool_choice` does not match any of the "
                     + "specified `tools`",
                     param="tool_choice",
                 )
@@ -137,6 +150,10 @@ def check(served: Served, body: dict[str, Any]) -> None:
             + "--tool-call-parser to be set"
         )
     if unparsed and choice not in (None, "none"):
+        if (name := _named(choice)) is not None and served.release == "0.34":
+            raise Failure(
+                f'tool_choice=function "{name}" requires --tool-call-parser to be set'
+            )
         raise Failure(f'tool_choice="{choice}" requires --tool-call-parser to be set')
     effort = body.get("reasoning_effort")
     if served.family == "harmony" and effort is not None:
@@ -158,7 +175,7 @@ def check(served: Served, body: dict[str, Any]) -> None:
 
 
 def accept(served: Sequence[Served], body: dict[str, Any]) -> Served:
-    validate(body)
+    validate(body, served[0].release)
     chosen = pick(served, body)
     check(chosen, body)
     return chosen
@@ -185,17 +202,23 @@ def thinks(served: Served, body: dict[str, Any]) -> bool:
         case "harmony":
             return True
         case "qwen3":
-            asked: dict[str, Any] = body.get("chat_template_kwargs") or {}
-            effort = body.get("reasoning_effort")
-            derived = (
-                {}
-                if effort is None or "enable_thinking" in asked
-                else {"enable_thinking": effort != "none"}
-            )
-            kwargs = served.default_chat_template_kwargs | derived | asked
-            return kwargs.get("enable_thinking", True) is not False
+            return _enable_thinking(served, body) is not False
+        case "gemma4":
+            return _enable_thinking(served, body) is True
         case _:
             return False
+
+
+def _enable_thinking(served: Served, body: dict[str, Any]) -> Any:
+    asked: dict[str, Any] = body.get("chat_template_kwargs") or {}
+    effort = body.get("reasoning_effort")
+    derived = (
+        {}
+        if effort is None or "enable_thinking" in asked
+        else {"enable_thinking": effort != "none"}
+    )
+    kwargs = served.default_chat_template_kwargs | derived | asked
+    return kwargs.get("enable_thinking")
 
 
 def thinking(body: dict[str, Any]) -> str:
@@ -239,6 +262,8 @@ def _tool(served: Served, body: dict[str, Any]) -> dict[str, Any] | None:
     if not functions or choice in (None, "none") or not served.parses_tools:
         return None
     called = set(_called(body))
+    if served.unconstrained and choice != "auto":
+        return None
     if (name := _named(choice)) is not None:
         return next(f for f in functions if f.get("name") == name)
     if choice == "required":
@@ -246,30 +271,67 @@ def _tool(served: Served, body: dict[str, Any]) -> dict[str, Any] | None:
         # (src/chatddx/factors/request.py:compile_request).
         *toolset, answer = functions
         return next((f for f in toolset if f.get("name") not in called), answer)
-    if _schema(body) is not None:
+    if _schema(body) is not None and not served.tagged:
         return None
     return next((f for f in functions if f.get("name") not in called), None)
 
 
 def _constrained(served: Served, body: dict[str, Any]) -> bool:
     choice = tool_choice(body)
-    by_tool = served.parses_tools and (choice == "required" or isinstance(choice, dict))
+    by_tool = (
+        served.parses_tools
+        and not served.unconstrained
+        and (choice == "required" or isinstance(choice, dict))
+    )
     return by_tool or _schema(body) is not None
+
+
+def _held(served: Served, body: dict[str, Any]) -> bool:
+    if not _constrained(served, body):
+        return False
+    if served.release == "0.24":
+        return not served.reasoning_parser
+    if served.family == "harmony":
+        return not (served.reasoning_parser or served.parses_tools)
+    return not served.reasoning_parser or body.get("include_reasoning") is False
+
+
+# Accommodating for vLLM 0.34, whose gemma4 parser holds the answer to a grammar only once
+# the thinking ends, where a Gemma 4 may answer without thinking: the fake always does.
+def _unthought(served: Served, body: dict[str, Any], thinks: bool) -> bool:
+    return (
+        served.release == "0.34"
+        and served.family == "gemma4"
+        and served.reasoning_parser
+        and thinks
+        and _schema(body) is not None
+    )
+
+
+def _hides_ids(served: Served, body: dict[str, Any]) -> bool:
+    parser = served.reasoning_parser or served.parses_tools
+    return (
+        served.release == "0.34" and parser and body.get("include_reasoning") is False
+    )
 
 
 def respond(served: Served, body: dict[str, Any], runaway: bool = False) -> Reply:
     t = temperature(body)
     turn = _turn(body, t is not None and t < GREEDY_TEMP)
-    held = _constrained(served, body) and not served.reasoning_parser
-    thought_text = thinking(body) if thinks(served, body) and not held else None
+    thinker = thinks(served, body) and not _held(served, body)
+    unthought = _unthought(served, body, thinker)
+    thought_text = thinking(body) if thinker and not unthought else None
     thought = _words(thought_text or "")
     tool = _tool(served, body)
     schema = _schema(body)
     calls: tuple[Call, ...] = ()
-    if tool is not None:
+    answer: list[str] = []
+    if unthought:
+        schema = None
+        answer = _words(_answer(turn))
+    elif tool is not None:
         arguments = json.dumps(instance(tool.get("parameters") or {}, turn=turn))
         calls = (Call(tool.get("name", ""), arguments, _call_id(body)),)
-        answer: list[str] = []
     elif schema is not None or (schema := _shown_schema(body)) is not None:
         answer = _words(json.dumps(instance(schema, turn=turn), indent=2))
     else:
@@ -383,6 +445,7 @@ def completion(served: Served, body: dict[str, Any], reply: Reply) -> dict[str, 
             for call in reply.calls
         ]
     ids = body.get("return_token_ids") is True
+    generated = ids and not _hides_ids(served, body)
     return {
         "id": f"chatcmpl-{uuid.uuid4().hex}",
         "object": "chat.completion",
@@ -395,7 +458,7 @@ def completion(served: Served, body: dict[str, Any], reply: Reply) -> dict[str, 
                 "logprobs": None,
                 "finish_reason": reply.finish,
                 "stop_reason": None,
-                "token_ids": _ids(_generated(reply)) if ids else None,
+                "token_ids": _ids(_generated(reply)) if generated else None,
             }
         ],
         "usage": _usage(body, reply),
@@ -412,6 +475,7 @@ def stream(
     usage = bool(options.get("include_usage"))
     continuous = usage and bool(options.get("continuous_usage_stats"))
     ids = body.get("return_token_ids") is True
+    choice_ids = ids and not _hides_ids(served, body)
     prompt = len(_prompt_words(body))
     created = int(time.time())
     request_id = f"chatcmpl-{uuid.uuid4().hex}"
@@ -435,7 +499,7 @@ def stream(
             "logprobs": None,
             "finish_reason": finish,
         }
-        if ids and words:
+        if choice_ids and words:
             choice["token_ids"] = _ids(words)
         extra: dict[str, Any] = {}
         if continuous:

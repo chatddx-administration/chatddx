@@ -5,7 +5,7 @@ from collections.abc import Sequence
 from pydantic import HttpUrl
 
 from chatddx.factors.base import Resolver, StructuralError, resolve
-from chatddx.factors.engine import RemoteEngine, served_model_name
+from chatddx.factors.engine import LocalEngine, RemoteEngine, served_model_name
 from chatddx.factors.trial import CanarySet
 from chatddx.fake_vllm.served import CLOSURE, Refused, Served
 from chatddx.inventory import Inventory, start_up
@@ -32,9 +32,13 @@ def fake_at(inventory: Inventory, get: Resolver, name: str) -> Served:
             f"endpoint {name!r} runs in {startup.closure}, not the fake vLLM"
         )
     try:
-        return Served.of(startup.argv[0], startup.argv[1:])
+        return Served.of(startup.argv[0], startup.argv[1:], _version(engine))
     except Refused as e:
         raise LookupError(f"{name} won't start: {e}") from None
+
+
+def _version(engine: object) -> str:
+    return engine.runtime.version if isinstance(engine, LocalEngine) else "0.24"
 
 
 # Accommodating for a hosted API, which parses tool calls, as the fake does under any
@@ -81,7 +85,8 @@ def standing_in(
             port = _free_port()
             argv = [*_without(startup.argv[1:], ("--host", "--port"))]
             argv += ["--host", "127.0.0.1", "--port", str(port)]
-            served[name] = Served.of(startup.argv[0], argv)
+            engine = get(spec.engine)
+            served[name] = Served.of(startup.argv[0], argv, _version(engine))
         except (LookupError, Refused) as e:
             refused[name] = f"{why}; {e}"
             continue

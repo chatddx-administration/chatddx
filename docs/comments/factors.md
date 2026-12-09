@@ -81,13 +81,19 @@ Written by `chatddx-dev index` from the comments in `[parts.factors]`'s code in 
 ```
 # Provenance: the vLLM releases whose source has --max-model-len bound a request and
 # thinking_token_budget refused without --reasoning-parser or --reasoning-config
-# (docs/vllm.md, "Bounds").
+# (docs/vllm.md, "Thinking budget" and "Context bounds").
 ```
 
 ## `src/chatddx/factors/engine.py:flag_value`
 
 ```
 # Accommodating for vLLM, where the last of a flag given twice wins.
+```
+
+## `src/chatddx/factors/engine.py:LINTED`
+
+```
+# Provenance: the vLLM releases whose source docs/vllm.md reads topic by topic.
 ```
 
 ## `src/chatddx/factors/engine.py:LocalModel.name`
@@ -139,11 +145,30 @@ Written by `chatddx-dev index` from the comments in `[parts.factors]`'s code in 
 # gatherings, and src/chatddx/factors/gathering.py:CENTER_KINDS holds all but gatherings.
 ```
 
+## `src/chatddx/factors/lint.py:_TAGGED_034`
+
+```
+# Provenance: docs/vllm.md, "Required and named tool choices" and "Auto tool choice
+# beside a response format", at 0.34, for the tool parsers read there; the others' are
+# left unlinted. A parser with a structural tag holds a call to its own syntax, and lets
+# auto call beside a response_format, unless the engine sets
+# VLLM_ENFORCE_STRICT_TOOL_CALLING off; gemma4 holds required and named to nothing.
+```
+
+## `src/chatddx/factors/lint.py:_thinks`
+
+```
+# Accommodating for vLLM 0.34, where reasoning_effort sets enable_thinking unless the
+# request's chat_template_kwargs do, and the server's --default-chat-template-kwargs
+# lie under both (docs/vllm.md, "Reasoning effort").
+```
+
 ## `src/chatddx/factors/request.py:BYPASS_KEYS`
 
 ```
-# Policy: vLLM request keys that would replace the engine's chat template, constrain the
-# answer outside the output contract, or put the prompt's text in the stored response.
+# Policy: vLLM request keys that would replace the engine's chat template or the prompt
+# itself, constrain the answer outside the output contract, or put the prompt's text in
+# the stored response (docs/vllm.md, "Request keys around the settings").
 ```
 
 ## `src/chatddx/factors/request.py:fitted`

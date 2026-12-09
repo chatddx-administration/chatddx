@@ -34,7 +34,7 @@ query (`schemas.Varying`, its parts, `head`, `under`, `tag`).
     (`frontend/src/lib/compose/Settings.svelte`), with what the model's facts work out of them
     (`src/chatddx/portal/compose.py:_facts`):
     - **Model**, picked, saying whether its facts work out thinking levels and recommended sampling.
-    - **The answer**, the output's contract: JSON, a tool call or text, a contract its facts refuse saying why, its
+    - **The answer**, the output's contract: native, a tool call or text, a contract its facts refuse saying why, its
       default marked; the schema the first two need, and that text may have, to read JSON out of it.
     - **Thinking**, the reasoning: as the model does (none), by level, saying where the level lands, or by hand, with an
       effort and chat template arguments; a thinking token budget either way, unless its facts refuse one.

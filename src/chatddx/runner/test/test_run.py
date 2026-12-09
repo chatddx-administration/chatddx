@@ -419,24 +419,25 @@ def test_stopping_a_concurrent_run_ends_it_after_the_calls_in_flight(
     ]
 
 
-@pytest.mark.usefixtures("delayed")
 def test_an_interrupt_hangs_up_every_call_in_flight_and_records_them_as_stopped(
     conn: Connection, inventory: Inventory, alice: Person, plan: Plan
 ) -> None:
-    running = Runner(conn, inventory, alice).start(
-        trial(plan), plan.registry, QWEN, Execution(concurrency=2)
-    )
+    held = [Turn(content="Chest pain has many causes.", hold=1)] * 2
     deltas: list[Streamed] = []
 
     def interrupt(event: RunEvent) -> None:
         if isinstance(event, Streamed):
             deltas.append(event)
-            if len(deltas) == 2:
+            if len({d.key for d in deltas}) == 2:
                 raise KeyboardInterrupt
 
-    with pytest.raises(KeyboardInterrupt):
-        running.send(Heard(then=interrupt))
-    running.send()
+    with faked(inventory, plan.registry.get, script=Script(held)):
+        running = Runner(conn, inventory, alice).start(
+            trial(plan), plan.registry, QWEN, Execution(concurrency=2)
+        )
+        with pytest.raises(KeyboardInterrupt):
+            running.send(Heard(then=interrupt))
+        running.send()
     _ = running.finish()
     items = Store(conn).run(running.run).items
     assert [i.call.error for i in items] == [STOPPED, STOPPED]

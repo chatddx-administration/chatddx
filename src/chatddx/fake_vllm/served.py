@@ -4,7 +4,9 @@ from collections.abc import Sequence
 from dataclasses import dataclass
 from typing import Any, cast
 
-VERSION = "0.24.0+fake"
+# Dependency: the vLLM releases docs/vllm.md reads topic by topic, as the lints do
+# (src/chatddx/factors/engine.py:LINTED).
+RELEASES = ("0.24", "0.34")
 # Dependency: the closure a fake engine's runtime names: the command that serves it
 # (worlds/sample/engines.toml).
 CLOSURE = "chatddx fake-vllm"
@@ -12,10 +14,16 @@ CLOSURE = "chatddx fake-vllm"
 CONTEXT: dict[str, int] = {
     "Qwen/Qwen3-8B-AWQ": 32768,
     "openai/gpt-oss-20b": 131072,
+    "google/medgemma-2-E4B-it": 131072,
 }
 DEFAULT_CONTEXT = 32768
 
 _FINGERPRINT_MODES = ("full", "hash", "custom", "none")
+# Dependency: the tool parsers read at 0.34 (docs/vllm.md, "Required and named tool
+# choices" and "Auto tool choice beside a response format"), as the lints know them
+# (src/chatddx/factors/lint.py:_TAGGED_034).
+TAGGED_034 = frozenset({"hermes", "qwen3_coder"})
+UNCONSTRAINED_034 = frozenset({"gemma4"})
 
 
 class Refused(ValueError):
@@ -84,8 +92,15 @@ def _kwargs(options: dict[str, list[str]]) -> dict[str, Any]:
     return dict(cast(dict[str, Any], kwargs))
 
 
+def release_of(version: str) -> str:
+    release = ".".join(version.split(".")[:2])
+    if release not in RELEASES:
+        raise Refused(f"the fake vLLM is {' or '.join(RELEASES)}, not {version}")
+    return release
+
+
 def _fingerprint(
-    options: dict[str, list[str]], model: str, argv: Sequence[str]
+    options: dict[str, list[str]], model: str, argv: Sequence[str], version: str
 ) -> str | None:
     mode = _one(options, "--fingerprint-mode") or "full"
     if mode not in _FINGERPRINT_MODES:
@@ -95,7 +110,7 @@ def _fingerprint(
     if mode == "custom":
         return _one(options, "--fingerprint-value")
     config = json.dumps([model, list(argv)]).encode()
-    return f"vllm-{VERSION}-{hashlib.sha256(config).hexdigest()[:8]}"
+    return f"vllm-{version}-{hashlib.sha256(config).hexdigest()[:8]}"
 
 
 @dataclass(frozen=True)
@@ -112,9 +127,13 @@ class Served:
     host: str
     port: int
     api_keys: tuple[str, ...] = ()
+    release: str = "0.24"
 
     @classmethod
-    def of(cls, model: str, argv: Sequence[str] = ()) -> "Served":
+    def of(
+        cls, model: str, argv: Sequence[str] = (), release: str = "0.24"
+    ) -> "Served":
+        release = release_of(release)
         options = _options(argv)
         auto_tools = "--enable-auto-tool-choice" in options
         tool_parser = _one(options, "--tool-call-parser")
@@ -133,21 +152,34 @@ class Served:
             auto_tools=auto_tools,
             tool_parser=tool_parser,
             default_chat_template_kwargs=_kwargs(options),
-            system_fingerprint=_fingerprint(options, model, argv),
+            system_fingerprint=_fingerprint(options, model, argv, f"{release}.0+fake"),
             host=_one(options, "--host") or "127.0.0.1",
             port=_int(options, "--port", 12099),
             api_keys=tuple(keys or ()),
+            release=release,
         )
 
     @property
     def name(self) -> str:
         return self.names[0]
 
+    @property
+    def version(self) -> str:
+        return f"{self.release}.0+fake"
+
     # Accommodating for vLLM, where a tool parser exists only with both flags, whatever
     # the error messages name.
     @property
     def parses_tools(self) -> bool:
         return self.auto_tools and self.tool_parser is not None
+
+    @property
+    def tagged(self) -> bool:
+        return self.release == "0.34" and self.tool_parser in TAGGED_034
+
+    @property
+    def unconstrained(self) -> bool:
+        return self.release == "0.34" and self.tool_parser in UNCONSTRAINED_034
 
     @property
     def family(self) -> str | None:
@@ -158,4 +190,6 @@ class Served:
             return "qwen3"
         if "mistral" in model:
             return "mistral"
+        if "gemma-4" in model or "medgemma-2" in model:
+            return "gemma4"
         return None

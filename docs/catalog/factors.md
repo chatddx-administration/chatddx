@@ -159,34 +159,46 @@ the skeleton is worked out for %(worked)s, but the judge's model is %(serves)s
 view %(view)s picks %(selector)s from the expectation, but its schema has no %(selector)s
 ```
 
-`vllm.temperature_clamped`
+`vllm.grammar_before_reasoning`
 
 ```
-vLLM 0.24 raises temperature %(temperature)s to 0.01
+vLLM %(version)s constrains from the first token without --reasoning-parser or with include_reasoning false, so no reasoning comes first
 ```
 
-`vllm.thinking_budget_refused`
+`vllm.grammar_after_thinking`
 
 ```
-vLLM 0.24 refuses thinking_token_budget without --reasoning-parser or --reasoning-config
-```
-
-`vllm.tools_refused`
-
-```
-vLLM 0.24 refuses tool_choice %(choice)s without --enable-auto-tool-choice and --tool-call-parser; for harmony and Mistral models it goes out unconstrained instead
+vLLM %(version)s constrains only after thinking with --reasoning-parser=gemma4, so an answer without thinking is unconstrained
 ```
 
 `vllm.native_tools_uncallable`
 
 ```
-with tool_choice auto, vLLM 0.24 constrains the whole answer to response_format, so no tool can be called
+vLLM %(version)s constrains tool_choice auto to response_format, so no tool can be called
 ```
 
-`vllm.grammar_before_reasoning`
+`vllm.tool_unconstrained`
 
 ```
-without --reasoning-parser, vLLM 0.24 constrains the answer from its first token, so a model can't reason first
+vLLM %(version)s doesn't constrain tool_choice %(choice)s with --tool-call-parser=%(parser)s, so the tool may go uncalled
+```
+
+`vllm.temperature_clamped`
+
+```
+vLLM %(version)s raises temperature %(temperature)s to 0.01
+```
+
+`vllm.thinking_budget_refused`
+
+```
+vLLM %(version)s refuses thinking_token_budget without --reasoning-parser or --reasoning-config
+```
+
+`vllm.tools_refused`
+
+```
+vLLM %(version)s refuses tool_choice %(choice)s without --enable-auto-tool-choice and --tool-call-parser, or doesn't constrain it for harmony and Mistral
 ```
 
 ## `src/chatddx/factors/request.py`

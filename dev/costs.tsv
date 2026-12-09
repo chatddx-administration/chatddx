@@ -3230,3 +3230,353 @@
 2026-12-07T22:42:11Z	container	9.3	0	6	d297021	./dev/check.sh format
 2026-12-07T22:42:18Z	container	15.9	0	6	d297021	./dev/check.sh index
 2026-12-07T22:42:36Z	container	34.2	0	6	d297021	./dev/check.sh python-lint
+2026-12-08T23:29:08Z	container	1.6	0	8	9e92b4a	./dev/check.sh stamps
+2026-12-08T23:29:08Z	container	1.8	0	8	9e92b4a	./dev/check.sh docs
+2026-12-08T23:29:10Z	container	4.0	0	8	9e92b4a	./dev/check.sh openapi
+2026-12-08T23:29:12Z	container	5.9	0	8	9e92b4a	./dev/check.sh pending
+2026-12-08T23:29:13Z	container	6.7	0	8	9e92b4a	./dev/check.sh locale
+2026-12-08T23:29:18Z	container	11.3	0	8	9e92b4a	./dev/check.sh format
+2026-12-08T23:29:24Z	container	3.5	0	8	9e92b4a	pnpm --dir frontend test
+2026-12-08T23:29:24Z	container	17.7	0	8	9e92b4a	./dev/check.sh frontend
+2026-12-08T23:29:28Z	container	22.0	0	8	9e92b4a	./dev/check.sh index
+2026-12-08T23:29:36Z	container	29.7	0	8	9e92b4a	./dev/check.sh python-lint
+2026-12-08T23:53:56Z	container	1.3	0	1	9e92b4a	./dev/check.sh docs
+2026-12-08T23:54:02Z	container	7.6	0	1	9e92b4a	./dev/check.sh format
+2026-12-09T00:01:25Z	container	0.4	1	0	5e2e7e8	pytest -x src/chatddx/factors/test/test_factors.py -k 'compatibility or vllm_034 or test_lint'
+2026-12-09T00:01:30Z	container	0.3	0	0	5e2e7e8	pytest -x src/chatddx/factors/test/test_factors.py -k 'compatibility or vllm_034 or test_lint'
+2026-12-09T00:01:58Z	container	3.1	0	0	5e2e7e8	./dev/check.sh locale
+2026-12-09T00:02:03Z	container	0.0	1	1	5e2e7e8	./dev/check.sh python-lint
+2026-12-09T00:05:07Z	container	184.1	1	1	f97c7c1	pytest -n 4
+2026-12-09T00:05:07Z	container	184.5	1	1	f97c7c1	./dev/check.sh python-tests
+2026-12-09T00:05:52Z	container	28.3	1	0	f97c7c1	./dev/check.sh python-lint
+2026-12-09T00:06:06Z	container	13.8	0	0	f97c7c1	pytest dev/src/chatddx_dev/index/test/test_index.py -k surface src/chatddx/factors/test/test_factors.py
+2026-12-09T00:06:34Z	container	23.3	0	0	f97c7c1	./dev/check.sh python-lint
+2026-12-09T00:06:35Z	container	0.0	0	0	f97c7c1	pytest src/chatddx/factors/test/test_factors.py -k vllm_034
+2026-12-09T00:09:33Z	container	173.4	0	0	c0b65bc	pytest -n 4
+2026-12-09T00:09:33Z	container	174.0	0	0	c0b65bc	./dev/check.sh python-tests
+2026-12-09T00:24:50Z	container	1.6	0	6	563dc1e	./dev/check.sh openapi
+2026-12-09T00:24:54Z	container	6.0	0	6	563dc1e	./dev/check.sh pending
+2026-12-09T00:24:54Z	container	5.7	0	6	563dc1e	./dev/check.sh locale
+2026-12-09T00:24:58Z	container	9.8	0	6	563dc1e	./dev/check.sh format
+2026-12-09T00:25:03Z	container	15.3	0	6	563dc1e	./dev/check.sh index
+2026-12-09T00:25:12Z	container	24.2	0	6	563dc1e	./dev/check.sh python-lint
+2026-12-09T00:29:20Z	container	17.1	0	0	563dc1e	./dev/check.sh python-lint
+2026-12-09T00:31:32Z	container	2.1	0	0	563dc1e	pytest -x src/chatddx/fake_vllm
+2026-12-09T00:32:06Z	container	18.1	0	0	563dc1e	./dev/check.sh python-lint
+2026-12-09T00:32:10Z	container	3.1	0	0	563dc1e	pytest src/chatddx/fake_vllm src/chatddx/factors/test/test_factors.py src/chatddx/test/test_worlds.py
+2026-12-09T00:32:23Z	container	1.7	0	0	563dc1e	pytest src/chatddx/fake_vllm
+2026-12-09T00:33:23Z	container	0.6	0	3	563dc1e	./dev/check.sh docs
+2026-12-09T00:33:26Z	container	2.8	0	3	563dc1e	./dev/check.sh locale
+2026-12-09T00:33:30Z	container	7.0	0	3	563dc1e	./dev/check.sh format
+2026-12-09T00:33:43Z	container	19.8	0	3	563dc1e	./dev/check.sh python-lint
+2026-12-09T00:35:54Z	container	129.4	0	0	563dc1e	pytest -n 4
+2026-12-09T00:35:54Z	container	129.8	0	0	563dc1e	./dev/check.sh python-tests
+2026-12-09T00:46:45Z	container	1.8	0	6	bef86ce	./dev/check.sh openapi
+2026-12-09T00:46:47Z	container	3.3	0	6	bef86ce	./dev/check.sh locale
+2026-12-09T00:46:47Z	container	3.5	0	6	bef86ce	./dev/check.sh pending
+2026-12-09T00:46:50Z	container	6.7	0	6	bef86ce	./dev/check.sh format
+2026-12-09T00:46:57Z	container	13.5	0	6	bef86ce	./dev/check.sh index
+2026-12-09T00:47:04Z	container	21.0	0	6	bef86ce	./dev/check.sh python-lint
+2026-12-09T00:50:47Z	container	0.4	1	10	bef86ce	./dev/check.sh pending
+2026-12-09T00:50:48Z	container	1.3	1	10	bef86ce	./dev/check.sh docs
+2026-12-09T00:50:50Z	container	3.7	0	10	bef86ce	./dev/check.sh openapi
+2026-12-09T00:50:51Z	container	4.9	0	10	bef86ce	./dev/check.sh stamps
+2026-12-09T00:50:56Z	container	9.7	0	10	bef86ce	./dev/check.sh locale
+2026-12-09T00:51:07Z	container	20.3	0	10	bef86ce	./dev/check.sh format
+2026-12-09T00:51:21Z	container	6.9	0	10	bef86ce	pnpm --dir frontend test
+2026-12-09T00:51:21Z	container	34.6	0	10	bef86ce	./dev/check.sh frontend
+2026-12-09T00:51:22Z	container	35.7	0	10	bef86ce	./dev/check.sh index
+2026-12-09T00:51:40Z	container	53.6	0	10	bef86ce	./dev/check.sh python-lint
+2026-12-09T00:51:47Z	container	61.1	0	10	bef86ce	./dev/check.sh dev
+2026-12-09T00:53:54Z	container	143.4	0	10	bef86ce	pytest -m browser
+2026-12-09T00:53:55Z	container	153.8	0	10	bef86ce	./dev/check.sh browser
+2026-12-09T00:53:57Z	container	189.7	1	10	bef86ce	pytest -n 4
+2026-12-09T00:53:57Z	container	190.5	1	10	bef86ce	./dev/check.sh python-tests
+2026-12-09T00:54:03Z	container	1.4	0	0	bef86ce	pytest src/chatddx/api/test/test_variations.py -k queries_don_t_grow
+2026-12-09T00:54:12Z	container	0.5	0	1	bef86ce	./dev/check.sh docs
+2026-12-09T00:56:03Z	container	108.2	0	1	bef86ce	pytest -m browser
+2026-12-09T00:56:04Z	container	112.7	0	1	bef86ce	./dev/check.sh browser
+2026-12-09T00:56:20Z	container	0.5	0	0	bef86ce	./dev/check.sh docs
+2026-12-09T00:56:45Z	container	0.5	0	4	bef86ce	./dev/check.sh docs
+2026-12-09T00:56:47Z	container	2.8	0	4	bef86ce	./dev/check.sh locale
+2026-12-09T00:56:50Z	container	5.6	0	4	bef86ce	./dev/check.sh format
+2026-12-09T01:03:33Z	container	2.1	0	6	b5adf28	./dev/check.sh openapi
+2026-12-09T01:03:35Z	container	3.7	0	6	b5adf28	./dev/check.sh locale
+2026-12-09T01:03:35Z	container	3.8	0	6	b5adf28	./dev/check.sh pending
+2026-12-09T01:03:38Z	container	7.1	0	6	b5adf28	./dev/check.sh format
+2026-12-09T01:03:46Z	container	14.6	0	6	b5adf28	./dev/check.sh index
+2026-12-09T01:03:52Z	container	21.4	0	6	b5adf28	./dev/check.sh python-lint
+2026-12-09T01:07:48Z	container	0.5	0	3	b5adf28	./dev/check.sh docs
+2026-12-09T01:07:50Z	container	3.1	0	3	b5adf28	./dev/check.sh locale
+2026-12-09T01:07:54Z	container	7.2	0	3	b5adf28	./dev/check.sh format
+2026-12-09T01:08:08Z	container	20.7	0	3	b5adf28	./dev/check.sh python-lint
+2026-12-09T01:10:01Z	container	0.5	0	2	b5adf28	./dev/check.sh docs
+2026-12-09T01:10:02Z	container	0.6	0	2	b5adf28	./dev/check.sh stamps
+2026-12-09T01:10:07Z	container	5.8	0	2	b5adf28	./dev/check.sh format
+2026-12-09T01:10:47Z	container	0.5	0	2	b5adf28	./dev/check.sh docs
+2026-12-09T01:10:47Z	container	0.9	0	2	b5adf28	./dev/check.sh stamps
+2026-12-09T01:10:52Z	container	6.1	0	2	b5adf28	./dev/check.sh format
+2026-12-09T01:11:20Z	container	1.1	1	10	b5adf28	./dev/check.sh pending
+2026-12-09T01:11:21Z	container	1.8	0	10	b5adf28	./dev/check.sh docs
+2026-12-09T01:11:21Z	container	2.4	0	10	b5adf28	./dev/check.sh stamps
+2026-12-09T01:11:23Z	container	4.3	0	10	b5adf28	./dev/check.sh openapi
+2026-12-09T01:11:27Z	container	8.0	0	10	b5adf28	./dev/check.sh locale
+2026-12-09T01:11:43Z	container	23.7	0	10	b5adf28	./dev/check.sh format
+2026-12-09T01:11:53Z	container	34.3	0	10	b5adf28	./dev/check.sh index
+2026-12-09T01:12:07Z	container	47.6	0	10	b5adf28	./dev/check.sh python-lint
+2026-12-09T01:14:01Z	container	149.5	0	10	b5adf28	pytest -m browser
+2026-12-09T01:14:02Z	container	163.1	0	10	b5adf28	./dev/check.sh browser
+2026-12-09T01:14:18Z	container	178.5	1	10	b5adf28	pytest -n 4
+2026-12-09T01:14:18Z	container	179.1	1	10	b5adf28	./dev/check.sh python-tests
+2026-12-09T01:14:21Z	container	0.6	0	0	b5adf28	pytest src/chatddx/runner/test/test_run.py -k interrupt_hangs_up
+2026-12-09T01:16:39Z	container	0.5	0	1	a10f041	./dev/check.sh docs
+2026-12-09T01:16:58Z	container	19.2	0	1	a10f041	./dev/check.sh python-lint
+2026-12-09T01:17:25Z	container	0.7	0	4	3b09004	./dev/check.sh docs
+2026-12-09T01:17:32Z	container	7.2	0	4	3b09004	./dev/check.sh format
+2026-12-09T01:17:44Z	container	19.6	0	4	3b09004	./dev/check.sh python-lint
+2026-12-09T01:20:10Z	container	145.4	0	0	3b09004	pytest -n 4
+2026-12-09T01:20:10Z	container	145.8	0	0	3b09004	./dev/check.sh python-tests
+2026-12-09T01:22:08Z	container	113.9	0	0	3b09004	pytest -m browser
+2026-12-09T01:22:09Z	container	118.6	0	0	3b09004	./dev/check.sh browser
+2026-12-09T01:33:25Z	container	2.8	0	6	376684b	./dev/check.sh openapi
+2026-12-09T01:33:27Z	container	4.2	0	6	376684b	./dev/check.sh pending
+2026-12-09T01:33:27Z	container	4.8	0	6	376684b	./dev/check.sh locale
+2026-12-09T01:33:30Z	container	7.7	0	6	376684b	./dev/check.sh format
+2026-12-09T01:33:38Z	container	15.6	0	6	376684b	./dev/check.sh index
+2026-12-09T01:33:47Z	container	24.3	0	6	376684b	./dev/check.sh python-lint
+2026-12-09T01:33:55Z	container	0.6	0	0	376684b	pytest -x src/chatddx/runner/test/test_run.py -k interrupt_hangs_up
+2026-12-09T01:33:56Z	container	0.6	0	0	376684b	pytest -x src/chatddx/runner/test/test_run.py -k interrupt_hangs_up
+2026-12-09T01:33:58Z	container	0.7	0	0	376684b	pytest -x src/chatddx/runner/test/test_run.py -k interrupt_hangs_up
+2026-12-09T01:34:00Z	container	0.7	0	0	376684b	pytest -x src/chatddx/runner/test/test_run.py -k interrupt_hangs_up
+2026-12-09T01:34:02Z	container	0.6	0	0	376684b	pytest -x src/chatddx/runner/test/test_run.py -k interrupt_hangs_up
+2026-12-09T01:34:04Z	container	0.5	0	0	376684b	pytest -x src/chatddx/runner/test/test_run.py -k interrupt_hangs_up
+2026-12-09T01:34:05Z	container	0.7	0	0	376684b	pytest -x src/chatddx/runner/test/test_run.py -k interrupt_hangs_up
+2026-12-09T01:34:07Z	container	0.6	0	0	376684b	pytest -x src/chatddx/runner/test/test_run.py -k interrupt_hangs_up
+2026-12-09T01:34:09Z	container	0.6	0	0	376684b	pytest -x src/chatddx/runner/test/test_run.py -k interrupt_hangs_up
+2026-12-09T01:34:11Z	container	0.7	0	0	376684b	pytest -x src/chatddx/runner/test/test_run.py -k interrupt_hangs_up
+2026-12-09T01:34:13Z	container	0.6	0	0	376684b	pytest -x src/chatddx/runner/test/test_run.py -k interrupt_hangs_up
+2026-12-09T01:34:15Z	container	0.6	0	0	376684b	pytest -x src/chatddx/runner/test/test_run.py -k interrupt_hangs_up
+2026-12-09T01:34:17Z	container	0.7	0	0	376684b	pytest -x src/chatddx/runner/test/test_run.py -k interrupt_hangs_up
+2026-12-09T01:34:19Z	container	0.6	0	0	376684b	pytest -x src/chatddx/runner/test/test_run.py -k interrupt_hangs_up
+2026-12-09T01:34:20Z	container	0.5	0	0	376684b	pytest -x src/chatddx/runner/test/test_run.py -k interrupt_hangs_up
+2026-12-09T01:34:22Z	container	0.6	0	0	376684b	pytest -x src/chatddx/runner/test/test_run.py -k interrupt_hangs_up
+2026-12-09T01:34:24Z	container	0.5	0	0	376684b	pytest -x src/chatddx/runner/test/test_run.py -k interrupt_hangs_up
+2026-12-09T01:34:26Z	container	0.5	0	0	376684b	pytest -x src/chatddx/runner/test/test_run.py -k interrupt_hangs_up
+2026-12-09T01:34:28Z	container	0.6	0	0	376684b	pytest -x src/chatddx/runner/test/test_run.py -k interrupt_hangs_up
+2026-12-09T01:34:29Z	container	0.6	0	0	376684b	pytest -x src/chatddx/runner/test/test_run.py -k interrupt_hangs_up
+2026-12-09T01:34:31Z	container	0.5	0	0	376684b	pytest -x src/chatddx/runner/test/test_run.py -k interrupt_hangs_up
+2026-12-09T01:34:33Z	container	0.5	0	0	376684b	pytest -x src/chatddx/runner/test/test_run.py -k interrupt_hangs_up
+2026-12-09T01:34:35Z	container	0.6	0	0	376684b	pytest -x src/chatddx/runner/test/test_run.py -k interrupt_hangs_up
+2026-12-09T01:34:36Z	container	0.5	0	0	376684b	pytest -x src/chatddx/runner/test/test_run.py -k interrupt_hangs_up
+2026-12-09T01:34:38Z	container	0.6	0	0	376684b	pytest -x src/chatddx/runner/test/test_run.py -k interrupt_hangs_up
+2026-12-09T01:34:40Z	container	0.6	0	0	376684b	pytest -x src/chatddx/runner/test/test_run.py -k interrupt_hangs_up
+2026-12-09T01:34:42Z	container	0.5	0	0	376684b	pytest -x src/chatddx/runner/test/test_run.py -k interrupt_hangs_up
+2026-12-09T01:34:43Z	container	0.5	0	0	376684b	pytest -x src/chatddx/runner/test/test_run.py -k interrupt_hangs_up
+2026-12-09T01:34:45Z	container	0.5	0	0	376684b	pytest -x src/chatddx/runner/test/test_run.py -k interrupt_hangs_up
+2026-12-09T01:34:46Z	container	0.5	0	0	376684b	pytest -x src/chatddx/runner/test/test_run.py -k interrupt_hangs_up
+2026-12-09T01:34:48Z	container	0.5	0	0	376684b	pytest -x src/chatddx/runner/test/test_run.py -k interrupt_hangs_up
+2026-12-09T01:34:50Z	container	0.6	0	0	376684b	pytest -x src/chatddx/runner/test/test_run.py -k interrupt_hangs_up
+2026-12-09T01:34:51Z	container	0.6	0	0	376684b	pytest -x src/chatddx/runner/test/test_run.py -k interrupt_hangs_up
+2026-12-09T01:34:53Z	container	0.5	0	0	376684b	pytest -x src/chatddx/runner/test/test_run.py -k interrupt_hangs_up
+2026-12-09T01:34:55Z	container	0.5	0	0	376684b	pytest -x src/chatddx/runner/test/test_run.py -k interrupt_hangs_up
+2026-12-09T01:34:56Z	container	0.6	0	0	376684b	pytest -x src/chatddx/runner/test/test_run.py -k interrupt_hangs_up
+2026-12-09T01:34:58Z	container	0.6	0	0	376684b	pytest -x src/chatddx/runner/test/test_run.py -k interrupt_hangs_up
+2026-12-09T01:35:00Z	container	0.5	0	0	376684b	pytest -x src/chatddx/runner/test/test_run.py -k interrupt_hangs_up
+2026-12-09T01:35:02Z	container	0.5	0	0	376684b	pytest -x src/chatddx/runner/test/test_run.py -k interrupt_hangs_up
+2026-12-09T01:35:03Z	container	0.5	0	0	376684b	pytest -x src/chatddx/runner/test/test_run.py -k interrupt_hangs_up
+2026-12-09T01:35:22Z	container	5.9	0	0	376684b	pytest src/chatddx/runner/test/test_run.py -k interrupt_hangs_up
+2026-12-09T01:35:22Z	container	5.8	1	0	376684b	pytest src/chatddx/runner/test/test_run.py -k interrupt_hangs_up
+2026-12-09T01:35:22Z	container	5.9	0	0	376684b	pytest src/chatddx/runner/test/test_run.py -k interrupt_hangs_up
+2026-12-09T01:35:22Z	container	6.0	0	0	376684b	pytest src/chatddx/runner/test/test_run.py -k interrupt_hangs_up
+2026-12-09T01:35:22Z	container	5.9	0	0	376684b	pytest src/chatddx/runner/test/test_run.py -k interrupt_hangs_up
+2026-12-09T01:35:22Z	container	6.0	0	0	376684b	pytest src/chatddx/runner/test/test_run.py -k interrupt_hangs_up
+2026-12-09T01:35:22Z	container	5.7	0	0	376684b	pytest src/chatddx/runner/test/test_run.py -k interrupt_hangs_up
+2026-12-09T01:35:22Z	container	5.9	0	0	376684b	pytest src/chatddx/runner/test/test_run.py -k interrupt_hangs_up
+2026-12-09T01:35:22Z	container	5.9	0	0	376684b	pytest src/chatddx/runner/test/test_run.py -k interrupt_hangs_up
+2026-12-09T01:35:22Z	container	5.9	0	0	376684b	pytest src/chatddx/runner/test/test_run.py -k interrupt_hangs_up
+2026-12-09T01:35:22Z	container	5.9	0	0	376684b	pytest src/chatddx/runner/test/test_run.py -k interrupt_hangs_up
+2026-12-09T01:35:24Z	container	7.4	0	0	376684b	pytest src/chatddx/runner/test/test_run.py -k interrupt_hangs_up
+2026-12-09T01:35:31Z	container	5.0	0	0	376684b	pytest src/chatddx/runner/test/test_run.py -k interrupt_hangs_up
+2026-12-09T01:35:31Z	container	4.9	0	0	376684b	pytest src/chatddx/runner/test/test_run.py -k interrupt_hangs_up
+2026-12-09T01:35:31Z	container	5.0	0	0	376684b	pytest src/chatddx/runner/test/test_run.py -k interrupt_hangs_up
+2026-12-09T01:35:31Z	container	5.4	0	0	376684b	pytest src/chatddx/runner/test/test_run.py -k interrupt_hangs_up
+2026-12-09T01:35:31Z	container	5.0	0	0	376684b	pytest src/chatddx/runner/test/test_run.py -k interrupt_hangs_up
+2026-12-09T01:35:31Z	container	5.7	0	0	376684b	pytest src/chatddx/runner/test/test_run.py -k interrupt_hangs_up
+2026-12-09T01:35:31Z	container	4.5	0	0	376684b	pytest src/chatddx/runner/test/test_run.py -k interrupt_hangs_up
+2026-12-09T01:35:31Z	container	4.6	0	0	376684b	pytest src/chatddx/runner/test/test_run.py -k interrupt_hangs_up
+2026-12-09T01:35:31Z	container	6.1	0	0	376684b	pytest src/chatddx/runner/test/test_run.py -k interrupt_hangs_up
+2026-12-09T01:35:31Z	container	6.2	0	0	376684b	pytest src/chatddx/runner/test/test_run.py -k interrupt_hangs_up
+2026-12-09T01:35:32Z	container	5.0	0	0	376684b	pytest src/chatddx/runner/test/test_run.py -k interrupt_hangs_up
+2026-12-09T01:35:33Z	container	5.3	0	0	376684b	pytest src/chatddx/runner/test/test_run.py -k interrupt_hangs_up
+2026-12-09T01:35:36Z	container	2.3	0	0	376684b	pytest src/chatddx/runner/test/test_run.py -k interrupt_hangs_up
+2026-12-09T01:35:40Z	container	4.9	0	0	376684b	pytest src/chatddx/runner/test/test_run.py -k interrupt_hangs_up
+2026-12-09T01:35:40Z	container	5.0	0	0	376684b	pytest src/chatddx/runner/test/test_run.py -k interrupt_hangs_up
+2026-12-09T01:35:40Z	container	4.5	0	0	376684b	pytest src/chatddx/runner/test/test_run.py -k interrupt_hangs_up
+2026-12-09T01:35:40Z	container	5.4	0	0	376684b	pytest src/chatddx/runner/test/test_run.py -k interrupt_hangs_up
+2026-12-09T01:35:40Z	container	4.6	1	0	376684b	pytest src/chatddx/runner/test/test_run.py -k interrupt_hangs_up
+2026-12-09T01:35:40Z	container	4.3	0	0	376684b	pytest src/chatddx/runner/test/test_run.py -k interrupt_hangs_up
+2026-12-09T01:35:40Z	container	3.9	0	0	376684b	pytest src/chatddx/runner/test/test_run.py -k interrupt_hangs_up
+2026-12-09T01:35:40Z	container	3.1	0	0	376684b	pytest src/chatddx/runner/test/test_run.py -k interrupt_hangs_up
+2026-12-09T01:35:40Z	container	5.2	0	0	376684b	pytest src/chatddx/runner/test/test_run.py -k interrupt_hangs_up
+2026-12-09T01:35:40Z	container	4.9	0	0	376684b	pytest src/chatddx/runner/test/test_run.py -k interrupt_hangs_up
+2026-12-09T01:35:41Z	container	5.2	0	0	376684b	pytest src/chatddx/runner/test/test_run.py -k interrupt_hangs_up
+2026-12-09T01:35:42Z	container	3.9	0	0	376684b	pytest src/chatddx/runner/test/test_run.py -k interrupt_hangs_up
+2026-12-09T01:35:45Z	container	2.6	0	0	376684b	pytest src/chatddx/runner/test/test_run.py -k interrupt_hangs_up
+2026-12-09T01:35:47Z	container	2.5	0	0	376684b	pytest src/chatddx/runner/test/test_run.py -k interrupt_hangs_up
+2026-12-09T01:35:48Z	container	3.7	0	0	376684b	pytest src/chatddx/runner/test/test_run.py -k interrupt_hangs_up
+2026-12-09T01:35:49Z	container	4.6	0	0	376684b	pytest src/chatddx/runner/test/test_run.py -k interrupt_hangs_up
+2026-12-09T01:35:50Z	container	4.9	0	0	376684b	pytest src/chatddx/runner/test/test_run.py -k interrupt_hangs_up
+2026-12-09T01:35:50Z	container	4.4	1	0	376684b	pytest src/chatddx/runner/test/test_run.py -k interrupt_hangs_up
+2026-12-09T01:35:50Z	container	5.3	0	0	376684b	pytest src/chatddx/runner/test/test_run.py -k interrupt_hangs_up
+2026-12-09T01:35:50Z	container	5.0	0	0	376684b	pytest src/chatddx/runner/test/test_run.py -k interrupt_hangs_up
+2026-12-09T01:35:50Z	container	5.1	0	0	376684b	pytest src/chatddx/runner/test/test_run.py -k interrupt_hangs_up
+2026-12-09T01:35:51Z	container	5.3	0	0	376684b	pytest src/chatddx/runner/test/test_run.py -k interrupt_hangs_up
+2026-12-09T01:35:51Z	container	4.9	0	0	376684b	pytest src/chatddx/runner/test/test_run.py -k interrupt_hangs_up
+2026-12-09T01:35:52Z	container	4.4	0	0	376684b	pytest src/chatddx/runner/test/test_run.py -k interrupt_hangs_up
+2026-12-09T01:35:52Z	container	5.0	0	0	376684b	pytest src/chatddx/runner/test/test_run.py -k interrupt_hangs_up
+2026-12-09T01:35:52Z	container	4.3	0	0	376684b	pytest src/chatddx/runner/test/test_run.py -k interrupt_hangs_up
+2026-12-09T01:35:54Z	container	4.8	0	0	376684b	pytest src/chatddx/runner/test/test_run.py -k interrupt_hangs_up
+2026-12-09T01:35:55Z	container	4.0	0	0	376684b	pytest src/chatddx/runner/test/test_run.py -k interrupt_hangs_up
+2026-12-09T01:35:55Z	container	3.3	0	0	376684b	pytest src/chatddx/runner/test/test_run.py -k interrupt_hangs_up
+2026-12-09T01:35:55Z	container	3.2	0	0	376684b	pytest src/chatddx/runner/test/test_run.py -k interrupt_hangs_up
+2026-12-09T01:35:56Z	container	4.2	0	0	376684b	pytest src/chatddx/runner/test/test_run.py -k interrupt_hangs_up
+2026-12-09T01:35:58Z	container	5.1	0	0	376684b	pytest src/chatddx/runner/test/test_run.py -k interrupt_hangs_up
+2026-12-09T01:35:59Z	container	5.2	0	0	376684b	pytest src/chatddx/runner/test/test_run.py -k interrupt_hangs_up
+2026-12-09T01:35:59Z	container	5.6	0	0	376684b	pytest src/chatddx/runner/test/test_run.py -k interrupt_hangs_up
+2026-12-09T01:35:59Z	container	5.2	0	0	376684b	pytest src/chatddx/runner/test/test_run.py -k interrupt_hangs_up
+2026-12-09T01:36:00Z	container	4.9	0	0	376684b	pytest src/chatddx/runner/test/test_run.py -k interrupt_hangs_up
+2026-12-09T01:36:00Z	container	3.7	0	0	376684b	pytest src/chatddx/runner/test/test_run.py -k interrupt_hangs_up
+2026-12-09T01:36:00Z	container	4.9	0	0	376684b	pytest src/chatddx/runner/test/test_run.py -k interrupt_hangs_up
+2026-12-09T01:36:00Z	container	5.7	0	0	376684b	pytest src/chatddx/runner/test/test_run.py -k interrupt_hangs_up
+2026-12-09T01:36:00Z	container	3.5	0	0	376684b	pytest src/chatddx/runner/test/test_run.py -k interrupt_hangs_up
+2026-12-09T01:36:00Z	container	3.2	0	0	376684b	pytest src/chatddx/runner/test/test_run.py -k interrupt_hangs_up
+2026-12-09T01:36:00Z	container	3.3	0	0	376684b	pytest src/chatddx/runner/test/test_run.py -k interrupt_hangs_up
+2026-12-09T01:36:01Z	container	3.5	0	0	376684b	pytest src/chatddx/runner/test/test_run.py -k interrupt_hangs_up
+2026-12-09T01:36:04Z	container	3.8	0	0	376684b	pytest src/chatddx/runner/test/test_run.py -k interrupt_hangs_up
+2026-12-09T01:36:04Z	container	4.4	0	0	376684b	pytest src/chatddx/runner/test/test_run.py -k interrupt_hangs_up
+2026-12-09T01:36:07Z	container	5.2	0	0	376684b	pytest src/chatddx/runner/test/test_run.py -k interrupt_hangs_up
+2026-12-09T01:36:07Z	container	5.4	0	0	376684b	pytest src/chatddx/runner/test/test_run.py -k interrupt_hangs_up
+2026-12-09T01:36:07Z	container	4.3	0	0	376684b	pytest src/chatddx/runner/test/test_run.py -k interrupt_hangs_up
+2026-12-09T01:36:07Z	container	4.5	0	0	376684b	pytest src/chatddx/runner/test/test_run.py -k interrupt_hangs_up
+2026-12-09T01:36:07Z	container	3.5	0	0	376684b	pytest src/chatddx/runner/test/test_run.py -k interrupt_hangs_up
+2026-12-09T01:36:08Z	container	4.6	0	0	376684b	pytest src/chatddx/runner/test/test_run.py -k interrupt_hangs_up
+2026-12-09T01:36:08Z	container	3.2	0	0	376684b	pytest src/chatddx/runner/test/test_run.py -k interrupt_hangs_up
+2026-12-09T01:36:08Z	container	4.4	0	0	376684b	pytest src/chatddx/runner/test/test_run.py -k interrupt_hangs_up
+2026-12-09T01:36:09Z	container	4.0	0	0	376684b	pytest src/chatddx/runner/test/test_run.py -k interrupt_hangs_up
+2026-12-09T01:36:09Z	container	5.4	0	0	376684b	pytest src/chatddx/runner/test/test_run.py -k interrupt_hangs_up
+2026-12-09T01:36:09Z	container	3.5	0	0	376684b	pytest src/chatddx/runner/test/test_run.py -k interrupt_hangs_up
+2026-12-09T01:36:10Z	container	3.7	0	0	376684b	pytest src/chatddx/runner/test/test_run.py -k interrupt_hangs_up
+2026-12-09T01:36:11Z	container	2.3	0	0	376684b	pytest src/chatddx/runner/test/test_run.py -k interrupt_hangs_up
+2026-12-09T01:36:12Z	container	3.4	0	0	376684b	pytest src/chatddx/runner/test/test_run.py -k interrupt_hangs_up
+2026-12-09T01:36:12Z	container	2.9	0	0	376684b	pytest src/chatddx/runner/test/test_run.py -k interrupt_hangs_up
+2026-12-09T01:36:13Z	container	3.1	0	0	376684b	pytest src/chatddx/runner/test/test_run.py -k interrupt_hangs_up
+2026-12-09T01:36:13Z	container	3.1	0	0	376684b	pytest src/chatddx/runner/test/test_run.py -k interrupt_hangs_up
+2026-12-09T01:36:13Z	container	3.3	0	0	376684b	pytest src/chatddx/runner/test/test_run.py -k interrupt_hangs_up
+2026-12-09T01:36:14Z	container	3.4	0	0	376684b	pytest src/chatddx/runner/test/test_run.py -k interrupt_hangs_up
+2026-12-09T01:36:15Z	container	3.1	0	0	376684b	pytest src/chatddx/runner/test/test_run.py -k interrupt_hangs_up
+2026-12-09T01:36:15Z	container	3.1	0	0	376684b	pytest src/chatddx/runner/test/test_run.py -k interrupt_hangs_up
+2026-12-09T01:36:15Z	container	2.7	0	0	376684b	pytest src/chatddx/runner/test/test_run.py -k interrupt_hangs_up
+2026-12-09T01:36:15Z	container	2.7	0	0	376684b	pytest src/chatddx/runner/test/test_run.py -k interrupt_hangs_up
+2026-12-09T01:36:15Z	container	2.9	0	0	376684b	pytest src/chatddx/runner/test/test_run.py -k interrupt_hangs_up
+2026-12-09T01:36:15Z	container	2.0	0	0	376684b	pytest src/chatddx/runner/test/test_run.py -k interrupt_hangs_up
+2026-12-09T01:36:15Z	container	1.2	0	0	376684b	pytest src/chatddx/runner/test/test_run.py -k interrupt_hangs_up
+2026-12-09T01:36:48Z	container	1.1	1	0	376684b	pytest src/chatddx/runner/test/test_run.py -k interrupt
+2026-12-09T01:36:56Z	container	1.1	0	0	376684b	pytest src/chatddx/runner/test/test_run.py -k interrupt
+2026-12-09T01:37:04Z	container	5.6	0	0	376684b	pytest src/chatddx/runner/test/test_run.py -k interrupt_hangs_up
+2026-12-09T01:37:04Z	container	5.7	0	0	376684b	pytest src/chatddx/runner/test/test_run.py -k interrupt_hangs_up
+2026-12-09T01:37:04Z	container	5.7	0	0	376684b	pytest src/chatddx/runner/test/test_run.py -k interrupt_hangs_up
+2026-12-09T01:37:04Z	container	5.7	0	0	376684b	pytest src/chatddx/runner/test/test_run.py -k interrupt_hangs_up
+2026-12-09T01:37:04Z	container	5.7	0	0	376684b	pytest src/chatddx/runner/test/test_run.py -k interrupt_hangs_up
+2026-12-09T01:37:04Z	container	5.3	0	0	376684b	pytest src/chatddx/runner/test/test_run.py -k interrupt_hangs_up
+2026-12-09T01:37:04Z	container	5.3	0	0	376684b	pytest src/chatddx/runner/test/test_run.py -k interrupt_hangs_up
+2026-12-09T01:37:04Z	container	5.4	0	0	376684b	pytest src/chatddx/runner/test/test_run.py -k interrupt_hangs_up
+2026-12-09T01:37:04Z	container	5.6	0	0	376684b	pytest src/chatddx/runner/test/test_run.py -k interrupt_hangs_up
+2026-12-09T01:37:04Z	container	5.7	0	0	376684b	pytest src/chatddx/runner/test/test_run.py -k interrupt_hangs_up
+2026-12-09T01:37:05Z	container	6.4	0	0	376684b	pytest src/chatddx/runner/test/test_run.py -k interrupt_hangs_up
+2026-12-09T01:37:05Z	container	6.9	0	0	376684b	pytest src/chatddx/runner/test/test_run.py -k interrupt_hangs_up
+2026-12-09T01:37:09Z	container	2.6	0	0	376684b	pytest src/chatddx/runner/test/test_run.py -k interrupt_hangs_up
+2026-12-09T01:37:10Z	container	4.0	0	0	376684b	pytest src/chatddx/runner/test/test_run.py -k interrupt_hangs_up
+2026-12-09T01:37:11Z	container	4.2	0	0	376684b	pytest src/chatddx/runner/test/test_run.py -k interrupt_hangs_up
+2026-12-09T01:37:11Z	container	4.2	0	0	376684b	pytest src/chatddx/runner/test/test_run.py -k interrupt_hangs_up
+2026-12-09T01:37:11Z	container	3.4	0	0	376684b	pytest src/chatddx/runner/test/test_run.py -k interrupt_hangs_up
+2026-12-09T01:37:12Z	container	2.9	0	0	376684b	pytest src/chatddx/runner/test/test_run.py -k interrupt_hangs_up
+2026-12-09T01:37:12Z	container	2.7	0	0	376684b	pytest src/chatddx/runner/test/test_run.py -k interrupt_hangs_up
+2026-12-09T01:37:12Z	container	3.9	0	0	376684b	pytest src/chatddx/runner/test/test_run.py -k interrupt_hangs_up
+2026-12-09T01:37:12Z	container	3.0	0	0	376684b	pytest src/chatddx/runner/test/test_run.py -k interrupt_hangs_up
+2026-12-09T01:37:12Z	container	3.9	0	0	376684b	pytest src/chatddx/runner/test/test_run.py -k interrupt_hangs_up
+2026-12-09T01:37:12Z	container	2.5	0	0	376684b	pytest src/chatddx/runner/test/test_run.py -k interrupt_hangs_up
+2026-12-09T01:37:12Z	container	3.4	0	0	376684b	pytest src/chatddx/runner/test/test_run.py -k interrupt_hangs_up
+2026-12-09T01:37:14Z	container	3.8	0	0	376684b	pytest src/chatddx/runner/test/test_run.py -k interrupt_hangs_up
+2026-12-09T01:37:16Z	container	3.6	0	0	376684b	pytest src/chatddx/runner/test/test_run.py -k interrupt_hangs_up
+2026-12-09T01:37:19Z	container	4.5	0	0	376684b	pytest src/chatddx/runner/test/test_run.py -k interrupt_hangs_up
+2026-12-09T01:37:19Z	container	4.2	0	0	376684b	pytest src/chatddx/runner/test/test_run.py -k interrupt_hangs_up
+2026-12-09T01:37:19Z	container	3.9	0	0	376684b	pytest src/chatddx/runner/test/test_run.py -k interrupt_hangs_up
+2026-12-09T01:37:20Z	container	4.7	0	0	376684b	pytest src/chatddx/runner/test/test_run.py -k interrupt_hangs_up
+2026-12-09T01:37:20Z	container	4.8	0	0	376684b	pytest src/chatddx/runner/test/test_run.py -k interrupt_hangs_up
+2026-12-09T01:37:20Z	container	4.4	0	0	376684b	pytest src/chatddx/runner/test/test_run.py -k interrupt_hangs_up
+2026-12-09T01:37:21Z	container	4.6	0	0	376684b	pytest src/chatddx/runner/test/test_run.py -k interrupt_hangs_up
+2026-12-09T01:37:21Z	container	3.1	0	0	376684b	pytest src/chatddx/runner/test/test_run.py -k interrupt_hangs_up
+2026-12-09T01:37:21Z	container	4.7	0	0	376684b	pytest src/chatddx/runner/test/test_run.py -k interrupt_hangs_up
+2026-12-09T01:37:21Z	container	4.5	0	0	376684b	pytest src/chatddx/runner/test/test_run.py -k interrupt_hangs_up
+2026-12-09T01:37:21Z	container	4.8	0	0	376684b	pytest src/chatddx/runner/test/test_run.py -k interrupt_hangs_up
+2026-12-09T01:37:21Z	container	4.8	0	0	376684b	pytest src/chatddx/runner/test/test_run.py -k interrupt_hangs_up
+2026-12-09T01:37:23Z	container	3.1	0	0	376684b	pytest src/chatddx/runner/test/test_run.py -k interrupt_hangs_up
+2026-12-09T01:37:25Z	container	4.5	0	0	376684b	pytest src/chatddx/runner/test/test_run.py -k interrupt_hangs_up
+2026-12-09T01:37:26Z	container	4.5	0	0	376684b	pytest src/chatddx/runner/test/test_run.py -k interrupt_hangs_up
+2026-12-09T01:37:27Z	container	4.6	0	0	376684b	pytest src/chatddx/runner/test/test_run.py -k interrupt_hangs_up
+2026-12-09T01:37:27Z	container	3.6	0	0	376684b	pytest src/chatddx/runner/test/test_run.py -k interrupt_hangs_up
+2026-12-09T01:37:28Z	container	5.2	0	0	376684b	pytest src/chatddx/runner/test/test_run.py -k interrupt_hangs_up
+2026-12-09T01:37:29Z	container	4.1	0	0	376684b	pytest src/chatddx/runner/test/test_run.py -k interrupt_hangs_up
+2026-12-09T01:37:29Z	container	4.2	0	0	376684b	pytest src/chatddx/runner/test/test_run.py -k interrupt_hangs_up
+2026-12-09T01:37:29Z	container	4.0	0	0	376684b	pytest src/chatddx/runner/test/test_run.py -k interrupt_hangs_up
+2026-12-09T01:37:29Z	container	4.0	0	0	376684b	pytest src/chatddx/runner/test/test_run.py -k interrupt_hangs_up
+2026-12-09T01:37:29Z	container	4.8	0	0	376684b	pytest src/chatddx/runner/test/test_run.py -k interrupt_hangs_up
+2026-12-09T01:37:29Z	container	4.7	0	0	376684b	pytest src/chatddx/runner/test/test_run.py -k interrupt_hangs_up
+2026-12-09T01:37:30Z	container	3.4	0	0	376684b	pytest src/chatddx/runner/test/test_run.py -k interrupt_hangs_up
+2026-12-09T01:37:30Z	container	3.6	0	0	376684b	pytest src/chatddx/runner/test/test_run.py -k interrupt_hangs_up
+2026-12-09T01:37:31Z	container	3.3	0	0	376684b	pytest src/chatddx/runner/test/test_run.py -k interrupt_hangs_up
+2026-12-09T01:37:33Z	container	3.7	0	0	376684b	pytest src/chatddx/runner/test/test_run.py -k interrupt_hangs_up
+2026-12-09T01:37:33Z	container	3.8	0	0	376684b	pytest src/chatddx/runner/test/test_run.py -k interrupt_hangs_up
+2026-12-09T01:37:33Z	container	3.7	0	0	376684b	pytest src/chatddx/runner/test/test_run.py -k interrupt_hangs_up
+2026-12-09T01:37:36Z	container	5.0	0	0	376684b	pytest src/chatddx/runner/test/test_run.py -k interrupt_hangs_up
+2026-12-09T01:37:36Z	container	5.1	0	0	376684b	pytest src/chatddx/runner/test/test_run.py -k interrupt_hangs_up
+2026-12-09T01:37:37Z	container	4.8	0	0	376684b	pytest src/chatddx/runner/test/test_run.py -k interrupt_hangs_up
+2026-12-09T01:37:37Z	container	4.5	0	0	376684b	pytest src/chatddx/runner/test/test_run.py -k interrupt_hangs_up
+2026-12-09T01:37:37Z	container	5.1	0	0	376684b	pytest src/chatddx/runner/test/test_run.py -k interrupt_hangs_up
+2026-12-09T01:37:37Z	container	4.0	0	0	376684b	pytest src/chatddx/runner/test/test_run.py -k interrupt_hangs_up
+2026-12-09T01:37:37Z	container	4.8	0	0	376684b	pytest src/chatddx/runner/test/test_run.py -k interrupt_hangs_up
+2026-12-09T01:37:37Z	container	3.5	0	0	376684b	pytest src/chatddx/runner/test/test_run.py -k interrupt_hangs_up
+2026-12-09T01:37:38Z	container	5.1	0	0	376684b	pytest src/chatddx/runner/test/test_run.py -k interrupt_hangs_up
+2026-12-09T01:37:38Z	container	3.4	0	0	376684b	pytest src/chatddx/runner/test/test_run.py -k interrupt_hangs_up
+2026-12-09T01:37:39Z	container	4.2	0	0	376684b	pytest src/chatddx/runner/test/test_run.py -k interrupt_hangs_up
+2026-12-09T01:37:39Z	container	4.3	0	0	376684b	pytest src/chatddx/runner/test/test_run.py -k interrupt_hangs_up
+2026-12-09T01:37:40Z	container	3.2	0	0	376684b	pytest src/chatddx/runner/test/test_run.py -k interrupt_hangs_up
+2026-12-09T01:37:41Z	container	4.1	0	0	376684b	pytest src/chatddx/runner/test/test_run.py -k interrupt_hangs_up
+2026-12-09T01:37:42Z	container	3.4	0	0	376684b	pytest src/chatddx/runner/test/test_run.py -k interrupt_hangs_up
+2026-12-09T01:37:45Z	container	4.9	0	0	376684b	pytest src/chatddx/runner/test/test_run.py -k interrupt_hangs_up
+2026-12-09T01:37:45Z	container	5.0	0	0	376684b	pytest src/chatddx/runner/test/test_run.py -k interrupt_hangs_up
+2026-12-09T01:37:45Z	container	5.6	0	0	376684b	pytest src/chatddx/runner/test/test_run.py -k interrupt_hangs_up
+2026-12-09T01:37:46Z	container	4.9	0	0	376684b	pytest src/chatddx/runner/test/test_run.py -k interrupt_hangs_up
+2026-12-09T01:37:46Z	container	5.1	0	0	376684b	pytest src/chatddx/runner/test/test_run.py -k interrupt_hangs_up
+2026-12-09T01:37:46Z	container	4.9	0	0	376684b	pytest src/chatddx/runner/test/test_run.py -k interrupt_hangs_up
+2026-12-09T01:37:46Z	container	3.8	0	0	376684b	pytest src/chatddx/runner/test/test_run.py -k interrupt_hangs_up
+2026-12-09T01:37:46Z	container	4.7	0	0	376684b	pytest src/chatddx/runner/test/test_run.py -k interrupt_hangs_up
+2026-12-09T01:37:46Z	container	5.9	0	0	376684b	pytest src/chatddx/runner/test/test_run.py -k interrupt_hangs_up
+2026-12-09T01:37:46Z	container	5.3	0	0	376684b	pytest src/chatddx/runner/test/test_run.py -k interrupt_hangs_up
+2026-12-09T01:37:47Z	container	3.1	0	0	376684b	pytest src/chatddx/runner/test/test_run.py -k interrupt_hangs_up
+2026-12-09T01:37:48Z	container	3.8	0	0	376684b	pytest src/chatddx/runner/test/test_run.py -k interrupt_hangs_up
+2026-12-09T01:37:51Z	container	4.4	0	0	376684b	pytest src/chatddx/runner/test/test_run.py -k interrupt_hangs_up
+2026-12-09T01:37:52Z	container	4.5	0	0	376684b	pytest src/chatddx/runner/test/test_run.py -k interrupt_hangs_up
+2026-12-09T01:37:52Z	container	4.2	0	0	376684b	pytest src/chatddx/runner/test/test_run.py -k interrupt_hangs_up
+2026-12-09T01:37:52Z	container	4.7	0	0	376684b	pytest src/chatddx/runner/test/test_run.py -k interrupt_hangs_up
+2026-12-09T01:37:53Z	container	3.8	0	0	376684b	pytest src/chatddx/runner/test/test_run.py -k interrupt_hangs_up
+2026-12-09T01:37:53Z	container	3.4	0	0	376684b	pytest src/chatddx/runner/test/test_run.py -k interrupt_hangs_up
+2026-12-09T01:37:53Z	container	2.6	0	0	376684b	pytest src/chatddx/runner/test/test_run.py -k interrupt_hangs_up
+2026-12-09T01:37:53Z	container	3.1	0	0	376684b	pytest src/chatddx/runner/test/test_run.py -k interrupt_hangs_up
+2026-12-09T01:37:53Z	container	2.8	0	0	376684b	pytest src/chatddx/runner/test/test_run.py -k interrupt_hangs_up
+2026-12-09T01:37:53Z	container	3.2	0	0	376684b	pytest src/chatddx/runner/test/test_run.py -k interrupt_hangs_up
+2026-12-09T01:37:54Z	container	3.0	0	0	376684b	pytest src/chatddx/runner/test/test_run.py -k interrupt_hangs_up
+2026-12-09T01:37:54Z	container	1.6	0	0	376684b	pytest src/chatddx/runner/test/test_run.py -k interrupt_hangs_up
+2026-12-09T01:37:56Z	container	0.7	0	0	376684b	pytest src/chatddx/runner/test/test_run.py -k interrupt_hangs_up
+2026-12-09T01:38:26Z	container	21.8	0	0	376684b	./dev/check.sh python-lint
+2026-12-09T01:38:32Z	container	5.3	0	0	376684b	pytest src/chatddx/runner

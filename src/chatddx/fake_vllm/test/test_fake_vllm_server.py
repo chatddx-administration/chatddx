@@ -12,7 +12,7 @@ import pytest
 
 from chatddx.cli import main
 from chatddx.fake_vllm.chat import ANSWER
-from chatddx.fake_vllm.served import VERSION, Served
+from chatddx.fake_vllm.served import Served
 from chatddx.fake_vllm.server import serving as fake_serving
 from chatddx.test.world import QWEN_MODEL
 
@@ -109,7 +109,7 @@ def test_it_lists_what_it_serves_says_its_version_and_is_healthy(url: str) -> No
         QWEN_MODEL,
         32768,
     )
-    assert json.loads(call(url, "/version")[1]) == {"version": VERSION}
+    assert json.loads(call(url, "/version")[1]) == {"version": "0.24.0+fake"}
     assert call(url, "/health") == (200, b"")
 
 
@@ -151,3 +151,13 @@ def test_a_client_that_hangs_up_is_heard_at_once_and_its_request_aborted(
 def test_the_command_won_t_start_what_vllm_wouldn_t() -> None:
     with pytest.raises(SystemExit, match="won't start: invalid tool call parser"):
         main(["fake-vllm", QWEN_MODEL, "--enable-auto-tool-choice"])
+
+
+def test_it_says_the_release_it_answers_as() -> None:
+    served = Served.of(QWEN_MODEL, (), "0.34")
+    with fake_serving([served], "127.0.0.1", 0, 0.0, False) as (host, port):
+        assert json.loads(call(f"http://{host}:{port}", "/version")[1]) == {
+            "version": "0.34.0+fake"
+        }
+    with pytest.raises(SystemExit):
+        main(["fake-vllm", "--release", "0.32", QWEN_MODEL])

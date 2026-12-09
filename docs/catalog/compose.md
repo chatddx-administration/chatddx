@@ -374,10 +374,6 @@ A call to an answer tool, its parameters the schema.
 ```
 
 ```
-A tool call
-```
-
-```
 A value given here is used in place of the one recommended.
 ```
 
@@ -438,10 +434,6 @@ Its $refs replaced by what they point at before it is sent (inline_refs@1).
 ```
 
 ```
-JSON
-```
-
-```
 Lands at %(level)s.
 ```
 
@@ -471,6 +463,12 @@ min p
 
 ```
 Model default
+```
+
+`an output`
+
+```
+native
 ```
 
 ```
@@ -545,6 +543,12 @@ Thinking
 
 ```
 Thinking token budget
+```
+
+`a part of a response`
+
+```
+tool call
 ```
 
 ```

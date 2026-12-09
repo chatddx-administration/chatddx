@@ -84,10 +84,17 @@ MANAGED_KEYS = frozenset(
         "chat_template_kwargs",
     }
 )
-# Policy: vLLM request keys that would replace the engine's chat template, constrain the
-# answer outside the output contract, or put the prompt's text in the stored response.
+# Policy: vLLM request keys that would replace the engine's chat template or the prompt
+# itself, constrain the answer outside the output contract, or put the prompt's text in
+# the stored response (docs/vllm.md, "Request keys around the settings").
 BYPASS_KEYS = frozenset(
-    {"chat_template", "structured_outputs", "return_prompt_text", "prompt_logprobs"}
+    {
+        "chat_template",
+        "structured_outputs",
+        "return_prompt_text",
+        "prompt_logprobs",
+        "kv_transfer_params",
+    }
 )
 _GREEDY_DROPS = ("top_p", "top_k", "min_p")
 

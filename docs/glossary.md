@@ -144,9 +144,10 @@ hand. `src/chatddx/bench/model.py:KINDS`
 :Configurations (inventory) — The handle whose model a data set's configurations are made for when it is loaded.
 `src/chatddx/inventory/inventory.py:Inventory.configurations`
 
-:Contract — How an output, and the skeleton compiled from it, constrains the answer: native (the engine enforces the
-schema), tool (the answer is a forced function call) or text (nothing is constrained).
-`src/chatddx/factors/request.py:OutputContract`
+:Contract — How an output, and the skeleton compiled from it, constrains the answer: native (the engine holds it to the
+schema, as `response_format`), tool (a forced call to the :Answer tool) or text (nothing is constrained; a schema, if
+any, is only asked for). Shown as Native, Tool call and Text; elsewhere a structured-output mode, as Pydantic AI's
+native, tool and prompted output. `src/chatddx/factors/request.py:OutputContract`
 
 :Curation — Loading a data set into the store as the archive's and sharing it, keeping it in step with its files and its
 vignettes' sources, and taking back all a person owns. `src/chatddx/curation/`
@@ -761,22 +762,30 @@ expectation schema)
 :expectation.invalid — Its data breaks its schema. (warning; expectation)
 
 :schema.ref_unverified — The constrained answer's schema, or a tool's parameters, hold `$ref`, on an engine other than
-vLLM 0.24. (warning; trial, judge)
+vLLM 0.24 or 0.34. (warning; trial, judge)
 
-:vllm.temperature_clamped — A temperature above 0 and below 0.01, which vLLM 0.24 raises to 0.01. (warning; trial,
-judge)
-
-:vllm.thinking_budget_refused — `thinking_token_budget` on a vLLM 0.24 without `--reasoning-parser` or
-`--reasoning-config`. (warning; trial, judge)
-
-:vllm.tools_refused — Tools on a vLLM 0.24 without `--enable-auto-tool-choice` and `--tool-call-parser`. (warning;
+:vllm.temperature_clamped — A temperature above 0 and below 0.01, which vLLM 0.24 and 0.34 raise to 0.01. (warning;
 trial, judge)
 
-:vllm.native_tools_uncallable — A native contract with tools: vLLM 0.24 constrains the whole answer, so no tool can be
-called. (warning; trial, judge)
+:vllm.thinking_budget_refused — `thinking_token_budget` on a vLLM 0.24 or 0.34 without `--reasoning-parser` or
+`--reasoning-config`. (warning; trial, judge)
 
-:vllm.grammar_before_reasoning — A constrained answer on a vLLM 0.24 without `--reasoning-parser`, so the model can't
-reason first. (warning, or info when the request isn't known to reason; trial, judge)
+:vllm.tools_refused — Tools on a vLLM 0.24 or 0.34 without `--enable-auto-tool-choice` and `--tool-call-parser`.
+(warning; trial, judge)
+
+:vllm.native_tools_uncallable — A native contract with tools: vLLM 0.24, or 0.34 with a tool parser without a structural
+tag, constrains the whole answer, so no tool can be called. (warning; trial, judge)
+
+:vllm.tool_unconstrained — A tool contract on a vLLM 0.34 whose tool parser constrains no call, as gemma4's, so the
+model may answer without calling the answer tool. (warning; trial, judge)
+
+:vllm.grammar_before_reasoning — A constrained answer on a vLLM 0.24 or 0.34 without `--reasoning-parser`, or on 0.34
+with `include_reasoning` false, so the model can't reason first. (warning, or info when the request isn't known to
+reason; trial, judge)
+
+:vllm.grammar_after_thinking — A native contract on a vLLM 0.34 with `--reasoning-parser=gemma4`, the request letting
+the model think: the schema holds only once the thinking ends, and not at all if the model answers without thinking.
+(warning; trial, judge)
 
 :language.unknown — The request's language, or some cases', is unknown. (info; trial)
 

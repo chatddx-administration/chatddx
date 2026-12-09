@@ -1712,6 +1712,110 @@ def test_skeleton_and_engine_compatibility(reg: Registry) -> None:
     assert [f.code for f in paired] == ["schema.ref_unverified"]
 
 
+def test_vllm_034_is_linted_as_its_source_reads(reg: Registry) -> None:
+    ids = world(reg)
+    engine = local_engine(reg)
+
+    def local(*argv: str, env: dict[str, str] | None = None) -> str:
+        return reg.add(
+            LocalEngine.model_validate(
+                {
+                    **engine.model_dump(),
+                    "runtime": {**engine.runtime.model_dump(), "version": "0.34.0"},
+                    "argv": argv,
+                    "env": env or {},
+                }
+            )
+        )
+
+    tools = ("--enable-auto-tool-choice", "--tool-call-parser")
+    gemma = local(*tools, "gemma4", "--reasoning-parser=gemma4")
+    qwen = local(*tools, "qwen3_coder", "--reasoning-parser=qwen3")
+    loose = local(*tools, "qwen3_coder", env={"VLLM_ENFORCE_STRICT_TOOL_CALLING": "0"})
+    unread = local(*tools, "pythonic", "--reasoning-parser=qwen3")
+    bare = local()
+    thinking_by_default = local(
+        "--reasoning-parser=gemma4",
+        "--default-chat-template-kwargs",
+        '{"enable_thinking": true}',
+    )
+    user = Message(role="user", content=(Slot(slot="vignette"),))
+    schema: dict[str, JsonValue] = {
+        "type": "object",
+        "properties": {"a": {"$ref": "#/$defs/A"}},
+        "$defs": {"A": {"type": "string"}},
+    }
+    response_format: dict[str, JsonValue] = {
+        "type": "json_schema",
+        "json_schema": {"name": "output", "schema": schema},
+    }
+
+    def skeleton(contract: CompiledContract, **body: JsonValue) -> str:
+        return reg.add(Skeleton(messages=(user,), body=body, contract=contract))
+
+    native = skeleton(NativeOutput(), response_format=response_format)
+    thinking = skeleton(
+        NativeOutput(),
+        response_format=response_format,
+        chat_template_kwargs={"enable_thinking": True},
+    )
+    effort = skeleton(
+        NativeOutput(), response_format=response_format, reasoning_effort="high"
+    )
+    unshown = skeleton(
+        NativeOutput(),
+        response_format=response_format,
+        reasoning_effort="high",
+        include_reasoning=False,
+    )
+    tool = skeleton(
+        ToolOutput(name="f"),
+        tools=[{"type": "function", "function": {"name": "f", "parameters": schema}}],
+        tool_choice={"type": "function", "function": {"name": "f"}},
+    )
+    budget = skeleton(CompiledText(), thinking_token_budget=512, temperature=0.001)
+    with_tools = generation_recipe(reg).model_copy(
+        update={"toolset": reg.add(Toolset(tools=(web_search(reg),)))}
+    )
+    native_tools = reg.add(compile_request(with_tools, reg.get))
+
+    def findings(skeleton: str, engine: str) -> dict[str, str]:
+        trial = reg.add(
+            Trial(skeleton=skeleton, engine=engine, cases=(ids["case"],), seeds=(1,))
+        )
+        return {f.code: f.level for f in lint(reg, [trial])}
+
+    assert findings(native, gemma) == {}
+    assert findings(thinking, gemma) == {"vllm.grammar_after_thinking": "warning"}
+    assert findings(effort, gemma) == {"vllm.grammar_after_thinking": "warning"}
+    assert findings(native, thinking_by_default) == {
+        "vllm.grammar_after_thinking": "warning"
+    }
+    assert findings(thinking, qwen) == {}
+    assert findings(unshown, gemma) == {"vllm.grammar_before_reasoning": "warning"}
+    assert findings(native, bare) == {"vllm.grammar_before_reasoning": "info"}
+    assert findings(tool, gemma) == {"vllm.tool_unconstrained": "warning"}
+    assert findings(tool, qwen) == {}
+    assert findings(tool, unread) == {}
+    assert findings(tool, bare) == {"vllm.tools_refused": "warning"}
+    assert findings(native_tools, gemma) == {"vllm.native_tools_uncallable": "warning"}
+    assert findings(native_tools, qwen) == {}
+    assert findings(native_tools, loose) == {"vllm.native_tools_uncallable": "warning"}
+    assert findings(native_tools, unread) == {}
+    assert findings(budget, bare) == {
+        "vllm.temperature_clamped": "warning",
+        "vllm.thinking_budget_refused": "warning",
+    }
+
+    trial = reg.add(
+        Trial(skeleton=tool, engine=gemma, cases=(ids["case"],), seeds=(1,))
+    )
+    assert [f.message for f in lint(reg, [trial])] == [
+        "vLLM 0.34 doesn't constrain tool_choice 'f' with --tool-call-parser=gemma4, "
+        + "so the tool may go uncalled"
+    ]
+
+
 def test_trials_keep_their_cases_sorted() -> None:
     a, b = "sha256:" + "a" * 64, "sha256:" + "b" * 64
 
