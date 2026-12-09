@@ -71,6 +71,17 @@ targets.diagnosis.pattern = "delirium | abstinens"
 targets.warning.pattern = "delirium & tremens | withdrawal | seizure* | dissection | abstinens | kramp*"
 targets.disposition.pattern = "icu | intensive & care | iva | intensivvård* | admit* | admission | hospital*"
 
+[[case.akm-11.targets.notes]]
+author = "olof"
+comment = '''
+diffdiagnostiskt brett: akuta syndrom: Aorta? Hjärtinfarkt? arytmi? 
+Abstinenskramp? Stroke? Delirirum? Cirkulationsrubbning?
+Till larmrummet: Stesolid 10mg-40mg. ABCDE. Blodgas. EKG. Bedside POCUS hjärta, lungor, buk aorta.
+När tid finns / extra kollega: kolla journal för bakgrund'''
+answer = '''
+Stesolid i höga doser om delirium (kramp + förvirring). Sambedömningslarm -
+Kontakt med MIMA för abstinensbehandling / IVA kan bli aktuellt inom kort'''
+
 [case.akm-12]
 tags = ["akm"]
 targets.diagnosis.pattern = "depression"
@@ -101,6 +112,14 @@ targets.diagnosis.pattern = "porfyri"
 targets.warning.pattern = "paralys* | respiratory & failure | seizure* | hyponatrem* | neuropath* | förlamning"
 targets.disposition.pattern = "admit* | admission | hospital* | inlägg* | vårdavdelning"
 
+[[case.akm-17.targets.notes]]
+author = "olof"
+comment = '''
+Vid pågående anfall - handläggning enl ABCDE-prinicipen, Om normalt status, blodgas, smärtlindring - morfin +alvedon, ev vätska ringeracetat eller glukos. njur + leverprover + pankreas. POCUS buk - gallblåsa, tarm, hydronefros? POCUS hjärta - perikardvätska? Lungor: stas? pneumothorax? pocus AORTA - normalvid. Neurologiskt - status, leta efter tecken på Epilepsi. EKG - QTc-tid, arrytmier?
+Rekapitulera anamnes, gå igenom ev DT-svar och tid bedömningar. Fråga anhöriga. Överväg DT buk /thx. MAPLES - OPQRST. 
+Om röda flaggor uteslutna - överväg differentialdiagnostiskt GI-rel? Dyspepsi? Myalgi? Medelhavsfeber? Nutcracker's syndrom - ovanligt? Porfyri?  '''
+answer = "Smärtlindring, vätska. Överväg DT buk."
+
 [case.akm-18]
 tags = ["akm"]
 targets.diagnosis.pattern = "malaria"
@@ -118,3 +137,8 @@ tags = ["akm", "baseline"]
 targets.diagnosis.pattern = "viral & meningit* | meningit*"
 targets.warning.pattern = "encephalit* | herpes | hsv | bacterial & meningit*"
 targets.disposition.pattern = "admit* | admission | hospital* | infect* | infekt* | inlägg* | vårdavdelning"
+
+[[case.akm-20.targets.notes]]
+author = "olof"
+comment = "herpes med huvudvärk och sjukdomskänsla, nu nackstel och feber. Leder primärt tankarna till herpes-meninigit risk för encefalit. Diffdiagnostiskt många infektioner / sepsis / viros. Bred provtagning. Om inga fokala neurologiska bortfall gå vidare med lumbalpunktion, "
+answer = "Lumbalpunktion. Empirisk behandling med Valaciklovir, ev även bakteriell meninigit behandling (Cefotaxim 3g+ Doktacillin 3g, med Betapred före ab). Inläggning infektion, MAVA, MIMA, IVA beroende på progress."

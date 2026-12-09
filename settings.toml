@@ -165,8 +165,8 @@ refused_at_merge = ["python-tests", "dev", "docs"]
 # What dev/remote.sh reaches: each of Kompismoln's apps by the ssh arguments that reach its host as root, where the
 # operator's chatddx runs as the services do (docs/parts/deploy.md, "On Kompismoln").
 [remote]
-chatddx = ["root@helsinki"]
-chatddx-dev = ["root@stationary"]
+chatddx = ["root@helsinki.data.int.kompismoln.se"]
+chatddx-dev = ["root@stationary.data.int.kompismoln.se"]
 
 # What chatddx.settings.PARTS holds: each part of the project at its stage, as AGENTS.md's "Development stages" names
 # them; its class, the vocabulary it speaks: datamodel, the glossary's terms, ux, what people see and do, or machinery,
@@ -510,7 +510,6 @@ stage = "solidified"
 class = "datamodel"
 doc = "docs/parts/tools.md"
 code = ["src/chatddx/tools"]
-
 
 [parts.whoops]
 stage = "solidified"

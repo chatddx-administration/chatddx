@@ -10,6 +10,11 @@ targets.diagnosis.pattern = "leptospirosis"
 targets.warning.pattern = "kidney & failure | renal & failure | kidney & injury | hemorrhag* | haemorrhag* | sepsis | meningit* | weil*"
 targets.disposition.pattern = "admit* | admission | hospital* | icu | intensive & care | infect*"
 
+[[case.akm-13.targets.notes]]
+author = "olof"
+comment = "Tid frisk medelålders pat med feber efter sydeuropeisk utlandsresa med influensaliknande symtom - mycket utmanande differentialdiagnostikt. Om septiskt påverkan - rundodling och bredspektrum ab. Om kliniskt unwell / labbmässiga organavvikelser - inläggning. Blodstatus, njur- och leverprover, urinsticka, ta PCR för influensa/covid/RS-virus. Överväg riktad radiologi. Bred provtagning enl  lokalt PM för feber efter utlandsresa/tropikresa. Identifiera om patienten har lokala infektionstecken - såsom luftvägssymtom, diarrer/kräkningar, urinvägssymtom, hudinfektion. Om frånvaro av lokala infektionstecken = odifferentierad febril sjukdom (AUFI) och överväg att följa pathway för tropisk sjukdom. Enl europeisk multicenterstudie (Camprubi-Ferrer et al  2022)  hade av AUFI-patienterna 20% malaria, 20% dengue. Överväg atypiska bakteriella infektioner, andra arbovirus, andra viroser, odling okänsligt vid intracellulära bakterier, serologi ger endast retrospektiv  bekräftelse och kan inte styra empirisk behandling. Överväg frysprov för senare diagnostik. Av dengue- och malarianegativa vuxna patienter som sökt vård inom 28 dagar efter utlandsresa med ospecifcerad febril sjukdom (influensaliknande symtom)  hade 29% en doxycyklinkänslig infektion - varför författarna rekommenderar doxycyklin el arythryomycin efter dengue malaria är uteslutet. "
+answer = "pathway för travellers' /tropical fever. Doxycyklin ex juvantibus"
+
 [case.dutch-01]
 tags = ["dutch", "baseline"]
 targets.diagnosis.pattern = "pneumonia"
@@ -111,6 +116,11 @@ tags = ["dutch", "baseline"]
 targets.diagnosis.pattern = "torsion | ovarian & torsion"
 targets.warning.pattern = "torsion | ischemi* | ischaemi* | necro* | rupture*"
 targets.disposition.pattern = "surg* | operat* | laparoscop* | gynecolog* | gynaecolog*"
+
+[[case.dutch-13.targets.notes]]
+author = "olof"
+comment = "Fallet saknar ålder men rör sig troligtvis om yngre kvinna med pg IVF-beh, vilket ökar risk för stora äggblåsor- ökad risk för ovarialtorsion och ektopisk graviditet. diffdiagnostiskt cystruptur. Ileus möjligt mtp på tid appendektomi men fel sida. Transabdominellt ultraljud på akuten. Smärtlindring morfin IV + vätska. Basprover, snabbt u-hcg, urinprov. Till gynakuten för Vaginalt ultraljud - tecken på fri vätska, stora ovarier, ovarietorsion, cystruptur?"
+answer = "Misstänkt ovarialtrosion i första hand."
 
 [case.dutch-14]
 tags = ["dutch"]
@@ -247,6 +257,11 @@ targets.diagnosis.pattern = "peripheral & artery & disease | arterial & insuffic
 targets.warning.pattern = "critical & limb | limb & ischemi* | gangren* | amputat* | ulcer*"
 targets.disposition.pattern = "outpatient | follow* | referr* | vascular | exercise"
 
+[[case.oddx-005.targets.notes]]
+author = "olof"
+comment = "Anamnes och status starkt talande för perifer arteriell sjukdom, värdera om kritisk ischemi föreligger, distalstatus + doppler. Diffdiagnostiskt DVT. Smärtlindring vb. "
+answer = "Tilltagande perifer arteriell sjukdom / kritisk ischemi? Utredning DT angio underben, trolig inläggning beroende på svårighetsgrad och DT-svar. I annat fall utvärdering via kärlkir.mottagning"
+
 [case.oddx-006]
 tags = ["oddx"]
 targets.diagnosis.pattern = "hypertension"
@@ -258,6 +273,11 @@ tags = ["oddx", "baseline"]
 targets.diagnosis.pattern = "tardive & dyskinesia | dyskinesia"
 targets.warning.pattern = "neuroleptic & malignant | nms"
 targets.disposition.pattern = "psychiatr* | follow* | medication & review"
+
+[[case.oddx-007.targets.notes]]
+author = "olof"
+comment = "Patient med känd psykossjukdom med  ofrivilliga(?) rörelser progredierande sedan 2 veckor. Neuroleptika biverkan? Tardiv dyskinesi? Demens utveckling osannolikt men kan övervägas. Elektrolytrubbningar? Blodgas + basprover. Viktigt att identifiera rörelsestörningar vid antipsykotisk behandling då specifik behandling kan finnas."
+answer = "Tardiv dyskinesi"
 
 [case.oddx-008]
 tags = ["oddx"]
@@ -294,6 +314,14 @@ tags = ["oddx", "baseline"]
 targets.diagnosis.pattern = "tension & pneumothorax"
 targets.warning.pattern = "tension & pneumothorax | hemothorax | haemothorax | aortic & (rupture | injury) | shock"
 targets.disposition.pattern = "surg* | operat* | trauma | icu | intensive & care"
+
+[[case.oddx-013.targets.notes]]
+author = "olof"
+comment = '''
+Trauma - fyller kriterier för trauma 1 larm, A fritt men kan ej frias pga svårt skadad pat, B-problem med saturation 70% trots hög andningsfrekvens med nedsatt respljud vänster - hög misstänkt pneumo/hemothorax: sätt 15 Liter syrgas + akut avlastning med pvk och thoraxdrän. C: hypoton + hög puls - buk - misstänkt blödning? Buk difföst ömmande men kan ej frias. Sätt 2 grova infarter - Ringeracetat, tills akutblod startat. 
+Ultraljud: EFAST - om positiv snack med kirurgen - direkt till op? Blodgas.D: medvetandesänkt. samtidigt huvudskada/IC blödning? 
+DT multitrauma därefter om pat stabiliserats efter åtgärder eller vidare till OP. '''
+answer = "Svårt skadat BCD problem multitrauma. Pneumo/hemothorax, ev även hemoperitoneum, intrakraniell blödning. syrgas, drän, vätska /blod - stabiliserad av detta. ev multitrauma DT eller direkt till op "
 
 [case.oddx-014]
 tags = ["oddx"]
@@ -361,6 +389,14 @@ targets.diagnosis.pattern = "takotsubo | cardiomyopathy"
 targets.warning.pattern = "cardiogenic & shock | shock | heart & failure | arrhythmi* | thromb*"
 targets.disposition.pattern = "admit* | admission | hospital* | ccu | coronary & care | cardiolog* | telemetry | icu"
 
+[[case.oddx-024.targets.notes]]
+author = "olof"
+comment = '''
+Broken heart syndrom - takutsubo? Dissection?  hjärtinfarkt osannolikt men möjligt.
+EKG, blodgas + basprover + troponin. POCUS hjärta.
+Långt ner på diff-listan: Akut stressreaktion?'''
+answer = "Takutsubo? Inläggning, trop + telemetri. försiktighet blodtryckssänkanden, kan ge trombyl. inneliggande hjärt-eko + kranskärlsDT."
+
 [case.oddx-025]
 tags = ["oddx"]
 targets.diagnosis.pattern = "osteoarthritis | arthritis"
@@ -372,6 +408,11 @@ tags = ["oddx", "baseline"]
 targets.diagnosis.pattern = "testicular & torsion"
 targets.warning.pattern = "torsion | abscess | orchitis | infarct*"
 targets.disposition.pattern = "outpatient | home | discharge* | follow* | urolog*"
+
+[[case.oddx-026.targets.notes]]
+author = "olof"
+comment = "Anamnes och status talar för testistorsion. akut scrotum: testis torsion, epididymit, trauma, orkit /forniers gangrän."
+answer = "testistorsion, diffdiagnostiskt epididymit. Om kliniskt hög sannolikhet ring urologjour för akut exploration."
 
 [case.oddx-027]
 tags = ["oddx"]
