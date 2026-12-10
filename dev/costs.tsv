@@ -4021,3 +4021,22 @@
 2026-12-09T19:55:23Z	container	3.9	0	0	5601d4e	pytest src/chatddx/curation/test/test_export.py::test_each_world_s_cases_are_written_as_they_read src/chatddx/portal/test/test_groups.py::test_in_a_group_s_view_compose_lists_every_member_s_configurations src/chatddx/portal/test/test_signing_in.py::test_a_page_escapes_what_it_shows src/chatddx/worker/test/test_worker.py::test_a_run_halted_while_queued_is_finished_unsent_and_unscored
 2026-12-09T19:55:25Z	container	1.4	0	0	5601d4e	pytest -m 'not slow' --collect-only
 2026-12-09T19:55:30Z	container	0.1	0	0	5601d4e	pytest -m 'not slow' --collect-only src/chatddx/portal/test/test_signing_in.py src/chatddx/worker/test/test_worker.py src/chatddx/portal/test/test_groups.py src/chatddx/curation/test/test_export.py
+2026-12-09T16:48:14Z	container	1.7	0	8	03b9e97	./dev/check.sh stamps
+2026-12-09T16:48:15Z	container	2.3	0	8	03b9e97	./dev/check.sh docs
+2026-12-09T16:48:16Z	container	3.7	0	8	03b9e97	./dev/check.sh openapi
+2026-12-09T16:48:20Z	container	7.4	0	8	03b9e97	./dev/check.sh locale
+2026-12-09T16:48:20Z	container	7.5	0	8	03b9e97	./dev/check.sh pending
+2026-12-09T16:48:24Z	container	11.6	0	8	03b9e97	./dev/check.sh format
+2026-12-09T16:48:30Z	container	3.6	0	8	03b9e97	pnpm --dir frontend test
+2026-12-09T16:48:31Z	container	18.1	0	8	03b9e97	./dev/check.sh frontend
+2026-12-09T16:48:33Z	container	21.1	0	8	03b9e97	./dev/check.sh index
+2026-12-09T16:48:43Z	container	30.2	0	8	03b9e97	./dev/check.sh python-lint
+2026-12-10T14:00:21Z	container	2.4	0	8	07cd49a	./dev/check.sh openapi
+2026-12-10T14:00:23Z	container	4.6	0	8	07cd49a	./dev/check.sh stamps
+2026-12-10T14:00:23Z	container	4.2	0	8	07cd49a	./dev/check.sh docs
+2026-12-10T14:00:23Z	container	5.1	0	8	07cd49a	./dev/check.sh locale
+2026-12-10T14:00:25Z	container	6.7	0	8	07cd49a	./dev/check.sh pending
+2026-12-10T14:00:32Z	container	13.7	0	8	07cd49a	./dev/check.sh format
+2026-12-10T14:00:39Z	container	21.3	0	8	07cd49a	./dev/check.sh index
+2026-12-10T14:00:57Z	container	38.8	0	8	07cd49a	./dev/check.sh python-lint
+2026-12-10T14:19:48Z	container	0.8	0	0	07cd49a	./dev/check.sh docs
