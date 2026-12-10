@@ -774,6 +774,12 @@ expectation schema)
 
 :output.schema_invalid — Its JSON schema names no draft that can be checked, or breaks its draft. (warning; output)
 
+<<<<<<< signed
+=======
+:output.schema_unshown — A text contract's schema its guidance doesn't insert, so the model isn't shown it. (warning;
+output)
+
+>>>>>>> @stamp
 :expectation.unchecked — A `$ref` in its schema can't be resolved. (warning; expectation)
 
 :expectation.invalid — Its data breaks its schema. (warning; expectation)

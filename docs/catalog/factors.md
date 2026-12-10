@@ -139,6 +139,15 @@ the request's language is unknown
 
 ```
 the schema has $ref, which this engine isn't known to resolve; inline_refs@1 removes them
+<<<<<<< signed
+=======
+```
+
+`output.schema_unshown`
+
+```
+the schema isn't shown to the model: a text contract shows it only where its guidance inserts it
+>>>>>>> @stamp
 ```
 
 `trial.engine_unmatched`

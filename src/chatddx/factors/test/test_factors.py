@@ -1533,6 +1533,20 @@ def test_output_schemas_are_checked_against_their_draft(reg: Registry) -> None:
     assert lint(reg, [reg.add(Output(contract=TextOutput()))]) == []
 
 
+def test_a_text_contract_schema_its_guidance_doesnt_insert_is_found(
+    reg: Registry,
+) -> None:
+    def codes(guidance: str | tuple[str | Insert, ...] | None) -> list[str]:
+        output = Output(
+            contract=TextOutput(), json_schema={"type": "object"}, guidance=guidance
+        )
+        return [f.code for f in lint(reg, [reg.add(output)])]
+
+    assert codes(None) == ["output.schema_unshown"]
+    assert codes("List the plausible diagnoses.") == ["output.schema_unshown"]
+    assert codes(("Answer to: ", Insert(insert="schema"))) == []
+
+
 def test_views_are_checked_against_the_expectation_schema(reg: Registry) -> None:
     closed = reg.add(
         ExpectationSchema(

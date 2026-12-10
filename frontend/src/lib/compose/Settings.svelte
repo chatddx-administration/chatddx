@@ -3,6 +3,7 @@
   import type { Schemas } from "$lib/api/client";
   import { worded } from "$lib/kinds";
   import { t, tp, upFirst } from "$lib/locale";
+  import { isInsert, merged, segmentsOf, textOf } from "$lib/scorer/texts";
   import { type Body, type Chunk, type Chunks } from "./drafting";
   import JsonField from "./JsonField.svelte";
   import { fitted } from "./logic";
@@ -66,6 +67,11 @@
   const sampling = $derived(chunks.sampling ?? { kind: "chunk.sampling" });
   const output = $derived(chunks.output ?? { kind: "chunk.output", contract: { kind: "text" } });
   const contract = $derived((output.contract ?? { kind: "text" }) as Record<string, unknown>);
+  const unshown = $derived(
+    contract.kind === "text" &&
+      output.json_schema != null &&
+      !segmentsOf(output.guidance ?? "").some((s) => isInsert(s) && s.insert === "schema"),
+  );
   const reasoning = $derived(chunks.reasoning);
   const reasoned = $derived(reasoning === null ? "model" : reasoning.level != null ? "level" : "hand");
   // Dependency: src/chatddx/factors/request.py:landings follows the level reasoning lands at, or else the default.
@@ -97,6 +103,12 @@
     const shaped =
       kind === "tool" ? { kind, name: typeof contract.name === "string" ? contract.name : "answer" } : { kind };
     set("output", with_({ ...output, contract: shaped }, "json_schema", schema));
+  }
+
+  function showSchema(): void {
+    const segs = merged(segmentsOf(output.guidance ?? ""));
+    const schema = segs.length ? { insert: "schema", before: "\n\n" } : { insert: "schema" };
+    set("output", { ...output, guidance: textOf([...segs, schema]) });
   }
 
   function reason(mode: string): void {
@@ -219,6 +231,14 @@
           />
           {t("Read JSON out of the answer, checked against a schema")}
         </label>
+        {#if unshown}
+          <p class="mt-2 text-xs text-warning">
+            {upFirst(t("the answer's schema isn't shown to the model"))}.
+            <button type="button" class="underline" onclick={showSchema}
+              >{upFirst(t("insert into the output guidance"))}</button
+            >
+          </p>
+        {/if}
       {/if}
       {#if output.json_schema != null}
         <div class="mt-3">

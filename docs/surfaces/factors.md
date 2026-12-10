@@ -770,6 +770,7 @@ Finds:
 1. `model.revision`: `"revision %(revision)s is not a commit and can move"` (through `_model`)
 2. `engine.closure`: `"closure %(closure)s is not a Nix store path"` (through `_engine`)
 3. `view.unreachable`: `"view %(view)s picks %(selector)s from the expectation, but its schema has no %(selector)s"` (through `_scorer`)
+<<<<<<< signed
 4. `output.schema_invalid`: `message` (through `_output`)
 5. `expectation_schema.invalid`: `message` (through `_expectation_schema`)
 6. `expectation.unchecked`: `"a $ref in the schema can't be resolved: %(ref)s"` (from `Unresolvable`, through `_expectation`)
@@ -789,6 +790,28 @@ Finds:
 20. `language.unknown`: `"the language of %(unknown)s of %(num)s cases is unknown"` (`info`, through `_languages`)
 21. `language.mixed`: `"the request is %(language)s, but %(num)s of %(cases)s cases is %(languages)s" / "the request is %(language)s, but %(num)s of %(cases)s cases are %(languages)s"` (through `_languages`)
 22. `judge.greedy_seeds`: `"the judge is greedy, so its %(num)s seeds send the same request"` (through `_judge`)
+=======
+4. `output.schema_unshown`: `"the schema isn't shown to the model: a text contract shows it only where its guidance inserts it"` (through `_output`)
+5. `output.schema_invalid`: `message` (through `_output`)
+6. `expectation_schema.invalid`: `message` (through `_expectation_schema`)
+7. `expectation.unchecked`: `"a $ref in the schema can't be resolved: %(ref)s"` (from `Unresolvable`, through `_expectation`)
+8. `expectation.invalid`: `"{_where(error)}: {error.message}{more}"` (through `_expectation`)
+9. `schema.ref_unverified`: `"the schema has $ref, which this engine isn't known to resolve; inline_refs@1 removes them"` (through `_pair`)
+10. `schema.ref_unverified`: `"the parameters of tool %(tool)s have $ref, which this engine isn't known to resolve"` (through `_pair`)
+11. `vllm.temperature_clamped`: `"vLLM %(version)s raises temperature %(temperature)s to 0.01"` (through `_pair`)
+12. `vllm.thinking_budget_refused`: `"vLLM %(version)s refuses thinking_token_budget without --reasoning-parser or --reasoning-config"` (through `_pair`)
+13. `vllm.tools_refused`: `"vLLM %(version)s refuses tool_choice %(choice)s without --enable-auto-tool-choice and --tool-call-parser, or doesn't constrain it for harmony and Mistral"` (through `_pair`)
+14. `vllm.native_tools_uncallable`: `"vLLM %(version)s constrains tool_choice auto to response_format, so no tool can be called"` (through `_pair`)
+15. `vllm.tool_unconstrained`: `"vLLM %(version)s doesn't constrain tool_choice %(choice)s with --tool-call-parser=%(parser)s, so the tool may go uncalled"` (through `_pair`)
+16. `vllm.grammar_before_reasoning`: `"vLLM %(version)s constrains from the first token without --reasoning-parser or with include_reasoning false, so no reasoning comes first"` (`{"warning" if reasons else "info"}`, through `_pair`)
+17. `vllm.grammar_after_reasoning`: `"vLLM %(version)s constrains only after reasoning with --reasoning-parser=gemma4, so an answer without reasoning is unconstrained"` (through `_pair`)
+18. `trial.engine_unmatched`: `"the skeleton is worked out for %(worked)s, but the engine serves %(serves)s"` (through `_made_for`)
+19. `judge.model_unmatched`: `"the skeleton is worked out for %(worked)s, but the judge's model is %(serves)s"` (through `_made_for`)
+20. `language.unknown`: `"the request's language is unknown"` (`info`, through `_languages`)
+21. `language.unknown`: `"the language of %(unknown)s of %(num)s cases is unknown"` (`info`, through `_languages`)
+22. `language.mixed`: `"the request is %(language)s, but %(num)s of %(cases)s cases is %(languages)s" / "the request is %(language)s, but %(num)s of %(cases)s cases are %(languages)s"` (through `_languages`)
+23. `judge.greedy_seeds`: `"the judge is greedy, so its %(num)s seeds send the same request"` (through `_judge`)
+>>>>>>> @stamp
 
 ## `LINTED`
 `src/chatddx/factors/engine.py:LINTED`
