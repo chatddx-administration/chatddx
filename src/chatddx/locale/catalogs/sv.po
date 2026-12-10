@@ -3622,6 +3622,14 @@ msgstr "i %(unit)s"
 msgid "in sync"
 msgstr "i synk"
 
+#: frontend/src/lib/compose/Settings.svelte
+msgid "insert into the output guidance"
+<<<<<<< signed
+msgstr ""
+=======
+msgstr "infoga i vägledningen för svaret"
+>>>>>>> @stamp
+
 #: src/chatddx/factors/request.py
 #, python-format
 msgctxt "refusal"
@@ -4604,6 +4612,15 @@ msgstr ""
 msgid "the answer's schema"
 msgstr "svarets schema"
 
+#: frontend/src/lib/compose/Preview.svelte
+#: frontend/src/lib/compose/Settings.svelte
+msgid "the answer's schema isn't shown to the model"
+<<<<<<< signed
+msgstr ""
+=======
+msgstr "svarets schema återges inte för modellen"
+>>>>>>> @stamp
+
 #: frontend/src/lib/scorer/texts.ts
 msgid "the appendices"
 msgstr "bilagorna"
@@ -4794,6 +4811,18 @@ msgid ""
 msgstr ""
 "schemat har $ref, som den här inferensservern inte kan läsa;  "
 "inline_refs@1 tar bort dem"
+
+#: src/chatddx/factors/lint.py
+msgctxt "output.schema_unshown"
+msgid ""
+"the schema isn't shown to the model: a text contract shows it only where "
+"its guidance inserts it"
+msgstr ""
+<<<<<<< signed
+=======
+"schemat återges inte för modellen: ett textkontrakt återger det bara där "
+"dess vägledning infogar det"
+>>>>>>> @stamp
 
 #: src/chatddx/ledger/score.py
 msgctxt "score.run_unfinished"

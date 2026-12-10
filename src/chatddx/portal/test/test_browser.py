@@ -427,6 +427,13 @@ def test_a_configuration_s_settings_are_written_by_what_they_decide(
         settings.get_by_label("Tool call").check()
     expect(settings.get_by_label("The answer's schema")).to_be_visible()
     expect(settings.get_by_text("Answer tool name", exact=True)).to_be_visible()
+    with page.expect_response(re.compile(r"/drafts$")):
+        settings.get_by_role("radio", name=re.compile("^Text")).check()
+    unshown = settings.get_by_text("The answer's schema isn't shown to the model.")
+    expect(unshown).to_be_visible()
+    with page.expect_response(re.compile(r"/drafts$")):
+        settings.get_by_role("button", name="Insert into the output guidance").click()
+    expect(unshown).to_have_count(0)
 
     expect(settings.get_by_text("Reasoning token budget")).to_be_visible()
     model = settings.get_by_label("model", exact=True)

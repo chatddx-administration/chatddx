@@ -21,7 +21,15 @@ from .engine import (
     vllm_linted,
 )
 from .facts import ModelFacts
-from .request import Compilation, NativeOutput, Output, Skeleton, ToolOutput
+from .request import (
+    Compilation,
+    Insert,
+    NativeOutput,
+    Output,
+    Skeleton,
+    TextOutput,
+    ToolOutput,
+)
 from .scoring import Expectation, ExpectationSchema, Judge, Scorer
 from .select import reaches
 from .trial import Trial
@@ -122,6 +130,16 @@ def _expectation_schema(
 def _output(c: Output, _: Registry) -> Iterable[Finding]:
     if c.json_schema is None:
         return
+    guidance = () if isinstance(c.guidance, str | None) else c.guidance
+    if isinstance(c.contract, TextOutput) and not any(
+        isinstance(s, Insert) and s.insert == "schema" for s in guidance
+    ):
+        yield Finding.of(
+            "output.schema_unshown",
+            "the schema isn't shown to the model: a text contract shows it only "
+            + "where its guidance inserts it",
+            subject=c.digest,
+        )
     match _validator(c.json_schema):
         case str() as message:
             yield Finding(

@@ -115,6 +115,8 @@
     if (contract.kind === "native") return t("As JSON to its schema, which response_format holds.");
     if (contract.kind === "tool")
       return t("As a call to %(name)s, its schema the tool's parameters.", { name: String(contract.name) });
+    if (contract.json_schema && !got?.messages.some((m) => m.runs.some((r) => r.origin === "output_schema")))
+      return `${upFirst(t("the answer's schema isn't shown to the model"))}.`;
     if (contract.json_schema) return t("As text, its schema told where it is inserted.");
     return `${upFirst(t("as text"))}.`;
   }

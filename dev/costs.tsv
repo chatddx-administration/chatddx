@@ -4021,3 +4021,34 @@
 2026-12-09T19:55:23Z	container	3.9	0	0	5601d4e	pytest src/chatddx/curation/test/test_export.py::test_each_world_s_cases_are_written_as_they_read src/chatddx/portal/test/test_groups.py::test_in_a_group_s_view_compose_lists_every_member_s_configurations src/chatddx/portal/test/test_signing_in.py::test_a_page_escapes_what_it_shows src/chatddx/worker/test/test_worker.py::test_a_run_halted_while_queued_is_finished_unsent_and_unscored
 2026-12-09T19:55:25Z	container	1.4	0	0	5601d4e	pytest -m 'not slow' --collect-only
 2026-12-09T19:55:30Z	container	0.1	0	0	5601d4e	pytest -m 'not slow' --collect-only src/chatddx/portal/test/test_signing_in.py src/chatddx/worker/test/test_worker.py src/chatddx/portal/test/test_groups.py src/chatddx/curation/test/test_export.py
+2026-12-09T16:48:14Z	container	1.7	0	8	03b9e97	./dev/check.sh stamps
+2026-12-09T16:48:15Z	container	2.3	0	8	03b9e97	./dev/check.sh docs
+2026-12-09T16:48:16Z	container	3.7	0	8	03b9e97	./dev/check.sh openapi
+2026-12-09T16:48:20Z	container	7.4	0	8	03b9e97	./dev/check.sh locale
+2026-12-09T16:48:20Z	container	7.5	0	8	03b9e97	./dev/check.sh pending
+2026-12-09T16:48:24Z	container	11.6	0	8	03b9e97	./dev/check.sh format
+2026-12-09T16:48:30Z	container	3.6	0	8	03b9e97	pnpm --dir frontend test
+2026-12-09T16:48:31Z	container	18.1	0	8	03b9e97	./dev/check.sh frontend
+2026-12-09T16:48:33Z	container	21.1	0	8	03b9e97	./dev/check.sh index
+2026-12-09T16:48:43Z	container	30.2	0	8	03b9e97	./dev/check.sh python-lint
+2026-12-10T23:49:48Z	container	2.1	0	8	07cd49a	./dev/check.sh openapi
+2026-12-10T23:49:50Z	container	4.3	0	8	07cd49a	./dev/check.sh stamps
+2026-12-10T23:49:50Z	container	4.2	0	8	07cd49a	./dev/check.sh docs
+2026-12-10T23:49:51Z	container	5.0	0	8	07cd49a	./dev/check.sh locale
+2026-12-10T23:49:51Z	container	5.5	0	8	07cd49a	./dev/check.sh pending
+2026-12-10T23:49:57Z	container	11.2	0	8	07cd49a	./dev/check.sh format
+2026-12-10T23:50:03Z	container	16.7	0	8	07cd49a	./dev/check.sh index
+2026-12-10T23:50:15Z	container	28.8	0	8	07cd49a	./dev/check.sh python-lint
+2026-12-10T23:53:42Z	container	0.3	0	0	07cd49a	pytest src/chatddx/factors/test/test_factors.py -k schema
+2026-12-10T23:54:59Z	container	1.1	0	6	07cd49a	./dev/check.sh docs
+2026-12-10T23:55:00Z	container	2.7	0	6	07cd49a	./dev/check.sh openapi
+2026-12-10T23:55:03Z	container	5.2	0	6	07cd49a	./dev/check.sh locale
+2026-12-10T23:55:07Z	container	9.7	0	6	07cd49a	./dev/check.sh format
+2026-12-10T23:55:11Z	container	2.7	0	6	07cd49a	pnpm --dir frontend test
+2026-12-10T23:55:11Z	container	13.7	0	6	07cd49a	./dev/check.sh frontend
+2026-12-10T23:55:14Z	container	16.7	0	6	07cd49a	./dev/check.sh index
+2026-12-10T23:55:23Z	container	25.7	0	6	07cd49a	./dev/check.sh python-lint
+2026-12-10T23:55:42Z	container	14.0	0	0	07cd49a	pytest -x src/chatddx/factors src/chatddx/facts src/chatddx/importers src/chatddx/curation
+2026-12-10T23:56:12Z	container	7.7	0	0	07cd49a	pytest -m browser src/chatddx/portal/test/test_browser.py -k settings_are_written
+2026-12-10T23:56:47Z	container	30.7	0	0	07cd49a	pytest src/chatddx/portal/test/test_compose.py src/chatddx/bench
+2026-12-10T23:57:14Z	container	25.5	0	0	07cd49a	pytest -m browser src/chatddx/portal/test/test_browser.py -k 'compose or sends'
