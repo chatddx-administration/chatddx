@@ -212,9 +212,11 @@ revision its input is locked to.
 
 ## Containers for Kubernetes
 
-- **The image**: Take: built by Nix (`dockerTools.streamLayeredImage`) from `packages.default` and `packages.frontend`,
-  so that it holds the flake's closure and nothing else, with `CHATDDX_REVISION` set from the flake's revision. One
-  image; each workload names its command (see "Services and commands").
+- **The image**: Decided: a Dockerfile in kar-chatddx (`containers/chatddx/`), which its CD builds and pushes to
+  Artifactory: on Karolinska's UBI base (ubi-minimal or ubi-hardened), chatddx's Python packages installed with uv from
+  `uv.lock`, the frontend built with pnpm, and `CHATDDX_REVISION` from the chart's version. Python has to be at least
+  3.13 (`pyproject.toml`). One image; each workload names its command (see "Services and commands"). Built: a hello
+  world in its place, behind oauth2-proxy, to set up the deploy and the login.
 - **Workloads**:
   - a Deployment for `chatddx portal`, with a Service and an Ingress, the event stream unbuffered there too;
   - a Deployment for `chatddx worker`, with `terminationGracePeriodSeconds` above `WORKER_DEADLINE`, since the default
@@ -236,7 +238,7 @@ revision its input is locked to.
   (`settings.WORKER_BEAT`) can serve as its liveness.
 - **Reaching the inference hosts**: pelle, malborg and aquaman are on Kompismoln's VPN (README, "Kompismoln's hosts").
   Open: how the cluster's pods reach them.
-- Open: where the manifests live and what writes them (plain YAML in the repository, Helm, or Nix).
+- **The manifests**: kar-chatddx's Helm chart (`charts/kar-chatddx/`), which ArgoCD syncs from `deploy/kar-chatddx/<env>`.
 
 ## Open
 
