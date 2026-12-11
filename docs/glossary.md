@@ -277,8 +277,14 @@ files and chat templates they pin. `src/chatddx/inventory/inventory.py:HostSpec`
 :Include — A file of endpoints and hosts, as the engine import writes them, that an inventory takes as its own.
 `src/chatddx/inventory/inventory.py:Inventory.load`
 
+<<<<<<< signed
 :Insert — A placeholder filled at compile time: the output's schema in its guidance, or the output's or the toolset's
 guidance in the instructions or the prompt. Its text before and after appears only when what it inserts isn't empty.
+=======
+:Insert — A placeholder filled at compile time: the output's schema in its guidance, where the :Schema shown says, or
+the output's or the toolset's guidance in the instructions or the prompt. Its text before and after appears only when
+what it inserts isn't empty.
+>>>>>>> @stamp
 `src/chatddx/factors/request.py:Insert`
 
 :Instructions — A chunk that becomes the request's first message, as a system or a developer message, and may place the
@@ -403,7 +409,11 @@ brings the fork onto its head. `src/chatddx/catalog/threads.py:origin`
 :Output (answer) — What a model wrote for an item, which a view picks from. `src/chatddx/ledger/run.py:RunItem`
 
 :Output (chunk) — A chunk that says what shape the answer has and how it is enforced: a contract, a schema (needed
+<<<<<<< signed
 unless the contract is text), guidance that may show the schema, and schema ops. `src/chatddx/factors/request.py:Output`
+=======
+unless the contract is text), guidance that may show the schema, when it shows it (:Schema shown), and schema ops. `src/chatddx/factors/request.py:Output`
+>>>>>>> @stamp
 
 :Own language — A configuration's language: the one its recipe's texts are all written in, or a hand-written skeleton's.
 Cases in it, or in none, are sent as written. `src/chatddx/catalog/language.py:recipe_language`
@@ -527,6 +537,13 @@ or worker (the queue). `src/chatddx/store/migrations/`
 
 :Schema op — A named, versioned rewrite an output chunk applies to its schema at compile time, so the skeleton sends and
 shows the rewritten schema. Today the only one is `inline_refs@1`. `src/chatddx/factors/request.py:SchemaOp`
+<<<<<<< signed
+=======
+
+:Schema shown — When an output's guidance shows its schema where it inserts it: `unheld`, the default, only where
+the contract doesn't hold the answer to it, which is text's, or `always`. An output stored before it was, showing its
+schema wherever inserted, reads as `always`. `src/chatddx/factors/request.py:Output.shown_schema`
+>>>>>>> @stamp
 
 :Score — One scoring of a finished run, written as a log: what it was set to do, how each view graded each run item, and
 its finish. `src/chatddx/ledger/score.py:Score`

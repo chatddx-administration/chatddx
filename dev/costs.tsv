@@ -4060,3 +4060,23 @@
 2026-12-11T00:10:35Z	container	150.7	0	0	7896666	./dev/check.sh python-tests
 2026-12-11T00:12:30Z	container	111.0	0	0	7896666	pytest -m browser
 2026-12-11T00:12:31Z	container	115.2	0	0	7896666	./dev/check.sh browser
+2026-12-11T11:46:51Z	container	0.1	1	0	9dd3fc7	pytest -x src/chatddx/factors
+2026-12-11T11:47:09Z	container	0.7	1	0	9dd3fc7	pytest src/chatddx/factors
+2026-12-11T11:47:14Z	container	0.5	1	0	9dd3fc7	pytest src/chatddx/factors
+2026-12-11T11:47:21Z	container	0.6	0	0	9dd3fc7	pytest src/chatddx/factors
+2026-12-11T11:48:03Z	container	31.5	0	0	9dd3fc7	pytest -x src/chatddx/test src/chatddx/curation src/chatddx/scorers src/chatddx/store src/chatddx/facts src/chatddx/importers
+2026-12-11T11:48:22Z	container	4.4	0	0	9dd3fc7	pytest src/chatddx/test/test_sample.py
+2026-12-11T11:48:28Z	container	0.1	1	0	9dd3fc7	pytest src/chatddx/test/test_sample.py -k show_their
+2026-12-11T11:49:19Z	container	1.3	0	9	9dd3fc7	./dev/check.sh stamps
+2026-12-11T11:49:19Z	container	1.5	0	9	9dd3fc7	./dev/check.sh docs
+2026-12-11T11:49:22Z	container	3.8	0	9	9dd3fc7	./dev/check.sh openapi
+2026-12-11T11:49:24Z	container	6.2	0	9	9dd3fc7	./dev/check.sh locale
+2026-12-11T11:49:35Z	container	17.4	0	9	9dd3fc7	./dev/check.sh format
+2026-12-11T11:49:51Z	container	32.8	0	9	9dd3fc7	./dev/check.sh index
+2026-12-11T11:50:08Z	container	50.0	1	9	9dd3fc7	./dev/check.sh python-lint
+2026-12-11T11:52:44Z	container	205.1	0	9	9dd3fc7	pytest -n 4
+2026-12-11T11:52:44Z	container	205.9	0	9	9dd3fc7	./dev/check.sh python-tests
+2026-12-11T11:53:04Z	container	4.4	0	0	9dd3fc7	pytest src/chatddx/factors src/chatddx/test/test_sample.py
+2026-12-11T11:53:15Z	container	7.4	0	1	9dd3fc7	./dev/check.sh format
+2026-12-11T11:53:31Z	container	23.2	0	1	9dd3fc7	./dev/check.sh python-lint
+2026-12-11T11:54:08Z	container	35.6	0	0	9dd3fc7	pytest -m browser src/chatddx/portal/test/test_browser.py -k 'compose or sends or settings'

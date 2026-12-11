@@ -11,7 +11,7 @@ from chatddx.curation import DataCase, Plan, load_cases
 from chatddx.curation.plan import PLANNED_TABLES
 from chatddx.factors.base import Fingerprint, StructuralError, resolve
 from chatddx.factors.facts import ModelFacts, Refusal
-from chatddx.factors.request import Compilation, Translations, compiled
+from chatddx.factors.request import Compilation, Skeleton, Translations, compiled
 from chatddx.inventory import DirectorySource, Inventory, World
 from chatddx.rig import rig
 from chatddx.store import People, Rows
@@ -78,6 +78,25 @@ def test_the_sample_s_texts_are_english_and_translated_into_swedish() -> None:
         translations.digest
     )
     assert sample.untranslated == []
+
+
+def test_the_sample_s_plans_show_their_schema_where_they_say() -> None:
+    sample = sample_plan()
+    told = {
+        r.name: "".join(
+            str(c)
+            for c in resolve(sample.registry.get, r.digest, Skeleton)
+            .messages[0]
+            .content
+        )
+        for r in sample.stanzas
+        if r.table == "recipe" and r.name.startswith("plan")
+    }
+    assert {name: '"properties"' in text for name, text in told.items()} == {
+        "plan": False,
+        "plan-shown": True,
+        "plan-prompted": True,
+    }
 
 
 def test_the_sample_s_translations_carry_its_recipes_into_swedish() -> None:

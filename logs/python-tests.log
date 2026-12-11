@@ -1,4 +1,4 @@
-2026-12-11T00:08:04Z 7896666 ./dev/check.sh python-tests
+2026-12-11T11:49:18Z 9dd3fc7 ./dev/check.sh python-tests
 • python-tests
 ============================= test session starts ==============================
 platform linux -- Python 3.13.18, pytest-9.1.1, pluggy-1.6.0
@@ -7,18 +7,18 @@ configfile: pyproject.toml
 testpaths: dev/src, src
 plugins: xdist-3.8.0, anyio-4.15.1
 created: 4/4 workers
-4 workers [1262 items]
+4 workers [1264 items]
 
 ........................................................................ [  5%]
 ........................................................................ [ 11%]
 ........................................................................ [ 17%]
 ........................................................................ [ 22%]
-.......................................................................s [ 28%]
-sssssssssssssssssssssssssssssssss....................................... [ 34%]
-........................................................................ [ 39%]
+........................................................................ [ 28%]
+.................................................sssssssssssssssssssssss [ 34%]
+sssssssssss............................................................. [ 39%]
 ........................................................................ [ 45%]
 ........................................................................ [ 51%]
-........................................................................ [ 57%]
+........................................................................ [ 56%]
 ........................................................................ [ 62%]
 ........................................................................ [ 68%]
 ........................................................................ [ 74%]
@@ -26,10 +26,16 @@ sssssssssssssssssssssssssssssssss....................................... [ 34%]
 ........................................................................ [ 85%]
 ........................................................................ [ 91%]
 ........................................................................ [ 96%]
-......................................                                   [100%]
+........................................                                 [100%]
 ================================= slow budget ==================================
-391.1 s in 1228 tests; slow from 0.316 s on
-the quick run takes 36.6 s of it, 9%
-set up once for many tests: tmp_path_factory 0.0 s, cheap_hashing 0.0 s, shipped_test_tools 0.0 s, unsynced_commits 0.0 s, copies 0.0 s, migrated 0.8 s, curated 2.7 s, plan 0.8 s, described 0.8 s, loaded 1.3 s, ran 4.2 s, sampled 6.2 s, pytestconfig 0.0 s, parsed 1.2 s, each 0.1 s
-waited for, made ahead: db 4.0 s
-================= 1228 passed, 34 skipped in 150.21s (0:02:30) =================
+537.8 s in 1230 tests; slow from 0.425 s on
+the quick run takes 52.1 s of it, 10%
+set up once for many tests: tmp_path_factory 0.0 s, cheap_hashing 0.0 s, shipped_test_tools 0.0 s, unsynced_commits 0.0 s, copies 0.0 s, migrated 1.4 s, curated 6.3 s, described 1.7 s, plan 1.2 s, loaded 1.9 s, ran 4.6 s, sampled 7.4 s, pytestconfig 0.0 s, parsed 1.7 s, each 0.2 s
+waited for, made ahead: db 6.6 s
+mark slow: dev/src/chatddx_dev/index/test/test_frontend.py::test_a_component_s_facts_are_its_script_s_and_its_markup_s_at_their_own_lines (2.158 s)
+mark slow: dev/src/chatddx_dev/index/test/test_frontend.py::test_a_component_s_surface_is_its_props_named_after_its_file (1.689 s)
+mark slow: dev/src/chatddx_dev/index/test/test_frontend.py::test_a_module_s_facts_are_its_top_level_names_its_class_s_members_and_comments (1.985 s)
+mark slow: dev/src/chatddx_dev/index/test/test_frontend.py::test_a_module_s_surface_is_what_it_exports_its_class_s_public_members_among_it (1.750 s)
+unmark: src/chatddx/bench/test/test_writes.py::test_a_person_writes_expectations_and_hears_what_the_lints_say (0.103 s)
+unmark: src/chatddx/repl/test/test_choosing.py::test_set_model_swaps_the_model_keeping_every_pick_and_runs_under_its_handle (0.132 s)
+================= 1230 passed, 34 skipped in 204.20s (0:03:24) =================

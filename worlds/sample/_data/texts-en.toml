@@ -27,6 +27,7 @@ description = "The management plan, with its schema also shown to the model."
 fork_of = "management-plan"
 contract = { kind = "native" }
 json_schema_path = "schemas/management_plan_v1.json"
+schema_shown = "always"
 guidance = [
   """Fill in the management plan for the case.
 

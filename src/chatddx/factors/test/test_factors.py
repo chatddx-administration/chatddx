@@ -54,12 +54,14 @@ from chatddx.factors.request import (
     Message,
     NativeOutput,
     Output,
+    OutputContract,
     Passthrough,
     Prompt,
     Reasoning,
     Recipe,
     Run,
     Sampling,
+    SchemaShown,
     Segment,
     Skeleton,
     Slot,
@@ -365,7 +367,9 @@ def test_a_canary_renders_its_literal_request() -> None:
         _ = Canary(messages=(question,), body={"seed": 1})
 
 
-def test_outputs_show_their_schema(reg: Registry) -> None:
+def test_outputs_show_their_schema_where_it_isn_t_held_or_always(
+    reg: Registry,
+) -> None:
     schema: dict[str, JsonValue] = {
         "type": "object",
         "properties": {
@@ -375,42 +379,57 @@ def test_outputs_show_their_schema(reg: Registry) -> None:
     }
     shown = json.dumps(schema, indent=2, ensure_ascii=False)
     guidance = (
-        "Answer with JSON matching:\n\n",
-        Insert(insert="schema"),
-        "\n\nNo prose.",
+        "List the diagnoses.",
+        Insert(insert="schema", before="\n\nAnswer with JSON matching:\n\n"),
     )
     prompt = reg.add(Prompt(segments=(Slot(slot="vignette"),)))
     sampling = reg.add(Sampling())
 
-    output = Output(contract=NativeOutput(), json_schema=schema, guidance=guidance)
-    assert Registry().add_raw(output.digest, output.canonical) == output
-    native = compile_request(
-        Recipe(
+    def told(contract: OutputContract, schema_shown: SchemaShown) -> Skeleton:
+        output = Output(
+            contract=contract,
+            json_schema=schema,
+            guidance=guidance,
+            schema_shown=schema_shown,
+        )
+        recipe = Recipe(
             model=local_engine(reg).model,
             prompt=prompt,
             output=reg.add(output),
             sampling=sampling,
-        ),
-        reg.get,
-    )
-    assert native.messages[0].content == (
-        f"Answer with JSON matching:\n\n{shown}\n\nNo prose.",
-    )
-    assert native.output_schema == schema
+        )
+        return compile_request(recipe, reg.get)
 
-    prompted = compile_request(
-        Recipe(
-            model=local_engine(reg).model,
-            prompt=prompt,
-            output=reg.add(
-                Output(contract=TextOutput(), json_schema=schema, guidance=guidance)
-            ),
-            sampling=sampling,
-        ),
-        reg.get,
-    )
-    assert prompted.messages[0].content == native.messages[0].content
-    assert prompted.body == {}
+    bare = ("List the diagnoses.",)
+    asked = (f"List the diagnoses.\n\nAnswer with JSON matching:\n\n{shown}",)
+    native, tool, text = NativeOutput(), ToolOutput(name="answer"), TextOutput()
+    assert told(native, "unheld").messages[0].content == bare
+    assert told(tool, "unheld").messages[0].content == bare
+    assert told(text, "unheld").messages[0].content == asked
+    assert told(native, "always").messages[0].content == asked
+    assert told(tool, "always").messages[0].content == asked
+    assert told(text, "always").messages[0].content == asked
+    assert told(native, "unheld").output_schema == schema
+    assert told(text, "unheld").body == {}
+
+
+def test_an_output_stored_showing_its_schema_shows_it_always() -> None:
+    def stored(guidance: JsonValue) -> bytes:
+        doc = {
+            "contract": {"kind": "native"},
+            "guidance": guidance,
+            "json_schema": {"type": "object"},
+            "kind": "chunk.output",
+            "v": 1,
+        }
+        return json.dumps(doc).encode()
+
+    inserted = parse_component(stored(["Answer with:\n\n", {"insert": "schema"}]))
+    assert isinstance(inserted, Output)
+    assert inserted.schema_shown == "always"
+    plain = parse_component(stored("List the diagnoses."))
+    assert isinstance(plain, Output)
+    assert plain.schema_shown == "unheld"
 
 
 def test_schema_inserts_are_checked() -> None:
@@ -512,6 +531,7 @@ def test_a_traced_request_says_where_each_run_of_text_came_from(reg: Registry) -
                 contract=NativeOutput(),
                 json_schema=schema,
                 guidance=("Answer as ", Insert(insert="schema")),
+                schema_shown="always",
             )
         ),
         sampling=reg.add(Sampling()),
@@ -811,6 +831,7 @@ def test_schema_ops_inline_refs(reg: Registry) -> None:
                 contract=contract,
                 json_schema=authored,
                 guidance=shown,
+                schema_shown="always",
                 schema_ops=ops,
             )
         )
@@ -940,6 +961,7 @@ def test_translations_apply_at_compile_time(reg: Registry) -> None:
                 contract=ToolOutput(name="plan", description="The plan."),
                 json_schema=schema,
                 guidance=("Answer with:\n\n", Insert(insert="schema")),
+                schema_shown="always",
             )
         ),
         sampling=reg.add(Sampling(temperature=0)),
