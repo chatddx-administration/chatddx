@@ -4052,3 +4052,11 @@
 2026-12-10T23:56:12Z	container	7.7	0	0	07cd49a	pytest -m browser src/chatddx/portal/test/test_browser.py -k settings_are_written
 2026-12-10T23:56:47Z	container	30.7	0	0	07cd49a	pytest src/chatddx/portal/test/test_compose.py src/chatddx/bench
 2026-12-10T23:57:14Z	container	25.5	0	0	07cd49a	pytest -m browser src/chatddx/portal/test/test_browser.py -k 'compose or sends'
+2026-12-11T00:07:43Z	container	0.5	0	4	7896666	./dev/check.sh docs
+2026-12-11T00:07:49Z	container	6.8	0	4	7896666	./dev/check.sh format
+2026-12-11T00:08:03Z	container	20.6	0	4	7896666	./dev/check.sh python-lint
+2026-12-11T00:08:04Z	container	21.9	0	4	7896666	./dev/check.sh dev
+2026-12-11T00:10:35Z	container	150.3	0	0	7896666	pytest -n 4
+2026-12-11T00:10:35Z	container	150.7	0	0	7896666	./dev/check.sh python-tests
+2026-12-11T00:12:30Z	container	111.0	0	0	7896666	pytest -m browser
+2026-12-11T00:12:31Z	container	115.2	0	0	7896666	./dev/check.sh browser
