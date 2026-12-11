@@ -979,9 +979,18 @@ Raises:
 `src/chatddx/factors/request.py:Output`
 
 * `kind: Literal["chunk.output"] = "chunk.output"`
+<<<<<<< signed
+=======
+* `schema_version: ClassVar[int] = 2`
+* `upgrades: ClassVar[Mapping[int, Upgrade]] = {1: _shown_always_where_inserted}`
+>>>>>>> @stamp
 * `contract: OutputContract`
 * `json_schema: dict[str, JsonValue] | None = None`
 * `guidance: Text | None = None`
+<<<<<<< signed
+=======
+* `schema_shown: SchemaShown = "unheld"`
+>>>>>>> @stamp
 * `schema_ops: Annotated[tuple[SchemaOp, ...], AfterValidator(distinct)] = ()`
 
 Raises:
@@ -998,6 +1007,17 @@ Raises:
 
 ## `Output.output_schema` `@property`
 `src/chatddx/factors/request.py:Output.output_schema`
+<<<<<<< signed
+=======
+
+* ∟`dict[str, JsonValue] | None`
+
+## `Output.shown_schema` `@property`
+`src/chatddx/factors/request.py:Output.shown_schema`
+
+The schema its guidance's insert shows: always, or where the contract
+doesn't hold the answer to it, which is text's.
+>>>>>>> @stamp
 
 * ∟`dict[str, JsonValue] | None`
 
@@ -1466,6 +1486,14 @@ Raises:
 `src/chatddx/factors/request.py:SchemaOp`
 
 `SchemaOp = Literal["inline_refs@1"]`
+<<<<<<< signed
+=======
+
+## `SchemaShown`
+`src/chatddx/factors/request.py:SchemaShown`
+
+`SchemaShown = Literal["unheld", "always"]`
+>>>>>>> @stamp
 
 ## `Scorer` `(Component)`
 `src/chatddx/factors/scoring.py:Scorer`

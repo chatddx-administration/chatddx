@@ -25,6 +25,7 @@ from .base import (
     Resolver,
     Settings,
     StructuralError,
+    Upgrade,
     display_names,
     distinct,
     resolve,
@@ -47,6 +48,7 @@ InsertName = Literal["schema", "output_guidance", "tool_guidance"]
 # Policy: as with CleanupOp (cases.py), each op name pins one behavior; a changed
 # behavior gets a new name.
 SchemaOp = Literal["inline_refs@1"]
+SchemaShown = Literal["unheld", "always"]
 Purpose = Literal["generation", "judge"]
 
 SLOTS_BY_PURPOSE: dict[Purpose, frozenset[SlotName]] = {
@@ -291,11 +293,31 @@ _SCHEMA_OPS: dict[SchemaOp, Callable[[dict[str, JsonValue]], dict[str, JsonValue
 }
 
 
+def _inserts_schema(segment: object) -> bool:
+    match segment:
+        case dict():
+            return cast(dict[str, object], segment).get("insert") == "schema"
+        case _:
+            return False
+
+
+def _shown_always_where_inserted(doc: dict[str, object]) -> dict[str, object]:
+    guidance = doc.get("guidance")
+    if isinstance(guidance, list) and any(
+        _inserts_schema(s) for s in cast(list[object], guidance)
+    ):
+        return {**doc, "schema_shown": "always"}
+    return doc
+
+
 class Output(Component):
     kind: Literal["chunk.output"] = "chunk.output"
+    schema_version: ClassVar[int] = 2
+    upgrades: ClassVar[Mapping[int, Upgrade]] = {1: _shown_always_where_inserted}
     contract: OutputContract
     json_schema: dict[str, JsonValue] | None = None
     guidance: Text | None = None
+    schema_shown: SchemaShown = "unheld"
     schema_ops: Annotated[tuple[SchemaOp, ...], AfterValidator(distinct)] = ()
 
     @model_validator(mode="after")
@@ -331,10 +353,22 @@ class Output(Component):
             schema = _SCHEMA_OPS[op](schema)
         return schema
 
+    @property
+    def shown_schema(self) -> dict[str, JsonValue] | None:
+        """The schema its guidance's insert shows: always, or where the contract
+        doesn't hold the answer to it, which is text's."""
+        held = not isinstance(self.contract, TextOutput)
+        if held and self.schema_shown == "unheld":
+            return None
+        return self.output_schema
+
     def guidance_text(self) -> str:
         if self.guidance is None:
             return ""
-        schema = json.dumps(self.output_schema, indent=2, ensure_ascii=False)
+        shown = self.shown_schema
+        schema = (
+            "" if shown is None else json.dumps(shown, indent=2, ensure_ascii=False)
+        )
         return _fill_text(self.guidance, {"schema": schema})
 
 
@@ -1167,7 +1201,7 @@ def traced(
 
     toolset = parts.toolset
     schema: list[Run] = []
-    if (shown := output.output_schema) is not None:
+    if (shown := output.shown_schema) is not None:
         prose: list[str] = []
 
         def kept(text: str) -> str:
