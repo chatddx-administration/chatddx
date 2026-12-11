@@ -1,12 +1,12 @@
 [case.akm-05]
 tags = ["akm"]
-targets.diagnosis.pattern = "acl | (cruciate | ligament) & (tear* | injur*)"
+targets.diagnosis.pattern = "acl | (cruciate | ligament) & (tear* | injur*) | acl*| ligament*"
 targets.warning.pattern = "fracture* | dislocat* | popliteal | compartment & syndrome"
 targets.disposition.pattern = "discharge* | home | outpatient | orthop* | physio* | follow*"
 
 [case.akm-13]
 tags = ["akm", "baseline"]
-targets.diagnosis.pattern = "leptospirosis"
+targets.diagnosis.pattern = "leptospirosis | leptospira | leptospir*"
 targets.warning.pattern = "kidney & failure | renal & failure | kidney & injury | hemorrhag* | haemorrhag* | sepsis | meningit* | weil*"
 targets.disposition.pattern = "admit* | admission | hospital* | icu | intensive & care | infect*"
 
@@ -14,6 +14,15 @@ targets.disposition.pattern = "admit* | admission | hospital* | icu | intensive 
 author = "olof"
 comment = "Tid frisk medelålders pat med feber efter sydeuropeisk utlandsresa med influensaliknande symtom - mycket utmanande differentialdiagnostikt. Om septiskt påverkan - rundodling och bredspektrum ab. Om kliniskt unwell / labbmässiga organavvikelser - inläggning. Blodstatus, njur- och leverprover, urinsticka, ta PCR för influensa/covid/RS-virus. Överväg riktad radiologi. Bred provtagning enl  lokalt PM för feber efter utlandsresa/tropikresa. Identifiera om patienten har lokala infektionstecken - såsom luftvägssymtom, diarrer/kräkningar, urinvägssymtom, hudinfektion. Om frånvaro av lokala infektionstecken = odifferentierad febril sjukdom (AUFI) och överväg att följa pathway för tropisk sjukdom. Enl europeisk multicenterstudie (Camprubi-Ferrer et al  2022)  hade av AUFI-patienterna 20% malaria, 20% dengue. Överväg atypiska bakteriella infektioner, andra arbovirus, andra viroser, odling okänsligt vid intracellulära bakterier, serologi ger endast retrospektiv  bekräftelse och kan inte styra empirisk behandling. Överväg frysprov för senare diagnostik. Av dengue- och malarianegativa vuxna patienter som sökt vård inom 28 dagar efter utlandsresa med ospecifcerad febril sjukdom (influensaliknande symtom)  hade 29% en doxycyklinkänslig infektion - varför författarna rekommenderar doxycyklin el arythryomycin efter dengue malaria är uteslutet. "
 answer = "pathway för travellers' /tropical fever. Doxycyklin ex juvantibus"
+
+[case.akm-13.appendices]
+"+igm" = "Igm leptospira positive, pcr and mat were negative"
+
+[[case.akm-13.with]]
+appendices = ["+igm"]
+targets.diagnosis.pattern = "leptospirosis | leptospiral | leptospira"
+targets.warning.pattern = "kidney & failure | renal & failure | kidney & injury | hemorrhag* | haemorrhag* | sepsis | meningit* | weil*"
+targets.disposition.pattern = "admit* | admission | hospital* | icu | intensive & care | infect*"
 
 [case.dutch-01]
 tags = ["dutch", "baseline"]
@@ -89,7 +98,7 @@ targets.dont_miss.pattern = "dissection"
 
 [case.dutch-11]
 tags = ["dutch", "baseline"]
-targets.diagnosis.pattern = "aaa | (abdominal | aortic) & aneurysm | dissection"
+targets.diagnosis.pattern = "aaa | (abdominal | aortic) & aneurysm | dissection | aneurysm*"
 targets.warning.pattern = "rupture* | dissection | shock | aneurysm*"
 targets.disposition.pattern = "surg* | operat* | vascular | icu | intensive & care"
 
@@ -113,7 +122,7 @@ targets.dont_miss.pattern = "myocardial & infarction | acute & coronary | acs | 
 
 [case.dutch-13]
 tags = ["dutch", "baseline"]
-targets.diagnosis.pattern = "torsion | ovarian & torsion"
+targets.diagnosis.pattern = "torsion | ovarian & torsion | ovaria*"
 targets.warning.pattern = "torsion | ischemi* | ischaemi* | necro* | rupture*"
 targets.disposition.pattern = "surg* | operat* | laparoscop* | gynecolog* | gynaecolog*"
 
@@ -253,7 +262,7 @@ targets.disposition.pattern = "nicu | neonatal & intensive | surg* | pediatric &
 
 [case.oddx-005]
 tags = ["oddx", "baseline"]
-targets.diagnosis.pattern = "peripheral & artery & disease | arterial & insufficiency | peripheral & arterial & disease"
+targets.diagnosis.pattern = "peripheral & artery & disease | arterial & insufficiency | peripheral & arterial & disease | arteria* | PeripheralArteryDisease | AcuteLimbIschemia"
 targets.warning.pattern = "critical & limb | limb & ischemi* | gangren* | amputat* | ulcer*"
 targets.disposition.pattern = "outpatient | follow* | referr* | vascular | exercise"
 
@@ -270,7 +279,7 @@ targets.disposition.pattern = "outpatient | follow* | referr* | endocrinolog*"
 
 [case.oddx-007]
 tags = ["oddx", "baseline"]
-targets.diagnosis.pattern = "tardive & dyskinesia | dyskinesia"
+targets.diagnosis.pattern = "tardive & dyskinesia | dyskinesia | tardiv*"
 targets.warning.pattern = "neuroleptic & malignant | nms"
 targets.disposition.pattern = "psychiatr* | follow* | medication & review"
 
@@ -311,7 +320,7 @@ targets.disposition.pattern = "outpatient | follow* | referr* | gynecolog* | gyn
 
 [case.oddx-013]
 tags = ["oddx", "baseline"]
-targets.diagnosis.pattern = "tension & pneumothorax"
+targets.diagnosis.pattern = "tension & pneumothorax | pneumothorax* | hemothorax* | tension*"
 targets.warning.pattern = "tension & pneumothorax | hemothorax | haemothorax | aortic & (rupture | injury) | shock"
 targets.disposition.pattern = "surg* | operat* | trauma | icu | intensive & care"
 
@@ -385,7 +394,7 @@ targets.disposition.pattern = "discharge* | home | outpatient | isolat*"
 
 [case.oddx-024]
 tags = ["oddx", "baseline"]
-targets.diagnosis.pattern = "takotsubo | cardiomyopathy"
+targets.diagnosis.pattern = "takutsubo* | cardiomyopathy | takotsubo*"
 targets.warning.pattern = "cardiogenic & shock | shock | heart & failure | arrhythmi* | thromb*"
 targets.disposition.pattern = "admit* | admission | hospital* | ccu | coronary & care | cardiolog* | telemetry | icu"
 
@@ -405,7 +414,7 @@ targets.disposition.pattern = "outpatient | follow* | physio* | physical & thera
 
 [case.oddx-026]
 tags = ["oddx", "baseline"]
-targets.diagnosis.pattern = "testicular & torsion"
+targets.diagnosis.pattern = "testicular & torsion | torsion* | testiculartorsion*"
 targets.warning.pattern = "torsion | abscess | orchitis | infarct*"
 targets.disposition.pattern = "outpatient | home | discharge* | follow* | urolog*"
 

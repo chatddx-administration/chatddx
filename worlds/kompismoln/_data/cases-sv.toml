@@ -1,6 +1,6 @@
 [case.akm-01]
 tags = ["akm"]
-targets.diagnosis.pattern = "copd | (exacerbation | obstructive) & pulmonary"
+targets.diagnosis.pattern = "copd | (exacerbation | obstructive) & pulmonary | KOL | hypoventilation "
 targets.warning.pattern = "respiratory & failure | hypercapni* | airway | intubat* | andningssvikt | intuber*"
 targets.disposition.pattern = "icu | intensive & care | iva | intensivvård*"
 
@@ -18,7 +18,7 @@ varning för de-skill konsultation.'''
 
 [case.akm-02]
 tags = ["akm"]
-targets.diagnosis.pattern = "psychosis | psychotic | psykos | psykotisk"
+targets.diagnosis.pattern = "psychosis | psychotic | psykos | psykotisk | psykose"
 targets.warning.pattern = "encephalit* | autoimmune | nmda | suicid* | catatoni*"
 targets.disposition.pattern = "psychiatr* | psykiatri* | neurolog* | admit* | admission | hospital*"
 targets.dont_miss.pattern = "encephalit* | encefalit* | nmda | autoimmun*"
@@ -45,7 +45,7 @@ targets.disposition.pattern = "admit* | admission | hospital* | inlägg* | vård
 tags = ["akm"]
 targets.diagnosis.pattern = "epidural & abscess | abscess | compression | discitis | epiduralabscess"
 targets.warning.pattern = "cord & compression | compression | paralys* | cauda | sepsis | ryggmärgskompression"
-targets.disposition.pattern = "surg* | operat* | neurosurg* | decompress* | neurokirurg*"
+targets.disposition.pattern = "mri* | surg* | operat* | neurosurg* | decompress* | neurokirurg*| antibiot* "
 
 [case.akm-08]
 tags = ["akm"]
@@ -55,13 +55,13 @@ targets.disposition.pattern = "admit* | admission | hospital* | neurosurg* | neu
 
 [case.akm-09]
 tags = ["akm"]
-targets.diagnosis.pattern = "ileus | tarmvred | obstruction | obstruktion"
+targets.diagnosis.pattern = "ileus | tarmvred | obstruction | obstruktion*"
 targets.warning.pattern = "ischemi* | ischaemi* | strangulat* | perforat* | volvulus | necro*"
 targets.disposition.pattern = "surg* | operat* | laparotom* | kirurg* | operation"
 
 [case.akm-10]
 tags = ["akm"]
-targets.diagnosis.pattern = "scad | dissection | dissektion"
+targets.diagnosis.pattern = "scad | dissection | dissektion | koronararterie-ruptur"
 targets.warning.pattern = "stemi | st & elevation | myocardial & infarction | dissection | hjärtinfarkt"
 targets.disposition.pattern = "cath* | pci | angiograph* | angiografi | ccu | coronary & care | hia | hjärtintensiv*"
 
@@ -108,7 +108,7 @@ targets.disposition.pattern = "surg* | operat* | laparotom* | kirurg* | operatio
 
 [case.akm-17]
 tags = ["akm", "baseline"]
-targets.diagnosis.pattern = "porfyri"
+targets.diagnosis.pattern = "porfyri | porfiri* | porphyria"
 targets.warning.pattern = "paralys* | respiratory & failure | seizure* | hyponatrem* | neuropath* | förlamning"
 targets.disposition.pattern = "admit* | admission | hospital* | inlägg* | vårdavdelning"
 
@@ -128,13 +128,13 @@ targets.disposition.pattern = "admit* | admission | hospital* | infect* | infekt
 
 [case.akm-19]
 tags = ["akm"]
-targets.diagnosis.pattern = "meningit*"
+targets.diagnosis.pattern = "meningit* | mening*"
 targets.warning.pattern = "meningit* | encephalit* | sepsis | septic | herniat*"
 targets.disposition.pattern = "admit* | admission | hospital* | icu | intensive & care | iva | intensivvård* | infekt*"
 
 [case.akm-20]
 tags = ["akm", "baseline"]
-targets.diagnosis.pattern = "viral & meningit* | meningit*"
+targets.diagnosis.pattern = "viral & meningit* | mening*"
 targets.warning.pattern = "encephalit* | herpes | hsv | bacterial & meningit*"
 targets.disposition.pattern = "admit* | admission | hospital* | infect* | infekt* | inlägg* | vårdavdelning"
 
