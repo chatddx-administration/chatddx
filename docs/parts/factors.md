@@ -60,12 +60,8 @@ recipe, the compiler (`src/chatddx/rig.py:rig`), the facts when they were used a
    (:Land), and the level whose recommended sampling it follows. Facts are needed only for an intent.
 2. Each text the recipe's chunks and appendix layout hold (`texts`) goes through one translation: none unless a language
    is asked for, and then every text must have an entry in it (`untranslated`).
-<<<<<<< signed
-3. The guidance is placed, inserted (:Insert) or by the policy in `compile_request`.
-=======
 3. The guidance is placed, inserted (:Insert) or by the policy in `compile_request`, its schema inserted where the
    :Schema shown says.
->>>>>>> @stamp
 4. The messages: the instructions as a system or developer message, the few-shot examples, and the prompt as the user's.
 5. The body: the passthrough, then what compiling manages over it: sampling, over the recommended values when it follows
    them; reasoning, as its level lands or as the chunk sets it; the toolset's tools, with `tool_choice` auto; and the

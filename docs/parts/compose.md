@@ -35,13 +35,9 @@ query (`schemas.Varying`, its parts, `head`, `under`, `tag`).
     (`src/chatddx/portal/compose.py:_facts`):
     - **Model**, picked, saying whether its facts work out reasoning levels and recommended sampling.
     - **The answer**, the output's contract: native, a tool call or text, a contract its facts refuse saying why, its
-<<<<<<< signed
-      default marked; the schema the first two need, and that text may have, to read JSON out of it.
-=======
       default marked; the schema the first two need, and that text may have, to read JSON out of it. Text shows the
-      model its schema only where the output guidance inserts it, so a schema it doesn't is said not to be shown, with
-      a button inserting it at the guidance's end, as **What it sends** says too.
->>>>>>> @stamp
+      model its schema only where the output guidance inserts it, so a schema it doesn't is said not to be shown, with a
+      button inserting it at the guidance's end, as **What it sends** says too.
     - **Reasoning**: as the model does (none), by level, saying where the level lands, or by hand, with an effort and
       chat template arguments; a reasoning token budget either way, unless its facts refuse one.
     - **Sampling**: recommended for the level reasoning lands at, the values it recommends as placeholders, or the
