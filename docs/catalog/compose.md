@@ -330,13 +330,10 @@ the answer's schema
 ```
 
 ```
-<<<<<<< signed
-=======
 the answer's schema isn't shown to the model
 ```
 
 ```
->>>>>>> @stamp
 Tool guidance
 ```
 
@@ -437,13 +434,10 @@ Inline the schema's $refs (inline_refs@1)
 ```
 
 ```
-<<<<<<< signed
-=======
 insert into the output guidance
 ```
 
 ```
->>>>>>> @stamp
 Lands at %(level)s.
 ```
 
@@ -541,13 +535,10 @@ the answer
 
 ```
 the answer's schema
-<<<<<<< signed
-=======
 ```
 
 ```
 the answer's schema isn't shown to the model
->>>>>>> @stamp
 ```
 
 ```

@@ -114,7 +114,24 @@ merge() {
   git rev-parse --short "$MAIN"
 }
 
+prune() {
+  as.sh "$CHATDDX_DEV" git fetch -q --prune origin '+refs/heads/*:refs/remotes/origin/*' '+refs/stamped/*:refs/stamped/*'
+  local ref branch orphans=()
+  while read -r ref; do
+    branch=${ref#refs/stamped/}
+    git show-ref --verify -q "refs/heads/$branch" && continue
+    git show-ref --verify -q "refs/remotes/origin/$branch" && continue
+    orphans+=("$ref")
+  done < <(git for-each-ref --format='%(refname)' refs/stamped/)
+  ((${#orphans[@]})) || return 0
+  for ref in "${orphans[@]}"; do
+    printf 'orphaned: %s  %s\n' "$ref" "$(git log -1 --format='%h %s' "$ref")" >&2
+  done
+  as.sh "$CHATDDX_DEV" git push -q origin --delete "${orphans[@]}"
+  for ref in "${orphans[@]}"; do git update-ref -d "$ref"; done
+}
+
 case "${1:-}" in
-fetch | stamp | merge) "$@" ;;
-*) die "usage: ./dev/operator.sh {fetch [branch] | stamp [message] | merge [branch]}" ;;
+fetch | stamp | merge | prune) "$@" ;;
+*) die "usage: ./dev/operator.sh {fetch [branch] | stamp [message] | merge [branch] | prune}" ;;
 esac

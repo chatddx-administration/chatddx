@@ -680,14 +680,11 @@ run them, the giftbag left out unless asked for.
 
 * ∟`None`
 
-<<<<<<< signed
-=======
 ## `test_the_sample_s_plans_show_their_schema_where_they_say`
 `src/chatddx/test/test_sample.py:test_the_sample_s_plans_show_their_schema_where_they_say`
 
 * ∟`None`
 
->>>>>>> @stamp
 ## `test_the_sample_s_texts_are_english_and_translated_into_swedish`
 `src/chatddx/test/test_sample.py:test_the_sample_s_texts_are_english_and_translated_into_swedish`
 
