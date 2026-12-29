@@ -55,6 +55,11 @@ Finds:
 
 `PROBE_EVERY = timedelta(seconds=15)`
 
+## `PROBE_OFFLINE_EVERY`
+`src/chatddx/settings.py:PROBE_OFFLINE_EVERY`
+
+`PROBE_OFFLINE_EVERY = timedelta(minutes=5)`
+
 ## `PROBE_TIMEOUT`
 `src/chatddx/settings.py:PROBE_TIMEOUT`
 

@@ -325,7 +325,9 @@ Raises:
 
 Which of an inventory's local endpoints serve their engine now, as each last
 answered. Remote endpoints aren't asked, nor any before `start`: either is taken to
-be online, for the gate to confirm as a run starts.
+be online, for the gate to confirm as a run starts. An endpoint online is asked
+every `every`, one offline after twice as long as the time before, up to
+`offline_every`.
 
 * `inventory: Inventory`
 
@@ -335,6 +337,7 @@ be online, for the gate to confirm as a run starts.
 * `inventory: Inventory`
 * `every: timedelta = settings.PROBE_EVERY`
 * `timeout: timedelta = settings.PROBE_TIMEOUT`
+* `offline_every: timedelta = settings.PROBE_OFFLINE_EVERY`
 
 ## `Online.offline`
 `src/chatddx/runner/online.py:Online.offline`
@@ -370,6 +373,16 @@ every `every` on a thread of its own, till `stop`.
 ## `Online.stop`
 `src/chatddx/runner/online.py:Online.stop`
 
+* ∟`None`
+
+## `Online.tick`
+`src/chatddx/runner/online.py:Online.tick`
+
+Asks, all at once, the local endpoints whose time to be asked again has come
+by `now`, on the clock of `time.monotonic`. Costs a request to each, of `timeout`
+at most.
+
+* `now: float`
 * ∟`None`
 
 ## `Outcome`

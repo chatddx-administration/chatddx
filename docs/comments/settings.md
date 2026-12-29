@@ -18,7 +18,15 @@ Written by `chatddx-dev index` from the comments in `[parts.settings]`'s code in
 ```
 # Policy: how often, and how long at most, each local endpoint is asked whether it serves
 # its engine now (src/chatddx/runner/online.py:Online), so that a model a host swaps out
-# is offline within a probe and online again once swapped back.
+# is offline within a probe, and online again within PROBE_OFFLINE_EVERY once swapped back.
+```
+
+## `src/chatddx/settings.py:PROBE_OFFLINE_EVERY`
+
+```
+# Policy: how long at most an endpoint offline waits to be asked again, as each answer it
+# doesn't give doubles its wait: a server that is off, as o11n can declare one, is asked
+# about every 5 minutes by each process rather than every PROBE_EVERY.
 ```
 
 ## `src/chatddx/settings.py:SERVE_GRACE`

@@ -32,3 +32,39 @@ def test_a_local_endpoint_is_offline_till_it_serves_its_engine(
         assert online.offline(MISTRAL) is None
         assert online.offline(QWEN) is not None
     online.stop()
+
+
+def test_an_endpoint_offline_is_asked_less_often_till_it_serves_again(
+    inventory: Inventory, plan: Plan
+) -> None:
+    online = Online(
+        inventory, timedelta(seconds=15), timedelta(seconds=1), timedelta(seconds=60)
+    )
+    asked: list[str] = []
+    ask = online._asked  # pyright: ignore[reportPrivateUsage]
+
+    def counted(endpoint: str) -> str | None:
+        asked.append(endpoint)
+        return ask(endpoint)
+
+    online._asked = counted  # pyright: ignore[reportPrivateUsage]
+
+    def ticks(start: float, seconds: range) -> list[int]:
+        """The seconds after `start`, ticked each in turn, at which MISTRAL was asked."""
+        at: list[int] = []
+        for second in seconds:
+            asked.clear()
+            online.tick(start + second)
+            if MISTRAL in asked:
+                at.append(second)
+        return at
+
+    with faked(inventory, plan.registry.get, QWEN):
+        online.start(plan.registry.get)
+        online.stop()
+        start = online._due[QWEN] - 15  # pyright: ignore[reportPrivateUsage]
+        assert online.offline(MISTRAL) is not None
+        assert ticks(start, range(15, 225, 15)) == [30, 90, 150, 210]
+    with faked(inventory, plan.registry.get, MISTRAL):
+        assert ticks(start, range(225, 300, 15)) == [270, 285]
+        assert online.offline(MISTRAL) is None

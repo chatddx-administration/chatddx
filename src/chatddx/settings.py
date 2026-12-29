@@ -36,9 +36,13 @@ WORKER_LOST = timedelta(seconds=10)
 WORKER_DEADLINE = timedelta(seconds=60)
 # Policy: how often, and how long at most, each local endpoint is asked whether it serves
 # its engine now (src/chatddx/runner/online.py:Online), so that a model a host swaps out
-# is offline within a probe and online again once swapped back.
+# is offline within a probe, and online again within PROBE_OFFLINE_EVERY once swapped back.
 PROBE_EVERY = timedelta(seconds=15)
 PROBE_TIMEOUT = timedelta(seconds=3)
+# Policy: how long at most an endpoint offline waits to be asked again, as each answer it
+# doesn't give doubles its wait: a server that is off, as o11n can declare one, is asked
+# about every 5 minutes by each process rather than every PROBE_EVERY.
+PROBE_OFFLINE_EVERY = timedelta(minutes=5)
 # Policy: bounds a worker's threads, and its connections at 1 + 2 per job
 # (src/chatddx/worker/worker.py:Worker._work).
 WORKER_JOBS = 8

@@ -68,6 +68,20 @@ Written by `chatddx-dev index` from the comments in `[parts.runner]`'s code in `
 # Policy: slow enough that calls sent together overlap: a fake answer is some 40 tokens.
 ```
 
+## `src/chatddx/runner/test/test_online.py:test_an_endpoint_offline_is_asked_less_often_till_it_serves_again`
+
+```
+# pyright: ignore[reportPrivateUsage]
+```
+
+```
+# pyright: ignore[reportPrivateUsage]
+```
+
+```
+# pyright: ignore[reportPrivateUsage]
+```
+
 ## `src/chatddx/runner/test/test_score.py:scoring_of`
 
 ```
