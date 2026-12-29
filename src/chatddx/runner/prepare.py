@@ -10,7 +10,7 @@ from chatddx.factors.base import (
     resolve,
 )
 from chatddx.factors.cases import Case, Prepared, prepare_case
-from chatddx.factors.engine import served_model_name
+from chatddx.factors.engine import dialect_of, served_model_name
 from chatddx.factors.request import AppendixLayout, Skeleton
 from chatddx.factors.trial import Trial
 from chatddx.inventory import Inventory
@@ -50,6 +50,7 @@ class Items:
             model=served_model_name(self.trial.engine, self._get),
             seed=seed,
             fills=prepared.fills,
+            dialect=dialect_of(self.trial.engine, self._get),
         )
         return PreparedItem(key, seed, prepared.fingerprint, body, prepared.findings)
 

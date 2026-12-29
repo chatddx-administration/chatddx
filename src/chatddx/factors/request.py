@@ -30,7 +30,7 @@ from .base import (
     resolve,
     sorted_keys,
 )
-from .engine import ModelRef, model_of
+from .engine import Dialect, ModelRef, model_of
 from .facts import (
     Effort,
     FactsRef,
@@ -383,7 +383,7 @@ class Sampling(Component):
 
 class Reasoning(Component):
     kind: Literal["chunk.reasoning"] = "chunk.reasoning"
-    effort: Literal["none", "minimal", "low", "medium", "high"] | None = None
+    effort: Literal["none", "minimal", "low", "medium", "high", "xhigh"] | None = None
     thinking_token_budget: int | None = Field(default=None, ge=0)
     chat_template_kwargs: Settings = Field(default_factory=dict)
     level: Effort | None = None
@@ -629,6 +629,7 @@ class Skeleton(Component):
         seed: int | None,
         fills: Mapping[SlotName, str],
         return_token_ids: bool = True,
+        dialect: Dialect = "vllm",
     ) -> dict[str, JsonValue]:
         slots = {
             s.slot for m in self.messages for s in m.content if isinstance(s, Slot)
@@ -642,9 +643,22 @@ class Skeleton(Component):
         body: dict[str, JsonValue] = {"model": model, "messages": messages, **self.body}
         if seed is not None and not self.greedy:
             body["seed"] = seed
+        if dialect == "openai":
+            return _unstrict(body)
         if return_token_ids:
             body["return_token_ids"] = True
         return body
+
+
+# Accommodating for OpenAI's API, whose strict mode refuses a schema that leaves a
+# property optional or an object open.
+def _unstrict(body: dict[str, JsonValue]) -> dict[str, JsonValue]:
+    match body.get("response_format"):
+        case {"type": "json_schema", "json_schema": dict() as held} as asked:
+            loose: JsonValue = {**held, "strict": False}
+            return {**body, "response_format": {**asked, "json_schema": loose}}
+        case _:
+            return body
 
 
 SkeletonRef = Annotated[Digest, RefTo("skeleton")]

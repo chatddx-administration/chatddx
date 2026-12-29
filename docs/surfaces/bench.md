@@ -708,6 +708,11 @@ formatting set aside, both None where it answered nothing.
 
 * ∟`str`
 
+## `Endpoint.remote` `@property`
+`src/chatddx/bench/model.py:Endpoint.remote`
+
+* ∟`bool`
+
 ## `Estimate` `@dataclass(frozen=True)`
 `src/chatddx/bench/breakdown.py:Estimate`
 

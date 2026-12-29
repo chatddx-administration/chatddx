@@ -12,7 +12,7 @@ from chatddx.catalog import Subject, read
 from chatddx.curation import Plan
 from chatddx.factors.base import Code, Fingerprint, resolve
 from chatddx.factors.cases import Case, Vignette, prepare_case
-from chatddx.factors.engine import LocalEngine
+from chatddx.factors.engine import LocalEngine, RemoteEngine, RemoteModel
 from chatddx.factors.request import (
     Compilation,
     Skeleton,
@@ -24,6 +24,8 @@ from chatddx.factors.request import (
 from chatddx.factors.response import tool_calls
 from chatddx.factors.trial import Canary, CanarySet, Execution, Trial, replicates
 from chatddx.fake_vllm.script import Script, Turn
+from chatddx.fake_vllm.served import Served
+from chatddx.fake_vllm.server import serving
 from chatddx.identity import Person
 from chatddx.inventory import DirectorySource, Inventory
 from chatddx.ledger import (
@@ -46,6 +48,7 @@ from chatddx.runner.events import (
     ToolRan,
 )
 from chatddx.runner.gate import Refused
+from chatddx.runner.prepare import rendered_again
 from chatddx.runner.run import Runner
 from chatddx.runner.send import STOPPED, Delta, Halt, send
 from chatddx.runner.test.helpers import CASES, rows, trial
@@ -56,6 +59,7 @@ from chatddx.test.helpers import connect
 from chatddx.test.world import (
     GPT_OSS,
     LINES,
+    NATIVE,
     NATIVE_TOOLS,
     QWEN,
     TOOL_ANSWER,
@@ -281,6 +285,34 @@ def test_nothing_is_sent_or_written_where_the_gate_refuses(
     )
     assert "tools can't be cleared yet" in refused(trial(plan, NATIVE_TOOLS), QWEN)
     assert rows(db, "run_stage") == 0
+
+
+def test_an_engine_of_openai_s_dialect_is_asked_in_it(
+    conn: Connection, inventory: Inventory, alice: Person, plan: Plan
+) -> None:
+    model = plan.registry.add(RemoteModel(provider="openai", name="gpt"))
+    engine = plan.registry.add(RemoteEngine(model=model, dialect="openai"))
+    spec = inventory.endpoint(QWEN).model_copy(update={"engine": engine, "host": None})
+    at = inventory.model_copy(update={"endpoints": {**inventory.endpoints, QWEN: spec}})
+    made = trial(plan, NATIVE, cases=("noted",), seeds=(7,)).model_copy(
+        update={"engine": engine}
+    )
+    canaries = CanarySet(
+        canaries=(Canary(messages=({"role": "user", "content": "2+2?"},)),)
+    )
+    argv = ["--host", "127.0.0.1", "--port", str(spec.url.port)]
+    with serving([Served.of("gpt", argv)]):
+        running = Runner(conn, at, alice).start(
+            made, plan.registry, QWEN, canaries=canaries, verify_at=("start",)
+        )
+        running.send()
+        _ = running.finish()
+    run = Store(conn).run(running.run)
+    [item], [canary] = run.items, run.canaries
+    assert (item.call.status, canary.call.status) == (200, 200)
+    for call in (item.call, canary.call):
+        assert call.response is not None and "prompt_token_ids" not in call.response
+    assert rendered_again(conn, at, run) == {item.key: None}
 
 
 @pytest.mark.usefixtures("fake")

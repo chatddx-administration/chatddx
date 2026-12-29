@@ -647,6 +647,11 @@ run them, the giftbag left out unless asked for.
 * `pytestconfig: pytest.Config`
 * ∟`None`
 
+## `test_openai_s_models_are_olof_s_and_alex_s_at_kompismoln`
+`src/chatddx/test/test_sample.py:test_openai_s_models_are_olof_s_and_alex_s_at_kompismoln`
+
+* ∟`None`
+
 ## `test_padding_is_told_from_a_line_s_indent_and_an_f_string_s_values`
 `src/chatddx/test/test_tests.py:test_padding_is_told_from_a_line_s_indent_and_an_f_string_s_values`
 

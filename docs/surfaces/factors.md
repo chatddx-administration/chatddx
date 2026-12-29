@@ -124,6 +124,7 @@ Raises:
 * `*`
 * `model: str`
 * `return_token_ids: bool = True`
+* `dialect: Dialect = "vllm"`
 * ∟`dict[str, JsonValue]`
 
 ## `CanarySet` `(Component)`
@@ -335,6 +336,18 @@ Raises:
 `src/chatddx/factors/facts.py:ContractFact`
 
 * `note: str | None = None`
+
+## `Dialect`
+`src/chatddx/factors/engine.py:Dialect`
+
+`Dialect = Literal["vllm", "openai"]`
+
+## `dialect_of`
+`src/chatddx/factors/engine.py:dialect_of`
+
+* `engine: str`
+* `get: Resolver`
+* ∟`Dialect`
 
 ## `Digest`
 `src/chatddx/factors/base.py:Digest`
@@ -774,21 +787,22 @@ Finds:
 5. `expectation_schema.invalid`: `message` (through `_expectation_schema`)
 6. `expectation.unchecked`: `"a $ref in the schema can't be resolved: %(ref)s"` (from `Unresolvable`, through `_expectation`)
 7. `expectation.invalid`: `"{_where(error)}: {error.message}{more}"` (through `_expectation`)
-8. `schema.ref_unverified`: `"the schema has $ref, which this engine isn't known to resolve; inline_refs@1 removes them"` (through `_pair`)
-9. `schema.ref_unverified`: `"the parameters of tool %(tool)s have $ref, which this engine isn't known to resolve"` (through `_pair`)
-10. `vllm.temperature_clamped`: `"vLLM %(version)s raises temperature %(temperature)s to 0.01"` (through `_pair`)
-11. `vllm.thinking_budget_refused`: `"vLLM %(version)s refuses thinking_token_budget without --reasoning-parser or --reasoning-config"` (through `_pair`)
-12. `vllm.tools_refused`: `"vLLM %(version)s refuses tool_choice %(choice)s without --enable-auto-tool-choice and --tool-call-parser, or doesn't constrain it for harmony and Mistral"` (through `_pair`)
-13. `vllm.native_tools_uncallable`: `"vLLM %(version)s constrains tool_choice auto to response_format, so no tool can be called"` (through `_pair`)
-14. `vllm.tool_unconstrained`: `"vLLM %(version)s doesn't constrain tool_choice %(choice)s with --tool-call-parser=%(parser)s, so the tool may go uncalled"` (through `_pair`)
-15. `vllm.grammar_before_reasoning`: `"vLLM %(version)s constrains from the first token without --reasoning-parser or with include_reasoning false, so no reasoning comes first"` (`{"warning" if reasons else "info"}`, through `_pair`)
-16. `vllm.grammar_after_reasoning`: `"vLLM %(version)s constrains only after reasoning with --reasoning-parser=gemma4, so an answer without reasoning is unconstrained"` (through `_pair`)
-17. `trial.engine_unmatched`: `"the skeleton is worked out for %(worked)s, but the engine serves %(serves)s"` (through `_made_for`)
-18. `judge.model_unmatched`: `"the skeleton is worked out for %(worked)s, but the judge's model is %(serves)s"` (through `_made_for`)
-19. `language.unknown`: `"the request's language is unknown"` (`info`, through `_languages`)
-20. `language.unknown`: `"the language of %(unknown)s of %(num)s cases is unknown"` (`info`, through `_languages`)
-21. `language.mixed`: `"the request is %(language)s, but %(num)s of %(cases)s cases is %(languages)s" / "the request is %(language)s, but %(num)s of %(cases)s cases are %(languages)s"` (through `_languages`)
-22. `judge.greedy_seeds`: `"the judge is greedy, so its %(num)s seeds send the same request"` (through `_judge`)
+8. `openai.settings_refused`: `"OpenAI's API may refuse %(settings)s, which the configuration sends"` (through `_pair`)
+9. `schema.ref_unverified`: `"the schema has $ref, which this engine isn't known to resolve; inline_refs@1 removes them"` (through `_pair`)
+10. `schema.ref_unverified`: `"the parameters of tool %(tool)s have $ref, which this engine isn't known to resolve"` (through `_pair`)
+11. `vllm.temperature_clamped`: `"vLLM %(version)s raises temperature %(temperature)s to 0.01"` (through `_pair`)
+12. `vllm.thinking_budget_refused`: `"vLLM %(version)s refuses thinking_token_budget without --reasoning-parser or --reasoning-config"` (through `_pair`)
+13. `vllm.tools_refused`: `"vLLM %(version)s refuses tool_choice %(choice)s without --enable-auto-tool-choice and --tool-call-parser, or doesn't constrain it for harmony and Mistral"` (through `_pair`)
+14. `vllm.native_tools_uncallable`: `"vLLM %(version)s constrains tool_choice auto to response_format, so no tool can be called"` (through `_pair`)
+15. `vllm.tool_unconstrained`: `"vLLM %(version)s doesn't constrain tool_choice %(choice)s with --tool-call-parser=%(parser)s, so the tool may go uncalled"` (through `_pair`)
+16. `vllm.grammar_before_reasoning`: `"vLLM %(version)s constrains from the first token without --reasoning-parser or with include_reasoning false, so no reasoning comes first"` (`{"warning" if reasons else "info"}`, through `_pair`)
+17. `vllm.grammar_after_reasoning`: `"vLLM %(version)s constrains only after reasoning with --reasoning-parser=gemma4, so an answer without reasoning is unconstrained"` (through `_pair`)
+18. `trial.engine_unmatched`: `"the skeleton is worked out for %(worked)s, but the engine serves %(serves)s"` (through `_made_for`)
+19. `judge.model_unmatched`: `"the skeleton is worked out for %(worked)s, but the judge's model is %(serves)s"` (through `_made_for`)
+20. `language.unknown`: `"the request's language is unknown"` (`info`, through `_languages`)
+21. `language.unknown`: `"the language of %(unknown)s of %(num)s cases is unknown"` (`info`, through `_languages`)
+22. `language.mixed`: `"the request is %(language)s, but %(num)s of %(cases)s cases is %(languages)s" / "the request is %(language)s, but %(num)s of %(cases)s cases are %(languages)s"` (through `_languages`)
+23. `judge.greedy_seeds`: `"the judge is greedy, so its %(num)s seeds send the same request"` (through `_judge`)
 
 ## `LINTED`
 `src/chatddx/factors/engine.py:LINTED`
@@ -1132,7 +1146,7 @@ an object or an array: what a metric reads as it is written, not as its JSON.
 `src/chatddx/factors/request.py:Reasoning`
 
 * `kind: Literal["chunk.reasoning"] = "chunk.reasoning"`
-* `effort: Literal["none", "minimal", "low", "medium", "high"] | None = None`
+* `effort: Literal["none", "minimal", "low", "medium", "high", "xhigh"] | None = None`
 * `thinking_token_budget: int | None = Field(default=None, ge=0)`
 * `chat_template_kwargs: Settings = Field(default_factory=dict)`
 * `level: Effort | None = None`
@@ -1334,6 +1348,7 @@ holds it; every other translation is kept.
 
 * `kind: Literal["engine.remote"] = "engine.remote"`
 * `api: Api = "chat.completions"`
+* `dialect: Dialect = "vllm"`
 * `model: RemoteModelRef`
 
 ## `RemoteModel` `(Component)`
@@ -1615,6 +1630,7 @@ Raises:
 * `seed: int | None`
 * `fills: Mapping[SlotName, str]`
 * `return_token_ids: bool = True`
+* `dialect: Dialect = "vllm"`
 * ∟`dict[str, JsonValue]`
 
 Raises:
@@ -1961,5 +1977,5 @@ cause through the portal, which is passed on as it comes rather than said.
 ## `Writes` `(Frozen)`
 `src/chatddx/factors/facts.py:Writes`
 
-* `effort: Literal["none", "minimal", "low", "medium", "high"] | None = None`
+* `effort: Literal["none", "minimal", "low", "medium", "high", "xhigh"] | None = None`
 * `chat_template_kwargs: Settings = Field(default_factory=dict)`

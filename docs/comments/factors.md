@@ -145,6 +145,13 @@ Written by `chatddx-dev index` from the comments in `[parts.factors]`'s code in 
 # gatherings, and src/chatddx/factors/gathering.py:CENTER_KINDS holds all but gatherings.
 ```
 
+## `src/chatddx/factors/lint.py:_openai_takes`
+
+```
+# Provenance: OpenAI's migration guides for GPT-6.1 and GPT-6.2: Chat Completions takes
+# temperature and top_p only without reasoning, and tools of GPT-6 Luna alone, likewise.
+```
+
 ## `src/chatddx/factors/lint.py:_TAGGED_034`
 
 ```
@@ -161,6 +168,13 @@ Written by `chatddx-dev index` from the comments in `[parts.factors]`'s code in 
 # Accommodating for vLLM 0.34, where reasoning_effort sets enable_thinking unless the
 # request's chat_template_kwargs do, and the server's --default-chat-template-kwargs
 # lie under both (docs/vllm.md, "Reasoning effort").
+```
+
+## `src/chatddx/factors/request.py:_unstrict`
+
+```
+# Accommodating for OpenAI's API, whose strict mode refuses a schema that leaves a
+# property optional or an object open.
 ```
 
 ## `src/chatddx/factors/request.py:BYPASS_KEYS`

@@ -20,7 +20,7 @@ from chatddx.factors.base import (
 )
 from chatddx.factors.bundle import Registry
 from chatddx.factors.cases import Appendix, Case, CleanupOp, Vignette
-from chatddx.factors.engine import Model, model_of, served_model_name
+from chatddx.factors.engine import Model, dialect_of, model_of, served_model_name
 from chatddx.factors.facts import Landing, ModelFacts
 from chatddx.factors.request import (
     RECIPE_PARTS,
@@ -84,7 +84,7 @@ class Seen:
     ) -> None:
         self.conn: Connection = conn
         self.person: Person = person
-        self.inventory: Inventory = inventory
+        self.inventory: Inventory = inventory.open_to(person.login)
         self.group: Group | None = group
         self.online: Online | None = online
         self.store: Store = Store(conn)
@@ -313,7 +313,10 @@ class Seen:
                 found.append((handle, self.served(handle)))
             except ValueError:
                 found.append((handle, None))
-        return sorted(found, key=lambda f: f[0].name)
+        # Policy: those served elsewhere last, as the first is what a page picks unasked.
+        return sorted(
+            found, key=lambda f: (f[1] is not None and f[1].remote, f[0].name)
+        )
 
     def served(self, handle: Handle) -> Endpoint:
         if handle.deleted:
@@ -525,7 +528,10 @@ class Seen:
     ) -> dict[str, JsonValue]:
         model = MODEL if engine is None else served_model_name(engine, self.store.get)
         return self.skeleton(variation).render(
-            model=model, seed=seed, fills=PLACEHOLDERS
+            model=model,
+            seed=seed,
+            fills=PLACEHOLDERS,
+            dialect="vllm" if engine is None else dialect_of(engine, self.store.get),
         )
 
     def findings(

@@ -6,7 +6,7 @@ from pydantic import JsonValue
 from chatddx.catalog import LANGUAGE_KINDS, About, Subject, read, threads, titles
 from chatddx.catalog.language import recipe_language
 from chatddx.factors.base import Component, Resolver
-from chatddx.factors.engine import served_model_name
+from chatddx.factors.engine import dialect_of, served_model_name
 from chatddx.factors.request import (
     CHUNK_PARTS,
     Recipe,
@@ -98,7 +98,11 @@ def preview(
         "appendices": made.skeleton.appendix_layout.join(list(APPENDICES)),
     }
     request = made.skeleton.render(
-        model=name, seed=None, fills=fills, return_token_ids=False
+        model=name,
+        seed=None,
+        fills=fills,
+        return_token_ids=False,
+        dialect="vllm" if served is None else dialect_of(served.engine, get),
     )
     return Previewed(made, request)
 

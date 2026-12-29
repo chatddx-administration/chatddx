@@ -204,6 +204,12 @@ Written by `chatddx-dev index` from the comments in `[parts.bench]`'s code in `s
 # is the same in two is said once.
 ```
 
+## `src/chatddx/bench/seen.py:Seen.handles`
+
+```
+# Policy: those served elsewhere last, as the first is what a page picks unasked.
+```
+
 ## `src/chatddx/bench/seen.py:Seen.served`
 
 ```

@@ -15,7 +15,7 @@ from chatddx.factors.base import (
     resolve,
 )
 from chatddx.factors.bundle import Registry
-from chatddx.factors.engine import served_model_name
+from chatddx.factors.engine import dialect_of, served_model_name
 from chatddx.factors.request import Skeleton
 from chatddx.factors.scoring import Scoring
 from chatddx.factors.trial import CanarySet, Execution, Trial
@@ -299,7 +299,9 @@ class Running:
         if started.canaries is None or phase not in started.verify_at:
             return
         canaries = resolve(self._registry.get, started.canaries, CanarySet).canaries
-        model = served_model_name(self._prepare.trial.engine, self._registry.get)
+        engine = self._prepare.trial.engine
+        model = served_model_name(engine, self._registry.get)
+        dialect = dialect_of(engine, self._registry.get)
         sent = {(c.phase, c.canary) for c in self._canaries}
         for index, canary in enumerate(canaries):
             if self._stopped():
@@ -309,7 +311,7 @@ class Running:
             try:
                 call = send(
                     self._url,
-                    canary.render(model=model),
+                    canary.render(model=model, dialect=dialect),
                     execution=started.execution,
                     secret=self._secret,
                     halt=self._halt,

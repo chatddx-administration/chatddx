@@ -113,6 +113,7 @@ other they meet. Costs nothing but the drawing.
 * `capacity: int = Field(default=1, ge=1)`
 * `credential: str | None = None`
 * `canaries: Digest | None = None`
+* `people: tuple[str, ...] | None = Field(default=None, min_length=1)`
 * `execution: Execution = Field(default_factory=Execution)`
 
 Raises:
@@ -161,6 +162,15 @@ Raises:
 1. `ValueError`: `"{path}: the inventory has only 'include', 'configurations', 'baseline', 'source', 'endpoint', 'host', 'cleared' and 'judge', not {sorted(stray)}"`
 2. `ValueError`: `"{included}: an included inventory has only 'endpoint' and 'host' tables, not {sorted(stray)}"`
 3. `ValueError`: `"{included}: {table} {twice} are in {path} too"`
+
+## `Inventory.open_to`
+`src/chatddx/inventory/inventory.py:Inventory.open_to`
+
+The inventory as the person has it: without the endpoints, and their
+clearances, that name `people` and not them.
+
+* `login: str`
+* ∟`Self`
 
 ## `Inventory.serving`
 `src/chatddx/inventory/inventory.py:Inventory.serving`

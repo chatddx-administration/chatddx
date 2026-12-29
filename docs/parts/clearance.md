@@ -27,8 +27,10 @@ destination is cleared as this plan builds it.
 Until clearance has a database grant, a World inventory's `[cleared]` table says which sensitive sources each endpoint
 may receive sensitive content from.
 
-Decided: Kompismoln's endpoints are cleared for the sample World's vignettes, in `worlds/kompismoln/inventory.toml`.
-Kompismoln will need to be cleared for the sample World in the clearance pipeline when it is up, as the table goes.
+Kompismoln's endpoints are cleared for the sample World's vignettes, in `worlds/kompismoln/inventory.toml`. So are
+OpenAI's models there, for `sample` and `typed`, open to Olof and Alex alone: what they type and run at them leaves the
+deployment for OpenAI. Kompismoln will need to be cleared for the sample World in the clearance pipeline when it is up,
+as the table goes.
 
 Before a run or a judged scoring writes anything, the gate refuses (`src/chatddx/runner/gate.py`):
 
@@ -64,8 +66,8 @@ table. A `[cleared]` entry for a source that isn't sensitive clears nothing and 
 - A clinician may type about a real patient on the portal's home page. The text is a vignette, kept in the store as a
   database source's, so the database holds vignettes now, not only what is derived from them.
 - Each World clears its endpoints for `typed` as it does for its directory source: the test and sample Worlds clear
-  their fakes, not the sample's remote engine nor the test World's `qwen3-bare@fake`. Decided: Kompismoln clears both
-  its endpoints for `typed`, which is the clinicians' sandbox there, and no real patient data goes into it.
+  their fakes, not the sample's remote engine nor the test World's `qwen3-bare@fake`. Decided: Kompismoln clears its
+  endpoints for `typed`, OpenAI's too, which is the clinicians' sandbox there, and no real patient data goes into it.
 - Their fingerprints are plain, as the sample's, since nothing manages keys yet: a short text's hash can be guessed by
   anyone who reads the factors, the reader included, while the text itself is kept from them. Open: a keyed one.
 

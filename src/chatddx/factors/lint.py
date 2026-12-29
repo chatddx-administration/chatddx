@@ -15,6 +15,7 @@ from .engine import (
     REASONING_FLAGS,
     LocalEngine,
     LocalModel,
+    RemoteEngine,
     flag_names,
     flag_value,
     model_of,
@@ -247,10 +248,28 @@ def _thinks(body: Mapping[str, JsonValue], argv: tuple[str, ...]) -> bool:
             return False
 
 
+# Provenance: OpenAI's migration guides for GPT-6.1 and GPT-6.2: Chat Completions takes
+# temperature and top_p only without reasoning, and tools of GPT-6 Luna alone, likewise.
+def _openai_takes(body: Mapping[str, JsonValue]) -> set[str]:
+    takes = {"response_format", "reasoning_effort", "max_completion_tokens"}
+    if body.get("reasoning_effort") == "none":
+        takes |= {"temperature", "top_p"}
+    return takes
+
+
 def _runtime(
     subject: str, skeleton: Skeleton, engine: Component, by_default: bool | None
 ) -> Iterable[Finding]:
     constrained = isinstance(skeleton.contract, NativeOutput | ToolOutput)
+    if isinstance(engine, RemoteEngine) and engine.dialect == "openai":
+        if refused := sorted(skeleton.body.keys() - _openai_takes(skeleton.body)):
+            yield Finding.of(
+                "openai.settings_refused",
+                "OpenAI's API may refuse %(settings)s, which the configuration sends",
+                subject=subject,
+                settings=", ".join(refused),
+            )
+        return
     linted = vllm_linted(engine)
     if linted is None:
         if constrained and _has_ref(skeleton.output_schema):

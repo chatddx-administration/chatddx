@@ -18,7 +18,7 @@ from .base import (
     resolve,
 )
 from .cases import CaseRef, CleanupOp
-from .engine import EngineRef
+from .engine import Dialect, EngineRef
 from .request import RUNTIME_KEYS, Skeleton, SkeletonRef
 
 Order = Literal["case_major@1", "replicate_major@1", "shuffled@1"]
@@ -85,13 +85,17 @@ class Canary(Frozen):
         return body
 
     def render(
-        self, *, model: str, return_token_ids: bool = True
+        self,
+        *,
+        model: str,
+        return_token_ids: bool = True,
+        dialect: Dialect = "vllm",
     ) -> dict[str, JsonValue]:
         messages: list[JsonValue] = [dict(m) for m in self.messages]
         body: dict[str, JsonValue] = {"model": model, "messages": messages, **self.body}
         if self.seed is not None:
             body["seed"] = self.seed
-        if return_token_ids:
+        if return_token_ids and dialect == "vllm":
             body["return_token_ids"] = True
         return body
 

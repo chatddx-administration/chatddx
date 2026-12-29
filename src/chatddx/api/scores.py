@@ -7,7 +7,7 @@ from pydantic import JsonValue
 from chatddx.bench import NotFound
 from chatddx.bench.model import MODEL, PLACEHOLDERS
 from chatddx.factors.base import resolve
-from chatddx.factors.engine import served_model_name
+from chatddx.factors.engine import dialect_of, served_model_name
 from chatddx.factors.request import Skeleton, SlotName
 from chatddx.factors.scoring import Judge, Scorer, fill_text
 from chatddx.factors.select import select
@@ -146,8 +146,12 @@ def judge_asked(bench: BenchDep, given: schemas.Asking) -> schemas.Asked:
         "expectation": fill_text(judge.fill, picked),
     }
     try:
-        model = served_model_name(bench.judged(judge).engine, bench.store.get)
+        engine = bench.judged(judge).engine
+        model = served_model_name(engine, bench.store.get)
+        dialect = dialect_of(engine, bench.store.get)
     except ValueError:
-        model = MODEL
-    request = skeleton.render(model=model, seed=judge.seeds[0], fills=fills)
+        model, dialect = MODEL, "vllm"
+    request = skeleton.render(
+        model=model, seed=judge.seeds[0], fills=fills, dialect=dialect
+    )
     return schemas.Asked(request=request, picked=picked)

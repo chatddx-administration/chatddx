@@ -5,7 +5,7 @@ from pydantic import JsonValue
 
 from chatddx.bench import Bench
 from chatddx.factors.base import resolve
-from chatddx.factors.engine import served_model_name
+from chatddx.factors.engine import dialect_of, served_model_name
 from chatddx.factors.request import Skeleton, SlotName
 from chatddx.factors.scoring import Judge, Scoring, View
 from chatddx.ledger import fingerprint_request
@@ -69,12 +69,14 @@ def judged(
     )
     if isinstance(fills, Scored):
         return Judged(bench.title(by), None, fills.detail, [], [])
-    model = served_model_name(scoring.engine_of(by), bench.store.get)
+    engine = scoring.engine_of(by)
+    model = served_model_name(engine, bench.store.get)
+    dialect = dialect_of(engine, bench.store.get)
     messages: list[tuple[str, str]] = []
     seeds: list[Seeded] = []
     for n, made in enumerate(calls):
         seed = judge.seeds[made.seed_index]
-        body = skeleton.render(model=model, seed=seed, fills=fills)
+        body = skeleton.render(model=model, seed=seed, fills=fills, dialect=dialect)
         if not messages:
             messages = _messages(body)
         response = made.call.response

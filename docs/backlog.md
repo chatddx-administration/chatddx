@@ -554,17 +554,14 @@ another distribution.
 
 ### Engines that aren't vLLM
 
-Stop assuming vLLM: ask for token ids only where an engine takes them, and lint what OpenAI's API refuses. Waits for the
-first real remote endpoint that isn't vLLM; every remote engine in the Worlds is the fake.
+What is left of asking OpenAI's API as it takes to be asked. Kompismoln's World names four of its models, asked in the
+engine's `dialect` (`src/chatddx/factors/engine.py:RemoteEngine`); no request has reached them yet.
 
-Take: the engine says whether it takes token ids, so the choice is a factor a trial shows.
-
-- **Every engine is asked for the prompt's token ids.** A remote engine that isn't vLLM may refuse the unknown option.
-  Either the engine says whether it takes it, which changes the engine's digest, or the runner decides per call, which
-  leaves the run without prompt-token fingerprints.
-
-- `render` sends `return_token_ids` to every engine by default; a remote engine that isn't vLLM may refuse it.
-- **Every engine is asked for the prompt's token ids**.
+- **Unverified against the API**: whether `GET /v1/models` lists the models to a restricted key, which the gate asks,
+  and whether 3000 tokens, reasoning among them, leave GPT-6 room to answer: OpenAI recommends reserving 25,000 to
+  start.
+- **`max` can't be asked**: it is no reasoning level, and OpenAI says Chat Completions may refuse it.
+- **Answers aren't held to their schema**, as `strict` is left out: the data's schemas leave objects open.
 - **Tool parameters whose root isn't an object.** OpenAI's API is reported to refuse function parameters whose root
   isn't `type: object`. Unverified; a candidate lint for tools on a remote engine.
 - **The key for the output limit is the sampling's.** `Sampling.max_tokens_key` picks `max_completion_tokens` or
@@ -587,11 +584,9 @@ starts in o11n's report (Kompismoln/o11n, `nixos/vllm-report.py`).
 
 ### Facts waiting on a model or a run
 
-Small edits to the facts, each waiting on something outside the code: `xhigh`, on a model that supports it; harmony's
-tool choices, on a run at `gpt-oss-20b@malborg`.
+Small edits to the facts, each waiting on something outside the code: harmony's tool choices, on a run at
+`gpt-oss-20b@malborg`.
 
-- **xhigh can't be written.** It's a level, but no reasoning effort says it, so a model can only collapse or refuse it.
-  Adding the effort is additive, if a model that supports it shows up.
 - **Tool choice on harmony.** Named and required tool choices are unverified for gpt-oss. vLLM 0.24's gpt-oss tool
   parser accepts both, so the JSON-array grammar applies; whether harmony's output survives it isn't known.
 

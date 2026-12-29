@@ -9,6 +9,15 @@ configurations are made for and the tag of the cases a configuration's baseline 
 (`src/chatddx/inventory/check.py:check`), and says what starting a local engine's endpoint takes
 (`src/chatddx/inventory/serving.py:start_up`).
 
+An endpoint may name the `people` it is open to, by login (`src/chatddx/inventory/inventory.py:EndpointSpec`); without,
+it is open to all. A person's bench holds the inventory as it is open to them
+(`src/chatddx/inventory/inventory.py:Inventory.open_to`, `src/chatddx/bench/seen.py:Seen`), so that to anyone else the
+endpoint isn't there: its model isn't offered, and a run or a judge's call at it is refused, in the portal, the API, the
+repl and the worker alike. What was answered there is seen as any run is. A login misspelled is said by nothing.
+
+A World's engines are in `engines.toml`, which `chatddx import-engine` writes whole, and `remote-engines.toml`, written
+by hand.
+
 A World may hold a `synthetic.toml` with a `seed`, which draws scores for every case and configuration none of a
 person's runs scored, for the review page to show how a case fares among others before thousands of runs are made
 (`src/chatddx/inventory/synthetic.py:drawn`). It loads only while every endpoint is on this machine, so that no World

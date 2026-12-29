@@ -9,8 +9,18 @@ from chatddx.catalog import threads
 from chatddx.curation import Plan, load_cases
 from chatddx.curation.plan import PLANNED_TABLES
 from chatddx.factors.base import Fingerprint, StructuralError, resolve
+from chatddx.factors.engine import dialect_of, model_of
 from chatddx.factors.facts import ModelFacts, Refusal
-from chatddx.factors.request import Compilation, Translations, compiled
+from chatddx.factors.request import (
+    Compilation,
+    Reasoning,
+    Sampling,
+    Translations,
+    compile_request,
+    compiled,
+)
+from chatddx.factors.trial import Trial
+from chatddx.facts import lints
 from chatddx.inventory import DirectorySource, Inventory, World
 from chatddx.rig import rig
 from chatddx.store import People, Rows
@@ -112,6 +122,60 @@ def test_kompismoln_s_facts_are_the_bundled_ones_as_its_engines_serve_them() -> 
     assert qwen.reasoning.budget.refused.startswith("qwen3-8b@pelle serves it without")
     stored = plan.named("facts", QWEN_MODEL).digest
     assert resolve(plan.registry.get, stored, ModelFacts) == qwen
+
+
+def test_openai_s_models_are_olof_s_and_alex_s_at_kompismoln() -> None:
+    inventory = Inventory.load(WORLDS / "kompismoln" / "inventory.toml")
+    plan = world_plan(WORLDS / "kompismoln", KOMPISMOLN)
+    get = plan.registry.get
+    openai = {
+        n
+        for n, e in inventory.endpoints.items()
+        if dialect_of(e.engine, get) == "openai"
+    }
+    assert openai == {
+        f"{m}@openai"
+        for m in ("gpt-6.3-astra", "gpt-6.2-sol", "gpt-6.1-terra", "gpt-6-luna")
+    }
+    for login in ("olof", "alex"):
+        assert openai <= set(inventory.open_to(login).endpoints)
+    assert not openai & set(inventory.open_to("alice").endpoints)
+    assert all(inventory.takes_typed(n) for n in openai)
+
+    compilation = plan.named("recipe", "diagnoses").compilation
+    assert compilation is not None
+    recipe = resolve(get, compilation, Compilation).recipe
+    case = plan.registry.add(inventory.source("sample", DirectorySource).cases()[0])
+    for name in openai:
+        engine = inventory.endpoint(name).engine
+        model = model_of(engine, get)
+        for level in ("default", "off", "minimal", "low", "medium", "high", "xhigh"):
+            reasoning = plan.registry.add(Reasoning(level=level))
+            asked = recipe.model_copy(
+                update={"model": model.digest, "reasoning": reasoning}
+            )
+            made = compile_request(asked, get, plan.facts.models[model.name])
+            trial = Trial(
+                skeleton=plan.registry.add(made),
+                engine=engine,
+                cases=(case,),
+                seeds=(7,),
+            )
+            found = lints(plan.registry, plan.facts, [plan.registry.add(trial)])
+            assert {f.code for f in found} <= {"facts.output_note", "language.unknown"}
+
+        greedy = recipe.model_copy(
+            update={
+                "model": model.digest,
+                "sampling": plan.registry.add(Sampling(temperature=0)),
+            }
+        )
+        made = compile_request(greedy, get, plan.facts.models[model.name])
+        trial = Trial(
+            skeleton=plan.registry.add(made), engine=engine, cases=(case,), seeds=(0,)
+        )
+        found = lints(plan.registry, plan.facts, [plan.registry.add(trial)])
+        assert "openai.settings_refused" in {f.code for f in found}
 
 
 def test_kompismoln_s_sources_are_the_sample_s() -> None:

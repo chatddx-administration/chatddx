@@ -2033,6 +2033,12 @@ msgstr "Öppna den senaste"
 msgid "Open the one picked"
 msgstr "Öppna den valda"
 
+#: src/chatddx/factors/lint.py
+#, python-format
+msgctxt "openai.settings_refused"
+msgid "OpenAI's API may refuse %(settings)s, which the configuration sends"
+msgstr "OpenAI:s API kan neka %(settings)s, som konfigurationen skickar"
+
 #: src/chatddx/portal/templates/thread.html
 msgid "Origin"
 msgstr "Grundversion"

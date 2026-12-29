@@ -81,7 +81,9 @@ as its tools name them.
 ### Sending and reading
 
 - `Skeleton.render` fills its slots (:Slot) and adds the model it is given, the :Served model name, the seed unless the
-  skeleton is :Greedy, and `return_token_ids`. `Canary.render` renders a :Canary the same way, without slots.
+  skeleton is :Greedy, and `return_token_ids`. `Canary.render` renders a :Canary the same way, without slots. To an
+  engine of OpenAI's dialect neither sends `return_token_ids`, and an output's schema goes without `strict`, which
+  OpenAI refuses for a schema that leaves a property optional or an object open.
 - `next_request` adds to a request the response's assistant message and a tool message for each tool call, for the next
   :Tool round.
 - `src/chatddx/factors/response.py` reads a response: its first choice's message, its reasoning under either key servers
@@ -90,8 +92,9 @@ as its tools name them.
 ## Engines and models
 
 A local engine pins what makes vLLM compute as it does: its :Hardware, its :Runtime, its :Model's files, its chat
-template's hash, and its own arguments and environment. A remote engine pins only its model, by provider and name. No
-component holds where an engine is, which is its :Endpoint.
+template's hash, and its own arguments and environment. A remote engine pins its model, by provider and name, and the
+dialect it is asked in, vLLM's or OpenAI's (`src/chatddx/factors/engine.py:RemoteEngine`). No component holds where an
+engine is, which is its :Endpoint.
 
 `LocalEngine.argv` may not set what the start-up sets or the engine pins (`OWNED_FLAGS`), pull arguments the digest
 doesn't pin from a file (`UNPINNED_FLAGS`), abbreviate either, or hold a bare argument (docs/vllm.md, "Flag spelling and

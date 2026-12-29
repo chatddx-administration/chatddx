@@ -64,3 +64,10 @@ Written by `chatddx-dev index` from the comments in `[parts.facts]`'s code in `s
 # google/gemma-4-26B-A4B-it's to the byte, as is the architecture, whose config.json
 # gives the context. Its own config.json and generation_config.json are gated.
 ```
+
+```
+# Provenance: OpenAI's model pages, its reasoning guide and its GPT-6.1 and GPT-6.2 migration
+# guides, December 2026. Each defaults to medium, but for Sol, of which they say only that a
+# new integration starts there; none has a sampling recommended, only temperature and top_p
+# to be left out.
+```

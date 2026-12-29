@@ -178,9 +178,13 @@ class LocalEngine(Component):
         return argv
 
 
+Dialect = Literal["vllm", "openai"]
+
+
 class RemoteEngine(Component):
     kind: Literal["engine.remote"] = "engine.remote"
     api: Api = "chat.completions"
+    dialect: Dialect = "vllm"
     model: RemoteModelRef
 
 
@@ -223,6 +227,14 @@ def served_model_name(engine: str, get: Resolver) -> str:
             return resolve(get, model, RemoteModel).name
         case other:
             raise StructuralError(f"{engine} is a {other.kind_name}, not an engine")
+
+
+def dialect_of(engine: str, get: Resolver) -> Dialect:
+    match get(engine):
+        case RemoteEngine(dialect=dialect):
+            return dialect
+        case _:
+            return "vllm"
 
 
 def model_of(digest: str, get: Resolver) -> Model:

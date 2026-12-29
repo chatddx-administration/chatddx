@@ -1,0 +1,46 @@
+# The models of OpenAI's API, written by hand: engines.toml is import-engine's.
+# Where they're served, to whom: inventory.toml.
+
+[remote_model."gpt-6.3-astra"]
+description = "GPT-6.3 Astra, as OpenAI's API serves it."
+provider = "openai"
+name = "gpt-6.3-astra"
+
+[remote_engine."gpt-6.3-astra@openai"]
+description = "GPT-6.3 Astra behind OpenAI's Chat Completions."
+tags = ["remote"]
+model = "gpt-6.3-astra"
+dialect = "openai"
+
+[remote_model."gpt-6.2-sol"]
+description = "GPT-6.2 Sol, as OpenAI's API serves it."
+provider = "openai"
+name = "gpt-6.2-sol"
+
+[remote_engine."gpt-6.2-sol@openai"]
+description = "GPT-6.2 Sol behind OpenAI's Chat Completions."
+tags = ["remote"]
+model = "gpt-6.2-sol"
+dialect = "openai"
+
+[remote_model."gpt-6.1-terra"]
+description = "GPT-6.1 Terra, as OpenAI's API serves it."
+provider = "openai"
+name = "gpt-6.1-terra"
+
+[remote_engine."gpt-6.1-terra@openai"]
+description = "GPT-6.1 Terra behind OpenAI's Chat Completions."
+tags = ["remote"]
+model = "gpt-6.1-terra"
+dialect = "openai"
+
+[remote_model."gpt-6-luna"]
+description = "GPT-6 Luna, as OpenAI's API serves it."
+provider = "openai"
+name = "gpt-6-luna"
+
+[remote_engine."gpt-6-luna@openai"]
+description = "GPT-6 Luna behind OpenAI's Chat Completions."
+tags = ["remote"]
+model = "gpt-6-luna"
+dialect = "openai"

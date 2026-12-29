@@ -25,7 +25,11 @@ class World:
         return cls(
             path=path,
             inventory=held,
-            engines=tuple(p for p in [path / "engines.toml"] if p.is_file()),
+            engines=tuple(
+                p
+                for p in (path / "engines.toml", path / "remote-engines.toml")
+                if p.is_file()
+            ),
             facts=tuple(p for p in [path / "facts.toml"] if p.is_file()),
             synthetic=_synthetic(path / "synthetic.toml", held),
         )

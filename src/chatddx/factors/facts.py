@@ -19,7 +19,7 @@ class Refusal(Frozen):
 
 
 class Writes(Frozen):
-    effort: Literal["none", "minimal", "low", "medium", "high"] | None = None
+    effort: Literal["none", "minimal", "low", "medium", "high", "xhigh"] | None = None
     chat_template_kwargs: Settings = Field(default_factory=dict)
 
 

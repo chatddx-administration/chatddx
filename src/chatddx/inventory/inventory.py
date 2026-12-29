@@ -29,6 +29,7 @@ class EndpointSpec(Frozen):
     capacity: int = Field(default=1, ge=1)
     credential: str | None = None
     canaries: Digest | None = None
+    people: tuple[str, ...] | None = Field(default=None, min_length=1)
     execution: Execution = Field(default_factory=Execution)
 
     @model_validator(mode="after")
@@ -186,6 +187,25 @@ class Inventory(Frozen):
         if spec is None:
             raise LookupError(f"no endpoint {name!r} in the inventory")
         return spec
+
+    def open_to(self, login: str) -> Self:
+        """The inventory as the person has it: without the endpoints, and their
+        clearances, that name `people` and not them."""
+        closed = {
+            n
+            for n, e in self.endpoints.items()
+            if e.people is not None and login not in e.people
+        }
+        if not closed:
+            return self
+        return self.model_copy(
+            update={
+                "endpoints": {
+                    n: e for n, e in self.endpoints.items() if n not in closed
+                },
+                "cleared": {n: s for n, s in self.cleared.items() if n not in closed},
+            }
+        )
 
     def takes_typed(self, endpoint: str) -> bool:
         try:

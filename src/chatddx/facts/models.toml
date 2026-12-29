@@ -169,3 +169,121 @@ default = "native"
 native = {}
 tool = {}
 text = {}
+
+# Provenance: OpenAI's model pages, its reasoning guide and its GPT-6.1 and GPT-6.2 migration
+# guides, December 2026. Each defaults to medium, but for Sol, of which they say only that a
+# new integration starts there; none has a sampling recommended, only temperature and top_p
+# to be left out.
+[model."gpt-6.3-astra"]
+family = "gpt-6"
+context_length = 1050000
+licence = "proprietary"
+
+[model."gpt-6.3-astra".reasoning]
+default = "medium"
+off = { refused = "always reasons: OpenAI rejects reasoning_effort = none for it", nearest = "low" }
+on = "medium"
+minimal = { refused = "GPT-6 has no minimal effort", nearest = "low" }
+low = { effort = "low" }
+medium = { effort = "medium" }
+high = { effort = "high" }
+xhigh = { effort = "xhigh" }
+budget = { refused = "OpenAI takes an effort, not a budget" }
+
+[model."gpt-6.3-astra".sampling.recommended]
+low = {}
+medium = {}
+high = {}
+xhigh = {}
+
+[model."gpt-6.3-astra".output]
+default = "native"
+native = { note = "sent without strict, so the answer isn't held to the schema" }
+tool = { refused = "OpenAI takes no tools for it in Chat Completions" }
+text = {}
+
+[model."gpt-6.2-sol"]
+family = "gpt-6"
+context_length = 1050000
+licence = "proprietary"
+
+[model."gpt-6.2-sol".reasoning]
+default = "medium"
+off = { refused = "always reasons: OpenAI rejects reasoning_effort = none for it", nearest = "low" }
+on = "medium"
+minimal = { refused = "GPT-6 has no minimal effort", nearest = "low" }
+low = { effort = "low" }
+medium = { effort = "medium" }
+high = { effort = "high" }
+xhigh = { effort = "xhigh" }
+budget = { refused = "OpenAI takes an effort, not a budget" }
+
+[model."gpt-6.2-sol".sampling.recommended]
+low = {}
+medium = {}
+high = {}
+xhigh = {}
+
+[model."gpt-6.2-sol".output]
+default = "native"
+native = { note = "sent without strict, so the answer isn't held to the schema" }
+tool = { refused = "OpenAI takes no tools for it in Chat Completions" }
+text = {}
+
+[model."gpt-6.1-terra"]
+family = "gpt-6"
+context_length = 1050000
+licence = "proprietary"
+
+[model."gpt-6.1-terra".reasoning]
+default = "medium"
+off = { effort = "none" }
+on = "medium"
+minimal = { refused = "GPT-6 has no minimal effort", nearest = "low" }
+low = { effort = "low" }
+medium = { effort = "medium" }
+high = { effort = "high" }
+xhigh = { effort = "xhigh" }
+budget = { refused = "OpenAI takes an effort, not a budget" }
+
+[model."gpt-6.1-terra".sampling.recommended]
+off = {}
+low = {}
+medium = {}
+high = {}
+xhigh = {}
+
+[model."gpt-6.1-terra".output]
+default = "native"
+native = { note = "sent without strict, so the answer isn't held to the schema" }
+tool = { refused = "OpenAI takes no tools for it in Chat Completions" }
+text = {}
+
+[model."gpt-6-luna"]
+family = "gpt-6"
+context_length = 1050000
+licence = "proprietary"
+
+[model."gpt-6-luna".reasoning]
+default = "medium"
+off = { effort = "none" }
+on = "medium"
+minimal = { refused = "GPT-6 has no minimal effort", nearest = "low" }
+low = { effort = "low" }
+medium = { effort = "medium" }
+high = { effort = "high" }
+xhigh = { effort = "xhigh" }
+budget = { refused = "OpenAI takes an effort, not a budget" }
+
+[model."gpt-6-luna".sampling.recommended]
+off = {}
+low = {}
+medium = {}
+high = {}
+xhigh = {}
+
+[model."gpt-6-luna".output]
+default = "native"
+native = { note = "sent without strict, so the answer isn't held to the schema" }
+tool = { note = "OpenAI takes tools for it in Chat Completions only with reasoning off" }
+text = {}

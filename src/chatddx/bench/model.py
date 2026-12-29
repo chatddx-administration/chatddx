@@ -5,7 +5,7 @@ from chatddx.catalog import About, Divergence, Edit, Part
 from chatddx.catalog.titles import CaseTitle
 from chatddx.factors.base import Component, Finding
 from chatddx.factors.cases import Vignette
-from chatddx.factors.engine import Model
+from chatddx.factors.engine import Model, RemoteModel
 from chatddx.factors.request import CHUNK_PARTS, Recipe, Skeleton, SlotName
 from chatddx.factors.scoring import Scorer
 from chatddx.inventory import EndpointSpec
@@ -75,6 +75,10 @@ class Endpoint:
     @property
     def engine(self) -> str:
         return self.spec.engine
+
+    @property
+    def remote(self) -> bool:
+        return isinstance(self.model, RemoteModel)
 
 
 @dataclass(frozen=True)

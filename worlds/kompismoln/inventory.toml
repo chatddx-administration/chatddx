@@ -11,11 +11,43 @@ cleanup = ["newlines.lf@1", "unicode.nfc@1", "strip@1", "blank_lines.collapse@1"
 kind = "database"
 cleanup = ["newlines.lf@1", "unicode.nfc@1", "strip@1", "blank_lines.collapse@1"]
 
+[endpoint."gpt-6.3-astra@openai"]
+engine = "sha256:10c70a7b88a75b0a9b4b83978891ec94258394c8e921b7ee2c0bf0c226aa2da3"
+url = "https://api.openai.com/v1/"
+capacity = 4
+credential = "CHATDDX_OPENAI_KEY"
+people = ["olof", "alex"]
+
+[endpoint."gpt-6.2-sol@openai"]
+engine = "sha256:5d8271eb6aaa6fab5f414976a39df67bc3114bb225b025987f5230f22831f82a"
+url = "https://api.openai.com/v1/"
+capacity = 4
+credential = "CHATDDX_OPENAI_KEY"
+people = ["olof", "alex"]
+
+[endpoint."gpt-6.1-terra@openai"]
+engine = "sha256:051e2214801dde37b6b01b639527d0b65c7584a94e5a2d9a24fc78bc5478e580"
+url = "https://api.openai.com/v1/"
+capacity = 4
+credential = "CHATDDX_OPENAI_KEY"
+people = ["olof", "alex"]
+
+[endpoint."gpt-6-luna@openai"]
+engine = "sha256:ab03d2fa2cd7bddcd91835304548c3da77deaea4b57c29efcadee9eddc81e614"
+url = "https://api.openai.com/v1/"
+capacity = 4
+credential = "CHATDDX_OPENAI_KEY"
+people = ["olof", "alex"]
+
 [cleared]
 "qwen3-8b@pelle" = ["sample", "typed"]
 "gpt-oss-20b@malborg" = ["sample", "typed"]
 "medgemma-2-e4b@aquaman" = ["sample", "typed"]
 "medgemma-2-26b@aquaman" = ["sample", "typed"]
+"gpt-6.3-astra@openai" = ["sample", "typed"]
+"gpt-6.2-sol@openai" = ["sample", "typed"]
+"gpt-6.1-terra@openai" = ["sample", "typed"]
+"gpt-6-luna@openai" = ["sample", "typed"]
 
 [judge]
 verdict = "gpt-oss-20b"

@@ -34,7 +34,7 @@
     ["hand", () => t("Manual")],
   ];
   const LEVELS = ["default", "off", "on", "minimal", "low", "medium", "high", "xhigh"];
-  const EFFORTS = ["none", "minimal", "low", "medium", "high"];
+  const EFFORTS = ["none", "minimal", "low", "medium", "high", "xhigh"];
   const VALUES: [string, () => string, string][] = [
     ["temperature", () => t("temperature"), "0.01"],
     ["top_p", () => t("top p"), "0.01"],

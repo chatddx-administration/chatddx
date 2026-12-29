@@ -347,6 +347,34 @@ def test_compile_and_render(reg: Registry) -> None:
     ]
 
 
+def test_a_request_in_openai_s_dialect_leaves_out_what_its_api_refuses() -> None:
+    held: dict[str, JsonValue] = {"name": "output", "schema": {"type": "object"}}
+    skeleton = Skeleton(
+        messages=(Message(role="user", content=(Slot(slot="vignette"),)),),
+        body={
+            "response_format": {
+                "type": "json_schema",
+                "json_schema": {**held, "strict": True},
+            }
+        },
+        contract=NativeOutput(),
+    )
+    sent = skeleton.render(
+        model="gpt", seed=3, fills={"vignette": "A man."}, dialect="openai"
+    )
+    assert sent == {
+        "model": "gpt",
+        "messages": [{"role": "user", "content": "A man."}],
+        "seed": 3,
+        "response_format": {
+            "type": "json_schema",
+            "json_schema": {**held, "strict": False},
+        },
+    }
+    canary = Canary(messages=({"role": "user", "content": "2+2?"},))
+    assert "return_token_ids" not in canary.render(model="gpt", dialect="openai")
+
+
 def test_a_canary_renders_its_literal_request() -> None:
     question: dict[str, JsonValue] = {"role": "user", "content": "2+2?"}
     seeded = Canary(messages=(question,), body={"temperature": 0.7}, seed=0)

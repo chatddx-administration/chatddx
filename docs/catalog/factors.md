@@ -87,6 +87,12 @@ a $ref in the schema can't be resolved: %(ref)s
 closure %(closure)s is not a Nix store path
 ```
 
+`openai.settings_refused`
+
+```
+OpenAI's API may refuse %(settings)s, which the configuration sends
+```
+
 `model.revision`
 
 ```
