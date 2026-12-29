@@ -30,6 +30,12 @@ endpoint %(endpoint)s isn't cleared for source %(sources)s, which is sensitive
 `refusal`
 
 ```
+endpoint %(endpoint)s needs your own %(service)s key: add it under Your keys
+```
+
+`refusal`
+
+```
 the configuration's tools would get content from source %(sources)s, which is sensitive, and tools can't be cleared yet
 ```
 

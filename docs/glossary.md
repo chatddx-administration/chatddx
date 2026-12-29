@@ -550,8 +550,9 @@ script. `src/chatddx/scripted/read.py:ScriptedRun`
 `src/chatddx/ledger/record.py:seal_rows`
 
 :Secret — The key an endpoint asks for, sent as a bearer token with every request to it. The inventory names only the
-variable holding it, the endpoint's credential; the gate refuses an endpoint whose variable isn't set, and nothing
-stored holds it. `src/chatddx/inventory/inventory.py:EndpointSpec.credential`
+variable holding it, the endpoint's credential, or the service whose key each person provides, the endpoint's own key,
+which is stored as it is (`src/chatddx/store/people.py:People.keep_key`); the gate refuses an endpoint whose secret
+isn't there, and no record holds it. `src/chatddx/inventory/inventory.py:EndpointSpec`
 
 :Seed — A number that fixes the sampler's randomness, not sent when sampling is greedy. Each seed of a trial is one
 replicate, and a greedy trial's seeds are its replicates' positions, from 0, since none is sent; a judge's seeds and an

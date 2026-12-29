@@ -31,7 +31,7 @@ from chatddx.scorers.answer import read
 from chatddx.scorers.scorer import Metrics, Scored, Verdicts, score_view
 from chatddx.scorers.shipped import function
 from chatddx.scorers.verdicts import asked
-from chatddx.store import Catalog, Store
+from chatddx.store import Catalog, People, Store
 from chatddx.store.store import Connection
 
 from .events import ItemScored, JudgeAnswered, JudgeAsked, Noted, ScoreEvent, Streamed
@@ -102,7 +102,14 @@ def grade(
         engine = scoring.engine_of(ref)
         name = judge_at(inventory, get, trial, ref, engine)
         judge = resolve(get, ref, Judge)
-        secret = admit(inventory, get, name, trial, (judge, engine))
+        secret = admit(
+            inventory,
+            get,
+            name,
+            trial,
+            (judge, engine),
+            keys=People(conn).keys(by.id),
+        )
         url = str(inventory.endpoint(name).url)
         skeleton = resolve(get, judge.skeleton, Skeleton)
         judging[ref] = _Judging(

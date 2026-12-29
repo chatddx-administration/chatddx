@@ -1,7 +1,6 @@
 import shutil
-import socket
 from collections.abc import Generator
-from contextlib import ExitStack, contextmanager
+from contextlib import contextmanager
 from pathlib import Path
 
 from pydantic import HttpUrl
@@ -17,6 +16,7 @@ from chatddx.identity import Person
 from chatddx.inventory import DirectorySource, Inventory, World, start_up
 from chatddx.rig import rig
 from chatddx.store.store import Connection
+from chatddx.test.ports import free_ports
 
 WORLDS = settings.PROJECT_ROOT / "worlds"
 TEST = WORLDS / "test"
@@ -97,14 +97,6 @@ def loaded(
 
 def world_plan(world: Path = TEST, data: Path = DATA) -> Plan:
     return plan_factors(data, world_facts(world), rig(), World.load(world))
-
-
-def free_ports(n: int) -> list[int]:
-    with ExitStack() as stack:
-        sockets = [stack.enter_context(socket.socket()) for _ in range(n)]
-        for s in sockets:
-            s.bind(("127.0.0.1", 0))
-        return [int(s.getsockname()[1]) for s in sockets]
 
 
 def _freed(inventory: Inventory) -> dict[str, HttpUrl]:

@@ -1,6 +1,5 @@
 import json
 import re
-import socket
 import threading
 import time
 from collections.abc import Iterator
@@ -32,6 +31,7 @@ from chatddx.portal.test.helpers import world_served
 from chatddx.store import Store
 from chatddx.store.store import Connection
 from chatddx.test.helpers import PASSWORD
+from chatddx.test.ports import free_ports
 from chatddx.test.world import (
     JUDGE,
     LINES,
@@ -92,9 +92,7 @@ def built() -> Path:
 # only on localhost.
 @pytest.fixture
 def portal(served: FastAPI) -> Iterator[str]:
-    with socket.socket() as s:
-        s.bind(("127.0.0.1", 0))
-        port = int(s.getsockname()[1])
+    [port] = free_ports(1)
     server = uvicorn.Server(
         uvicorn.Config(served, host="127.0.0.1", port=port, log_level="warning")
     )

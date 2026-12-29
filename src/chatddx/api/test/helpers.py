@@ -1,5 +1,4 @@
 import json
-import socket
 import threading
 import time
 from collections.abc import Callable, Generator
@@ -21,6 +20,7 @@ from chatddx.inventory import Inventory
 from chatddx.store import People
 from chatddx.store.store import Connection
 from chatddx.test.helpers import PASSWORD
+from chatddx.test.ports import free_ports
 from chatddx.test.world import LINES
 
 type Told = list[tuple[int | None, str, dict[str, Any]]]
@@ -33,9 +33,7 @@ UNDER_WAY = 0.02
 # Dependency: served as src/chatddx/cli.py:_serve serves the portal.
 @contextmanager
 def listened(served: FastAPI) -> Generator[tuple[str, uvicorn.Server]]:
-    with socket.socket() as s:
-        s.bind(("127.0.0.1", 0))
-        port = int(s.getsockname()[1])
+    [port] = free_ports(1)
     grace = int(settings.SERVE_GRACE.total_seconds())
     server = uvicorn.Server(
         uvicorn.Config(

@@ -35,7 +35,7 @@ from chatddx.runner.score import NO_EXPECTATION
 from chatddx.runner.send import STOPPED, Halt, send
 from chatddx.runner.test.helpers import DELAY, rows, trial
 from chatddx.scorers import metrics
-from chatddx.store import Rows, Store
+from chatddx.store import People, Rows, Store
 from chatddx.store.store import Connection
 from chatddx.test.world import DATA, LINES, NATIVE, QWEN, REMOTE, TOOL_ANSWER, faked
 
@@ -290,6 +290,27 @@ def test_a_judged_view_is_scored_from_its_judge_s_calls(
         stored.items == score.items
         and stored.started.endpoints == score.started.endpoints
     )
+
+
+@pytest.mark.usefixtures("fake")
+def test_a_judge_is_asked_with_the_key_of_who_scores(
+    conn: Connection, inventory: Inventory, alice: Person, plan: Plan
+) -> None:
+    made = trial(plan, LINES, cases=("noted",), seeds=(7,))
+    run = ran(conn, inventory, alice, made, plan)
+    scoring = scoring_of(plan, made, judged(plan))
+    spec = inventory.endpoint(QWEN).model_copy(update={"own_key": "OpenAI"})
+    keyed = inventory.model_copy(
+        update={"endpoints": inventory.endpoints | {QWEN: spec}}
+    )
+    people = People(conn)
+    bob = people.add("bob", "Bob")
+    people.keep_key(bob.id, "OpenAI", "sk-bob-0123456789012")
+    with pytest.raises(Refused, match="needs your own OpenAI key"):
+        _ = Runner(conn, keyed, alice).score(run, scoring, plan.registry)
+    score, findings = score_run(conn, keyed, bob, run, scoring, plan)
+    assert findings == [] and any(i.judge_calls for i in score.items)
+    assert "sk-bob" not in score.model_dump_json()
 
 
 @pytest.mark.usefixtures("fake")

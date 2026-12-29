@@ -708,6 +708,16 @@ msgstr "%(scored)s över %(views)s"
 msgid "%(sent)s in, %(got)s out"
 msgstr "%(sent)s in, %(got)s ut"
 
+#: src/chatddx/portal/keys.py
+#, python-format
+msgctxt "refusal"
+msgid ""
+"%(service)s refuses this key: check that it is copied whole and may list "
+"models"
+msgstr ""
+"%(service)s godtar inte nyckeln: kontrollera att den är kopierad i sin "
+"helhet och får lista modeller"
+
 #: frontend/src/lib/paging/Finding.svelte
 #: src/chatddx/portal/templates/library.html
 #: src/chatddx/portal/templates/macros.html
@@ -1424,6 +1434,7 @@ msgstr "Kritisk"
 msgid "Current symptoms, duration, severity, and relevant medical history."
 msgstr "Nuvarande symtom, duration, svårighetsgrad och relevant sjukdomshistoria."
 
+#: src/chatddx/portal/templates/keys.html
 #: src/chatddx/portal/templates/review.html
 msgid "Delete"
 msgstr "Ta bort"
@@ -2317,6 +2328,7 @@ msgstr "Körmiljö"
 #: frontend/src/islands/Compose.svelte frontend/src/lib/editors/Saving.svelte
 #: frontend/src/lib/review/Save.svelte src/chatddx/portal/templates/begun.html
 #: src/chatddx/portal/templates/case.html
+#: src/chatddx/portal/templates/keys.html
 #: src/chatddx/portal/templates/thread.html
 msgid "Save"
 msgstr "Spara"
@@ -3434,6 +3446,16 @@ msgstr ""
 "ändpunkten %(endpoint)s är inte godkänd för källan %(sources)s, som är "
 "känslig"
 
+#: src/chatddx/runner/gate.py
+#, python-format
+msgctxt "refusal"
+msgid ""
+"endpoint %(endpoint)s needs your own %(service)s key: add it under Your "
+"keys"
+msgstr ""
+"ändpunkten %(endpoint)s behöver din egen nyckel till %(service)s: lägg "
+"till den under Dina nycklar"
+
 #: src/chatddx/portal/templates/world.html
 msgid "endpoints"
 msgstr "ändpunkter"
@@ -3532,6 +3554,7 @@ msgctxt "job"
 msgid "finished"
 msgstr "avslutat"
 
+#: src/chatddx/portal/templates/keys.html
 #: src/chatddx/portal/templates/world.html
 #, python-format
 msgid "for %(handles)s"
@@ -5237,6 +5260,11 @@ msgstr "skriver"
 #: src/chatddx/portal/templates/world.html
 msgid "yes"
 msgstr "ja"
+
+#: src/chatddx/portal/templates/base.html
+#: src/chatddx/portal/templates/keys.html
+msgid "your keys"
+msgstr "dina nycklar"
 
 #: src/chatddx/portal/templates/case.html
 #: src/chatddx/portal/templates/review.html

@@ -37,7 +37,7 @@ Before a run or a judged scoring writes anything, the gate refuses (`src/chatddx
 - an endpoint serving another engine than the one asked for;
 - a sensitive source of the cases the endpoint isn't cleared for;
 - tools on a sensitive source;
-- an endpoint whose credential names a secret that isn't set;
+- an endpoint whose credential names a secret that isn't set, or that asks for the person's own key when they hold none;
 - an endpoint the inventory can't confirm serves its engine, for runs, canaries and judges alike.
 
 The first three hold for as long as the World is as it is (`gate.bar`); the last two may pass later (`gate.admit` adds

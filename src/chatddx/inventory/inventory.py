@@ -28,6 +28,7 @@ class EndpointSpec(Frozen):
     host: str | None = None
     capacity: int = Field(default=1, ge=1)
     credential: str | None = None
+    own_key: str | None = None
     canaries: Digest | None = None
     people: tuple[str, ...] | None = Field(default=None, min_length=1)
     execution: Execution = Field(default_factory=Execution)

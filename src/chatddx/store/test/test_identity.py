@@ -96,6 +96,18 @@ def test_database_guards_people(conn: Connection, admin: Connection) -> None:
         )
 
 
+def test_a_person_s_own_keys(conn: Connection) -> None:
+    people = People(conn)
+    alice, bob = people.add("alice", "Alice"), people.add("bob", "Bob")
+    for id, key in ((alice.id, "first"), (alice.id, "second"), (bob.id, "bob's")):
+        people.keep_key(id, "OpenAI", key)
+    assert people.keys(alice.id) == {"OpenAI": "second"}
+    assert people.keys(bob.id) == {"OpenAI": "bob's"}
+    people.keep_key(alice.id, "OpenAI", None)
+    _ = people.update(bob.id, active=False)
+    assert people.keys(alice.id) == people.keys(bob.id) == {}
+
+
 def test_reader_sees_people_but_not_secrets(conn: Connection) -> None:
     privileges = conn.execute(
         """
@@ -103,10 +115,11 @@ def test_reader_sees_people_but_not_secrets(conn: Connection) -> None:
             has_table_privilege('chatddx_reader', 'identity.person', 'SELECT'),
             has_table_privilege('chatddx_reader', 'identity.person', 'INSERT'),
             has_table_privilege('chatddx_reader', 'identity.credential', 'SELECT'),
-            has_table_privilege('chatddx_reader', 'identity.session', 'SELECT')
+            has_table_privilege('chatddx_reader', 'identity.session', 'SELECT'),
+            has_table_privilege('chatddx_reader', 'identity.own_key', 'SELECT')
         """
     ).fetchone()
-    assert privileges == (True, False, False, False)
+    assert privileges == (True, False, False, False, False)
 
 
 def test_roles_match_the_database_check(admin: Connection) -> None:

@@ -15,6 +15,7 @@ from chatddx.whoops import Whoops
 from . import (
     cases,
     compose,
+    keys,
     pages,
     requests,
     review,
@@ -66,6 +67,7 @@ def app(
         runs.router,
         cases.router,
         threads.router,
+        keys.router,
         world_page.router,
     ):
         made.include_router(router, include_in_schema=False)

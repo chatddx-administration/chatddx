@@ -4093,3 +4093,113 @@
 2026-12-29T15:35:00Z	container	190.6	0	5	0b1b3b3	./dev/check.sh python-tests
 2026-12-29T15:37:19Z	container	127.5	0	0	0b1b3b3	pytest -m browser
 2026-12-29T15:37:20Z	container	132.7	0	0	0b1b3b3	./dev/check.sh browser
+2026-12-29T21:23:37Z	container	0.0	1	0	cd2d1a0	./dev/check.sh python-lint
+2026-12-29T21:23:40Z	container	2.5	1	0	cd2d1a0	pytest -x --no-header src/chatddx/portal/test/test_keys.py src/chatddx/store/test/test_identity.py src/chatddx/inventory/test/test_people.py src/chatddx/runner/test/test_run.py src/chatddx/test/test_sample.py
+2026-12-29T21:23:50Z	container	2.1	1	0	cd2d1a0	pytest -x --no-header src/chatddx/portal/test/test_keys.py
+2026-12-29T21:23:59Z	container	2.2	1	0	cd2d1a0	pytest -x --no-header src/chatddx/portal/test/test_keys.py
+2026-12-29T21:24:38Z	container	6.7	0	0	cd2d1a0	pytest --no-header src/chatddx/portal/test/test_keys.py src/chatddx/store/test/test_identity.py src/chatddx/inventory/test/test_people.py src/chatddx/test/test_sample.py
+2026-12-29T21:25:06Z	container	1.4	0	9	cd2d1a0	./dev/check.sh stamps
+2026-12-29T21:25:06Z	container	1.6	0	9	cd2d1a0	./dev/check.sh docs
+2026-12-29T21:25:11Z	container	6.2	0	9	cd2d1a0	./dev/check.sh openapi
+2026-12-29T21:25:17Z	container	11.9	0	9	cd2d1a0	./dev/check.sh locale
+2026-12-29T21:25:35Z	container	30.1	0	9	cd2d1a0	./dev/check.sh format
+2026-12-29T21:25:36Z	container	31.0	1	9	cd2d1a0	./dev/check.sh frontend
+2026-12-29T21:25:45Z	container	40.0	1	9	cd2d1a0	./dev/check.sh index
+2026-12-29T21:26:05Z	container	60.0	0	9	cd2d1a0	./dev/check.sh python-lint
+2026-12-29T21:26:10Z	container	64.9	0	9	cd2d1a0	./dev/check.sh dev
+2026-12-29T21:28:52Z	container	226.4	1	9	cd2d1a0	pytest -n 4
+2026-12-29T21:28:52Z	container	227.1	1	9	cd2d1a0	./dev/check.sh python-tests
+2026-12-29T21:29:04Z	container	2.5	0	0	cd2d1a0	pytest --no-header src/chatddx/api/test/test_variations.py -k queries
+2026-12-29T21:30:24Z	container	22.1	1	0	cd2d1a0	pytest -s --no-header -m browser src/chatddx/portal/test/test_zz_look.py -k test_look
+2026-12-29T21:30:36Z	container	10.8	1	0	cd2d1a0	pytest --no-header src/chatddx/runner/test/test_score.py src/chatddx/store/test src/chatddx/bench/test/test_runs.py
+2026-12-29T21:31:04Z	container	20.5	1	0	cd2d1a0	pytest -s --no-header -m browser src/chatddx/portal/test/test_zz_look.py -k test_look
+2026-12-29T21:31:33Z	container	21.1	1	0	cd2d1a0	pytest -s --no-header -m browser src/chatddx/portal/test/test_zz_look.py -k test_look
+2026-12-29T21:31:49Z	container	7.7	0	0	cd2d1a0	pytest -s --no-header -m browser src/chatddx/portal/test/test_zz_look.py -k test_look
+2026-12-29T21:32:43Z	container	1.8	0	9	cd2d1a0	./dev/check.sh stamps
+2026-12-29T21:32:43Z	container	2.6	0	9	cd2d1a0	./dev/check.sh docs
+2026-12-29T21:32:48Z	container	6.7	0	9	cd2d1a0	./dev/check.sh openapi
+2026-12-29T21:32:53Z	container	12.3	0	9	cd2d1a0	./dev/check.sh locale
+2026-12-29T21:33:13Z	container	32.2	0	9	cd2d1a0	./dev/check.sh format
+2026-12-29T21:33:14Z	container	8.7	0	9	cd2d1a0	pnpm --dir frontend test
+2026-12-29T21:33:14Z	container	32.8	0	9	cd2d1a0	./dev/check.sh frontend
+2026-12-29T21:33:23Z	container	42.6	0	9	cd2d1a0	./dev/check.sh index
+2026-12-29T21:33:41Z	container	59.9	0	9	cd2d1a0	./dev/check.sh python-lint
+2026-12-29T21:33:47Z	container	65.7	0	9	cd2d1a0	./dev/check.sh dev
+2026-12-29T21:35:56Z	container	150.8	0	9	cd2d1a0	pytest -m browser
+2026-12-29T21:35:57Z	container	163.1	0	9	cd2d1a0	./dev/check.sh browser
+2026-12-29T21:36:35Z	container	233.5	1	9	cd2d1a0	pytest -n 4
+2026-12-29T21:36:35Z	container	234.1	1	9	cd2d1a0	./dev/check.sh python-tests
+2026-12-29T21:36:51Z	container	8.3	0	0	cd2d1a0	pytest --no-header src/chatddx/api/test/test_variations.py
+2026-12-29T21:37:01Z	container	8.5	0	0	cd2d1a0	pytest --no-header src/chatddx/api/test/test_variations.py
+2026-12-29T21:37:58Z	container	55.8	0	0	cd2d1a0	pytest --no-header src/chatddx/api
+2026-12-29T21:38:55Z	container	55.6	0	0	cd2d1a0	pytest --no-header src/chatddx/api
+2026-12-29T21:46:24Z	container	441.4	0	0	cd2d1a0	pytest --no-header
+2026-12-29T21:49:08Z	container	152.1	0	0	cd2d1a0	pytest -n 4 --no-header
+2026-12-29T21:49:18Z	container	3.7	0	0	cd2d1a0	pytest --no-header src/chatddx/api/test/test_variations.py -k queries
+2026-12-29T21:49:26Z	container	5.0	0	0	cd2d1a0	pytest --no-header src/chatddx/api/test/test_variations.py -k queries
+2026-12-29T21:49:32Z	container	4.1	0	0	cd2d1a0	pytest --no-header src/chatddx/api/test/test_variations.py -k queries
+2026-12-29T21:49:39Z	container	4.2	0	0	cd2d1a0	pytest --no-header src/chatddx/api/test/test_variations.py -k queries
+2026-12-29T21:49:46Z	container	3.8	0	0	cd2d1a0	pytest --no-header src/chatddx/api/test/test_variations.py -k queries
+2026-12-29T21:49:53Z	container	3.9	0	0	cd2d1a0	pytest --no-header src/chatddx/api/test/test_variations.py -k queries
+2026-12-29T21:50:20Z	container	2.5	0	0	cd2d1a0	pytest -s --no-header src/chatddx/api/test/test_variations.py -k queries
+2026-12-29T21:52:18Z	container	3.0	0	0	3154834	pytest --no-header src/chatddx/api/test/test_variations.py -k queries
+2026-12-29T21:52:22Z	container	3.1	1	0	3154834	pytest --no-header src/chatddx/api/test/test_variations.py -k queries
+2026-12-29T21:52:43Z	container	0.6	0	5	3154834	./dev/check.sh stamps
+2026-12-29T21:52:44Z	container	1.4	0	5	3154834	./dev/check.sh docs
+2026-12-29T21:53:06Z	container	23.6	0	5	3154834	./dev/check.sh format
+2026-12-29T21:53:15Z	container	32.5	0	5	3154834	./dev/check.sh index
+2026-12-29T21:53:29Z	container	46.4	0	5	3154834	./dev/check.sh python-lint
+2026-12-29T21:55:34Z	container	171.0	1	5	3154834	pytest -n 4
+2026-12-29T21:55:34Z	container	171.4	1	5	3154834	./dev/check.sh python-tests
+2026-12-29T21:55:49Z	container	9.5	0	0	3154834	pytest --no-header src/chatddx/api/test/test_scores.py
+2026-12-29T21:58:23Z	container	149.2	0	0	3154834	pytest -n 4
+2026-12-29T21:58:24Z	container	149.7	0	0	3154834	./dev/check.sh python-tests
+2026-12-29T22:02:26Z	container	12.1	0	0	fb76681	pytest --no-header src/chatddx/test/test_ports.py src/chatddx/test/test_tests.py src/chatddx/api/test/test_scores.py
+2026-12-29T22:02:34Z	container	0.9	0	6	fb76681	./dev/check.sh stamps
+2026-12-29T22:02:35Z	container	1.7	0	6	fb76681	./dev/check.sh docs
+2026-12-29T22:02:57Z	container	23.9	0	6	fb76681	./dev/check.sh format
+2026-12-29T22:03:08Z	container	35.1	0	6	fb76681	./dev/check.sh index
+2026-12-29T22:03:21Z	container	48.0	0	6	fb76681	./dev/check.sh python-lint
+2026-12-29T22:05:18Z	container	152.3	0	6	fb76681	pytest -m browser
+2026-12-29T22:05:19Z	container	165.8	0	6	fb76681	./dev/check.sh browser
+2026-12-29T22:06:14Z	container	220.4	0	6	fb76681	pytest -n 4
+2026-12-29T22:06:14Z	container	221.0	0	6	fb76681	./dev/check.sh python-tests
+2026-12-29T22:32:58Z	container	2.5	0	6	7e34d91	./dev/check.sh openapi
+2026-12-29T22:33:00Z	container	4.5	0	6	7e34d91	./dev/check.sh pending
+2026-12-29T22:33:00Z	container	4.8	0	6	7e34d91	./dev/check.sh locale
+2026-12-29T22:33:04Z	container	8.6	0	6	7e34d91	./dev/check.sh format
+2026-12-29T22:33:12Z	container	16.1	0	6	7e34d91	./dev/check.sh index
+2026-12-29T22:33:21Z	container	24.9	0	6	7e34d91	./dev/check.sh python-lint
+2026-12-29T22:35:36Z	container	6.1	0	0	7e34d91	pytest --no-header -m browser src/chatddx/portal/test/test_zz_look.py
+2026-12-29T22:36:14Z	container	1.9	0	8	7e34d91	./dev/check.sh docs
+2026-12-29T22:36:17Z	container	5.0	0	8	7e34d91	./dev/check.sh stamps
+2026-12-29T22:36:17Z	container	5.0	0	8	7e34d91	./dev/check.sh openapi
+2026-12-29T22:36:21Z	container	9.0	0	8	7e34d91	./dev/check.sh locale
+2026-12-29T22:36:30Z	container	17.6	0	8	7e34d91	./dev/check.sh format
+2026-12-29T22:36:42Z	container	6.3	0	8	7e34d91	pnpm --dir frontend test
+2026-12-29T22:36:42Z	container	30.1	0	8	7e34d91	./dev/check.sh frontend
+2026-12-29T22:36:44Z	container	31.7	0	8	7e34d91	./dev/check.sh index
+2026-12-29T22:36:59Z	container	46.9	0	8	7e34d91	./dev/check.sh python-lint
+2026-12-29T22:39:12Z	container	141.5	0	8	7e34d91	pytest -m browser
+2026-12-29T22:39:13Z	container	150.7	0	8	7e34d91	./dev/check.sh browser
+2026-12-29T22:39:43Z	container	210.5	0	8	7e34d91	pytest -n 4
+2026-12-29T22:39:43Z	container	211.2	0	8	7e34d91	./dev/check.sh python-tests
+2026-12-29T22:53:42Z	container	2.2	0	6	3aa56e8	./dev/check.sh openapi
+2026-12-29T22:53:43Z	container	3.8	0	6	3aa56e8	./dev/check.sh pending
+2026-12-29T22:53:44Z	container	4.6	0	6	3aa56e8	./dev/check.sh locale
+2026-12-29T22:53:47Z	container	7.4	0	6	3aa56e8	./dev/check.sh format
+2026-12-29T22:53:55Z	container	15.1	0	6	3aa56e8	./dev/check.sh index
+2026-12-29T22:54:03Z	container	23.4	0	6	3aa56e8	./dev/check.sh python-lint
+2026-12-29T22:54:43Z	container	0.6	0	4	96011d9	./dev/check.sh docs
+2026-12-29T22:54:48Z	container	5.5	0	4	96011d9	./dev/check.sh format
+2026-12-29T22:55:03Z	container	20.6	0	4	96011d9	./dev/check.sh python-lint
+2026-12-29T22:57:45Z	container	161.8	0	0	96011d9	pytest -n 4
+2026-12-29T22:57:45Z	container	162.2	0	0	96011d9	./dev/check.sh python-tests
+2026-12-29T22:59:41Z	container	112.7	0	0	96011d9	pytest -m browser
+2026-12-29T22:59:42Z	container	117.1	0	0	96011d9	./dev/check.sh browser
+2026-12-29T23:00:02Z	container	0.8	0	4	f92af43	./dev/check.sh docs
+2026-12-29T23:00:02Z	container	0.9	0	4	f92af43	./dev/check.sh stamps
+2026-12-29T23:00:08Z	container	6.3	0	4	f92af43	./dev/check.sh format
+2026-12-29T23:00:15Z	container	13.4	0	4	f92af43	./dev/check.sh index
+2026-12-29T23:00:23Z	container	21.7	0	4	f92af43	./dev/check.sh python-lint
+2026-12-29T23:00:33Z	container	9.3	0	0	f92af43	pytest --no-header src/chatddx/portal/test/test_keys.py src/chatddx/test

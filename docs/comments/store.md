@@ -343,6 +343,18 @@ Written by `chatddx-dev index` from the comments in `[parts.store]`'s code in `s
 -- how it stands changes.
 ```
 
+## `src/chatddx/store/migrations/0036-t0-identity-own-key.sql`
+
+```
+-- Policy: the key is kept as it is, since it is sent with every request.
+```
+
+## `src/chatddx/store/migrations/0037-t1-identity-own-key.sql`
+
+```
+-- Policy: chatddx_reader gets nothing: the keys are secrets in the clear.
+```
+
 ## `src/chatddx/store/notify.py:LIMIT`
 
 ```

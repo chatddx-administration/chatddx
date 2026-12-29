@@ -34,7 +34,7 @@ from chatddx.ledger import (
 )
 from chatddx.ledger.run import PHASES, Phase
 from chatddx.rig import rig
-from chatddx.store import Catalog, Store
+from chatddx.store import Catalog, People, Store
 from chatddx.store.store import Connection
 
 from .events import (
@@ -163,7 +163,13 @@ class Runner:
     def _admitted(
         self, trial: Trial, registry: Registry, endpoint: str, execution: Execution
     ) -> tuple[str | None, Toolbox | None, str]:
-        secret = admit(self._inventory, registry.get, endpoint, trial)
+        secret = admit(
+            self._inventory,
+            registry.get,
+            endpoint,
+            trial,
+            keys=People(self._conn).keys(self._by.id),
+        )
         toolbox = load(resolve(registry.get, trial.skeleton, Skeleton), registry.get)
         spec = self._inventory.endpoint(endpoint)
         if execution.concurrency > spec.capacity:

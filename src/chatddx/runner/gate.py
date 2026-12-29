@@ -1,4 +1,5 @@
 import os
+from collections.abc import Mapping
 
 from chatddx.factors.base import Resolver, StructuralError, Worded, resolve
 from chatddx.factors.cases import Case
@@ -22,6 +23,7 @@ def admit(
     trial: Trial,
     judged: tuple[Judge, str] | None = None,
     timeout: float = 10.0,
+    keys: Mapping[str, str] | None = None,
 ) -> str | None:
     bar(inventory, get, endpoint, trial, judged)
     engine = trial.engine if judged is None else judged[1]
@@ -33,17 +35,21 @@ def admit(
             endpoint=repr(endpoint),
             error=str(e),
         ) from None
-    return confirm(inventory, endpoint, expected, timeout)
+    return confirm(inventory, endpoint, expected, timeout, keys)
 
 
 def confirm(
-    inventory: Inventory, endpoint: str, expected: str, timeout: float = 10.0
+    inventory: Inventory,
+    endpoint: str,
+    expected: str,
+    timeout: float = 10.0,
+    keys: Mapping[str, str] | None = None,
 ) -> str | None:
     """The endpoint's secret, once it lists `expected` among the models it serves. Costs
     a request to it, of `timeout` at most.
 
     Raises `Refused` with what it serves otherwise, or why it can't be asked."""
-    key = _secret(inventory, endpoint)
+    key = _secret(inventory, endpoint, keys or {})
     url = str(inventory.endpoint(endpoint).url)
     try:
         listed = served(url, secret=key, timeout=timeout)
@@ -121,8 +127,18 @@ def _slots(skeleton: Skeleton) -> set[str]:
     return {s.slot for m in skeleton.messages for s in m.content if isinstance(s, Slot)}
 
 
-def _secret(inventory: Inventory, endpoint: str) -> str | None:
-    credential = inventory.endpoint(endpoint).credential
+def _secret(inventory: Inventory, endpoint: str, keys: Mapping[str, str]) -> str | None:
+    spec = inventory.endpoint(endpoint)
+    if spec.own_key is not None:
+        if spec.own_key not in keys:
+            raise Refused.of(
+                "endpoint %(endpoint)s needs your own %(service)s key: add it under "
+                + "Your keys",
+                endpoint=repr(endpoint),
+                service=spec.own_key,
+            )
+        return keys[spec.own_key]
+    credential = spec.credential
     if credential is None:
         return None
     value = os.environ.get(credential)

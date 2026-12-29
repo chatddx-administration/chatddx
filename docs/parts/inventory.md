@@ -15,6 +15,11 @@ it is open to all. A person's bench holds the inventory as it is open to them
 endpoint isn't there: its model isn't offered, and a run or a judge's call at it is refused, in the portal, the API, the
 repl and the worker alike. What was answered there is seen as any run is. A login misspelled is said by nothing.
 
+A remote endpoint may ask for each person's `own_key` at a service, in place of a `credential`: the key they keep under
+"Your keys" in the portal (`src/chatddx/portal/keys.py`), which is sent with the runs and scorings they start, a judge's
+calls included, from the next one on; a run under way keeps the key it began with. Without it, the home page doesn't
+offer their models and a run at them is refused. A person deactivated loses their keys.
+
 A World's engines are in `engines.toml`, which `chatddx import-engine` writes whole, and `remote-engines.toml`, written
 by hand.
 

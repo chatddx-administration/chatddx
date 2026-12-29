@@ -228,7 +228,7 @@
         (_("Capacity"), ngettext("%(num)s at once", "%(num)s at once", e.capacity)),
         (_("Execution"), _("%(concurrency)s, %(order)s, %(retries)s", concurrency=ngettext("%(num)s at once", "%(num)s at once", s.spec.execution.concurrency), order=s.spec.execution.order, retries=ngettext("%(num)s retry", "%(num)s retries", s.spec.execution.retries))),
         (_("canaries") | upfirst, s.canaries or "—"),
-        (_("Secret variable"), e.credential or _("none: it takes no secret")),
+        (_("Secret variable"), e.credential or s.spec.own_key or _("none: it takes no secret")),
         (_("Cleared for"), e.cleared_for | join(", ") or "—"),
         (_("Typed cases"), _("yes") if e.takes_typed else _("no")),
       ]) }}

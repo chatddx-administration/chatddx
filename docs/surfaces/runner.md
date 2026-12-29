@@ -33,6 +33,7 @@ Finds:
 * `trial: Trial`
 * `judged: tuple[Judge, str] | None = None`
 * `timeout: float = 10.0`
+* `keys: Mapping[str, str] | None = None`
 * ∟`str | None`
 
 Raises:
@@ -94,13 +95,15 @@ Raises `Refused` with what it serves otherwise, or why it can't be asked.
 * `endpoint: str`
 * `expected: str`
 * `timeout: float = 10.0`
+* `keys: Mapping[str, str] | None = None`
 * ∟`str | None`
 
 Raises:
-1. `Refused`: `"endpoint {endpoint!r} needs the secret in ${credential}, which isn't set"` (through `_secret`)
-2. `Self`: `"endpoint %(endpoint)s can't be confirmed: %(error)s", endpoint=repr(endpoint), error=str(e)` (from `OSError`, through `raw`)
-3. `Self`: `"endpoint %(endpoint)s can't be confirmed: it serves nothing at %(url)s, not %(expected)s", endpoint=repr(endpoint), url=url, expected=expected` (through `raw`)
-4. `Self`: `"endpoint %(endpoint)s can't be confirmed: it serves %(served)s at %(url)s, not %(expected)s", endpoint=repr(endpoint), served=", ".join(listed), url=url, expected=expected` (through `raw`)
+1. `Refused`: `"endpoint %(endpoint)s needs your own %(service)s key: add it under Your keys", endpoint=repr(endpoint), service=spec.own_key` (through `_secret`)
+2. `Refused`: `"endpoint {endpoint!r} needs the secret in ${credential}, which isn't set"` (through `_secret`)
+3. `Self`: `"endpoint %(endpoint)s can't be confirmed: %(error)s", endpoint=repr(endpoint), error=str(e)` (from `OSError`, through `raw`)
+4. `Self`: `"endpoint %(endpoint)s can't be confirmed: it serves nothing at %(url)s, not %(expected)s", endpoint=repr(endpoint), url=url, expected=expected` (through `raw`)
+5. `Self`: `"endpoint %(endpoint)s can't be confirmed: it serves %(served)s at %(url)s, not %(expected)s", endpoint=repr(endpoint), served=", ".join(listed), url=url, expected=expected` (through `raw`)
 
 ## `converse`
 `src/chatddx/runner/rounds.py:converse`

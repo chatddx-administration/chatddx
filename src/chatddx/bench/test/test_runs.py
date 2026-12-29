@@ -1,3 +1,4 @@
+from collections.abc import Mapping
 from dataclasses import replace
 
 import pytest
@@ -288,11 +289,12 @@ def test_a_start_one_of_whose_runs_the_gate_refuses_begins_none(
         endpoint: str,
         trial: Trial,
         judged: tuple[Judge, str] | None = None,
+        keys: Mapping[str, str] | None = None,
     ):
         calls.append(trial.digest)
         if len(calls) == 2:
             raise Refused("the second is refused")
-        return admitted(inventory, get, endpoint, trial, judged)
+        return admitted(inventory, get, endpoint, trial, judged, keys=keys)
 
     monkeypatch.setattr("chatddx.runner.run.admit", admit)
     with pytest.raises(Refused, match="the second is refused"):

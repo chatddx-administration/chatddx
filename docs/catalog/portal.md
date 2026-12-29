@@ -549,6 +549,14 @@ pick one case or more to take for
 %(name)s, in %(language)s
 ```
 
+## `src/chatddx/portal/keys.py`
+
+`refusal`
+
+```
+%(service)s refuses this key: check that it is copied whole and may list models
+```
+
 ## `src/chatddx/portal/pages.py`
 
 ```
@@ -897,6 +905,10 @@ whose work is shown
 
 ```
 World
+```
+
+```
+your keys
 ```
 
 ## `src/chatddx/portal/templates/begun.html`
@@ -1249,6 +1261,24 @@ needs scripts
 
 ```
 The home page's script isn't built.
+```
+
+## `src/chatddx/portal/templates/keys.html`
+
+```
+Delete
+```
+
+```
+for %(handles)s
+```
+
+```
+Save
+```
+
+```
+your keys
 ```
 
 ## `src/chatddx/portal/templates/landing.html`

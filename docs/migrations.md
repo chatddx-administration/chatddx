@@ -71,12 +71,14 @@ A new schema gets its own section with all three tiers.
   deactivation). The reader gets SELECT on `person` only.
 - `0032-t1-identity-groups.sql`: the writer gets SELECT, INSERT, UPDATE on `groups`, and no DELETE, so groups are never
   removed; and SELECT, INSERT, DELETE on `member`, as members come and go. The reader gets SELECT on both.
+- `0037-t1-identity-own-key.sql`: the writer gets SELECT, INSERT, DELETE on `own_key`; the reader nothing.
 - `0007-t0-identity.sql`: schema `identity`, the one mutable schema.
   - `person (id, name, login, roles, active)`: `id` generated as identity, `login` unique.
   - `credential (person, hash)`.
   - `session (token_digest, person, created, expires)`: only a digest of the token is stored.
 - `0031-t0-identity-groups.sql`: `groups (id, name)`, named in the plural as GROUP is a keyword in SQL, `name` unique;
   and `member (group, person)`, who is a member of which group.
+- `0036-t0-identity-own-key.sql`: `own_key (person, service, key)`, the key a person provides for a service, as it is.
 
 ### Tier 2
 

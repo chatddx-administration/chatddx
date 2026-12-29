@@ -133,8 +133,8 @@ Written by `chatddx-dev index` from the comments in `[parts.api]`'s code in `set
 ## `src/chatddx/api/test/test_variations.py:test_a_look_s_queries_don_t_grow_with_its_cases.counting`
 
 ```
-# Accommodating for the fixtures, which make the next test's database meanwhile:
-# only the look's database's queries count.
+# Accommodating for the fixtures, which make the next test's database meanwhile, and
+# for the app's worker, which queries the look's at every beat: neither's count.
 ```
 
 ## `src/chatddx/api/threads.py:_expecting`

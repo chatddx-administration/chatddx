@@ -91,6 +91,27 @@ Written by `chatddx-dev index` from the comments in `[parts.test]`'s code in `se
 # DB_NAME at their own database.
 ```
 
+## `src/chatddx/test/ports.py`
+
+```
+# Non-evident: below what Linux and macOS hand out by themselves (from 32768 and 49152 on),
+# so that no connection takes a port between its being given and its being listened at;
+# above the ports the Worlds name.
+```
+
+## `src/chatddx/test/ports.py:_free`
+
+```
+# Accommodating for connections just closed, past which a server binds likewise.
+```
+
+## `src/chatddx/test/ports.py:_Ports`
+
+```
+# Non-evident: a block's first port is bound for as long as the process lives, which tells
+# other processes testing that the block is taken.
+```
+
 ## `src/chatddx/test/test_sample.py:test_the_sample_uses_every_table_a_data_set_and_a_world_hold`
 
 ```

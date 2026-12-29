@@ -82,7 +82,7 @@ containers for a Kubernetes cluster. The NixOS module is built; the containers a
   after a change to the World's data alone, `systemctl restart chatddx-sync-archive`.
 - **The World**: a directory both read, with sensitive vignettes in it.
 - **Secrets**: the endpoints' credentials, which both the app and the workers need, and the database's, beyond peer
-  authentication.
+  authentication. The keys people provide themselves are in the database, as they are, and so in its backups.
 - **In front**: TLS and a reverse proxy, and later Keycloak.
 - **The operator's commands**, not services: `chatddx person add`, `password` and `provision`, `import-engine` and
   `repl`, with the same World and database as the services.

@@ -128,6 +128,7 @@ def page(request: Request, name: str, status: int = 200, **context: Any) -> Resp
                 "locale": negotiated,
                 "groups": groups,
                 "group": group,
+                "keyed": getattr(request.state, "keyed", False),
                 **context,
             },
             status_code=status,
@@ -146,6 +147,8 @@ def _person(request: Request, conn: ConnDep) -> Person | None:
     person = None if token is None else People(conn).session(token)
     if person is not None:
         request.state.viewing = viewing(request, conn, person)
+        open_to = state(request).inventory.open_to(person.login)
+        request.state.keyed = any(e.own_key for e in open_to.endpoints.values())
     return person
 
 
@@ -236,6 +239,7 @@ def home(request: Request, conn: ConnDep) -> Response:
     if _person(request, conn) is None:
         return page(request, "landing.html")
     bench = page_bench(request, conn, signed_in(request, conn))
+    keys = bench.people.keys(bench.person.id)
     return page(
         request,
         "home.html",
@@ -246,7 +250,9 @@ def home(request: Request, conn: ConnDep) -> Response:
             "models": [
                 {"name": h.name, "weights": h.weights}
                 for h, at in bench.handles()
-                if at is not None and bench.inventory.takes_typed(at.name)
+                if at is not None
+                and bench.inventory.takes_typed(at.name)
+                and (at.spec.own_key is None or at.spec.own_key in keys)
             ],
         },
     )

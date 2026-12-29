@@ -13,6 +13,8 @@ cognitive reserves.
 - **Library**: schema driven, instructive of the data model rather than practical. Translations stay in the Library,
   which is the de facto translation page as long as its UX and the Library's philosophy are aligned.
 - **World**: a read-only view of the World the portal runs in.
+- **Your keys**: a person's own keys for the services whose models they run, linked in the header where an endpoint asks
+  for one.
 - **Landing**: `/` for whoever isn't signed in, what ChatDDX is for and a tour in screenshots
   (`src/chatddx/portal/templates/landing.html`); signed in, `/` is the home page. The screenshots are of the sample
   World's scripted data (`chatddx scripted-compose`, then `scripted-review` of dutch-10, then `scripted-runs`), kept in
@@ -21,14 +23,15 @@ cognitive reserves.
 Take: each page by what it writes, what it weighs and what it only picks, so that a thing is written in one place and
 weighed where its consequences show.
 
-| Page    | For                     | Writes                                                          | Weighs                                                     | Picks                  |
-| ------- | ----------------------- | --------------------------------------------------------------- | ---------------------------------------------------------- | ---------------------- |
-| Review  | clinicians              | appendices, expectations; a case's tags and language            | a case against its expectation under each configuration    | —                      |
-| Compose | researchers             | configurations of either purpose, and the chunks they hold      | —                                                          | models                 |
-| Scoring | researchers             | judges; a scorer's code, resources, parameters and labels       | what a scorer reads and how it scored; a judge's verdicts  | judges' configurations |
-| Runs    | whoever runs and scores | the queue: its order, pausing, halting, stopping; scoring again | what is under way, queued and left to score; runs compared | —                      |
-| Library | everyone                | any kind, a field at a time; translations                       | versions, what each changed, findings                      | —                      |
-| World   | everyone                | nothing                                                         | the World whole                                            | —                      |
+| Page    | For                      | Writes                                                          | Weighs                                                     | Picks                  |
+| ------- | ------------------------ | --------------------------------------------------------------- | ---------------------------------------------------------- | ---------------------- |
+| Review  | clinicians               | appendices, expectations; a case's tags and language            | a case against its expectation under each configuration    | —                      |
+| Compose | researchers              | configurations of either purpose, and the chunks they hold      | —                                                          | models                 |
+| Scoring | researchers              | judges; a scorer's code, resources, parameters and labels       | what a scorer reads and how it scored; a judge's verdicts  | judges' configurations |
+| Runs    | whoever runs and scores  | the queue: its order, pausing, halting, stopping; scoring again | what is under way, queued and left to score; runs compared | —                      |
+| Library | everyone                 | any kind, a field at a time; translations                       | versions, what each changed, findings                      | —                      |
+| World   | everyone                 | nothing                                                         | the World whole                                            | —                      |
+| Keys    | whoever an endpoint asks | their own keys                                                  | —                                                          | —                      |
 
 Take, the moves it asks for:
 

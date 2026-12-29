@@ -83,6 +83,9 @@ class People:
                 _ = self._conn.execute(
                     "DELETE FROM identity.session WHERE person = %s", (id,)
                 )
+                _ = self._conn.execute(
+                    "DELETE FROM identity.own_key WHERE person = %s", (id,)
+                )
         return _person(row)
 
     def set_password(self, id: int, password: str) -> None:
@@ -145,6 +148,27 @@ class People:
             (token_digest(token),),
         )
 
+    def keep_key(self, person: int, service: str, key: str | None) -> None:
+        """Keeps the person's key at the service in place of any they had, or none."""
+        with self._conn.transaction():
+            _ = self._conn.execute(
+                "DELETE FROM identity.own_key WHERE person = %s AND service = %s",
+                (person, service),
+            )
+            if key is not None:
+                _ = self._conn.execute(
+                    "INSERT INTO identity.own_key (person, service, key) "
+                    + "VALUES (%s, %s, %s)",
+                    (person, service, key),
+                )
+
+    def keys(self, person: int) -> dict[str, str]:
+        """The person's own keys, secrets as they are, by service."""
+        rows = self._conn.execute(
+            "SELECT service, key FROM identity.own_key WHERE person = %s", (person,)
+        ).fetchall()
+        return dict(rows)
+
     def add_group(self, name: str) -> Group:
         row = self._conn.execute(
             "INSERT INTO identity.groups (name) VALUES (%s) RETURNING id, name", (name,)
@@ -182,7 +206,6 @@ class People:
         )
 
     def groups_of(self, person: int) -> list[Group]:
-        """The groups the person is a member of, by name."""
         rows = self._conn.execute(
             """
             SELECT g.id, g.name FROM identity.groups g

@@ -178,6 +178,7 @@
       {% if person %}
       <div class="flex items-center gap-3">
         <span class="text-muted-foreground">{{ person.name }}</span>
+        {% if keyed %}<a href="/keys"{% if request.url.path == "/keys" %} aria-current="page"{% endif %}>{{ _("your keys") | upfirst }}</a>{% endif %}
         <form method="post" action="/sign-out">
           <button>{{ _("Sign out") }}</button>
         </form>

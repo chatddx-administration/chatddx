@@ -114,6 +114,17 @@ Written by `chatddx-dev index` from the comments in `[parts.portal]`'s code in `
 # Accommodating for the API, which lists configurations of one purpose at a time.
 ```
 
+## `src/chatddx/portal/keys.py:_check`
+
+```
+# Policy: only a key refused isn't kept; one its service can't be asked about now is, as
+# the gate asks again.
+```
+
+```
+# Non-evident: a ValueError is http.client's, and quotes the key.
+```
+
 ## `src/chatddx/portal/mending.py:_queueing`
 
 ```

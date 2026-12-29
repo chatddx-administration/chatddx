@@ -1,3 +1,4 @@
+import threading
 from typing import Any
 
 import psycopg
@@ -408,10 +409,11 @@ def test_a_look_s_queries_don_t_grow_with_its_cases(
     counted = [0]
     execute = psycopg.Cursor.execute
 
-    # Accommodating for the fixtures, which make the next test's database meanwhile:
-    # only the look's database's queries count.
+    # Accommodating for the fixtures, which make the next test's database meanwhile, and
+    # for the app's worker, which queries the look's at every beat: neither's count.
     def counting(cursor: psycopg.Cursor[Any], *args: Any, **kwargs: Any) -> Any:
-        counted[0] += cursor.connection.info.dbname == db
+        ours = cursor.connection.info.dbname == db
+        counted[0] += ours and threading.current_thread().name != "chatddx-worker"
         return execute(cursor, *args, **kwargs)
 
     monkeypatch.setattr(psycopg.Cursor, "execute", counting)

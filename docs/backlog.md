@@ -557,9 +557,9 @@ another distribution.
 What is left of asking OpenAI's API as it takes to be asked. Kompismoln's World names four of its models, asked in the
 engine's `dialect` (`src/chatddx/factors/engine.py:RemoteEngine`); no request has reached them yet.
 
-- **Unverified against the API**: whether `GET /v1/models` lists the models to a restricted key, which the gate asks,
-  and whether 3000 tokens, reasoning among them, leave GPT-6 room to answer: OpenAI recommends reserving 25,000 to
-  start.
+- **Unverified against the API**: whether `GET /v1/models` lists the models to a restricted key, which the gate and
+  saving a key ask, and whether 3000 tokens, reasoning among them, leave GPT-6 room to answer: OpenAI recommends
+  reserving 25,000 to start.
 - **`max` can't be asked**: it is no reasoning level, and OpenAI says Chat Completions may refuse it.
 - **Answers aren't held to their schema**, as `strict` is left out: the data's schemas leave objects open.
 - **Tool parameters whose root isn't an object.** OpenAI's API is reported to refuse function parameters whose root

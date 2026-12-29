@@ -341,8 +341,6 @@ Raises:
 ## `People.groups_of`
 `src/chatddx/store/people.py:People.groups_of`
 
-The groups the person is a member of, by name.
-
 * `person: int`
 * ∟`list[Group]`
 
@@ -352,6 +350,24 @@ The groups the person is a member of, by name.
 * `group: int`
 * `person: int`
 * ∟`None`
+
+## `People.keep_key`
+`src/chatddx/store/people.py:People.keep_key`
+
+Keeps the person's key at the service in place of any they had, or none.
+
+* `person: int`
+* `service: str`
+* `key: str | None`
+* ∟`None`
+
+## `People.keys`
+`src/chatddx/store/people.py:People.keys`
+
+The person's own keys, secrets as they are, by service.
+
+* `person: int`
+* ∟`dict[str, str]`
 
 ## `People.leave`
 `src/chatddx/store/people.py:People.leave`

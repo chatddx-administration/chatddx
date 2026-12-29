@@ -584,7 +584,7 @@ def _show_endpoint(repl: Repl, name: str | None) -> None:
     table.add_row("url", str(spec.url))
     table.add_row("host", spec.host or "—")
     table.add_row("capacity", str(spec.capacity))
-    table.add_row("credential", spec.credential or "—")
+    table.add_row("credential", spec.credential or spec.own_key or "—")
     table.add_row(
         "cleared for", " ".join(sorted(bench.inventory.cleared.get(name, ())))
     )

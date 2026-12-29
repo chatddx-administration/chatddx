@@ -141,6 +141,7 @@ def test_openai_s_models_are_olof_s_and_alex_s_at_kompismoln() -> None:
         assert openai <= set(inventory.open_to(login).endpoints)
     assert not openai & set(inventory.open_to("alice").endpoints)
     assert all(inventory.takes_typed(n) for n in openai)
+    assert {inventory.endpoint(n).own_key for n in openai} == {"OpenAI"}
 
     compilation = plan.named("recipe", "diagnoses").compilation
     assert compilation is not None

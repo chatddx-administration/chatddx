@@ -265,7 +265,10 @@ Finds:
 * ∟`Bench`
 
 ## `free_ports`
-`src/chatddx/test/world.py:free_ports`
+`src/chatddx/test/ports.py:free_ports`
+
+Ports to listen at that no other test is given, in this process or another, till
+this one has given its block's 499.
 
 * `n: int`
 * ∟`list[int]`
@@ -581,6 +584,11 @@ run them, the giftbag left out unless asked for.
 * `parsed: list[tuple[Path, ast.Module]]`
 * ∟`None`
 
+## `test_a_port_given_isn_t_given_again_nor_one_in_use`
+`src/chatddx/test/test_ports.py:test_a_port_given_isn_t_given_again_nor_one_in_use`
+
+* ∟`None`
+
 ## `test_a_sync_binds_each_world_s_endpoints_and_prunes_other_world_s_engines` `@pytest.mark.slow`
 `src/chatddx/test/test_worlds.py:test_a_sync_binds_each_world_s_endpoints_and_prunes_other_world_s_engines`
 
@@ -713,6 +721,11 @@ run them, the giftbag left out unless asked for.
 
 ## `test_the_test_world_s_vignettes_hold_what_their_ids_say`
 `src/chatddx/test/test_the_test_world.py:test_the_test_world_s_vignettes_hold_what_their_ids_say`
+
+* ∟`None`
+
+## `test_two_processes_are_given_ports_of_blocks_of_their_own`
+`src/chatddx/test/test_ports.py:test_two_processes_are_given_ports_of_blocks_of_their_own`
 
 * ∟`None`
 
