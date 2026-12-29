@@ -631,11 +631,6 @@ run them, the giftbag left out unless asked for.
 
 * ∟`None`
 
-## `test_kompismoln_s_data_is_the_sample_s_without_its_appendices_under_its_own_tags_and_notes`
-`src/chatddx/test/test_sample.py:test_kompismoln_s_data_is_the_sample_s_without_its_appendices_under_its_own_tags_and_notes`
-
-* ∟`None`
-
 ## `test_kompismoln_s_facts_are_the_bundled_ones_as_its_engines_serve_them`
 `src/chatddx/test/test_sample.py:test_kompismoln_s_facts_are_the_bundled_ones_as_its_engines_serve_them`
 
