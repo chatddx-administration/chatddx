@@ -37,7 +37,7 @@ fills the appendices slot; nothing when it has none. A recipe holds one and its 
 other texts; a variation doesn't replace it. `src/chatddx/factors/request.py:AppendixLayout`
 
 :Archive — The person who owns everything a data set loads, and shares it with each person a loading names. Never wiped.
-`src/chatddx/curation/write.py:ARCHIVE`
+`src/chatddx/identity/identity.py:ARCHIVE`
 
 :Attempt — One try at sending a call's request, kept with its times, status and error. A call is tried again only when
 the request didn't get through: no connection, a 429 or a 5xx. `src/chatddx/ledger/call.py:Attempt`
@@ -458,8 +458,8 @@ fingerprint. `src/chatddx/ledger/call.py:Call.prompt_tokens`
 :Purpose — Whether a prompt, a recipe or a skeleton writes an answer (generation) or grades one (judge). It decides
 which slots are allowed and which are required. `src/chatddx/factors/request.py:Purpose`
 
-:Reach — Of a scorer's view: whether a variation's output offers what it reads, and which cases have an expectation of
-the person's own it picks from, none, or several to choose from. `src/chatddx/bench/model.py:Reach`
+:Reach — Of a scorer's view: whether a variation's output offers what it reads, and which cases have no expectation it
+picks from. `src/chatddx/bench/model.py:Reach`
 
 :Reader — The database role that may read the factors, the catalog and people, and not passwords, sessions, the ledger,
 typed vignettes or the queue; nothing connects as it yet. `chatddx_reader` in PostgreSQL, made at tier 1.
@@ -534,8 +534,9 @@ its finish. `src/chatddx/ledger/score.py:Score`
 :Scorer — A component that names the scoring code chatddx ships and the version of it it pins, the expectation schema it
 grades against, its views, its resources and its free parameters. `src/chatddx/factors/scoring.py:Scorer`
 
-:Scoring — What a score applies: a scorer, the expectations it grades against, at most one per case, and the engine each
-of its judges is sent to. Built when a run is scored, not written by hand. `src/chatddx/factors/scoring.py:Scoring`
+:Scoring — What a score applies: a scorer, the expectations it grades against, the :Voice each has where a case has
+several, and the engine each of its judges is sent to. Built when a run is scored, not written by hand.
+`src/chatddx/factors/scoring.py:Scoring`
 
 :Scoring pass — What grades a finished run with a scoring, asking a view's judge where it names one, and writes the
 score. `src/chatddx/runner/score.py:grade`
@@ -644,8 +645,8 @@ held in Python and keep tables append-only. `src/chatddx/store/migrate.py:TOP_TI
 :Title — How something without a name is shown, built when asked and never stored: for a fork, its origin's title and
 what it varies; else a name it had earlier; else what it holds. `src/chatddx/catalog/titles.py:title`
 
-:To choose from — A case with several expectations under one schema where one is needed: several of the person's own
-that differ, or several shared with them to take. `src/chatddx/bench/seen.py:choices`
+:To choose from — A case with several expectations shared with the person, to take one of.
+`src/chatddx/bench/model.py:Taken`
 
 :Tool — A function the model may call between rounds: a name, a description, a JSON Schema for its parameters, and the
 shipped code that runs it, pinned by entry point and version. Not a chunk; a toolset offers it.
@@ -690,6 +691,10 @@ split, and the metric, with its parameters and its judge if any, that grades the
 
 :Vignette — The clinical text a source holds under one id, named by the source, the id and a fingerprint of its bytes.
 Sensitive unless its source says otherwise. `src/chatddx/factors/cases.py:Vignette`
+
+:Voice — One person's expectation of a case and the views of a scorer it is heard on, those whose reference they wrote
+themselves; the archive's where nobody has. A view's value is the mean over its voices.
+`src/chatddx/factors/scoring.py:Voice`
 
 :Whole score — A score of a run that finished, with an item for every run item under every view, and no judge call
 stopped. `src/chatddx/bench/seen.py:Seen._whole`

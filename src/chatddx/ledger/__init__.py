@@ -19,7 +19,9 @@ from .score import (
     ScoreFinished,
     ScoreItem,
     ScoreStarted,
+    Spoken,
     check_score,
+    together,
 )
 
 __all__ = [
@@ -40,6 +42,7 @@ __all__ = [
     "ScoreFinished",
     "ScoreItem",
     "ScoreStarted",
+    "Spoken",
     "ToolCode",
     "ToolRun",
     "Turn",
@@ -47,4 +50,5 @@ __all__ = [
     "check_run",
     "check_score",
     "fingerprint_request",
+    "together",
 ]

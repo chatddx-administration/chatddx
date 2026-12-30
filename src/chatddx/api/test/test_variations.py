@@ -8,7 +8,6 @@ from fastapi.testclient import TestClient
 from chatddx.api.schemas import Parts
 from chatddx.api.test.helpers import digest, endpoint, sign_in, thread
 from chatddx.bench import Bench
-from chatddx.bench.test.helpers import another_expectation
 from chatddx.curation import load_cases
 from chatddx.factors.request import RECIPE_PARTS, Translations
 from chatddx.store import Store
@@ -294,23 +293,6 @@ def test_each_scorer_view_s_reach_names_the_families_it_misses(
         [],
     )
     assert reach["lines", "text"]["missing"] == []
-
-
-@pytest.mark.slow
-def test_a_case_with_expectations_to_choose_from_is_shown_apart_in_the_reach(
-    signed: TestClient, bench: Bench
-) -> None:
-    native = thread(signed, "configuration", NATIVE)
-    [family] = signed.get("/api/families", params={"name": "crlf"}).json()
-
-    def differential() -> tuple[list[int], list[int]]:
-        shown = variation(signed, native)
-        [found] = [r for r in shown["reach"] if (r["name"], r["label"]) == DIFFERENTIAL]
-        return found["missing"], found["choosing"]
-
-    assert differential() == ([], [])
-    _ = another_expectation(bench, family["case"], {"diagnosis": {"pattern": "x"}})
-    assert differential() == ([], [family["id"]])
 
 
 @pytest.mark.slow

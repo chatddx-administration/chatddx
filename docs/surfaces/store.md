@@ -561,6 +561,12 @@ the wait.
 
 * `conn: Connection`
 
+## `catalog.Rows.bases`
+`src/chatddx/store/catalog.py:Rows.bases`
+
+* `threads: Collection[int]`
+* ∟`dict[int, str]`
+
 ## `catalog.Rows.bindings`
 `src/chatddx/store/catalog.py:Rows.bindings`
 

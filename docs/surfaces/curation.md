@@ -32,11 +32,6 @@ Finds:
 * `name: str`
 * `text: str`
 
-## `ARCHIVE`
-`src/chatddx/curation/write.py:ARCHIVE`
-
-`ARCHIVE = "archive"`
-
 ## `collect`
 `src/chatddx/curation/export.py:collect`
 

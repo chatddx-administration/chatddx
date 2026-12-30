@@ -9,9 +9,7 @@ from pydantic import JsonValue
 
 from chatddx import settings
 from chatddx.bench import Bench
-from chatddx.bench.seen import choices, picked
-from chatddx.catalog import threads
-from chatddx.factors.base import Invalid, resolve
+from chatddx.factors.base import Invalid
 from chatddx.factors.gathering import REVIEW
 from chatddx.factors.scoring import Expectation
 from chatddx.factors.trial import suggest_seeds
@@ -102,10 +100,10 @@ def review(
 
 
 def _base(bench: Bench, case: str, schema: str) -> dict[str, JsonValue]:
-    digest = picked(bench, [case], schema)[case]
-    if digest is None:
+    held = bench.expectation(case, schema)
+    if held is None:
         raise LookupError(f"{bench.title(case)} has no expectation under {schema}")
-    match resolve(bench.store.get, digest, Expectation).data:
+    match held.data:
         case dict() as data:
             return data
         case _:
@@ -115,10 +113,11 @@ def _base(bench: Bench, case: str, schema: str) -> dict[str, JsonValue]:
 def _pool(bench: Bench, schema: str) -> dict[str, list[str]]:
     cases = [c for f in bench.families() for c in f.cases]
     found: dict[str, list[str]] = {f: [] for f in FIELDS}
-    for digest in picked(bench, cases, schema).values():
-        if digest is None:
+    for case in cases:
+        held = bench.expectation(case, schema)
+        if held is None:
             continue
-        data = resolve(bench.store.get, digest, Expectation).data
+        data = held.data
         for f in FIELDS:
             if (pattern := pattern_of(data, f)) is not None and pattern not in found[f]:
                 found[f].append(pattern)
@@ -207,10 +206,8 @@ def _order(rng: random.Random, versions: int, gatherings: int) -> list[int]:
 def _own(
     bench: Bench, case: str, schema: str, base: dict[str, JsonValue]
 ) -> tuple[int, int]:
-    held = choices(bench, [case], schema)[case]
-    if held:
-        thread = min(held)
-        return thread, threads.head(bench.rows, thread).id
+    if held := bench.own_expectations(case, schema):
+        return held[0].thread, held[0].id
     made = bench.new(
         Expectation(case=case, expectation_schema=schema, data=base), None
     ).edit

@@ -107,6 +107,17 @@ class Memory:
     def threads_forked_from(self, edits: Collection[int]) -> list[Thread]:
         return [t for t in self._threads if t.forked_from in edits]
 
+    def bases(self, threads: Collection[int]) -> dict[int, str]:
+        found: dict[int, str] = {}
+        for t in self._threads:
+            on = [e.based_on for e in self.edits([t.id]) if e.based_on is not None]
+            base = self.edit(on[-1]) if on else None
+            if base is None and t.forked_from is not None:
+                base = self.edit(t.forked_from)
+            if t.id in threads and base is not None:
+                found[t.id] = base.digest
+        return found
+
     def edit(self, id: int) -> Edit | None:
         return next((e for e in self._edits if e.id == id), None)
 

@@ -602,6 +602,8 @@ msgid "%(output)s: %(selected)s"
 msgstr "%(output)s: %(selected)s"
 
 #: src/chatddx/portal/templates/case.html
+#: src/chatddx/portal/templates/review.html
+#: src/chatddx/portal/templates/score.html
 #: src/chatddx/portal/templates/taken.html
 #, python-format
 msgid "%(owner)s's"
@@ -2729,11 +2731,6 @@ msgstr "Det här är inte längre texten fallet gjordes av."
 msgid "This site holds fictional cases only."
 msgstr "Den här webbplatsen innehåller bara fiktiva fall."
 
-#: src/chatddx/portal/templates/scoring.html
-#, python-format
-msgid "To choose from, several of yours: %(cases)s"
-msgstr "Att välja mellan, flera av dina: %(cases)s"
-
 #: src/chatddx/portal/templates/compare.html
 msgid ""
 "To see how runs fare against each other, side by side over the items they"
@@ -3290,12 +3287,6 @@ msgstr "kanarieuppsättning"
 msgctxt "kind"
 msgid "case"
 msgstr "fall"
-
-#: src/chatddx/catalog/threads.py
-#, python-format
-msgctxt "refusal"
-msgid "case %(case)s has expectations to choose from, in threads %(threads)s"
-msgstr "fallet %(case)s har flera facit att välja mellan, i trådarna %(threads)s"
 
 #: frontend/src/lib/compose/Breakdown.svelte src/chatddx/portal/shelves.py
 #: src/chatddx/portal/templates/case.html
@@ -4748,10 +4739,6 @@ msgstr ""
 "inferensservrarna ger modellen en kortare kontext än modellens egen, och "
 "utan resoneringsbudget kan resonerandet ta alla %(room)s tokens en "
 "förfrågan har och inte lämna något svar"
-
-#: src/chatddx/portal/templates/case.html
-msgid "the one picked"
-msgstr "den valda"
 
 #: src/chatddx/factors/lint.py
 #, python-format

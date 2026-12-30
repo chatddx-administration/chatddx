@@ -56,8 +56,7 @@ def fared(
         (e for e in picked.expectations if e.expectation_schema == expectation_schema),
         None,
     )
-    marked = expected is not None and expected.expectation is not None
-    left = against(bench, expectation_schema, marked)
+    left = against(bench, expectation_schema, expected is not None)
     stood = standing(bench, owned(bench), [case], REVIEW, left)
     configurations = [s.configuration for s in stood]
     metrics = _metrics(bench, expectation_schema)

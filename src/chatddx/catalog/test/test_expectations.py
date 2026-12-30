@@ -71,13 +71,6 @@ def test_expecting_gives_every_case_asked_for() -> None:
     }
 
 
-def test_one_head_is_picked_from_a_case_s_threads() -> None:
-    assert threads.picked("c", {}) is None
-    assert threads.picked("c", {1: "a", 2: "a"}) == "a"
-    with pytest.raises(LookupError, match="case c has expectations to choose from, in"):
-        _ = threads.picked("c", {2: "b", 1: "a"})
-
-
 def test_a_person_owns_one_live_expectation_thread_per_case_and_schema() -> None:
     s = Sample()
     rows = s.rows

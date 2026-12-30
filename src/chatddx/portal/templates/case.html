@@ -64,9 +64,8 @@
       <ul class="mt-2 space-y-1">
         {% for e in c.expectations %}
         <li><span class="text-muted-foreground">{{ e.title }}:</span>
-          {% if e.ambiguous %}<span class="text-warning">{{ e.ambiguous }}</span>
-          {% elif e.expectation %}{% if held[e.expectation] %}<a href="/threads/{{ held[e.expectation] }}">{{ _("yours") if e.expectation in own else _("the one picked") }}</a>{% else %}{{ _("the one picked") }}{% endif %}{% endif %}
-          {% if not e.ambiguous and e.expectation not in own and not case.deleted %}{{ " · " if e.expectation }}<a class="begin" href="{{ begin('expectation', case=c.case, expectation_schema=e.expectation_schema) }}">{{ _("write yours") }}</a>{% endif %}
+          {% if e.expectation %}<a href="/threads/{{ own[e.expectation] }}">{{ _("yours") }}</a>
+          {% elif not case.deleted %}<a class="begin" href="{{ begin('expectation', case=c.case, expectation_schema=e.expectation_schema) }}">{{ _("write yours") }}</a>{% endif %}
           {% for t in e.shared %} · <a href="/threads/{{ t.id }}">{{ _("%(owner)s's", owner=t.owner) }}</a>{% endfor %}
         </li>
         {% endfor %}

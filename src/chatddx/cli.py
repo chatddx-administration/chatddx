@@ -32,7 +32,6 @@ from chatddx.curation import (
     wipe,
 )
 from chatddx.curation.export import FORMAT, Holding
-from chatddx.curation.write import ARCHIVE
 from chatddx.factors.base import resolve
 from chatddx.factors.request import Skeleton
 from chatddx.factors.trial import Trial
@@ -40,7 +39,7 @@ from chatddx.facts import BUNDLED, Facts
 from chatddx.fake_vllm.script import Script
 from chatddx.fake_vllm.served import RELEASES
 from chatddx.fake_vllm.server import run, run_all
-from chatddx.identity import Role
+from chatddx.identity import ARCHIVE, Role
 from chatddx.importers.o11n import (
     Imported,
     checked,

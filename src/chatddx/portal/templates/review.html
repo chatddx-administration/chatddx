@@ -137,8 +137,6 @@
   <div id="review-expected">
     {% if not schema %}
     <p class="text-sm text-muted-foreground">{{ _("none you see") | upfirst }}.</p>
-    {% elif expected and expected.ambiguous %}
-    <p class="text-sm text-warning">{{ expected.ambiguous }}</p>
     {% elif expected and expected.expectation %}
     <div class="text-sm">{{ datum(expected.data) }}</div>
     {% if own %}
@@ -148,6 +146,12 @@
     <p class="text-sm text-muted-foreground">{{ _("none of yours") | upfirst }}. {% trans family=family.id %}<a class="begin" href="/cases/{{ family }}#holds">Write yours</a> in the Library.{% endtrans %}</p>
     {% endif %}
   </div>
+  {% for o in expected.others if expected %}
+  <div data-other="{{ o.owner }}" class="mt-3 rounded-lg border border-border/60 p-2.5 text-sm">
+    <p class="mb-1 text-muted-foreground">{{ _("%(owner)s's", owner=o.owner) }}</p>
+    <div class="text-xs">{{ datum(o.data) }}</div>
+  </div>
+  {% endfor %}
   {% endcall %}
   </div>
 

@@ -237,6 +237,7 @@ Raises:
 * `judge: JudgeRef`
 * `seed_index: int = Field(ge=0)`
 * `call: Call`
+* `expectation: ExpectationRef | None = None`
 
 ## `JudgeEndpoint` `(Frozen)`
 `src/chatddx/ledger/score.py:JudgeEndpoint`
@@ -407,6 +408,20 @@ Raises:
 * `detail: JsonValue = None`
 * `judge_calls: tuple[JudgeCall, ...] = ()`
 
+## `ScoreItem.calls_for`
+`src/chatddx/ledger/score.py:ScoreItem.calls_for`
+
+* `expectation: str | None`
+* ∟`tuple[JudgeCall, ...]`
+
+## `ScoreItem.spoken` `@property`
+`src/chatddx/ledger/score.py:ScoreItem.spoken`
+
+What the item comes to for each voice its value is the mean of: itself alone,
+where its case has but one on the view.
+
+* ∟`list[Spoken]`
+
 ## `ScoreStarted` `(Record)`
 `src/chatddx/ledger/score.py:ScoreStarted`
 
@@ -429,6 +444,13 @@ Raises:
 * `**rows: Iterable[Record]`
 * ∟`str`
 
+## `Spoken` `(NamedTuple)`
+`src/chatddx/ledger/score.py:Spoken`
+
+* `expectation: str | None`
+* `value: float | None`
+* `detail: JsonValue`
+
 ## `Stage` `(Protocol)`
 `src/chatddx/ledger/record.py:Stage`
 
@@ -436,6 +458,15 @@ Raises:
 `src/chatddx/ledger/record.py:Stage.at`
 
 * ∟`datetime`
+
+## `together`
+`src/chatddx/ledger/score.py:together`
+
+The value and detail of an item of these voices: the mean of those with a value,
+and each voice's own; or the one's, where it speaks alone and so isn't named.
+
+* `spoken: Sequence[Spoken]`
+* ∟`tuple[float | None, JsonValue]`
 
 ## `ToolCode` `(Frozen)`
 `src/chatddx/ledger/run.py:ToolCode`

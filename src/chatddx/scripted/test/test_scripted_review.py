@@ -4,7 +4,6 @@ from datetime import UTC, datetime, timedelta
 import pytest
 
 from chatddx.bench import Bench
-from chatddx.bench.seen import choices
 from chatddx.catalog import Subject, read
 from chatddx.factors.gathering import REVIEW, Center
 from chatddx.inventory.synthetic import drawn
@@ -20,8 +19,8 @@ def test_a_scripted_review_writes_versions_and_evaluations_over_past_weeks(
 
     made = review(bench, case, schema, gatherings=6, versions=4, seed=3, days=14)
 
-    [thread] = choices(bench, [case], schema)[case]
-    written = {e.digest for e in bench.rows.edits([thread])}
+    [own] = bench.own_expectations(case, schema)
+    written = {e.digest for e in bench.rows.edits([own.thread])}
     assert (made.gatherings, made.versions) == (6, 4) and len(written) >= 4
     runs = bench.runs(reaching=case)
     abouts = read.abouts(bench.rows, [Subject(run=r.run) for r in runs])

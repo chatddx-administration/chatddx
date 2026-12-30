@@ -537,7 +537,6 @@ class Reach(_Schema):
     offered: bool
     cases: int
     missing: list[int]
-    choosing: list[int]
 
 
 class Carried(_Schema):
@@ -588,12 +587,19 @@ class Family(_Schema):
     case: str
 
 
+class HeldByOther(_Schema):
+    owner: str
+    data: JsonValue
+
+
 class Expected(_Schema):
     expectation_schema: str
     title: str
-    expectation: str | None
+    expectation: str | None = Field(description="the person's own")
     data: JsonValue
-    ambiguous: str | None
+    others: list[HeldByOther] = Field(
+        description="other people's own, which answers are scored against beside it"
+    )
     shared: list[Thread] = Field(
         description="the expectation threads of others, shared with the person, they "
         + "could take"
@@ -1379,6 +1385,9 @@ class JudgeAnsweredData(_Schema):
     view: int
     judge: str
     seed_index: int
+    expectation: str | None = Field(
+        description="whose voice it is asked for, where the case has several"
+    )
     verdict: JsonValue
     call: JsonValue
 

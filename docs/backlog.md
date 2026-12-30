@@ -253,7 +253,7 @@ thread, on the owner, the kind and the name.
 - The database repeats the rules two writers could break but two: that no two families are bound to the same vignette,
   by id or by content, at once, and that a person owns at most one live expectation thread per case and expectation
   schema. So two people adopting the same vignette at the same moment can create two families, and two writes at the
-  same moment can leave a person several expectations to choose from, which scoring then refuses.
+  same moment can leave a person two expectations, of which scoring reads the first.
 - The rules are checked in Python on rows read inside the writing transaction; with two writers at once only tier 2
   holds. Two `adopt` calls for one vignette at the same moment can create two families.
 
@@ -470,8 +470,9 @@ What the archive or a person holds, written back into a data set's files, so tha
 kept in git (built: `chatddx export-data`, `docs/parts/curation.md`, "Exporting"), and reaching everyone once it is.
 
 - **A fork nobody changed stays behind.** A sync moves the archive's expectation on, and provision keeps a person's fork
-  as it is, so an exported change reaches only the people provisioned after; a giftbag fork with no divergence of its
-  own could follow its origin at each sync.
+  as it is. Scoring reads the archive's in place of a copy left as it was given (`docs/parts/bench.md`, "Voices"), but
+  the person is still shown, and edits, the old one; a giftbag fork with no divergence of its own could follow its
+  origin at each sync.
 - **An export says nothing of who vetted it.** "The data's stage, said in code" would carry the person exported as an
   entry on what the data loads.
 

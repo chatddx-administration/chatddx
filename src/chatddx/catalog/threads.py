@@ -5,7 +5,6 @@ from pydantic import JsonValue
 from chatddx.factors.base import (
     Component,
     Invalid,
-    Missing,
     canonical_bytes,
     iter_refs,
     resolve,
@@ -229,20 +228,6 @@ def find(rows: Reader, kind: str, name: str, *, owner: int | None = None) -> lis
         if (a := known[Subject(thread=i)]).name == name
         and (not a.deleted if owner is None else owns(owner, a))
     ]
-
-
-def picked(case: str, choices: Mapping[int, str]) -> str | None:
-    match sorted(set(choices.values())):
-        case []:
-            return None
-        case [digest]:
-            return digest
-        case _:
-            raise Missing.of(
-                "case %(case)s has expectations to choose from, in threads %(threads)s",
-                case=case,
-                threads=", ".join(str(t) for t in sorted(choices)),
-            )
 
 
 def expecting(

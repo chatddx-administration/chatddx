@@ -50,13 +50,6 @@ def case_page(
         ]
     )
     appendices = {a for c in cases for a in c.appendices}
-    expected = {
-        e.expectation
-        for c in shown.cases
-        if latest
-        for e in c.expectations
-        if e.expectation is not None
-    }
     return page(
         request,
         "case.html",
@@ -76,9 +69,11 @@ def case_page(
         ),
         latest=latest,
         cases=cases,
-        held={e: _thread_of(bench, e) for e in expected},
         titles={a: bench.title(a) for a in appendices},
-        own={t.head.digest for t in threads.threads(bench, "expectation", owner=login)},
+        own={
+            t.head.digest: t.id
+            for t in threads.threads(bench, "expectation", owner=login)
+        },
         schemas=[
             (t.head.digest, t.name or t.title)
             for t in threads.threads(bench, "expectation_schema")
@@ -91,11 +86,6 @@ def _begin(kind: str, **given: str) -> str:
     return "/library/new?" + urlencode(
         [("kind", kind), *((f"f.{k}", v) for k, v in given.items())]
     )
-
-
-def _thread_of(bench: Bench, digest: str) -> int | None:
-    held = bench.holder(digest)
-    return None if held is None else held[0].thread
 
 
 @dataclass(frozen=True)

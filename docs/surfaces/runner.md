@@ -168,7 +168,7 @@ Raises:
 * `scorer: Scorer`
 * `views: Metrics`
 * `loaded: Registry`
-* `expected: dict[str, JsonValue]`
+* `voices: dict[str, list[Voice]]`
 * `judging: dict[str, _Judging]`
 * `trial: Trial`
 

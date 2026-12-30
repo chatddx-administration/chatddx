@@ -406,6 +406,10 @@ def _detail(detail: JsonValue) -> Text:
         case {"seeds": list() as seeds}:
             values = [s if isinstance(s, float | int) else None for s in seeds]
             _ = text.append("by seed: " + ", ".join(display_value(v) for v in values))
+        case {"voices": list() as voices}:
+            each = [v.get("value") if isinstance(v, dict) else None for v in voices]
+            values = [v if isinstance(v, float | int) else None for v in each]
+            _ = text.append("by voice: " + ", ".join(display_value(v) for v in values))
         case _:
             pass
     if isinstance(reason := detail.get("reason"), str):

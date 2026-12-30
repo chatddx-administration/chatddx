@@ -1,3 +1,4 @@
+from statistics import mean
 from typing import Any, cast
 from uuid import UUID
 
@@ -16,6 +17,7 @@ from chatddx.factors.scoring import (
     Scorer,
     Scoring,
     View,
+    Voice,
 )
 from chatddx.factors.trial import Execution, Trial
 from chatddx.identity import Person
@@ -289,6 +291,44 @@ def test_a_judged_view_is_scored_from_its_judge_s_calls(
     assert (
         stored.items == score.items
         and stored.started.endpoints == score.started.endpoints
+    )
+
+
+@pytest.mark.usefixtures("fake")
+def test_a_judge_is_asked_for_each_voice_and_the_item_is_their_mean(
+    conn: Connection, inventory: Inventory, alice: Person, plan: Plan
+) -> None:
+    made = trial(plan, LINES, cases=("noted",), seeds=(7,))
+    run = ran(conn, inventory, alice, made, plan)
+    one = scoring_of(plan, made, judged(plan))
+    [held] = one.expectations
+    kept = resolve(plan.registry.get, held, Expectation)
+    assert isinstance(kept.data, dict)
+    data = {**kept.data, "diagnosis": {"pattern": "xyzzy"}}
+    other = plan.registry.add(kept.model_copy(update={"data": data}))
+    every = tuple(range(4))
+    both = one.model_copy(
+        update={
+            "expectations": (held, other),
+            "voices": tuple(Voice(expectation=e, views=every) for e in (held, other)),
+        }
+    )
+    alone, _ = score_run(conn, inventory, alice, run, one, plan)
+    score, findings = score_run(conn, inventory, alice, run, both, plan)
+    assert findings == []
+    for before, item in zip(alone.items, score.items, strict=True):
+        values = {s.expectation: s.value for s in item.spoken}
+        assert values[held] == before.value
+        found = [v for v in values.values() if v is not None]
+        assert item.value == (mean(found) if found else None)
+        assert len(item.judge_calls) == 2 * len(before.judge_calls)
+        assert len(item.calls_for(other)) == len(before.judge_calls)
+    assert score.items[0].spoken != alone.items[0].spoken
+    assert Store(conn).score(score.started.score).items == score.items
+
+    lacking = both.model_copy(update={"voices": both.voices[:1]})
+    assert any(
+        "more than one expectation" in p for p in lacking.cross_check(plan.registry.get)
     )
 
 

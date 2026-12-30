@@ -18,7 +18,6 @@ from chatddx.api import (
 )
 from chatddx.api.standing import Behind, Standing, baseline_cases, standing
 from chatddx.bench import Bench, Handle, NotFound
-from chatddx.curation.write import ARCHIVE
 from chatddx.factors.base import Component, Finding, resolve
 from chatddx.factors.facts import LEVELS, ContractFact, Refusal, Refused
 from chatddx.factors.gathering import BASELINE
@@ -32,6 +31,7 @@ from chatddx.factors.request import (
     texts,
     translated,
 )
+from chatddx.identity import ARCHIVE
 from chatddx.store import Queue
 
 from .mending import mend, placed

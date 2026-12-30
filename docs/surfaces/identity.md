@@ -24,6 +24,11 @@ Finds:
 
 - A stamp pending is a git conflict, from `<<<<<<< signed` to `=======` as last stamped and on to the `>>>>>>>` closing it as written now, till it is stamped.
 
+## `ARCHIVE`
+`src/chatddx/identity/identity.py:ARCHIVE`
+
+`ARCHIVE = "archive"`
+
 ## `collaborates`
 `src/chatddx/identity/identity.py:collaborates`
 

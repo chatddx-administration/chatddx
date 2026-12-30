@@ -650,14 +650,6 @@ Raises:
 * `digest: str`
 * `findings: list[Finding]`
 
-## `choices`
-`src/chatddx/bench/seen.py:choices`
-
-* `seen: Seen`
-* `cases: Sequence[str]`
-* `schema: str`
-* ∟`dict[str, dict[int, str]]`
-
 ## `compiled`
 `src/chatddx/bench/seen.py:compiled`
 
@@ -824,6 +816,35 @@ its repeat's and the gathering before's value.
 * `weights: str`
 * `deleted: bool = False`
 
+## `heard`
+`src/chatddx/bench/voices.py:heard`
+
+What each of the scorer's views reads of the scoring's voices, by case: two
+scorings that read alike score alike.
+
+* `scorer: Scorer`
+* `scoring: Scoring`
+* `get: Resolver`
+* ∟`dict[str, list[Counter[str]]]`
+
+## `Held` `@dataclass(frozen=True)`
+`src/chatddx/bench/voices.py:Held`
+
+Someone's live expectation of a case, by their login, with the data it was last
+based on where it is a fork of one of the same case.
+
+* `owner: str`
+* `edit: Edit`
+* `data: JsonValue`
+* `base: JsonValue | None`
+
+## `Held.written` `@property`
+`src/chatddx/bench/voices.py:Held.written`
+
+Whether the owner is a person who wrote any of it.
+
+* ∟`bool`
+
 ## `judging`
 `src/chatddx/bench/seen.py:judging`
 
@@ -943,18 +964,6 @@ the one broken down.
 * `point: Point`
 * `shared: tuple[View, ...]`
 
-## `picked`
-`src/chatddx/bench/seen.py:picked`
-
-* `seen: Seen`
-* `cases: Sequence[str]`
-* `schema: str`
-* ∟`dict[str, str | None]`
-
-Raises:
-1. `Ambiguous`: `e.wording, **e.params` (from `LookupError`)
-2. `Ambiguous`: `str(e)` (from `LookupError`)
-
 ## `PLACEHOLDERS`
 `src/chatddx/bench/model.py:PLACEHOLDERS`
 
@@ -1031,7 +1040,6 @@ without a seed, so that its replicates send the same request.
 * `offered: bool`
 * `cases: int`
 * `missing: list[Family]`
-* `choosing: list[Family]`
 
 ## `Reach.have` `@property`
 `src/chatddx/bench/model.py:Reach.have`
@@ -1176,6 +1184,8 @@ Raises:
 ## `Seen.expectation`
 `src/chatddx/bench/seen.py:Seen.expectation`
 
+The person's own, whichever view is picked.
+
 * `case: str`
 * `schema: str`
 * ∟`Expectation | None`
@@ -1249,6 +1259,17 @@ Raises:
 
 * ∟`list[tuple[Handle, Endpoint | None]]`
 
+## `Seen.held`
+`src/chatddx/bench/seen.py:Seen.held`
+
+Everyone's live expectation of each case under the schema, one a person.
+Costs what `threads.expecting` costs, the threads' bases read together, and a
+person per owner new to the bench.
+
+* `cases: Sequence[str]`
+* `schema: str`
+* ∟`dict[str, list[Held]]`
+
 ## `Seen.holder`
 `src/chatddx/bench/seen.py:Seen.holder`
 
@@ -1314,6 +1335,16 @@ Whether it is live and owned by one of `among`.
 `src/chatddx/bench/seen.py:Seen.outstanding`
 
 * ∟`list[tuple[RunStarted, list[str]]]`
+
+## `Seen.own_expectations`
+`src/chatddx/bench/seen.py:Seen.own_expectations`
+
+The heads of the person's own live expectations of the case under the schema,
+whichever view is picked: one, unless two were written at once.
+
+* `case: str`
+* `schema: str`
+* ∟`list[Edit]`
 
 ## `Seen.reach`
 `src/chatddx/bench/seen.py:Seen.reach`
@@ -1642,6 +1673,17 @@ and view.
 `src/chatddx/bench/breakdown.py:View`
 
 `type View = tuple[str, int]`
+
+## `voices`
+`src/chatddx/bench/voices.py:voices`
+
+The voices the case's expectations have on the scorer's views, each view having
+one or more, none without an expectation. Reads each expectation and its base by
+the scorer's code. Raises a LookupError when it isn't shipped.
+
+* `scorer: Scorer`
+* `held: Sequence[Held]`
+* ∟`list[Voice]`
 
 ## `WITH`
 `src/chatddx/bench/seen.py:WITH`

@@ -3,7 +3,7 @@ from typing import Annotated
 from fastapi import APIRouter, Depends, HTTPException, Query, Request, Response
 
 from chatddx import bench as benches, catalog
-from chatddx.bench import Ambiguous, Bench, NotFound
+from chatddx.bench import Bench, NotFound
 from chatddx.catalog import Subject
 from chatddx.factors.base import Fingerprint, resolve
 from chatddx.factors.cases import Appendix, Case
@@ -29,16 +29,17 @@ def _family_of(bench: Bench, family: benches.Family) -> schemas.Family:
 
 
 def _expected(bench: Bench, case: str, schema: str) -> schemas.Expected:
-    try:
-        held, ambiguous = bench.expectation(case, schema), None
-    except Ambiguous as e:
-        held, ambiguous = None, str(e)
+    held = bench.expectation(case, schema)
     return schemas.Expected(
         expectation_schema=schema,
         title=bench.title(schema),
         expectation=None if held is None else held.digest,
         data=None if held is None else held.data,
-        ambiguous=ambiguous,
+        others=[
+            schemas.HeldByOther(owner=h.owner, data=h.data)
+            for h in bench.held([case], schema)[case]
+            if h.written and h.owner != bench.person.login
+        ],
         shared=[
             thread_of(bench, "expectation", e, a) for e, a in bench.shared(case, schema)
         ],

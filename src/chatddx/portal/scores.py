@@ -1,8 +1,8 @@
-from typing import NamedTuple
+from typing import Annotated, NamedTuple
 from urllib.parse import urlencode
 from uuid import UUID
 
-from fastapi import APIRouter, Request, Response
+from fastapi import APIRouter, Query, Request, Response
 from pydantic import JsonValue
 
 from chatddx.bench import NotFound
@@ -10,7 +10,7 @@ from chatddx.factors.base import resolve
 from chatddx.factors.request import Skeleton
 from chatddx.factors.scoring import Expectation, Scorer, Scoring
 from chatddx.factors.trial import Trial
-from chatddx.ledger.score import ScoreItem
+from chatddx.ledger.score import ScoreItem, Spoken
 from chatddx.scorers.answer import read
 from chatddx.scorers.scorer import Mark, Replayed, Verdicts, explain_view
 from chatddx.scorers.shipped import function, unit_of
@@ -30,7 +30,13 @@ class Segment(NamedTuple):
 
 @router.get("/scores/{score}/{case}/{replicate}/{view}")
 def scored(
-    request: Request, bench: BenchDep, score: UUID, case: str, replicate: int, view: int
+    request: Request,
+    bench: BenchDep,
+    score: UUID,
+    case: str,
+    replicate: int,
+    view: int,
+    voice: Annotated[int, Query(ge=0)] = 0,
 ) -> Response:
     try:
         held = bench.store.score(score)
@@ -60,13 +66,17 @@ def scored(
         if i.key.case == case and i.key.replicate == replicate
     )
     answer = read(skeleton, ran.calls[-1].response)
-    data = _expected(bench, scoring, case)
-    shown = scorer.views[view]
-    verdicts = (
-        None
-        if shown.judge is None
-        else verdicts_of(bench, shown.judge, item.judge_calls)
+    voices = item.spoken
+    if voice >= len(voices):
+        raise NotFound(f"score {score} has no voice {voice} for view {view}")
+    spoken = voices[voice]
+    calls = item.calls_for(spoken.expectation)
+    against = spoken.expectation or _speaking(bench, scoring, case, view)
+    data = (
+        None if against is None else resolve(bench.store.get, against, Expectation).data
     )
+    shown = scorer.views[view]
+    verdicts = None if shown.judge is None else verdicts_of(bench, shown.judge, calls)
     replayed, unreplayed = _replayed(
         scorer, view, answer.value, data, held.started.scorer_version, verdicts
     )
@@ -78,7 +88,7 @@ def scored(
             scoring,
             shown,
             shown.judge,
-            item.judge_calls,
+            calls,
             answer.value,
             data,
             () if replayed is None else replayed.explained.picks,
@@ -101,12 +111,15 @@ def scored(
         label=labels[view] if view < len(labels) else str(view),
         unit=unit_of(scorer, view),
         item=item,
+        spoken=spoken,
+        voice=voice,
+        voices=[] if len(voices) == 1 else [(_wrote(bench, v), v) for v in voices],
         answer=answer,
         data=data,
         replayed=replayed,
         unreplayed=unreplayed,
         agrees=replayed is not None
-        and replayed.explained.scored == (item.value, item.detail),
+        and replayed.explained.scored == (spoken.value, spoken.detail),
         segments=None if replayed is None else _segmented(replayed),
         siblings=_siblings(held.items, case, view),
         replicate=replicate,
@@ -117,12 +130,15 @@ def scored(
     )
 
 
-def _expected(bench: BenchDep, scoring: Scoring, case: str) -> JsonValue | None:
-    for ref in scoring.expectations:
-        expectation = resolve(bench.store.get, ref, Expectation)
-        if expectation.case == case:
-            return expectation.data
-    return None
+def _speaking(bench: BenchDep, scoring: Scoring, case: str, view: int) -> str | None:
+    heard = scoring.heard(bench.store.get).get(case, [])
+    return next((v.expectation for v in heard if view in v.views), None)
+
+
+def _wrote(bench: BenchDep, spoken: Spoken) -> str:
+    assert spoken.expectation is not None
+    [first, *_] = bench.rows.edits_holding([spoken.expectation])
+    return bench.login(first.by)
 
 
 def _replayed(

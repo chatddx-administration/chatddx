@@ -14,13 +14,13 @@ from chatddx.catalog import Subject, families, read, threads
 from chatddx.factors.base import resolve
 from chatddx.factors.cases import Appendix, Case, Vignette, clean
 from chatddx.factors.scoring import Expectation
-from chatddx.identity import Person, owns
+from chatddx.identity import ARCHIVE, Person, owns
 from chatddx.store.catalog import Rows
 from chatddx.store.people import People
 from chatddx.store.store import Connection, Store
 
 from .plan import load_cases
-from .write import ARCHIVE, short
+from .write import short
 
 
 class _Absent:

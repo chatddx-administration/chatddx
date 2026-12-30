@@ -2,10 +2,11 @@ from typing import Any
 
 import pytest
 from fastapi.testclient import TestClient
+from pydantic import JsonValue
 
 from chatddx.api.test.helpers import family
 from chatddx.bench import Bench
-from chatddx.bench.test.helpers import another_expectation, owned
+from chatddx.bench.test.helpers import anothers_expectation, owned
 from chatddx.catalog import Entry, EntryField, Subject
 from chatddx.curation import load_cases
 from chatddx.store import Catalog
@@ -42,7 +43,7 @@ def test_cases_are_listed_with_their_tags_and_language(signed: TestClient) -> No
 
 
 @pytest.mark.slow
-def test_a_case_is_shown_with_the_expectation_it_is_scored_against(
+def test_a_case_is_shown_with_the_person_s_expectation_and_the_others_written(
     signed: TestClient, bench: Bench
 ) -> None:
     found = family(signed)
@@ -52,14 +53,14 @@ def test_a_case_is_shown_with_the_expectation_it_is_scored_against(
     assert (default["case"], default["default"]) == (found["case"], True)
     [held] = default["expectations"]
     assert held["title"] and held["expectation"].startswith("sha256:")
-    assert held["data"] and held["ambiguous"] is None
+    assert held["data"] and held["others"] == []
 
-    _ = another_expectation(bench, found["case"], {"diagnosis": {"pattern": "x"}})
-    [held] = signed.get(f"/api/families/{found['id']}").json()["cases"][0][
+    theirs: JsonValue = {"diagnosis": {"pattern": "x"}}
+    _ = anothers_expectation(bench, found["case"], theirs)
+    [now] = signed.get(f"/api/families/{found['id']}").json()["cases"][0][
         "expectations"
     ]
-    assert (held["expectation"], held["data"]) == (None, None)
-    assert "has expectations to choose from" in held["ambiguous"]
+    assert now == {**held, "others": [{"owner": "carol", "data": theirs}]}
 
 
 @pytest.mark.slow

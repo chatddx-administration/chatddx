@@ -23,7 +23,7 @@ from chatddx.factors.base import Fingerprint, StructuralError
 from chatddx.factors.cases import Appendix, Case, Vignette, clean
 from chatddx.factors.scoring import Expectation
 from chatddx.facts import lints
-from chatddx.identity import Person, owns
+from chatddx.identity import ARCHIVE, Person, owns
 from chatddx.inventory import DirectorySource
 from chatddx.store.catalog import Catalog, Kept, Rows
 from chatddx.store.people import People
@@ -31,7 +31,6 @@ from chatddx.store.store import Connection, Store
 
 from .plan import DataCase, Plan, Planned
 
-ARCHIVE = "archive"
 _VERBS: dict[Kept, str] = {
     "created": "created",
     "edited": "updated",

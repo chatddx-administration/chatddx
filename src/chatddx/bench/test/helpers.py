@@ -2,10 +2,8 @@ from collections.abc import Mapping, Sequence
 from datetime import UTC, datetime
 from uuid import UUID, uuid4
 
-import psycopg
 from pydantic import JsonValue
 
-from chatddx import settings
 from chatddx.bench import Bench
 from chatddx.catalog import Edit, Entry, EntryField, Subject, read, threads
 from chatddx.curation import Plan
@@ -89,27 +87,16 @@ def varying(bench: Bench, run: UUID) -> tuple[Edit, dict[str, str | None]] | Non
     return None if edit is None else (edit, about.replaced)
 
 
-def another_expectation(bench: Bench, case: str, data: JsonValue) -> str:
+def anothers_expectation(
+    bench: Bench, case: str, data: JsonValue, login: str = "carol"
+) -> Edit:
     [schema] = bench.expectation_schemas(case)
-    held = bench.expectation(case, schema)
-    assert held is not None
-    store, catalog, person = Store(bench.conn), Catalog(bench.conn), bench.person.id
-    [mine] = owned(bench, case, schema)
-    registry = store.load([held.digest])
-    other = registry.add(
-        Expectation(case=held.case, expectation_schema=schema, data=data)
-    )
-    _ = store.add(registry, [other])
-    catalog.note(Subject(thread=mine), Entry(field=EntryField.DELETED), person)
-    restored = Entry(field=EntryField.DELETED, present=False)
-    dbname = bench.conn.info.dbname
-    with (
-        psycopg.connect(settings.database(), dbname=dbname, autocommit=True) as rival,
-        bench.conn.transaction(),
-    ):
-        catalog.note(Subject(thread=mine), restored, person)
-        _ = Catalog(rival).create(other, person)
-    return other
+    people = People(bench.conn)
+    person = people.find(login) or people.add(login, login.title())
+    registry = Store(bench.conn).load([case, schema])
+    made = registry.add(Expectation(case=case, expectation_schema=schema, data=data))
+    _ = Store(bench.conn).add(registry, [made])
+    return Catalog(bench.conn).create(made, person.id)
 
 
 def move_model(bench: Bench, name: str, **changes: JsonValue) -> Edit:

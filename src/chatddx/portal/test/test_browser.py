@@ -469,8 +469,7 @@ def test_a_clinician_s_appendix_case_and_expectation_are_written_and_counted(
     deleted = {"deleted": True}
     path = f"/api/threads/{mine['id']}"
     assert page.request.patch(path, data=deleted).status == 200
-    gone = missing()
-    assert held < gone
+    assert missing() == held
     _ = page.goto(f"/review/{crlf['id']}")
     saving = page.get_by_role("group", name="Saving").get_by_role("button", name="Save")
     page.get_by_role("button", name="Add an appendix").click()
@@ -495,8 +494,7 @@ def test_a_clinician_s_appendix_case_and_expectation_are_written_and_counted(
     page.wait_for_url(re.compile(r"/threads/\d+$"))
     expect(page.get_by_role("button", name="Save it")).to_be_visible()
 
-    written_now = missing()
-    assert held <= written_now < gone
+    assert missing() == held
     assert errors == []
 
 

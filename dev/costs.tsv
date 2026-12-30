@@ -4203,3 +4203,38 @@
 2026-12-29T23:00:15Z	container	13.4	0	4	f92af43	./dev/check.sh index
 2026-12-29T23:00:23Z	container	21.7	0	4	f92af43	./dev/check.sh python-lint
 2026-12-29T23:00:33Z	container	9.3	0	0	f92af43	pytest --no-header src/chatddx/portal/test/test_keys.py src/chatddx/test
+2026-12-30T11:40:28Z	container	7.4	0	0	01bb426	pytest -s --no-header src/chatddx/portal/test/test_zz_probe.py -k test_probe
+2026-12-30T11:40:43Z	container	8.8	0	0	01bb426	pytest -s --no-header src/chatddx/portal/test/test_zz_probe.py -k test_probe
+2026-12-30T11:41:06Z	container	8.0	0	0	01bb426	pytest -s --no-header src/chatddx/portal/test/test_zz_probe.py -k test_probe
+2026-12-30T11:41:30Z	container	8.7	0	0	01bb426	pytest -s --no-header src/chatddx/portal/test/test_zz_probe.py -k test_probe
+2026-12-30T11:41:46Z	container	8.3	0	0	01bb426	pytest -s --no-header src/chatddx/portal/test/test_zz_probe.py -k test_probe
+2026-12-30T11:42:02Z	container	9.4	0	0	01bb426	pytest -s --no-header src/chatddx/portal/test/test_zz_probe.py -k test_probe
+2026-12-30T11:42:21Z	container	9.1	0	0	01bb426	pytest -s --no-header src/chatddx/portal/test/test_zz_probe.py -k test_probe
+2026-12-30T11:42:33Z	container	6.3	0	0	01bb426	pytest -s --no-header src/chatddx/portal/test/test_zz_probe.py -k test_probe
+2026-12-30T11:43:03Z	container	0.1	2	0	0c53f1c	pytest -s --no-header src/chatddx/portal/test/test_zz_probe.py -k test_probe
+2026-12-30T11:43:18Z	container	2.0	1	0	0c53f1c	pytest -s --no-header src/chatddx/portal/test/test_zz_probe.py -k test_probe
+2026-12-30T11:43:43Z	container	0.6	0	4	3925740	./dev/check.sh docs
+2026-12-30T11:43:47Z	container	5.0	0	4	3925740	./dev/check.sh format
+2026-12-30T11:44:03Z	container	21.0	0	4	3925740	./dev/check.sh python-lint
+2026-12-30T11:47:09Z	container	185.7	0	0	3925740	pytest -n 4
+2026-12-30T11:47:10Z	container	186.1	0	0	3925740	./dev/check.sh python-tests
+2026-12-30T11:49:19Z	container	124.9	0	0	3925740	pytest -m browser
+2026-12-30T11:49:20Z	container	130.1	0	0	3925740	./dev/check.sh browser
+2026-12-30T11:49:30Z	container	2.3	0	0	081c4cb	pytest -s --no-header src/chatddx/portal/test/test_zz_probe.py -k test_probe
+2026-12-30T11:53:07Z	container	14.9	0	0	af99108	pytest --no-header src/chatddx/portal/test/test_groups.py
+2026-12-30T11:56:08Z	container	171.3	1	0	af99108	pytest --no-header src/chatddx/bench src/chatddx/portal src/chatddx/api src/chatddx/scripted src/chatddx/repl -n 4
+2026-12-30T11:56:40Z	container	3.0	0	0	af99108	pytest --no-header src/chatddx/portal/test/test_reading.py -k handles_aren
+2026-12-30T11:56:45Z	container	3.4	0	0	af99108	pytest --no-header src/chatddx/portal/test/test_reading.py -k handles_aren
+2026-12-30T11:56:51Z	container	4.1	0	0	af99108	pytest --no-header src/chatddx/portal/test/test_reading.py -k handles_aren
+2026-12-30T11:57:06Z	container	14.1	0	0	af99108	pytest --no-header src/chatddx/portal/test/test_reading.py src/chatddx/portal/test/test_groups.py -n 4
+2026-12-30T12:29:19Z	container	0.8	0	7	b71a90f	./dev/check.sh stamps
+2026-12-30T12:29:19Z	container	0.9	1	7	b71a90f	./dev/check.sh pending
+2026-12-30T12:29:20Z	container	1.4	0	7	b71a90f	./dev/check.sh docs
+2026-12-30T12:29:23Z	container	4.2	0	7	b71a90f	./dev/check.sh openapi
+2026-12-30T12:29:25Z	container	5.9	0	7	b71a90f	./dev/check.sh locale
+2026-12-30T12:29:32Z	container	13.8	0	7	b71a90f	./dev/check.sh format
+2026-12-30T12:29:40Z	container	21.1	0	7	b71a90f	./dev/check.sh index
+2026-12-30T12:29:48Z	container	29.3	0	7	b71a90f	./dev/check.sh python-lint
+2026-12-30T12:30:06Z	container	17.0	0	0	b71a90f	pytest --no-header -n 3 dev/src src/chatddx/ledger src/chatddx/runner
+2026-12-30T12:31:36Z	container	128.6	0	0	b71a90f	pytest -m browser
+2026-12-30T12:31:37Z	container	138.5	0	0	b71a90f	./dev/check.sh browser

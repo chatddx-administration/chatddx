@@ -35,6 +35,12 @@ assert isinstance(error.detail, str)
 assert isinstance(e, SignInFirst)
 ```
 
+## `src/chatddx/portal/scores.py:_wrote`
+
+```
+assert spoken.expectation is not None
+```
+
 ## `src/chatddx/portal/test/helpers.py:shown`
 
 ```

@@ -190,6 +190,7 @@ def judged_of(event: ScoringEvent) -> Named | None:
                 view=event.view,
                 judge=judged.judge,
                 seed_index=judged.seed_index,
+                expectation=judged.expectation,
                 verdict=event.verdict,
                 call=judged.call.model_dump(mode="json"),
             )

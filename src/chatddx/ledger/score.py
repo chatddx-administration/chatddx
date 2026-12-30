@@ -1,6 +1,7 @@
 from collections.abc import Sequence
 from datetime import datetime
-from typing import ClassVar, Literal
+from statistics import fmean
+from typing import ClassVar, Literal, NamedTuple, cast
 from uuid import UUID
 
 from pydantic import AwareDatetime, Field, JsonValue, model_validator
@@ -11,6 +12,7 @@ from chatddx.factors.engine import served_model_name
 from chatddx.factors.request import Skeleton
 from chatddx.factors.scoring import (
     Expectation,
+    ExpectationRef,
     Judge,
     JudgeRef,
     Scorer,
@@ -36,6 +38,8 @@ class JudgeCall(Frozen):
     judge: JudgeRef
     seed_index: int = Field(ge=0)
     call: Call
+    # Policy: named where a case has several voices, whose judge is asked for each.
+    expectation: ExpectationRef | None = None
 
 
 class JudgeEndpoint(Frozen):
@@ -65,6 +69,22 @@ class ScoreFinished(Record):
     seal: Digest
 
 
+class Spoken(NamedTuple):
+    expectation: str | None
+    value: float | None
+    detail: JsonValue
+
+
+def together(spoken: Sequence[Spoken]) -> tuple[float | None, JsonValue]:
+    """The value and detail of an item of these voices: the mean of those with a value,
+    and each voice's own; or the one's, where it speaks alone and so isn't named."""
+    if [s.expectation for s in spoken] == [None]:
+        return spoken[0].value, spoken[0].detail
+    values = [s.value for s in spoken if s.value is not None]
+    each: list[JsonValue] = [s._asdict() for s in spoken]
+    return fmean(values) if values else None, {"voices": each}
+
+
 class ScoreItem(Record):
     schema_version: ClassVar[int] = 2
     score: UUID
@@ -73,6 +93,27 @@ class ScoreItem(Record):
     value: float | None = Field(allow_inf_nan=False)
     detail: JsonValue = None
     judge_calls: tuple[JudgeCall, ...] = ()
+
+    @property
+    def spoken(self) -> list[Spoken]:
+        """What the item comes to for each voice its value is the mean of: itself alone,
+        where its case has but one on the view."""
+        match self.detail:
+            case {"voices": list() as voices}:
+                return [
+                    Spoken(
+                        str(v["expectation"]),
+                        cast(float | None, v["value"]),
+                        v["detail"],
+                    )
+                    for v in voices
+                    if isinstance(v, dict)
+                ]
+            case _:
+                return [Spoken(None, self.value, self.detail)]
+
+    def calls_for(self, expectation: str | None) -> tuple[JudgeCall, ...]:
+        return tuple(c for c in self.judge_calls if c.expectation == expectation)
 
 
 class Score(Frozen):
@@ -196,18 +237,19 @@ def check_score(score: Score, run: Run, registry: Registry) -> list[Finding]:
 def _judged(
     item: ScoreItem, judge_ref: str | None, judges: dict[str, Judge]
 ) -> list[Finding]:
-    seeds: list[int] = []
+    asked: dict[str | None, list[int]] = {}
     for jc in item.judge_calls:
         if jc.judge != judge_ref:
             raise StructuralError(f"judge {jc.judge} is not view {item.view}'s judge")
         if jc.seed_index >= len(judges[jc.judge].seeds):
             raise StructuralError(f"judge seed index {jc.seed_index} out of range")
-        seeds.append(jc.seed_index)
-    if len(set(seeds)) != len(seeds):
+        asked.setdefault(jc.expectation, []).append(jc.seed_index)
+    if any(len(set(seeds)) != len(seeds) for seeds in asked.values()):
         raise StructuralError(f"{item.key}: duplicate judge calls for view {item.view}")
     if judge_ref is None or item.value is None:
         return []
-    if (called := len(seeds)) < (declared := len(judges[judge_ref].seeds)):
+    called = min((len(seeds) for seeds in asked.values()), default=0)
+    if called < (declared := len(judges[judge_ref].seeds)):
         return [
             Finding.of(
                 "judge.incomplete",

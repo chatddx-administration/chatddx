@@ -1489,6 +1489,7 @@ Raises:
 * `scorer: ScorerRef`
 * `expectations: Annotated[tuple[ExpectationRef, ...], AfterValidator(ascending)] = Field(…)`
 * `engines: tuple[JudgeEngine, ...] = ()`
+* `voices: Annotated[tuple[Voice, ...], AfterValidator(_in_order)] = ()`
 
 ## `Scoring.cross_check` `@override`
 `src/chatddx/factors/scoring.py:Scoring.cross_check`
@@ -1504,6 +1505,15 @@ Raises:
 
 Raises:
 1. `StructuralError`: `"the scoring pins no engine for judge {judge}"`
+
+## `Scoring.heard`
+`src/chatddx/factors/scoring.py:Scoring.heard`
+
+Who speaks for each case, on which of the scorer's views, in one order: a view
+is scored against each of its voices, and its value is their mean.
+
+* `get: Resolver`
+* ∟`dict[str, list[Voice]]`
 
 ## `ScoringRef`
 `src/chatddx/factors/scoring.py:ScoringRef`
@@ -1940,6 +1950,12 @@ Raises:
 
 * `engine: Component`
 * ∟`tuple[str, LocalEngine] | None`
+
+## `Voice` `(Frozen)`
+`src/chatddx/factors/scoring.py:Voice`
+
+* `expectation: ExpectationRef`
+* `views: Annotated[tuple[int, ...], AfterValidator(distinct)] = Field(min_length=1)`
 
 ## `Wild` `@dataclass(frozen=True)`
 `src/chatddx/factors/select.py:Wild`

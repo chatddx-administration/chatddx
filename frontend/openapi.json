@@ -4608,21 +4608,19 @@
                 "type": "null"
               }
             ],
-            "title": "Expectation"
+            "title": "Expectation",
+            "description": "the person's own"
           },
           "data": {
             "$ref": "#/components/schemas/JsonValue"
           },
-          "ambiguous": {
-            "anyOf": [
-              {
-                "type": "string"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "title": "Ambiguous"
+          "others": {
+            "items": {
+              "$ref": "#/components/schemas/HeldByOther"
+            },
+            "type": "array",
+            "title": "Others",
+            "description": "other people's own, which answers are scored against beside it"
           },
           "shared": {
             "items": {
@@ -4640,7 +4638,7 @@
           "title",
           "expectation",
           "data",
-          "ambiguous",
+          "others",
           "shared"
         ],
         "title": "Expected"
@@ -5727,6 +5725,24 @@
         },
         "type": "object",
         "title": "HTTPValidationError"
+      },
+      "HeldByOther": {
+        "properties": {
+          "owner": {
+            "type": "string",
+            "title": "Owner"
+          },
+          "data": {
+            "$ref": "#/components/schemas/JsonValue"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "owner",
+          "data"
+        ],
+        "title": "HeldByOther"
       },
       "HeldBySome": {
         "properties": {
@@ -8001,13 +8017,6 @@
             },
             "type": "array",
             "title": "Missing"
-          },
-          "choosing": {
-            "items": {
-              "type": "integer"
-            },
-            "type": "array",
-            "title": "Choosing"
           }
         },
         "additionalProperties": false,
@@ -8019,8 +8028,7 @@
           "label",
           "offered",
           "cases",
-          "missing",
-          "choosing"
+          "missing"
         ],
         "title": "Reach"
       },
@@ -10054,6 +10062,18 @@
             "title": "Seed Index",
             "type": "integer"
           },
+          "expectation": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "whose voice it is asked for, where the case has several",
+            "title": "Expectation"
+          },
           "verdict": {
             "$ref": "#/components/schemas/JsonValue"
           },
@@ -10067,6 +10087,7 @@
           "view",
           "judge",
           "seed_index",
+          "expectation",
           "verdict",
           "call"
         ],

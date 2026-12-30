@@ -132,8 +132,8 @@ first scorer, and the Library's page of a scorer or a judge leads to theirs.
 - **A scorer**: its views, each with its metric and what it measures, what it picks of an answer and of an expectation,
   its judge, flagged where it asks an earlier version, and its parameters. The configurations whose answers it reads and
   those it doesn't (`src/chatddx/factors/scoring.py:View.offered_by`). How many of the cases the person sees they expect
-  something of under its schema, with those to choose from and those without, each linking to Review. How it scored: the
-  person's runs scored by this version, by their mean under each view, compared on `/runs/compare`. Its findings.
+  something of under its schema, with those without, each linking to Review. How it scored: the person's runs scored by
+  this version, by their mean under each view, compared on `/runs/compare`. Its findings.
 - **A judge**: its configuration, linking to Compose, its model, seeds, fill rule, and the endpoint it is served at now
   or why none. The views of the scorers asking it, by the version of it each asks, or the judge it is forked from, and
   for each scorer asking another, following its latest version: the views asking another are pointed at it, in a new

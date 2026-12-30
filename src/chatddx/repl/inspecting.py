@@ -204,11 +204,6 @@ def _show_scorers(
                     f"; missing: {display_some(f.name for f in reach.missing)}",
                     style=LATER,
                 )
-            if reach.choosing:
-                _ = said.append(
-                    f"; to choose from: {display_some(f.name for f in reach.choosing)}",
-                    style=REFUSED,
-                )
         table.add_row(reach.scorer, reach.label, said)
 
     repl.console.print(table)
@@ -501,11 +496,7 @@ def _show_case(repl: Repl, name: str | None) -> None:
         if len(schemas) > 1:
             label += f" ({bench.title(schema)})"
 
-        try:
-            expectation = bench.expectation(digest, schema)
-        except LookupError as e:
-            table.add_row(label, Text(str(e), style=REFUSED))
-            continue
+        expectation = bench.expectation(digest, schema)
 
         if expectation is None:
             said = Text("none of yours", style=LATER)

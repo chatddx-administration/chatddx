@@ -96,7 +96,7 @@
   <section class="{{ part }}" aria-label="{{ _('Coverage') }}">
     <h2 class="{{ h2 }}">{{ _("Coverage") }}</h2>
     {% set c = scorer.covered %}
-    {% set every = c.expected + c.choosing | length + c.lacking | length %}
+    {% set every = c.expected + c.lacking | length %}
     {% set reads %}{% for t in scorer.reads %}{{ named(t) }}{{ ", " if not loop.last }}{% else %}{{ _("none you see") }}{% endfor %}{% endset %}
     {% set skips %}{% for t in scorer.skips %}{{ named(t) }}{{ ", " if not loop.last }}{% else %}—{% endfor %}{% endset %}
     {{ facts([
@@ -104,10 +104,6 @@
       (_("Configurations left out"), skips),
       (_("expected") | upfirst, ngettext("%(expected)s of the %(num)s case you see", "%(expected)s of the %(num)s cases you see", every, expected=c.expected)),
     ]) }}
-    {% if c.choosing %}
-    {% set choosing %}{% for f in c.choosing %}<a class="bench" href="/review/{{ f.id }}">{{ f.name }}</a>{{ ", " if not loop.last }}{% endfor %}{% endset %}
-    <p class="mt-3 text-sm">{{ _("To choose from, several of yours: %(cases)s", cases=choosing) }}</p>
-    {% endif %}
     {% if c.lacking %}
     <details class="mt-3 text-sm">
       <summary class="cursor-pointer">{{ ngettext("No expectation of yours: %(num)s", "No expectation of yours: %(num)s", c.lacking | length) }}</summary>

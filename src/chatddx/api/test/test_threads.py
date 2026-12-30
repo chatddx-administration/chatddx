@@ -132,7 +132,6 @@ def test_a_person_takes_one_expectation_replacing_theirs_only_when_they_say_so(
         "expectations"
     ]
     assert now["expectation"] == archives["head"]["digest"]
-    assert now["ambiguous"] is None
 
     got = signed.post(f"/api/threads/{made['id']}/takes", json={})
     assert (got.status_code, got.json()) == (

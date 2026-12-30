@@ -14,7 +14,6 @@ from chatddx.factors.base import (
     Finding,
     Invalid,
     StructuralError,
-    Worded,
     iter_refs,
     resolve,
 )
@@ -38,12 +37,12 @@ from chatddx.factors.request import (
 from chatddx.factors.scoring import Expectation, Judge, JudgeEngine, Scorer, Scoring
 from chatddx.factors.trial import Trial, replicates
 from chatddx.facts import Facts, lints
-from chatddx.identity import Group, Owned, Person, collaborates, preferred, sees
+from chatddx.identity import Group, Owned, Person, collaborates, owns, preferred, sees
 from chatddx.inventory import Inventory
 from chatddx.ledger import ItemKey, RunStarted, ScoreStarted
 from chatddx.rig import rig
 from chatddx.runner import STOPPED, Online, Refused, judge_at
-from chatddx.scorers.shipped import problems, read_by
+from chatddx.scorers.shipped import problems
 from chatddx.store import Catalog, People, Rows, Store
 from chatddx.store.store import Connection
 from chatddx.whoops import Whoops
@@ -64,6 +63,7 @@ from .model import (
     word_of,
 )
 from .variation import TriedVariation
+from .voices import Held, heard, voices
 
 # Dependency: a case's title, as src/chatddx/catalog/titles.py:_describe_case writes it.
 WITH = re.compile(r"^(?P<family>.+?) with (?P<appendices>.+)$")
@@ -601,7 +601,7 @@ class Seen:
             return []
         schema = skeleton.output_schema
         cases = [f.case for f in families]
-        data: dict[str, tuple[dict[str, JsonValue], set[str]]] = {}
+        data: dict[str, dict[str, list[Held]]] = {}
         found: list[Reach] = []
         named = [
             (e, a.name or titles.title(self.rows, e.thread), s)
@@ -613,14 +613,15 @@ class Seen:
             for i, view in enumerate(scorer.views):
                 offered = view.offered_by(schema)
                 if offered and expected not in data:
-                    data[expected] = self._expected(cases, expected)
-                held, several = data.get(expected, ({}, set[str]()))
-                choosing = [f for f in families if offered and f.case in several]
+                    data[expected] = self.held(cases, expected)
+                held = data.get(expected, {})
                 missing = [
                     f
                     for f in families
-                    if offered and f.case not in several
-                    if (x := held.get(f.case)) is None or not view.expectation_items(x)
+                    if offered
+                    and not any(
+                        view.expectation_items(h.data) for h in held.get(f.case, ())
+                    )
                 ]
                 label = labels.get(i, f"view {i}")
                 found.append(
@@ -632,30 +633,9 @@ class Seen:
                         offered,
                         len(families),
                         missing,
-                        choosing,
                     )
                 )
         return found
-
-    def _expected(
-        self, cases: list[str], schema: str
-    ) -> tuple[dict[str, JsonValue], set[str]]:
-        heads: dict[str, str] = {}
-        several: set[str] = set()
-        for case, held in choices(self, cases, schema).items():
-            try:
-                digest = threads.picked(case, held)
-            except LookupError:
-                several.add(case)
-                continue
-            if digest is not None:
-                heads[case] = digest
-        fetched = dict(self.rows.components(list(heads.values())))
-        data = {
-            c: resolve(fetched.__getitem__, d, Expectation).data
-            for c, d in heads.items()
-        }
-        return data, several
 
     def families(
         self, tags: Iterable[str] = (), *, deleted: bool = False
@@ -728,21 +708,54 @@ class Seen:
         return family, made
 
     def expectation_schemas(self, case: str) -> list[str]:
-        heads = [
-            e.digest
-            for e, a in threads.expecting(self.rows, [case])[case]
-            if self.sees(a)
-        ]
+        heads = [e.digest for e, _ in threads.expecting(self.rows, [case])[case]]
         held = (resolve(self.store.get, d, Expectation) for d in heads)
         return sorted({e.expectation_schema for e in held})
 
     def expectation(self, case: str, schema: str) -> Expectation | None:
-        digest = picked(self, [case], schema)[case]
-        return None if digest is None else resolve(self.store.get, digest, Expectation)
+        """The person's own, whichever view is picked."""
+        own = self.own_expectations(case, schema)
+        return resolve(self.store.get, own[0].digest, Expectation) if own else None
+
+    # Policy: everyone's, seen by the person or not and whichever view is picked, so that
+    # an answer is scored the same whoever asks.
+    def held(self, cases: Sequence[str], schema: str) -> dict[str, list[Held]]:
+        """Everyone's live expectation of each case under the schema, one a person.
+        Costs what `threads.expecting` costs, the threads' bases read together, and a
+        person per owner new to the bench."""
+        expecting = threads.expecting(self.rows, cases, schema)
+        bases = self.rows.bases([e.thread for by in expecting.values() for e, _ in by])
+        found: dict[str, list[Held]] = {}
+        for case, by in expecting.items():
+            owned: dict[str, Held] = {}
+            for edit, about in by:
+                if about.owner is None or about.deleted:
+                    continue
+                base = None
+                if (digest := bases.get(edit.thread)) is not None:
+                    base = resolve(self.store.get, digest, Expectation)
+                login = self.login(about.owner)
+                _ = owned.setdefault(
+                    login,
+                    Held(
+                        login,
+                        edit,
+                        resolve(self.store.get, edit.digest, Expectation).data,
+                        None if base is None or base.case != case else base.data,
+                    ),
+                )
+            found[case] = list(owned.values())
+        return found
 
     def shared(self, case: str, schema: str) -> list[tuple[Edit, About]]:
         held = threads.expecting(self.rows, [case], schema)[case]
         return [(e, a) for e, a in held if collaborates(self.person.id, a)]
+
+    def own_expectations(self, case: str, schema: str) -> list[Edit]:
+        """The heads of the person's own live expectations of the case under the schema,
+        whichever view is picked: one, unless two were written at once."""
+        held = threads.expecting(self.rows, [case], schema)[case]
+        return [e for e, a in held if owns(self.person.id, a)]
 
     def scorers(
         self, run: RunStarted | None = None
@@ -920,7 +933,7 @@ class Seen:
         for edit, _, scorer in self.scorers(run):
             try:
                 built = scoring(self, run, edit.digest)
-            except (Ambiguous, ValueError):
+            except (LookupError, ValueError):
                 found.append(edit.digest)
                 continue
             if built is None:
@@ -942,18 +955,11 @@ class Seen:
         then = resolve(self.store.get, held, Scoring)
         if (then.scorer, then.engines) != (built.scorer, built.engines):
             return False
-        before = self._by_case(then.expectations)
-        now = self._by_case(built.expectations)
         try:
-            return before.keys() == now.keys() and all(
-                read_by(scorer, before[c]) == read_by(scorer, now[c]) for c in now
-            )
+            before = heard(scorer, then, self.store.get)
+            return before == heard(scorer, built, self.store.get)
         except LookupError:
             return False
-
-    def _by_case(self, expectations: Iterable[str]) -> dict[str, JsonValue]:
-        held = (resolve(self.store.get, e, Expectation) for e in expectations)
-        return {e.case: e.data for e in held}
 
     def _whole(self, started: ScoreStarted, keys: set[ItemKey], views: int) -> bool:
         score = self.store.score(started.score)
@@ -1001,31 +1007,12 @@ class Seen:
         )
 
 
-def choices(seen: Seen, cases: Sequence[str], schema: str) -> dict[str, dict[int, str]]:
-    return {
-        case: {e.thread: e.digest for e, a in held if seen.ours(a)}
-        for case, held in threads.expecting(seen.rows, cases, schema).items()
-    }
-
-
-def picked(seen: Seen, cases: Sequence[str], schema: str) -> dict[str, str | None]:
-    try:
-        return {
-            case: threads.picked(case, held)
-            for case, held in choices(seen, cases, schema).items()
-        }
-    except LookupError as e:
-        if isinstance(e, Worded) and e.wording is not None:
-            raise Ambiguous.of(e.wording, **e.params) from None
-        raise Ambiguous(str(e)) from None
-
-
 def scoring(seen: Seen, run: RunStarted, scorer: str) -> Scoring | None:
     trial = resolve(seen.store.get, run.trial, Trial)
     found = resolve(seen.store.get, scorer, Scorer)
-    held = picked(seen, list(trial.cases), found.expectation_schema)
-    expectations = tuple(e for e in held.values() if e is not None)
-    if not expectations:
+    held = seen.held(trial.cases, found.expectation_schema)
+    spoken = [voices(found, by) for by in held.values()]
+    if not any(spoken):
         return None
     engines = tuple(
         JudgeEngine(
@@ -1033,7 +1020,15 @@ def scoring(seen: Seen, run: RunStarted, scorer: str) -> Scoring | None:
         )
         for j in found.judges
     )
-    return Scoring(scorer=scorer, expectations=expectations, engines=engines)
+    every = tuple(range(len(found.views)))
+    return Scoring(
+        scorer=scorer,
+        expectations=tuple({v.expectation for by in spoken for v in by}),
+        engines=engines,
+        voices=tuple(
+            v for by in spoken if [x.views for x in by] != [every] for v in by
+        ),
+    )
 
 
 def labels_of(seen: Seen, edit: Edit) -> dict[int, str]:
@@ -1170,7 +1165,7 @@ def check_expecting(
     restoring: bool = False,
 ) -> None:
     case, schema = expectation.case, expectation.expectation_schema
-    held = choices(seen, [case], schema)[case]
+    held = [e.thread for e in seen.own_expectations(case, schema)]
     if (others := sorted(t for t in held if t != thread)) and restoring:
         raise Invalid.of(
             "%(login)s has their own expectation of %(case)s under %(schema)s "

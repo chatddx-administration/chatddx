@@ -210,6 +210,13 @@ Written by `chatddx-dev index` from the comments in `[parts.bench]`'s code in `s
 # Policy: those served elsewhere last, as the first is what a page picks unasked.
 ```
 
+## `src/chatddx/bench/seen.py:Seen.held`
+
+```
+# Policy: everyone's, seen by the person or not and whichever view is picked, so that
+# an answer is scored the same whoever asks.
+```
+
 ## `src/chatddx/bench/seen.py:Seen.served`
 
 ```
@@ -271,4 +278,12 @@ Written by `chatddx-dev index` from the comments in `[parts.bench]`'s code in `s
 ```
 # Policy: a skeleton compiled from a recipe is compiled again for the weights, against
 # the current facts and into the language it was; one written by hand is kept as it is.
+```
+
+## `src/chatddx/bench/voices.py:voices`
+
+```
+# Policy: on each view, whoever wrote what it reads has a voice, one each, so that the
+# answer is held to every doctor alike; the archive's has it where nobody has, and a copy
+# left as it was given never does. Those that all read the same are one.
 ```

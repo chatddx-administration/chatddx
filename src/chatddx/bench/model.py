@@ -126,11 +126,10 @@ class Reach:
     offered: bool
     cases: int
     missing: list[Family]
-    choosing: list[Family]
 
     @property
     def have(self) -> int:
-        return self.cases - len(self.missing) - len(self.choosing)
+        return self.cases - len(self.missing)
 
 
 @dataclass(frozen=True)

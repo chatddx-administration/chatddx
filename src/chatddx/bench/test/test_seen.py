@@ -15,14 +15,14 @@ from chatddx.bench import (
     TriedVariation,
 )
 from chatddx.bench.seen import scoring
-from chatddx.bench.test.helpers import another_expectation, ran, trial
+from chatddx.bench.test.helpers import anothers_expectation, ran, trial
 from chatddx.catalog import About, Edit, Entry, EntryField, Subject, read, threads
 from chatddx.curation import Plan, load_cases
 from chatddx.factors.base import Component, StructuralError, resolve
 from chatddx.factors.bundle import Registry
 from chatddx.factors.engine import FileDigest, LocalEngine, LocalModel, model_of
 from chatddx.factors.request import Prompt, Reasoning, Sampling
-from chatddx.factors.scoring import Expectation, Judge, View
+from chatddx.factors.scoring import Expectation, Judge, Scoring, View
 from chatddx.identity import Person, owns
 from chatddx.inventory import World
 from chatddx.runner import Halt, Runner
@@ -281,7 +281,7 @@ def test_only_a_finished_score_counts_against_what_is_left_to_score(
     assert [r.run for r in bench.runs(scored_by=scorer)] == [run]
 
 
-def test_a_case_is_held_to_the_expectation_scoring_picks(
+def test_a_person_s_expectation_is_their_own_and_everyone_s_are_held(
     conn: Connection, alice: Person, bob: Person, bench: Bench, plan: Plan
 ) -> None:
     case = bench.family("noted").case
@@ -294,8 +294,14 @@ def test_a_case_is_held_to_the_expectation_scoring_picks(
     assert [e.digest for e, a in expecting if owns(alice.id, a)] == [held.digest]
 
     theirs = Bench(conn, bob, bench.inventory)
-    assert theirs.expectation_schemas(case) == []
+    assert theirs.expectation_schemas(case) == [schema]
     assert theirs.expectation(case, schema) is None
+    everyone = bench.held([case], schema)
+    assert everyone == theirs.held([case], schema)
+    assert {h.owner: h.written for h in everyone[case]} == {
+        "alice": False,
+        "archive": False,
+    }
 
     catalog = Catalog(conn)
     rows = Rows(conn)
@@ -313,34 +319,33 @@ def test_a_case_is_held_to_the_expectation_scoring_picks(
 
 
 @pytest.mark.slow
-def test_several_expectations_to_choose_from_are_ambiguous(
-    conn: Connection, alice: Person, bench: Bench, plan: Plan
+def test_a_run_is_scored_against_everyone_s_expectation_whoever_asks(
+    conn: Connection, alice: Person, bob: Person, bench: Bench, plan: Plan
 ) -> None:
     made = trial(conn, plan, LINES, "crlf")
     [case] = made.cases
-    _ = another_expectation(bench, case, {"diagnosis": {"pattern": "sepsis"}})
-    [schema] = bench.expectation_schemas(case)
     scorer = plan.named("scorer", "lines").digest
     started = bench.run(ran(conn, alice, made))
+    alone = scoring(bench, started, scorer)
+    assert alone is not None and alone.voices == ()
+    _ = bench.score(started, [scorer])
+    assert scorer not in bench.unscored(started)
 
-    with pytest.raises(Ambiguous, match="has expectations to choose from"):
-        _ = bench.expectation(case, schema)
-    with pytest.raises(Ambiguous, match="has expectations to choose from"):
-        _ = scoring(bench, started, scorer)
-
+    first = anothers_expectation(bench, case, {"diagnosis": {"pattern": "xyzzy"}})
+    now = scoring(bench, started, scorer)
+    assert now is not None and first.digest in now.expectations
+    [differential] = [v for v in now.voices if 0 in v.views]
+    assert differential.expectation == first.digest
+    assert now == scoring(Bench(conn, bob, bench.inventory), started, scorer)
     assert scorer in bench.unscored(started)
-    assert [r.run for r, _ in bench.outstanding()] == [started.run]
-    [graded] = bench.score(started, [scorer])
-    assert graded.score is None
-    assert graded.refused and "has expectations to choose from" in graded.refused
-    assert Store(conn).scores_of(started.run) == []
 
-    family = bench.family("crlf")
-    variation = bench.variation(LINES)
-    [held] = [
-        r for r in bench.reach(variation, [family]) if r.offered and r.scorer == "whole"
-    ]
-    assert (held.choosing, held.missing, held.have) == ([family], [], 0)
+    second = anothers_expectation(bench, case, {"diagnosis": {"pattern": "z"}}, "dave")
+    [graded] = bench.score(started, [scorer])
+    assert graded.score is not None
+    both = resolve(bench.store.get, graded.score.started.scoring, Scoring)
+    speaking = {v.expectation for v in both.voices if 0 in v.views}
+    assert speaking == {first.digest, second.digest}
+    assert scorer not in bench.unscored(started)
 
 
 def test_a_swapped_model_keeps_every_other_pick_and_works_the_rest_out(

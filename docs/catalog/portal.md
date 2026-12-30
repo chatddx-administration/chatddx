@@ -1096,10 +1096,6 @@ tags
 ```
 
 ```
-the one picked
-```
-
-```
 the replacement at the current vignette: <span class="font-mono text-xs">%(replacement)s</span>
 ```
 
@@ -2162,6 +2158,10 @@ View
 ## `src/chatddx/portal/templates/review.html`
 
 ```
+%(owner)s's
+```
+
+```
 <a class="begin" href="/cases/%(family)s#holds">Write yours</a> in the Library.
 ```
 
@@ -2664,6 +2664,10 @@ Your runs, newest first, to follow what is under way and open what has finished.
 ```
 
 ```
+%(owner)s's
+```
+
+```
 %(view)s for %(case)s
 ```
 
@@ -3027,10 +3031,6 @@ the whole answer
 
 ```
 the whole expectation
-```
-
-```
-To choose from, several of yours: %(cases)s
 ```
 
 `a model`

@@ -219,6 +219,13 @@ Written by `chatddx-dev index` from the comments in `[parts.factors]`'s code in 
 # (cases.py).
 ```
 
+## `src/chatddx/factors/scoring.py:Scoring.voices`
+
+```
+# Policy: an expectation named in none has a voice on every view, so that a case one
+# expectation speaks for alone is pinned by it alone.
+```
+
 ## `src/chatddx/factors/scoring.py:View.offered_by`
 
 ```

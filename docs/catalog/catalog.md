@@ -24,11 +24,5 @@ Written by `chatddx-dev index` from the messages said in `[parts.catalog]`'s cod
 `refusal`
 
 ```
-case %(case)s has expectations to choose from, in threads %(threads)s
-```
-
-`refusal`
-
-```
 thread %(thread)s has moved on since edit %(edit)s: its head is edit %(head)s
 ```

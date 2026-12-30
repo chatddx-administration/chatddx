@@ -547,9 +547,9 @@ Raises:
 
 * `expectation_schema: str`
 * `title: str`
-* `expectation: str | None`
+* `expectation: str | None = Field(description="the person's own")`
 * `data: JsonValue`
-* `ambiguous: str | None`
+* `others: list[HeldByOther] = Field(…)`
 * `shared: list[Thread] = Field(…)`
 
 ## `families` `@router.get("/families")`
@@ -845,6 +845,12 @@ Raises:
 * `heard: Heard`
 * ∟`None`
 
+## `HeldByOther` `(_Schema)`
+`src/chatddx/api/schemas.py:HeldByOther`
+
+* `owner: str`
+* `data: JsonValue`
+
 ## `HeldBySome` `(_Schema)`
 `src/chatddx/api/schemas.py:HeldBySome`
 
@@ -965,6 +971,7 @@ Raises:
 * `view: int`
 * `judge: str`
 * `seed_index: int`
+* `expectation: str | None = Field(…)`
 * `verdict: JsonValue`
 * `call: JsonValue`
 
@@ -1532,7 +1539,6 @@ translations drafted, writing nothing.
 * `offered: bool`
 * `cases: int`
 * `missing: list[int]`
-* `choosing: list[int]`
 
 ## `RecipeBody`
 `src/chatddx/api/schemas.py:RecipeBody`

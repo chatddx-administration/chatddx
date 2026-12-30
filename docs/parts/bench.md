@@ -194,6 +194,24 @@ bench.expectation(family.case, schema).data["diagnosis"]
 # {'pattern': 'biliary & (colic | stone*)'}
 ```
 
+### Voices
+
+Decided: every doctor's own expectation of a case is scored against, whoever asks and whichever view is picked, and what
+a view comes to is the mean over theirs, so that a case counts once however many wrote of it. Editing one's own leaves
+the others'.
+
+- **Who is heard** is worked out a view at a time (`src/chatddx/bench/voices.py:voices`): each person whose expectation
+  holds something of their own there, that is, reads otherwise than what it was last based on. The archive's is heard
+  where nobody has written, and a copy left as it was given isn't. Those who all wrote the same are one voice; where
+  others differ, each counts.
+- **What is pinned**: the scoring names each expectation and the views it is heard on, and nothing where one speaks for
+  the case alone, so a case nobody else wrote of is scored under the same digest as before.
+- **What is recorded**: a score item's value is the mean of the voices with a value, and its detail holds each one's
+  (`src/chatddx/ledger/score.py:ScoreItem.spoken`), a judge being asked for each. The score's page shows them one at a
+  time, and Review shows what the others wrote beside the person's own.
+- **What it costs**: an expectation written or changed leaves the case's finished runs not scored as things are now, for
+  everyone. Doctors who disagree keep even the best answer below full marks, alike for every configuration.
+
 ## Runs and scoring
 
 - `start` begins a run of a variation's cases for each language they're sent in (`src/chatddx/bench/runs.py:start`),

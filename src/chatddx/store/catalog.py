@@ -119,6 +119,24 @@ class Rows:
         ).fetchall()
         return [_thread(r) for r in rows]
 
+    def bases(self, threads: Collection[int]) -> dict[int, str]:
+        rows = self._conn.execute(
+            """
+            SELECT t.id, b.digest FROM catalog.thread t
+            JOIN catalog.edit b ON b.id = COALESCE(
+                (
+                    SELECT e.based_on FROM catalog.edit e
+                    WHERE e.thread = t.id AND e.based_on IS NOT NULL
+                    ORDER BY e.id DESC LIMIT 1
+                ),
+                t.forked_from
+            )
+            WHERE t.id = ANY(%s::bigint[])
+            """,
+            (list(threads),),
+        ).fetchall()
+        return {int(t): str(d) for t, d in rows}
+
     def edit(self, id: int) -> Edit | None:
         row = self._conn.execute(
             f"SELECT {_EDIT} FROM catalog.edit e WHERE e.id = %s", (id,)

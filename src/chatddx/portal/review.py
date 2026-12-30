@@ -65,10 +65,10 @@ def review(
     every = api_families.families(bench)
     listed = _listed(every, tag, language)
     keep = {"tag": tag, "language": language, "schema": schema}
-    own = _own(bench, expected)
+    own = _own(bench, picked.case, under)
     offered = (
         []
-        if expected is None or expected.expectation is not None
+        if expected is None or own is not None
         else [
             (t, resolve(bench.store.get, t.head.digest, Expectation).data)
             for t in expected.shared
@@ -80,7 +80,7 @@ def review(
     last = None if branch is None else seen[branch.appendices[-1]]
     live = configurations(bench)
     busy = _busy(bench, picked.case)
-    editor = _editing(bench, shown, picked, under, expected, own)
+    editor = _editing(bench, shown, picked, under, own)
     measurable = [] if editor is None else _measurable(bench, under)
     measuring = measure if measure in measurable else None
     query = request.url.query
@@ -151,8 +151,7 @@ def running_in_review(
     expected = next(
         (e for e in picked.expectations if e.expectation_schema == schema), None
     )
-    marked = expected is not None and expected.expectation is not None
-    left = against(bench, schema, marked)
+    left = against(bench, schema, expected is not None)
     configurations = owned(bench)
     with Queue(bench.conn).starting([t.id for t in configurations]):
         # Policy: as on the run page, a press made while a run of the case is under way,
@@ -392,10 +391,9 @@ def _measurable(bench: Bench, schema: str | None) -> list[str]:
     return [f for f in properties if f in read] if isinstance(properties, dict) else []
 
 
-def _own(bench: Bench, expected: schemas.Expected | None) -> Edit | None:
-    if expected is None or expected.expectation is None:
-        return None
-    return _mine(bench, [expected.expectation]).get(expected.expectation)
+def _own(bench: Bench, case: str, schema: str | None) -> Edit | None:
+    held = [] if schema is None else bench.own_expectations(case, schema)
+    return held[0] if len(held) == 1 else None
 
 
 def _editing(
@@ -403,10 +401,9 @@ def _editing(
     shown: schemas.FamilyDetail,
     picked: schemas.FamilyCase,
     schema: str | None,
-    expected: schemas.Expected | None,
     own: Edit | None,
 ) -> dict[str, Any] | None:
-    if schema is None or (expected is not None and expected.ambiguous):
+    if schema is None:
         return None
     given: dict[str, Any] = {
         "kind": "expectation",
@@ -415,13 +412,13 @@ def _editing(
         "schema": schema,
         "json_schema": resolve(bench.store.get, schema, ExpectationSchema).json_schema,
     }
-    if own is not None and expected is not None:
+    if own is not None:
         return {
             **given,
             "mode": "edit",
             "thread": own.thread,
             "head": own.id,
-            "data": expected.data,
+            "data": resolve(bench.store.get, own.digest, Expectation).data,
         }
     return {
         **given,
@@ -466,9 +463,7 @@ def _carried(
     schema: str | None,
     expected: schemas.Expected | None,
 ) -> list[tuple[str, Edit]]:
-    if schema is None or (
-        expected is not None and (expected.expectation or expected.ambiguous)
-    ):
+    if schema is None or (expected is not None and expected.expectation):
         return []
     elsewhere = [
         (c.title, e.expectation)

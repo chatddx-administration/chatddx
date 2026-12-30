@@ -14,6 +14,14 @@
   </nav>
   {% endif %}
 
+  {% if voices %}
+  <nav aria-label="{{ "expectation" | kind | upfirst }}" class="-mt-4 mb-6 flex flex-wrap gap-x-3 gap-y-1 text-sm">
+    {% for owner, v in voices %}
+    <a href="?voice={{ loop.index0 }}"{% if loop.index0 == voice %} aria-current="page"{% endif %} class="px-2 py-1">{{ _("%(owner)s's", owner=owner) }} <span class="tabular-nums text-muted-foreground">{{ mean(v.value, unit) }}</span></a>
+    {% endfor %}
+  </nav>
+  {% endif %}
+
   {% if replayed and not agrees %}
   <p role="alert" class="mb-6 rounded-lg border border-warning/30 bg-warning/10 px-4 py-3 text-sm text-warning">{{ _("Scored again now, this comes to %(value)s: the code scores it otherwise than when it was scored.", value=mean(replayed.explained.scored.value, unit)) }}</p>
   {% endif %}
@@ -95,7 +103,7 @@
   <p class="text-sm text-muted-foreground">{{ _("none") | upfirst }}.</p>
   {% endfor %}
   <h3>{{ _("Detail") }}</h3>
-  {{ json(item.detail) }}
+  {{ json(spoken.detail) }}
   {% endcall %}
 
 {% else %}
@@ -127,7 +135,7 @@
   {% endif %}
   {% endif %}
   <h3>{{ _("Detail") }}</h3>
-  {{ json(item.detail) }}
+  {{ json(spoken.detail) }}
   {% endcall %}
 
 {% endif %}

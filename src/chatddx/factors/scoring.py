@@ -147,6 +147,15 @@ class JudgeEngine(Frozen):
     engine: EngineRef
 
 
+class Voice(Frozen):
+    expectation: ExpectationRef
+    views: Annotated[tuple[int, ...], AfterValidator(distinct)] = Field(min_length=1)
+
+
+def _in_order(voices: tuple[Voice, ...]) -> tuple[Voice, ...]:
+    return tuple(sorted(voices, key=lambda v: (v.expectation, v.views)))
+
+
 class Scoring(Component):
     kind: Literal["scoring"] = "scoring"
     schema_version: ClassVar[int] = 2
@@ -155,6 +164,25 @@ class Scoring(Component):
         Field(min_length=1)
     )
     engines: tuple[JudgeEngine, ...] = ()
+    # Policy: an expectation named in none has a voice on every view, so that a case one
+    # expectation speaks for alone is pinned by it alone.
+    voices: Annotated[tuple[Voice, ...], AfterValidator(_in_order)] = ()
+
+    def heard(self, get: Resolver) -> dict[str, list[Voice]]:
+        """Who speaks for each case, on which of the scorer's views, in one order: a view
+        is scored against each of its voices, and its value is their mean."""
+        every = tuple(range(len(resolve(get, self.scorer, Scorer).views)))
+        named = {v.expectation for v in self.voices}
+        whole = [
+            Voice(expectation=e, views=every)
+            for e in self.expectations
+            if e not in named
+        ]
+        found: dict[str, list[Voice]] = {}
+        for voice in _in_order((*self.voices, *whole)):
+            case = resolve(get, voice.expectation, Expectation).case
+            found.setdefault(case, []).append(voice)
+        return found
 
     def engine_of(self, judge: str) -> str:
         for e in self.engines:
@@ -173,14 +201,23 @@ class Scoring(Component):
             for e in self.engines
             if model_of(e.engine, get).digest != resolve(get, e.judge, Judge).model
         ]
-        cases: set[str] = set()
         for ref in self.expectations:
             e = resolve(get, ref, Expectation)
             if e.expectation_schema != scorer.expectation_schema:
                 problems.append(f"expectation {ref} is not in the scorer's schema")
-            if e.case in cases:
-                problems.append(f"case {e.case} has more than one expectation")
-            cases.add(e.case)
+        if strays := {v.expectation for v in self.voices} - set(self.expectations):
+            problems.append(f"voices name expectations not pinned: {sorted(strays)}")
+            return problems
+        every = range(len(scorer.views))
+        named = {v.expectation for v in self.voices}
+        for case, voices in self.heard(get).items():
+            held = {v.expectation for v in voices}
+            if len(held) > 1 and not held <= named:
+                problems.append(
+                    f"case {case} has more than one expectation, and no voice of each"
+                )
+            if {i for v in voices for i in v.views} != set(every):
+                problems.append(f"case {case}'s voices aren't on each of the views")
         return problems
 
 

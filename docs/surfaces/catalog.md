@@ -419,16 +419,6 @@ Raises:
 
 `Part = Literal["view", "resource"]`
 
-## `picked`
-`src/chatddx/catalog/threads.py:picked`
-
-* `case: str`
-* `choices: Mapping[int, str]`
-* ∟`str | None`
-
-Raises:
-1. `Missing`: `"case %(case)s has expectations to choose from, in threads %(threads)s", case=case, threads=", ".join(str(t) for t in sorted(choices))`
-
 ## `plan_repair`
 `src/chatddx/catalog/families.py:plan_repair`
 
@@ -453,6 +443,14 @@ Raises:
 
 ## `Reader` `(Protocol)`
 `src/chatddx/catalog/read.py:Reader`
+
+## `Reader.bases`
+`src/chatddx/catalog/read.py:Reader.bases`
+
+What each of the threads that is a fork was last based on, by thread.
+
+* `threads: Collection[int]`
+* ∟`dict[int, str]`
 
 ## `Reader.bindings`
 `src/chatddx/catalog/read.py:Reader.bindings`

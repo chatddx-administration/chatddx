@@ -7,7 +7,7 @@ from chatddx.identity import collaborates, owns
 
 from .errors import Conflict, NotFound
 from .model import Taken
-from .seen import Seen, choices
+from .seen import Seen
 
 
 def take(
@@ -46,7 +46,7 @@ def take_from(seen: Seen, thread: int, replace: bool = False) -> int:
         raise ValueError(f"expectation {thread} is yours already")
     held = resolve(seen.store.get, edit.digest, Expectation)
     case, schema = held.case, held.expectation_schema
-    mine = sorted(choices(seen, [case], schema)[case])
+    mine = sorted(e.thread for e in seen.own_expectations(case, schema))
     if mine and not replace:
         raise Conflict.of(
             "%(login)s has their own expectation of %(case)s under %(schema)s "

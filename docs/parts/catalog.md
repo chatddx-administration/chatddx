@@ -34,8 +34,7 @@ in `docs/surfaces/catalog.md`.
   (`src/chatddx/catalog/language.py:languages_of`).
 - **One live expectation per person, case and schema.** An edit, an owner entry or a restoring entry that would give a
   person a second one is refused (`src/chatddx/catalog/threads.py:_check_expectation`). `expecting` lists the heads of a
-  case's expectations under a schema, and `picked` gives the one digest some threads hold, refusing when they hold
-  different ones.
+  case's expectations under a schema.
 - **A family follows its vignette.** A case finds its family by a binding to its vignette, an earlier one included
   (`src/chatddx/catalog/families.py:family_of`). A case that gives a family's current vignette a new name or new content
   can't make a family of its own: the family is repaired instead (`check_adoptable`). `survey` compares a source's

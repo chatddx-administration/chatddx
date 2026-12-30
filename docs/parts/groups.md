@@ -36,9 +36,8 @@ What Compose reads as the person's is the view's: the configurations it lists
 Run's, How it fared, its peers and a baseline run's page (`src/chatddx/portal/test/test_groups.py`). A run Run starts is
 the presser's own, and two members pressing at once start one gathering (`src/chatddx/store/queue.py:Queue.starting`). A
 job names the group whose view it was queued in (`worker.job.group`), and the worker sends and scores it in that view
-(`src/chatddx/worker/worker.py:Worker`): a case's expectation is picked among the members'
-(`src/chatddx/bench/seen.py:choices`). What a run isn't scored by as things are now is held by whose own it is taken
-among (`src/chatddx/bench/observed.py:observed`).
+(`src/chatddx/worker/worker.py:Worker`). What it is scored against is no view's: everyone's expectations of the case
+(`docs/parts/bench.md`, "Voices").
 
 Review reads the same configurations and runs, so its gatherings and How the case fares follow the view too, untested.
 
@@ -47,11 +46,6 @@ Review reads the same configurations and runs, so its gatherings and How the cas
 - **Only the owner edits a thread** (`src/chatddx/bench/components.py:edit`), and Compose's Save forks a thread that
   isn't the person's (`src/chatddx/bench/composing.py:_related`), so a member saving another's configuration splits the
   pool into two. Take: in a group's view a member versions a member's thread in place, its owner staying who it was.
-- **Several live expectations meet in a view.** The rule is one per person, case and schema
-  (`src/chatddx/catalog/threads.py:_check_expectation`, tier 2), so a group's view of a case can hold one per member, to
-  choose from, which scoring refuses (`src/chatddx/bench/seen.py:picked`). Members given the archive's by a giftbag hold
-  the same, which is one. Take: shown to choose from in Review, as several of a person's own are, till the members keep
-  one.
 - **A run's page is the view's**: with `Seen.run` taking a member's run, a member halts or resumes another's; pausing
   stays the owner's (`worker.control` by owner), and scoring again or running again is a score or a run of one's own.
 - **Typed vignettes come along.** What a member typed as a case, and every response to it, is in the union; clearance

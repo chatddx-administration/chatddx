@@ -1,4 +1,4 @@
-2026-12-29T22:57:45Z 96011d9 ./dev/check.sh browser
+2026-12-30T12:29:19Z b71a90f ./dev/check.sh browser
 • browser
 
 > chatddx-portal@0.0.0 build /home/user/chatddx/frontend
@@ -9,7 +9,7 @@
 > openapi-typescript openapi.json --default-non-nullable false --output src/lib/api/schema.d.ts
 
 ✨ openapi-typescript 7.13.0
-🚀 openapi.json → src/lib/api/schema.d.ts [154.4ms]
+🚀 openapi.json → src/lib/api/schema.d.ts [438.6ms]
 vite v8.3.4 building client environment for production...
 transforming...
 ✓ 836 modules transformed.
@@ -43,16 +43,16 @@ dist/assets/locale-t17ozxWv.js                                       57.40 kB �
 dist/assets/dist-Devf8Wmj.js                                         67.43 kB │ gzip: 21.03 kB
 dist/assets/compose-CkqfMP3x.js                                      79.67 kB │ gzip: 24.76 kB
 
-✓ built in 2.05s
+✓ built in 4.88s
 ============================= test session starts ==============================
 platform linux -- Python 3.13.18, pytest-9.1.1, pluggy-1.6.0
 rootdir: /home/user/chatddx
 configfile: pyproject.toml
 testpaths: dev/src, src
 plugins: xdist-3.8.0, anyio-4.15.1
-collected 1275 items / 1241 deselected / 34 selected
+collected 1278 items / 1244 deselected / 34 selected
 
 src/chatddx/portal/test/test_browser.py ................................ [ 94%]
 ..                                                                       [100%]
 
-=============== 34 passed, 1241 deselected in 112.69s (0:01:52) ================
+=============== 34 passed, 1244 deselected in 128.55s (0:02:08) ================

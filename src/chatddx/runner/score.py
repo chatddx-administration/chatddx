@@ -10,7 +10,7 @@ from chatddx.factors.base import Component, Finding, Resolver, resolve
 from chatddx.factors.bundle import Registry
 from chatddx.factors.engine import Dialect, dialect_of, served_model_name
 from chatddx.factors.request import Skeleton
-from chatddx.factors.scoring import Expectation, Judge, Scorer, Scoring
+from chatddx.factors.scoring import Expectation, Judge, Scorer, Scoring, Voice
 from chatddx.factors.trial import Execution, Trial
 from chatddx.identity import Person
 from chatddx.inventory import Inventory
@@ -24,7 +24,9 @@ from chatddx.ledger import (
     Score,
     ScoreItem,
     ScoreStarted,
+    Spoken,
     check_score,
+    together,
 )
 from chatddx.rig import rig
 from chatddx.scorers.answer import read
@@ -124,10 +126,7 @@ def grade(
 
     _ = store.add(registry, [scoring.digest])
     loaded = store.load([ran.started.trial, scoring.digest])
-    expected: dict[str, JsonValue] = {}
-    for ref in scoring.expectations:
-        expectation = resolve(loaded.get, ref, Expectation)
-        expected[expectation.case] = expectation.data
+    voices = scoring.heard(loaded.get)
     started = ScoreStarted(
         score=uuid4(),
         run=run,
@@ -144,7 +143,7 @@ def grade(
         Entry(field=EntryField.OWNER, person=by.id),
         by.id,
     )
-    return Grading(store, ran, started, scorer, views, loaded, expected, judging, trial)
+    return Grading(store, ran, started, scorer, views, loaded, voices, judging, trial)
 
 
 class Grading:
@@ -156,7 +155,7 @@ class Grading:
         scorer: Scorer,
         views: Metrics,
         loaded: Registry,
-        expected: dict[str, JsonValue],
+        voices: dict[str, list[Voice]],
         judging: dict[str, _Judging],
         trial: Trial,
     ) -> None:
@@ -166,7 +165,7 @@ class Grading:
         self._scorer: Scorer = scorer
         self._views: Metrics = views
         self._loaded: Registry = loaded
-        self._expected: dict[str, JsonValue] = expected
+        self._voices: dict[str, list[Voice]] = voices
         self._judging: dict[str, _Judging] = judging
         self._trial: Trial = trial
         self._skeleton: Skeleton = resolve(loaded.get, trial.skeleton, Skeleton)
@@ -256,27 +255,46 @@ class Grading:
         stopped = False
         calls: dict[int, list[JudgeCall]] = {}
         results: dict[int, Scored] = {}
-        if (data := self._expected.get(item.key.case)) is None:
-            results = {i: Scored(None, NO_EXPECTATION) for i in range(len(views))}
-        else:
-            for i, view in enumerate(views):
-                if view.judge is None:
-                    results[i] = score_view(
-                        self._scorer, self._views, i, answer.value, data
+        voices = self._voices.get(item.key.case, [])
+        for i, view in enumerate(views):
+            speaking = [v.expectation for v in voices if i in v.views]
+            if not speaking:
+                results[i] = Scored(None, NO_EXPECTATION)
+                continue
+            if stopped and view.judge is not None:
+                continue
+            said: dict[str, Scored] = {}
+            for ref in dict.fromkeys(speaking):
+                data = resolve(self._loaded.get, ref, Expectation).data
+                verdicts = None
+                if view.judge is not None:
+                    if stopped:
+                        break
+                    verdicts, made, stopped = self._judged(
+                        item.key,
+                        i,
+                        answer.value,
+                        data,
+                        None if len(speaking) == 1 else ref,
+                        emit,
                     )
-                    continue
-                if stopped:
-                    continue
-                verdicts, calls[i], stopped = self._judged(
-                    item.key, i, answer.value, data, emit
-                )
-                results[i] = (
+                    calls.setdefault(i, []).extend(made)
+                said[ref] = (
                     verdicts
                     if isinstance(verdicts, Scored)
                     else score_view(
                         self._scorer, self._views, i, answer.value, data, verdicts
                     )
                 )
+            spoken = [
+                Spoken(None if len(speaking) == 1 else ref, *said[ref])
+                for ref in speaking
+                if ref in said
+            ]
+            alike = {(s.value, repr(s.detail)) for s in spoken}
+            if not calls.get(i) and len(alike) == 1 and spoken[0].value is None:
+                spoken = [spoken[0]._replace(expectation=None)]
+            results[i] = Scored(*together(spoken))
         rows = [
             ScoreItem(
                 score=self.score,
@@ -300,6 +318,7 @@ class Grading:
         index: int,
         answer: JsonValue | None,
         data: JsonValue,
+        expectation: str | None,
         emit: Callable[[ScoreEvent], None],
     ) -> tuple[Verdicts | Scored, list[JudgeCall], bool]:
         view = self._scorer.views[index]
@@ -327,7 +346,9 @@ class Grading:
                 )
             except Stopped as e:
                 call, stopped = e.call, True
-            judged = JudgeCall(judge=view.judge, seed_index=n, call=call)
+            judged = JudgeCall(
+                judge=view.judge, seed_index=n, call=call, expectation=expectation
+            )
             calls.append(judged)
             verdict = read(judging.skeleton, call.response)
             emit(JudgeAnswered(key, index, judged, verdict.value))

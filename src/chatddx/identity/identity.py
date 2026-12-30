@@ -66,6 +66,11 @@ def owns(person: int, owned: Owned) -> bool:
     return not owned.deleted and owned.owner == person
 
 
+# Policy: the login of who holds what a data set loads, a person like the rest to the
+# catalog.
+ARCHIVE = "archive"
+
+
 def collaborates(person: int, owned: Owned) -> bool:
     return not owned.deleted and owned.owner != person and person in owned.collaborators
 

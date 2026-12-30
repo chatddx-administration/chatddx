@@ -1,7 +1,7 @@
 import pytest
 
 from chatddx.bench import Bench
-from chatddx.bench.test.helpers import another_expectation, owned
+from chatddx.bench.test.helpers import owned
 from chatddx.catalog import Entry, EntryField, Subject
 from chatddx.inventory import Inventory
 from chatddx.repl.test.helpers import (
@@ -160,21 +160,6 @@ def test_show_case_says_its_vignette_expectation_and_tags(say: Say):
     assert line_of(written, "language").split() == ["language", noted.language]
     assert '"author": "carol"' in written and '"author": "dave"' in written
     assert "no runs of yours with this case" in written
-
-
-@pytest.mark.slow
-def test_show_case_says_when_scoring_has_expectations_to_choose_from(
-    bench: Bench, say: Say
-):
-    case = bench.family("noted").case
-    _ = another_expectation(bench, case, {"diagnosis": {"pattern": "sepsis"}})
-    written = say("show case noted")
-
-    assert "has expectations to choose from" in line_of(written, "expectation")
-
-    written = say(f"use {NATIVE}", "show tag targets")
-
-    assert "to choose from: noted" in row(written, "answer", "differential")
 
 
 def test_show_case_says_when_none_of_the_expectations_is_yours(bench: Bench, say: Say):

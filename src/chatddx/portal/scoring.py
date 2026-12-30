@@ -17,7 +17,7 @@ from chatddx.api import (
 )
 from chatddx.api.events import graded_of
 from chatddx.api.state import refused
-from chatddx.bench import Ambiguous, Bench, MovedOn, NotFound, Titled
+from chatddx.bench import Bench, MovedOn, NotFound, Titled
 from chatddx.bench.model import MODEL, PLACEHOLDERS
 from chatddx.catalog import read as catalog_read, threads as catalog_threads
 from chatddx.factors.base import Component, Finding, resolve
@@ -211,7 +211,6 @@ class _Viewed:
 @dataclass(frozen=True)
 class _Covered:
     expected: int
-    choosing: list[schemas.Family]
     lacking: list[schemas.Family]
 
 
@@ -422,20 +421,10 @@ def _scorer(bench: Bench, scorer: Scorer, gone: str | None) -> _ScorerShown:
 
 
 def _covered(bench: Bench, schema: str) -> _Covered:
-    expected = 0
-    choosing: list[schemas.Family] = []
-    lacking: list[schemas.Family] = []
-    for f in api_families.families(bench):
-        try:
-            held = bench.expectation(f.case, schema)
-        except Ambiguous:
-            choosing.append(f)
-            continue
-        if held is None:
-            lacking.append(f)
-        else:
-            expected += 1
-    return _Covered(expected, choosing, lacking)
+    families = api_families.families(bench)
+    held = bench.held([f.case for f in families], schema)
+    lacking = [f for f in families if not held[f.case]]
+    return _Covered(len(families) - len(lacking), lacking)
 
 
 def _fared(bench: Bench, scorer: str) -> list[Fared]:
@@ -588,13 +577,13 @@ def _read(
             raise NotFound.raw("no view %(view)s asks this judge", view=view)
         return Read(None, None, [], None, [])
     expected: list[tuple[schemas.Family, JsonValue]] = []
-    for f in api_families.families(bench):
-        try:
-            held = bench.expectation(f.case, by.schema)
-        except Ambiguous:
-            continue
-        if held is not None:
-            expected.append((f, held.data))
+    families = api_families.families(bench)
+    everyone = bench.held([f.case for f in families], by.schema)
+    for f in families:
+        held = everyone[f.case]
+        mine = [h for h in held if h.owner == bench.person.login]
+        if first := (mine or held)[:1]:
+            expected.append((f, first[0].data))
     found = next(((f, d) for f, d in expected if f.id == family), None)
     found = found or next(
         ((f, d) for f, d in expected if select(d, by.expectation)), None
@@ -625,14 +614,16 @@ def _verdicts(
                 held = tallied.setdefault(
                     (graded.name, label), _Judged(graded.name, label)
                 )
-                seeds = _seeds(item.detail)
-                given = {s for s in seeds if s is not None}
-                held.items += 1
-                held.agree += len(given) == 1 and None not in seeds
-                held.short += None in seeds
                 if item.value is not None:
                     held.values.append(item.value)
-                if len(given) > 1:
+                for spoken in item.spoken:
+                    seeds = _seeds(spoken.detail)
+                    given = {s for s in seeds if s is not None}
+                    held.items += 1
+                    held.agree += len(given) == 1 and None not in seeds
+                    held.short += None in seeds
+                    if len(given) <= 1:
+                        continue
                     disagreed.append(
                         _Disagreed(
                             run=started.run,

@@ -10,11 +10,9 @@ from pydantic import JsonValue
 from chatddx import settings
 from chatddx.api.standing import baseline_cases
 from chatddx.bench import Bench, TriedVariation
-from chatddx.bench.seen import picked
 from chatddx.factors.base import Invalid, resolve
 from chatddx.factors.gathering import BASELINE, REVIEW, Seeding
 from chatddx.factors.request import Sampling
-from chatddx.factors.scoring import Expectation
 from chatddx.factors.trial import Execution, Trial, suggest_seeds
 from chatddx.fake_vllm.served import Served
 from chatddx.fake_vllm.server import serving
@@ -135,10 +133,9 @@ def _expected(
     bench: Bench, cases: list[str], schema: str
 ) -> dict[str, dict[str, JsonValue]]:
     found: dict[str, dict[str, JsonValue]] = {}
-    for case, digest in picked(bench, cases, schema).items():
-        if digest is None:
-            continue
-        match resolve(bench.store.get, digest, Expectation).data:
+    for case in cases:
+        held = bench.expectation(case, schema)
+        match None if held is None else held.data:
             case dict() as data:
                 found[case] = data
             case _:
