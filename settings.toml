@@ -474,6 +474,12 @@ stage = "solidified"
 class = "datamodel"
 code = ["src/chatddx/scorers"]
 
+[parts.scoring-ng]
+stage = "drafted"
+class = "datamodel"
+doc = "docs/parts/scoring-ng.md"
+code = ["src/chatddx/terminologies"]
+
 [parts.scripted]
 stage = "solidified"
 class = "machinery"

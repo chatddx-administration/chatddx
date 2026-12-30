@@ -1,24 +1,4 @@
-2026-12-30T12:29:19Z b71a90f ./dev/check.sh pending
+2026-12-30T17:28:21Z a0489cd ./dev/check.sh pending
 • pending
-flag: docs/backlog.md: 2 stamps pending
-flag: docs/catalog/catalog.md: 1 stamp pending
-flag: docs/catalog/portal.md: 4 stamps pending
-flag: docs/comments/bench.md: 2 stamps pending
-flag: docs/comments/factors.md: 1 stamp pending
-flag: docs/comments/identity.md: 1 stamp pending
-flag: docs/comments/ledger.md: 1 stamp pending
-flag: docs/glossary.md: 5 stamps pending
-flag: docs/parts/bench.md: 1 stamp pending
-flag: docs/parts/catalog.md: 1 stamp pending
-flag: docs/parts/groups.md: 2 stamps pending
-flag: docs/parts/portal.md: 1 stamp pending
-flag: docs/surfaces/api.md: 5 stamps pending
-flag: docs/surfaces/bench.md: 8 stamps pending
-flag: docs/surfaces/catalog.md: 2 stamps pending
-flag: docs/surfaces/curation.md: 1 stamp pending
-flag: docs/surfaces/factors.md: 3 stamps pending
-flag: docs/surfaces/identity.md: 1 stamp pending
-flag: docs/surfaces/ledger.md: 4 stamps pending
-flag: docs/surfaces/runner.md: 1 stamp pending
-flag: docs/surfaces/store.md: 1 stamp pending
-flag: docs/whoopses/portal.md: 1 stamp pending
+ok
+ok

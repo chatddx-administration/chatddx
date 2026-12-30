@@ -36,7 +36,7 @@ All of it formatted, as `./dev/write.sh` formats it:
 
 Each area's lint, then its tests:
 
-- `./dev/check.sh python-lint` ~22s, `ruff check` and `basedpyright`.
+- `./dev/check.sh python-lint` ~34s, `ruff check` and `basedpyright`.
 - `./dev/check.sh python-tests` ~160s, `pytest -n 4`, with `src/chatddx/test/budget.py`'s budget for the slow tests.
 - `./dev/check.sh frontend` ~11s, `pnpm --dir frontend check` (`svelte-check`, after `pnpm types` writes
   `frontend/src/lib/api/schema.d.ts`) and `pnpm --dir frontend test` (`vitest`).

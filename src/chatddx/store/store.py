@@ -311,6 +311,12 @@ class Store:
         ).fetchall()
         return {UUID(str(run)) for (run,) in rows}
 
+    def finished_runs(self) -> list[UUID]:
+        rows = self._conn.execute(
+            "SELECT run FROM ledger.run_stage WHERE stage = 'finished' ORDER BY run"
+        ).fetchall()
+        return [UUID(str(run)) for (run,) in rows]
+
     def scores_of(self, run: UUID) -> list[ScoreStarted]:
         return _newest(
             ScoreStarted.parse(p)

@@ -1,4 +1,4 @@
-2026-12-30T11:44:03Z 3925740 ./dev/check.sh python-tests
+2026-12-30T17:30:35Z a0489cd ./dev/check.sh python-tests
 • python-tests
 ============================= test session starts ==============================
 platform linux -- Python 3.13.18, pytest-9.1.1, pluggy-1.6.0
@@ -7,33 +7,36 @@ configfile: pyproject.toml
 testpaths: dev/src, src
 plugins: xdist-3.8.0, anyio-4.15.1
 created: 4/4 workers
-4 workers [1275 items]
+4 workers [1320 items]
 
 ........................................................................ [  5%]
-........................................................................ [ 11%]
+........................................................................ [ 10%]
 ........................................................................ [ 16%]
-........................................................................ [ 22%]
-.....................................................................sss [ 28%]
-sssssssssssssssssssssssssssssss......................................... [ 33%]
-........................................................................ [ 39%]
-........................................................................ [ 45%]
-........................................................................ [ 50%]
-........................................................................ [ 56%]
-........................................................................ [ 62%]
-........................................................................ [ 67%]
-........................................................................ [ 73%]
-........................................................................ [ 79%]
-........................................................................ [ 84%]
-........................................................................ [ 90%]
-........................................................................ [ 96%]
-...................................................                      [100%]
+........................................................................ [ 21%]
+........................................................................ [ 27%]
+..........................................................ssssssssssssss [ 32%]
+ssssssssssssssssssss.................................................... [ 38%]
+........................................................................ [ 43%]
+........................................................................ [ 49%]
+........................................................................ [ 54%]
+........................................................................ [ 60%]
+........................................................................ [ 65%]
+........................................................................ [ 70%]
+........................................................................ [ 76%]
+........................................................................ [ 81%]
+........................................................................ [ 87%]
+........................................................................ [ 92%]
+........................................................................ [ 98%]
+........................                                                 [100%]
 ================================= slow budget ==================================
-446.4 s in 1241 tests; slow from 0.356 s on
-the quick run takes 39.8 s of it, 9%
-set up once for many tests: tmp_path_factory 0.0 s, cheap_hashing 0.0 s, shipped_test_tools 0.0 s, unsynced_commits 0.0 s, copies 0.0 s, migrated 0.8 s, curated 3.5 s, described 1.4 s, plan 1.1 s, loaded 1.3 s, ran 4.8 s, sampled 7.2 s, pytestconfig 0.0 s, parsed 1.5 s, each 0.1 s
-waited for, made ahead: db 6.0 s
-unmark: src/chatddx/bench/test/test_seen.py::test_a_run_s_scores_are_read_the_latest_every_one_or_one_by_id (0.105 s)
-unmark: src/chatddx/bench/test/test_writes.py::test_a_person_writes_expectations_and_hears_what_the_lints_say (0.112 s)
-unmark: src/chatddx/repl/test/test_running.py::test_a_structured_answer_cut_short_is_salvaged (0.112 s)
-unmark: src/chatddx/repl/test/test_scoring.py::test_take_names_the_cases_shared_by_several_owners (0.091 s)
-================= 1241 passed, 34 skipped in 185.65s (0:03:05) =================
+455.4 s in 1286 tests; slow from 0.340 s on
+the quick run takes 44.4 s of it, 10%
+set up once for many tests: tmp_path_factory 0.0 s, cheap_hashing 0.0 s, shipped_test_tools 0.0 s, unsynced_commits 0.0 s, copies 0.0 s, plan 1.3 s, migrated 1.0 s, curated 4.1 s, loaded 1.5 s, described 1.8 s, ran 4.5 s, sampled 6.4 s, pytestconfig 0.0 s, parsed 1.4 s, each 0.2 s
+waited for, made ahead: db 4.7 s
+mark slow: dev/src/chatddx_dev/index/test/test_frontend.py::test_a_component_s_facts_are_its_script_s_and_its_markup_s_at_their_own_lines (1.691 s)
+mark slow: dev/src/chatddx_dev/index/test/test_frontend.py::test_a_component_s_surface_is_its_props_named_after_its_file (1.275 s)
+mark slow: dev/src/chatddx_dev/index/test/test_frontend.py::test_a_module_s_facts_are_its_top_level_names_its_class_s_members_and_comments (1.391 s)
+mark slow: src/chatddx/terminologies/test/test_icd11.py::test_the_release_chatddx_ships_with_is_as_the_importer_writes_it (1.668 s)
+unmark: src/chatddx/repl/test/test_choosing.py::test_saving_again_is_a_new_version_or_nothing (0.105 s)
+unmark: src/chatddx/repl/test/test_scoring.py::test_take_names_the_cases_shared_by_several_owners (0.105 s)
+================= 1286 passed, 34 skipped in 153.77s (0:02:33) =================

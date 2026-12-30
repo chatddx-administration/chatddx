@@ -6,8 +6,10 @@ import signal
 import subprocess
 import sys
 import threading
+import zipfile
 from collections import Counter
 from collections.abc import Callable, Sequence
+from http.client import HTTPException
 from pathlib import Path
 from types import FrameType
 from typing import Any, cast
@@ -69,6 +71,8 @@ from chatddx.store import Rows
 from chatddx.store.migrate import TOP_TIER, migrate, pending
 from chatddx.store.people import People
 from chatddx.store.store import Connection, Store
+from chatddx.terminologies import BUNDLED as TERMINOLOGY, Terminology, icd11, snomed
+from chatddx.terminologies.counting import counted, stored
 from chatddx.worker import Worker
 
 
@@ -365,6 +369,66 @@ def _import_engine(args: argparse.Namespace) -> None:
     )
     for i in imports:
         print(f"[import] {i.name}: engine {i.engine.digest} at {i.endpoint.url}")
+
+
+def _import_snomed(args: argparse.Namespace) -> None:
+    try:
+        read = snomed.read(args.packages, args.root, args.language or ())
+        read.write(args.to)
+    except (OSError, ValueError, zipfile.BadZipFile) as e:
+        raise SystemExit(f"import-snomed: {e}") from None
+    _imported(read, args.to)
+
+
+def _import_icd11(args: argparse.Namespace) -> None:
+    try:
+        read = icd11.read(
+            args.url, args.language, args.release, args.root, args.without or ()
+        )
+        read.write(args.to)
+    except (OSError, HTTPException, ValueError) as e:
+        raise SystemExit(f"import-icd11: {e}") from None
+    _imported(read, args.to)
+
+
+def _imported(read: Terminology, to: Path) -> None:
+    print(
+        f"[import] {read.edition} {read.release}: {len(read.concepts)} concepts, "
+        + f"{len(read.terms)} terms, {read.digest} in {to}"
+    )
+
+
+def _count_lookups(args: argparse.Namespace) -> None:
+    try:
+        terminology = Terminology.load(args.terminology)
+    except (OSError, ValueError) as e:
+        raise SystemExit(f"count-lookups: {e}") from None
+    with psycopg.connect(settings.database()) as conn:
+        held = stored(Store(conn), args.lines)
+    print(
+        f"[count] {held.runs} runs with a score, {held.unscored} without one left out; "
+        + f"{held.unread} answers that don't read and {held.lined} in lines of text "
+        + "left out"
+    )
+    if not held.listings:
+        raise SystemExit("count-lookups: no answer lists a diagnosis to look up")
+    found = counted(terminology, held.listings)
+    print(
+        f"[count] targets: {found.patterns} patterns, {found.guessed} of them stood in "
+        + "for by a likely concept, the rest by one looked up"
+    )
+    print(
+        f"[count] {found.texts} diagnoses in the answers, {found.distinct} distinct: "
+        + f"{found.known} known, {found.ambiguous} of several concepts, "
+        + f"{found.distinct - found.known - found.ambiguous} unknown; {found.late} first "
+        + "seen in the later half of the runs"
+    )
+    for metric, tally in found.by_metric.items():
+        print(
+            f"[count] for {metric}: {tally.queued} to ask a person about, {tally.late} "
+            + f"of them first seen in the later half of the runs, for {tally.seen} of "
+            + f"the diagnoses; {tally.assumed} assumed"
+        )
 
 
 def _repl(args: argparse.Namespace) -> None:
@@ -856,6 +920,94 @@ def main(argv: Sequence[str] | None = None) -> None:
         + "worlds/kompismoln/endpoints.toml, for a World inventory's include",
     )
     imp.set_defaults(run=_import_engine)
+
+    terms = commands.add_parser(
+        "import-snomed",
+        help="write a SNOMED CT release's clinical findings as a terminology; the "
+        + "release takes a licence, and so does what is written",
+    )
+    _ = terms.add_argument(
+        "packages",
+        nargs="+",
+        type=Path,
+        help="the release's zips as downloaded, an extension after the edition it "
+        + "depends on",
+    )
+    _ = terms.add_argument(
+        "--language",
+        action="append",
+        help="a language to keep the terms of, such as sv (default: every one)",
+    )
+    _ = terms.add_argument(
+        "--root",
+        default=snomed.CLINICAL_FINDING,
+        help="the concept to keep the kinds of (default: clinical finding, %(default)s)",
+    )
+    _ = terms.add_argument(
+        "--to",
+        type=Path,
+        required=True,
+        help="the file to write, such as snomed.terminology, which git ignores",
+    )
+    terms.set_defaults(run=_import_snomed)
+
+    entities = commands.add_parser(
+        "import-icd11",
+        help="write ICD-11's foundation as a terminology, read from WHO's ICD-API as "
+        + "deployed locally; only for another release than the one chatddx ships with",
+    )
+    _ = entities.add_argument(
+        "url", help="where the ICD-API answers, such as http://localhost:8382"
+    )
+    _ = entities.add_argument(
+        "--language",
+        action="append",
+        required=True,
+        help="a language to read the terms in, such as sv, one the API was deployed with",
+    )
+    _ = entities.add_argument(
+        "--release", help="such as 2026-01 (default: the one the API answers with)"
+    )
+    _ = entities.add_argument(
+        "--root",
+        help="the number of the entity to keep the kinds of, the last of its URI "
+        + "(default: the whole foundation); 455013390 is every ICD category",
+    )
+    _ = entities.add_argument(
+        "--without",
+        action="append",
+        metavar="NUMBER",
+        help="an entity to leave out with its kinds, such as 979408586, the extension "
+        + "codes, which aren't diagnoses",
+    )
+    _ = entities.add_argument(
+        "--to",
+        type=Path,
+        required=True,
+        help="the file to write, compressed when it ends in .xz",
+    )
+    entities.set_defaults(run=_import_icd11)
+
+    lookups = commands.add_parser(
+        "count-lookups",
+        help="count how many of the diagnoses in the stored answers a terminology knows, "
+        + "and how many a person would be asked about; prints counts alone, as the "
+        + "answers are sensitive, and writes nothing",
+    )
+    _ = lookups.add_argument(
+        "terminology",
+        nargs="?",
+        type=Path,
+        default=TERMINOLOGY,
+        help="a file that an import-... command wrote (default: the ICD-11 chatddx "
+        + "ships with)",
+    )
+    _ = lookups.add_argument(
+        "--lines",
+        action="store_true",
+        help="count answers in text too, each line taken for a diagnosis, prose included",
+    )
+    lookups.set_defaults(run=_count_lookups)
 
     shell = commands.add_parser(
         "repl",

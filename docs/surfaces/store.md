@@ -759,6 +759,11 @@ Raises:
 * `runs: Collection[UUID]`
 * ∟`set[UUID]`
 
+## `Store.finished_runs`
+`src/chatddx/store/store.py:Store.finished_runs`
+
+* ∟`list[UUID]`
+
 ## `Store.get`
 `src/chatddx/store/store.py:Store.get`
 

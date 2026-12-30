@@ -4,3 +4,8 @@ __pycache__
 .coverage
 /result
 /dev/state/
+# What a licence keeps from being shared: SNOMED CT's releases and what is made of them.
+*.terminology
+*.terminology.xz
+!/src/chatddx/terminologies/icd11-*.terminology.xz
+SnomedCT_*.zip
