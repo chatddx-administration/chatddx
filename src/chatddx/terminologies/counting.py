@@ -1,3 +1,4 @@
+from collections import Counter
 from collections.abc import Callable, Iterable, Sequence
 from dataclasses import dataclass
 from uuid import UUID
@@ -9,6 +10,7 @@ from chatddx.factors.request import Skeleton
 from chatddx.factors.scoring import Expectation, Scorer, Scoring
 from chatddx.factors.select import field
 from chatddx.factors.trial import Trial
+from chatddx.runner import outcome
 from chatddx.scorers.answer import read
 from chatddx.scorers.patterns import Pattern
 from chatddx.store import Store
@@ -36,12 +38,14 @@ class Listing:
 
 @dataclass(frozen=True)
 class Stored:
-    """What the store's runs hold to count, oldest run first."""
+    """What the store's runs hold to count, oldest run first. `unread` counts the answers
+    that don't read by how their calls went and the HTTP status they ended in."""
 
     listings: tuple[Listing, ...]
     runs: int
     unscored: int
-    unread: int
+    read: int
+    unread: dict[tuple[str, int | None], int]
     lined: int
 
 
@@ -75,7 +79,8 @@ def stored(store: Store, lines: bool = False) -> Stored:
     Reads every such run's items, which hold the answers."""
     listings: dict[Listing, None] = {}
     runs = store.started(store.finished_runs())
-    unscored = unread = 0
+    unscored = readable = 0
+    unread: Counter[tuple[str, int | None]] = Counter()
     lined: set[tuple[UUID, str, int]] = set()
     for started in sorted(runs, key=lambda r: (r.at, r.run)):
         scorings = {s.scoring for s in store.scores_of(started.run)}
@@ -88,8 +93,10 @@ def stored(store: Store, lines: bool = False) -> Stored:
         for item in store.run(started.run).items:
             answer = read(skeleton, item.calls[-1].response if item.calls else None)
             if answer.value is None:
-                unread += 1
+                went, _ = outcome(skeleton, item)
+                unread[went, item.calls[-1].status] += 1
                 continue
+            readable += 1
             for pick, ranked, by_line, by_case in views:
                 if by_line and not lines:
                     lined.add((started.run, item.key.case, item.key.replicate))
@@ -100,7 +107,14 @@ def stored(store: Store, lines: bool = False) -> Stored:
                     key = (item.key.case, item.key.replicate)
                     listing = Listing(started.run, key, tuple(texts), patterns, ranked)
                     listings[listing] = None
-    return Stored(tuple(listings), len(runs) - unscored, unscored, unread, len(lined))
+    return Stored(
+        tuple(listings),
+        len(runs) - unscored,
+        unscored,
+        readable,
+        dict(unread.most_common()),
+        len(lined),
+    )
 
 
 type _View = tuple[
@@ -145,10 +159,15 @@ def _pattern(target: JsonValue) -> str | None:
     return found
 
 
-def counted(terminology: Terminology, listings: Sequence[Listing]) -> Count:
+def counted(
+    terminology: Terminology,
+    listings: Sequence[Listing],
+    told: Callable[[int, int], None] | None = None,
+) -> Count:
     """How the listings' texts would be identified, and how many would be queued since
     what they name decides what a view comes to. Searches once for each distinct text
-    and holds the terminology's likeness in memory."""
+    and holds the terminology's likeness in memory; `told` is given how many are done, of
+    how many, after each."""
     likeness = Likeness(terminology)
     targets = _Targets(terminology, likeness)
     runs = list(dict.fromkeys(listing.run for listing in listings))
@@ -160,27 +179,39 @@ def counted(terminology: Terminology, listings: Sequence[Listing]) -> Count:
     seen: set[tuple[UUID, tuple[str, int], str]] = set()
     asked: dict[str, set[str]] = {metric: set() for metric in _METRICS}
     for listing in listings:
-        texts = [normalized(t) for t in listing.texts]
-        for words in texts:
+        for words in map(normalized, listing.texts):
             seen.add((listing.run, listing.answer, words))
             if listing.run not in later:
                 early.add(words)
-            if words in concepts:
-                continue
-            exact = terminology.named(words)
-            if len(exact) == 1:
-                known.add(words)
-            elif exact:
-                ambiguous.add(words)
-            concepts[words] = exact or frozenset(
-                p.concept for p in likeness.proposed(words)
-            )
+    distinct = sorted({words for _, _, words in seen})
+    for done, words in enumerate(distinct, 1):
+        exact = terminology.named(words)
+        if len(exact) == 1:
+            known.add(words)
+        elif exact:
+            ambiguous.add(words)
+        concepts[words] = exact or frozenset(
+            p.concept for p in likeness.proposed(words)
+        )
+        if told is not None:
+            told(done, len(distinct))
+    worths: dict[tuple[str, str, str], float] = {}
+
+    def worth(metric: str, pattern: str, concept: str) -> float:
+        key = (metric, pattern, concept)
+        if key not in worths:
+            worths[key] = _METRICS[metric](terminology, targets.of(pattern), concept)
+        return worths[key]
+
+    for listing in listings:
+        texts = [normalized(t) for t in listing.texts]
         for pattern in listing.patterns:
-            target = targets.of(pattern)
-            for metric, worth in _METRICS.items():
+            _ = targets.of(pattern)
+            for metric in _METRICS:
+                by_rank = listing.ranked and metric in _BY_RANK
                 values = [
                     {
-                        worth(terminology, target, c, rank if listing.ranked else 1)
+                        worth(metric, pattern, c) / (rank if by_rank else 1)
                         for c in concepts[words]
                     }
                     or {0.0}
@@ -216,24 +247,21 @@ def deciding(values: Sequence[Iterable[float]]) -> list[int]:
     return [i for i, (_, high) in enumerate(held) if high > least]
 
 
-def _named(
-    terminology: Terminology, targets: frozenset[str], concept: str, rank: int
-) -> float:
-    return 1 / rank if terminology.ancestors(concept) & targets else 0.0
+def _named(terminology: Terminology, targets: frozenset[str], concept: str) -> float:
+    return 1.0 if terminology.ancestors(concept) & targets else 0.0
 
 
-def _related(
-    terminology: Terminology, targets: frozenset[str], concept: str, _: int
-) -> float:
+def _related(terminology: Terminology, targets: frozenset[str], concept: str) -> float:
     return max(
         (terminology.relatedness(target, concept) for target in targets), default=0.0
     )
 
 
-_METRICS: dict[str, Callable[[Terminology, frozenset[str], str, int], float]] = {
+_METRICS: dict[str, Callable[[Terminology, frozenset[str], str], float]] = {
     "naming the diagnosis": _named,
     "relatedness": _related,
 }
+_BY_RANK = frozenset(("naming the diagnosis",))
 
 
 # Scope: a stand-in for the concept a target will hold, till it does: what the pattern's

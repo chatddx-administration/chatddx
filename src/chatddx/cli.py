@@ -406,13 +406,19 @@ def _count_lookups(args: argparse.Namespace) -> None:
     with psycopg.connect(settings.database()) as conn:
         held = stored(Store(conn), args.lines)
     print(
-        f"[count] {held.runs} runs with a score, {held.unscored} without one left out; "
-        + f"{held.unread} answers that don't read and {held.lined} in lines of text "
-        + "left out"
+        f"[count] {held.runs} runs with a score, {held.unscored} without one left out"
     )
+    unread = sum(held.unread.values())
+    print(
+        f"[count] {held.read + unread} answers: {held.read} read, {held.lined} of them in "
+        + f"lines of text and left out; {unread} don't read"
+    )
+    for (went, status), n in held.unread.items():
+        at = "without an HTTP status" if status is None else f"at HTTP {status}"
+        print(f"[count]   {n} {went}, {at}")
     if not held.listings:
         raise SystemExit("count-lookups: no answer lists a diagnosis to look up")
-    found = counted(terminology, held.listings)
+    found = counted(terminology, held.listings, _looked_up)
     print(
         f"[count] targets: {found.patterns} patterns, {found.guessed} of them stood in "
         + "for by a likely concept, the rest by one looked up"
@@ -428,6 +434,14 @@ def _count_lookups(args: argparse.Namespace) -> None:
             f"[count] for {metric}: {tally.queued} to ask a person about, {tally.late} "
             + f"of them first seen in the later half of the runs, for {tally.seen} of "
             + f"the diagnoses; {tally.assumed} assumed"
+        )
+
+
+def _looked_up(done: int, of: int) -> None:
+    if done % 100 == 0 or done == of:
+        end = "\n" if done == of else ""
+        print(
+            f"\r[count] looked up {done} of {of}", end=end, file=sys.stderr, flush=True
         )
 
 

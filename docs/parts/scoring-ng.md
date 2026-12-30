@@ -148,7 +148,7 @@ Left out:
 ### Identified texts
 
 - Built: the search by likeness (`src/chatddx/terminologies/likeness.py:Likeness`), made in the process, deterministic,
-  over every looked up term of the release. On ICD-11's, it takes 5 s to build and 0.2 s a text.
+  over every looked up term of the release. On ICD-11's, it takes 5 s to build and 0.02 s a text.
 - A store of resolutions in the database, append-only, and the queue: the texts of consequence not yet resolved.
 - What scoring is given is a snapshot of the store, by digest, so that the scoring code stays a function of what it is
   given.

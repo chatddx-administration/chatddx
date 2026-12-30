@@ -95,6 +95,22 @@ Written by `chatddx-dev index` from the comments in `[parts.scoring-ng]`'s code 
 # Accommodating for: logarithms that differ in the last digits between machines.
 ```
 
+## `src/chatddx/terminologies/likeness.py:Likeness.__init__`
+
+```
+# Accommodating for: some million words in the terms, of which a twentieth differ.
+# A sequence never spans two words, so what two texts share is the sum of what
+# their words do, reckoned once for each pair of words.
+```
+
+## `src/chatddx/terminologies/likeness.py:Likeness._found`
+
+```
+# Policy: a term is found by a word that is like one of the text's, and that not many
+# terms have, unless the text has no such word, as "acute infection" may not. Every
+# term is then as like the text as it would be were all of them weighed.
+```
+
 ## `src/chatddx/terminologies/snomed.py:_rows`
 
 ```
