@@ -88,8 +88,6 @@ Written by `chatddx-dev index` from the comments in `[parts.runner]`'s code in `
 # Compromise: By weights, so that a judge a test copies finds its original's engine.
 ```
 
-<<<<<<< signed
-=======
 ## `src/chatddx/runner/unread.py:_ENDS`
 
 ```
@@ -97,7 +95,6 @@ Written by `chatddx-dev index` from the comments in `[parts.runner]`'s code in `
 # here is said of it.
 ```
 
->>>>>>> @stamp
 ## `src/chatddx/runner/wire.py:Stream.__init__`
 
 ```

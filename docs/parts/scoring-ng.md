@@ -93,15 +93,12 @@ Takes:
 distinct texts are known, would be queued and would be assumed, and how many of them were first seen in the later half
 of the runs, which tells whether the queue dries up. It prints counts alone, and writes nothing.
 
-<<<<<<< signed
-=======
 - Counted on Kompismoln's 227 scored runs, December 2026: of 4548 distinct texts, 431 known, 444 queued for naming the
   diagnosis and 1349 for relatedness, 3673 and 2768 assumed. The later half of the runs brought 184 and 474 of the
   queued, so the queue shrinks slowly.
 - There, 1137 of 2161 answers didn't read, 1033 of them though the engine answered. `chatddx count-unread`
   (`src/chatddx/runner/unread.py:unread`) tells why, by model, contract and token limit, in labels of its own, as what
   an engine says is sensitive. The queue is counted again once they read.
->>>>>>> @stamp
 - A target is stood in for by what its pattern's words are looked up as, till targets hold concepts.
 - A text is of consequence when it may be worth more than the view comes to without it, so none is asked about below a
   diagnosis already found.
