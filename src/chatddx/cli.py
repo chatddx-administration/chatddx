@@ -8,7 +8,7 @@ import sys
 import threading
 import zipfile
 from collections import Counter
-from collections.abc import Callable, Sequence
+from collections.abc import Callable, Mapping, Sequence
 from http.client import HTTPException
 from pathlib import Path
 from types import FrameType
@@ -58,6 +58,7 @@ from chatddx.repl.loop import HISTORY, loop
 from chatddx.repl.shell import Repl, console
 from chatddx.rig import rig
 from chatddx.runner import Online, Refused, outcome
+from chatddx.runner.unread import End, Held, unread
 from chatddx.scripted import (
     RUNS,
     composed as composed_scripted,
@@ -435,6 +436,33 @@ def _count_lookups(args: argparse.Namespace) -> None:
             + f"of them first seen in the later half of the runs, for {tally.seen} of "
             + f"the diagnoses; {tally.assumed} assumed"
         )
+
+
+def _count_unread(_: argparse.Namespace) -> None:
+    with psycopg.connect(settings.database()) as conn:
+        found = unread(Store(conn))
+    if not found:
+        raise SystemExit("count-unread: no finished run has a score")
+    why: Counter[tuple[End, Held]] = Counter()
+    for tally in found.values():
+        why.update(tally.why)
+    answers = sum(t.answers for t in found.values())
+    print(f"[count] {answers} answers in scored runs, {why.total()} don't read")
+    _why(why)
+    for asked, tally in sorted(
+        found.items(), key=lambda f: (-f[1].why.total(), f[0].model, f[0].contract)
+    ):
+        limit = "no token limit" if asked.limit is None else f"{asked.limit} tokens"
+        print(
+            f"[count] {asked.model}, {asked.contract}, {limit}: {tally.why.total()} of "
+            + f"{tally.answers} don't read"
+        )
+        _why(tally.why)
+
+
+def _why(why: Mapping[tuple[End, Held], int]) -> None:
+    for (end, held), n in sorted(why.items(), key=lambda w: (-w[1], w[0])):
+        print(f"[count]   {n} {end}: {held}")
 
 
 def _looked_up(done: int, of: int) -> None:
@@ -1022,6 +1050,14 @@ def main(argv: Sequence[str] | None = None) -> None:
         help="count answers in text too, each line taken for a diagnosis, prose included",
     )
     lookups.set_defaults(run=_count_lookups)
+
+    unreads = commands.add_parser(
+        "count-unread",
+        help="count why the stored answers that don't read don't, by the model and what "
+        + "was asked of it; prints counts alone, as the answers are sensitive, and "
+        + "writes nothing",
+    )
+    unreads.set_defaults(run=_count_unread)
 
     shell = commands.add_parser(
         "repl",

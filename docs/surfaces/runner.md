@@ -38,6 +38,19 @@ Finds:
 
 Raises:
 1. `Self`: `"endpoint %(endpoint)s can't be confirmed: %(error)s", endpoint=repr(endpoint), error=str(e)` (from `StructuralError`, through `raw`)
+<<<<<<< signed
+=======
+
+## `Asked` `@dataclass(frozen=True, order=True)`
+`src/chatddx/runner/unread.py:Asked`
+
+What was asked: the model, the contract its answer goes by, and the most tokens it
+may write, reasoning included.
+
+* `model: str`
+* `contract: str`
+* `limit: int | None`
+>>>>>>> @stamp
 
 ## `assemble`
 `src/chatddx/runner/wire.py:assemble`
@@ -126,6 +139,14 @@ Raises:
 * `kind: Literal["reasoning", "content", "tool_call"]`
 * `text: str`
 * `tokens: int`
+<<<<<<< signed
+=======
+
+## `End`
+`src/chatddx/runner/unread.py:End`
+
+`End`
+>>>>>>> @stamp
 
 ## `events`
 `src/chatddx/runner/wire.py:events`
@@ -232,6 +253,14 @@ Finds:
 
 * `interrupt: Callable[[], None]`
 * ∟`Generator[None]`
+<<<<<<< signed
+=======
+
+## `Held`
+`src/chatddx/runner/unread.py:Held`
+
+`Held`
+>>>>>>> @stamp
 
 ## `ItemEnded` `@dataclass(frozen=True)`
 `src/chatddx/runner/events.py:ItemEnded`
@@ -713,6 +742,26 @@ Raises:
 ## `Unfinished` `(ConnectionError)`
 `src/chatddx/runner/wire.py:Unfinished`
 
+<<<<<<< signed
+=======
+## `Unread` `@dataclass`
+`src/chatddx/runner/unread.py:Unread`
+
+How many answers were asked for alike, and why those that don't read don't.
+
+* `answers: int = 0`
+* `why: Counter[tuple[End, Held]] = field(default_factory=Counter)`
+
+## `unread`
+`src/chatddx/runner/unread.py:unread`
+
+The answers of each scored, finished run, by what was asked. Reads every such run's
+items, which are sensitive; what it returns holds nothing of them.
+
+* `store: Store`
+* ∟`dict[Asked, Unread]`
+
+>>>>>>> @stamp
 ## `usage`
 `src/chatddx/runner/outcome.py:usage`
 
@@ -724,3 +773,16 @@ Raises:
 
 * `call: Call`
 * ∟`tuple[int, int]`
+<<<<<<< signed
+=======
+
+## `why`
+`src/chatddx/runner/unread.py:why`
+
+How an answer that doesn't read ended, and what came in its place; None when it
+reads.
+
+* `skeleton: Skeleton`
+* `item: RunItem`
+* ∟`tuple[End, Held] | None`
+>>>>>>> @stamp
