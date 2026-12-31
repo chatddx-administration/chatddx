@@ -1,4 +1,4 @@
-2026-12-30T23:24:01Z e5923cb ./dev/check.sh stamps
+2026-12-31T00:03:29Z 0e6f756 ./dev/check.sh stamps
 • stamps
 ok
 stamps: no commit known to be stamped, as dev/stamped.sh tells, so the prose isn't checked
