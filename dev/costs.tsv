@@ -4368,3 +4368,10 @@
 2026-12-31T00:04:11Z	container	41.5	0	0	0e6f756	./dev/check.sh python-lint
 2026-12-31T00:06:03Z	container	153.0	0	0	0e6f756	pytest -n 4
 2026-12-31T00:06:03Z	container	153.7	0	0	0e6f756	./dev/check.sh python-tests
+2026-12-31T00:26:44Z	container	2.0	0	6	68b867c	./dev/check.sh openapi
+2026-12-31T00:26:46Z	container	3.9	0	6	68b867c	./dev/check.sh pending
+2026-12-31T00:26:47Z	container	4.7	0	6	68b867c	./dev/check.sh locale
+2026-12-31T00:26:49Z	container	7.5	0	6	68b867c	./dev/check.sh format
+2026-12-31T00:26:57Z	container	14.8	0	6	68b867c	./dev/check.sh index
+2026-12-31T00:27:03Z	container	21.4	0	6	68b867c	./dev/check.sh python-lint
+2026-12-31T14:44:44Z	container	4.0	0	0	68b867c	pytest src/chatddx/runner/test/test_unread.py

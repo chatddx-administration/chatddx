@@ -7,12 +7,13 @@ from pydantic import JsonValue
 from chatddx.cli import main
 from chatddx.curation import Plan
 from chatddx.factors.base import Fingerprint
+from chatddx.factors.request import CompiledText
 from chatddx.ledger import Call, ItemKey, RunItem
 from chatddx.runner.send import STOPPED
-from chatddx.runner.unread import unread, why
+from chatddx.runner.unread import contract, unread, why
 from chatddx.store.store import Connection, Store
 from chatddx.test.helpers import NOW, one_attempt, skeleton
-from chatddx.test.world import NATIVE
+from chatddx.test.world import LINES, NATIVE
 
 
 def item(
@@ -67,6 +68,18 @@ def test_why_an_answer_doesn_t_read(
     plan: Plan, answer: RunItem, cause: tuple[str, str] | None
 ) -> None:
     assert why(skeleton(plan, NATIVE), answer) == cause
+
+
+def test_a_text_s_contract_tells_whether_the_prompt_shows_its_schema(
+    plan: Plan,
+) -> None:
+    prompted = skeleton(plan, "prompted")
+    assert contract(prompted) == "text with its schema shown"
+    assert isinstance(prompted.contract, CompiledText)
+    hidden = skeleton(plan, LINES).model_copy(update={"contract": prompted.contract})
+    assert contract(hidden) == "text with its schema not shown"
+    assert contract(skeleton(plan, LINES)) == "text without a schema"
+    assert contract(skeleton(plan, NATIVE)) == "native"
 
 
 @pytest.mark.parametrize("template", ["ran"], indirect=True)

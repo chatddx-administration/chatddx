@@ -98,7 +98,12 @@ of the runs, which tells whether the queue dries up. It prints counts alone, and
   queued, so the queue shrinks slowly.
 - There, 1137 of 2161 answers didn't read, 1033 of them though the engine answered. `chatddx count-unread`
   (`src/chatddx/runner/unread.py:unread`) tells why, by model, contract and token limit, in labels of its own, as what
+<<<<<<< signed
   an engine says is sensitive. The queue is counted again once they read.
+=======
+  an engine says is sensitive. 976 were text held to a JSON schema; **decided: those whose prompt didn't show it are left
+  out of this work**, which leaves the queue as counted, as an answer that doesn't read gives it no text.
+>>>>>>> @stamp
 - A target is stood in for by what its pattern's words are looked up as, till targets hold concepts.
 - A text is of consequence when it may be worth more than the view comes to without it, so none is asked about below a
   diagnosis already found.

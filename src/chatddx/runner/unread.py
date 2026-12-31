@@ -1,3 +1,4 @@
+import json
 from collections import Counter
 from collections.abc import Mapping
 from dataclasses import dataclass, field
@@ -7,7 +8,7 @@ from pydantic import JsonValue
 
 from chatddx.factors.base import resolve
 from chatddx.factors.engine import model_of
-from chatddx.factors.request import Skeleton
+from chatddx.factors.request import CompiledText, Skeleton
 from chatddx.factors.response import choice, message, reasoning, tool_calls
 from chatddx.factors.trial import Trial
 from chatddx.ledger import RunItem
@@ -45,8 +46,9 @@ _ENDS: dict[str, End] = {
 
 @dataclass(frozen=True, order=True)
 class Asked:
-    """What was asked: the model, the contract its answer goes by, and the most tokens it
-    may write, reasoning included."""
+    """What was asked: the model, the contract its answer goes by, for text also whether
+    it is held to a schema that the prompt shows, and the most tokens it may write,
+    reasoning included."""
 
     model: str
     contract: str
@@ -73,13 +75,30 @@ def unread(store: Store) -> dict[Asked, Unread]:
         name = model_of(trial.engine, store.get).name
         limits = (skeleton.body.get(k) for k in ("max_completion_tokens", "max_tokens"))
         limit = next((n for n in limits if isinstance(n, int)), None)
-        asked = Asked(name, skeleton.contract.kind, limit)
+        asked = Asked(name, contract(skeleton), limit)
         tally = found.setdefault(asked, Unread())
         for item in store.run(started.run).items:
             tally.answers += 1
             if (cause := why(skeleton, item)) is not None:
                 tally.why[cause] += 1
     return found
+
+
+def contract(skeleton: Skeleton) -> str:
+    """The contract's kind, and of a text whether the prompt shows the schema it is held
+    to."""
+    held = skeleton.contract
+    if not isinstance(held, CompiledText):
+        return held.kind
+    if held.json_schema is None:
+        return "text without a schema"
+    # Dependency: as Output.guidance_text writes a schema.
+    schema = json.dumps(held.json_schema, indent=2, ensure_ascii=False)
+    told = (
+        "".join(s for s in m.content if isinstance(s, str)) for m in skeleton.messages
+    )
+    shown = any(schema in text for text in told)
+    return "text with its schema shown" if shown else "text with its schema not shown"
 
 
 def why(skeleton: Skeleton, item: RunItem) -> tuple[End, Held] | None:

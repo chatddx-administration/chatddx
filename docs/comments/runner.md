@@ -95,6 +95,15 @@ Written by `chatddx-dev index` from the comments in `[parts.runner]`'s code in `
 # here is said of it.
 ```
 
+<<<<<<< signed
+=======
+## `src/chatddx/runner/unread.py:contract`
+
+```
+# Dependency: as Output.guidance_text writes a schema.
+```
+
+>>>>>>> @stamp
 ## `src/chatddx/runner/wire.py:Stream.__init__`
 
 ```

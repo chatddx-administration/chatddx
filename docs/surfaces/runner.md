@@ -42,8 +42,14 @@ Raises:
 ## `Asked` `@dataclass(frozen=True, order=True)`
 `src/chatddx/runner/unread.py:Asked`
 
+<<<<<<< signed
 What was asked: the model, the contract its answer goes by, and the most tokens it
 may write, reasoning included.
+=======
+What was asked: the model, the contract its answer goes by, for text also whether
+it is held to a schema that the prompt shows, and the most tokens it may write,
+reasoning included.
+>>>>>>> @stamp
 
 * `model: str`
 * `contract: str`
@@ -114,6 +120,18 @@ Raises:
 3. `Self`: `"endpoint %(endpoint)s can't be confirmed: %(error)s", endpoint=repr(endpoint), error=str(e)` (from `OSError`, through `raw`)
 4. `Self`: `"endpoint %(endpoint)s can't be confirmed: it serves nothing at %(url)s, not %(expected)s", endpoint=repr(endpoint), url=url, expected=expected` (through `raw`)
 5. `Self`: `"endpoint %(endpoint)s can't be confirmed: it serves %(served)s at %(url)s, not %(expected)s", endpoint=repr(endpoint), served=", ".join(listed), url=url, expected=expected` (through `raw`)
+<<<<<<< signed
+=======
+
+## `contract`
+`src/chatddx/runner/unread.py:contract`
+
+The contract's kind, and of a text whether the prompt shows the schema it is held
+to.
+
+* `skeleton: Skeleton`
+* ∟`str`
+>>>>>>> @stamp
 
 ## `converse`
 `src/chatddx/runner/rounds.py:converse`
