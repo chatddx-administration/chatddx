@@ -75,7 +75,7 @@ from chatddx.store.store import Connection, Store
 from chatddx.terminologies import BUNDLED as TERMINOLOGY, Terminology, icd11, snomed
 from chatddx.terminologies.asking import Failing, asking, cleared
 from chatddx.terminologies.coding import PROMPTS
-from chatddx.terminologies.counting import Listing, counted, stored
+from chatddx.terminologies.counting import Listing, Targets, counted, stored
 from chatddx.terminologies.likeness import Likeness
 from chatddx.terminologies.trial import Coder, agreement, hidden, keyed, texts
 from chatddx.worker import Worker
@@ -523,11 +523,17 @@ def _coding(
         f"[trial] {coders[0].name} and {coders[1].name}, reasoning {args.reasoning}, "
         + f"{terminology.source} {terminology.release}, prompts {prompts.hex[:12]}"
     )
-    synonyms, without = hidden(terminology, listings, args.synonyms)
+    likeness = Likeness(terminology)
+    wanted = Targets(terminology, likeness)
+    targets = [
+        wanted.of(p) for p in sorted({p for held in listings for p in held.patterns})
+    ]
+    synonyms, without = hidden(terminology, targets, args.synonyms)
     key = keyed(
         coders,
         terminology,
         synonyms,
+        targets,
         Likeness(without),
         lambda done, of: _progress("[key] answered", done, of),
     )
@@ -547,15 +553,28 @@ def _coding(
     print(
         f"[key]   both picked the same for {key.agreed}: {key.agreed_right} right, "
         + f"{key.agreed_near} broader, narrower or among others, "
-        + f"{key.agreed - key.agreed_right - key.agreed_near} wrong"
+        + f"{len(key.mistaken)} wrong"
     )
+    print(
+        f"[key]   of those, {key.credited} would be credited with a target they aren't, "
+        + f"{key.missed} would miss one they are"
+    )
+    for what, mistakes in (
+        ("both wrong", key.mistaken),
+        ("not on the shortlist", key.unlisted),
+    ):
+        for text, concept, picks in mistakes:
+            picked = f", both picked {'; '.join(picks)}" if picks else ""
+            print(f"[key]   {what}: {text!r} is {concept}{picked}")
+    if not args.texts:
+        return
     found = agreement(
         coders,
         terminology,
         texts(terminology, listings),
         listings,
         args.texts,
-        Likeness(terminology),
+        likeness,
         lambda done, of: _progress("[texts] answered", done, of),
     )
     print(
@@ -571,6 +590,11 @@ def _coding(
     print(
         f"[texts] {found.deciding} picked differently where it decides whether an answer "
         + "names the diagnosis"
+    )
+    print(
+        f"[texts] of the {found.same + found.none} picked the same, {found.by_pattern} "
+        + f"match a target's pattern and aren't it by concept, {found.by_concept} the "
+        + "other way around"
     )
 
 
@@ -1157,7 +1181,8 @@ def main(argv: Sequence[str] | None = None) -> None:
         help="try having two models say which ICD-11 concept each diagnosis in the "
         + "stored answers is: on hidden synonyms, whose concepts are known, then on "
         + "texts drawn from the answers, which are sensitive and sent to both endpoints, "
-        + "where they are cleared; prints counts alone, and keeps nothing",
+        + "where they are cleared; prints counts alone of the answers, and ICD-11's own "
+        + "synonyms that both got wrong, and keeps nothing",
     )
     _ = coding.add_argument(
         "endpoint", nargs=2, help="an endpoint in the World's inventory"
@@ -1166,7 +1191,10 @@ def main(argv: Sequence[str] | None = None) -> None:
         "--synonyms", type=int, default=200, help="how many to hide (default: 200)"
     )
     _ = coding.add_argument(
-        "--texts", type=int, default=300, help="how many to draw (default: 300)"
+        "--texts",
+        type=int,
+        default=300,
+        help="how many to draw, 0 for the synonyms alone (default: 300)",
     )
     _ = coding.add_argument(
         "--reasoning",

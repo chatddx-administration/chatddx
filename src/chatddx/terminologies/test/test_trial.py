@@ -17,7 +17,15 @@ from chatddx.terminologies.asking import Failing, asking, cleared
 from chatddx.terminologies.coding import Ask, picked, rewritten, shortlist
 from chatddx.terminologies.counting import Listing, stored
 from chatddx.terminologies.likeness import Likeness
-from chatddx.terminologies.trial import Coder, Hidden, agreement, hidden, keyed, texts
+from chatddx.terminologies.trial import (
+    Coder,
+    Hidden,
+    Key,
+    agreement,
+    hidden,
+    keyed,
+    texts,
+)
 from chatddx.test.world import GPT_OSS, QWEN, faked, freed, world_facts
 
 RUN = UUID(int=1)
@@ -89,14 +97,15 @@ def test_a_model_is_given_the_text_and_no_likeness(terminology: Terminology) -> 
 def test_a_synonym_is_hidden_with_what_holds_its_words(
     terminology: Terminology,
 ) -> None:
-    synonyms, without = hidden(terminology, [listing("Glimmer fibrosis")], 50)
+    fibrosis = terminology.named("Glimmer fibrosis")
+    synonyms, without = hidden(terminology, [fibrosis], 50)
     assert synonyms
     assert len({s.concept for s in synonyms}) == len(synonyms)
     for synonym in synonyms:
         assert terminology.named(synonym.text) == {synonym.concept}
         assert synonym.concept not in without.named(synonym.text)
         assert without.name(synonym.concept) == terminology.name(synonym.concept)
-    assert hidden(terminology, [listing("Glimmer fibrosis")], 50)[0] == synonyms
+    assert hidden(terminology, [fibrosis], 50)[0] == synonyms
 
 
 def test_the_key_tells_how_often_coders_are_right_and_right_together(
@@ -109,12 +118,51 @@ def test_the_key_tells_how_often_coders_are_right_and_right_together(
         Coder("one", picks(name, rewrite=name)),
         Coder("other", says(None), capacity=2),
     )
-    found = keyed(coders, terminology, synonyms, Likeness(terminology), told)
+    found = keyed(coders, terminology, synonyms, [], Likeness(terminology), told)
     assert (found.listed, found.right, found.unread) == (2, {"one": 2}, {"other": 2})
     assert found.agreed == 0
     both = (coders[0], Coder("other", picks(name)))
-    found = keyed(both, terminology, synonyms, Likeness(terminology), told)
-    assert (found.agreed, found.agreed_right) == (2, 2)
+    found = keyed(both, terminology, synonyms, [], Likeness(terminology), told)
+    assert (found.agreed, found.agreed_right, found.mistaken) == (2, 2, ())
+
+
+def test_a_mistake_both_make_is_told_and_what_it_does_to_a_target(
+    terminology: Terminology,
+) -> None:
+    fibrosis = concept(terminology, "Glimmer fibrosis")
+    fever = concept(terminology, "Glimmer fever")
+    name, other = terminology.name(fibrosis), terminology.name(fever)
+    both = (Coder("one", picks(other, other)), Coder("other", picks(other)))
+
+    def found(target: str) -> Key:
+        return keyed(
+            both,
+            terminology,
+            [Hidden("fibrosis of glimmer", fibrosis)],
+            [frozenset((target,))],
+            Likeness(terminology),
+            told,
+        )
+
+    missed, credited = found(fibrosis), found(fever)
+    assert missed.mistaken == (("fibrosis of glimmer", name, (other,)),)
+    assert (missed.credited, missed.missed) == (0, 1)
+    assert (credited.credited, credited.missed) == (1, 0)
+
+
+def test_a_synonym_off_the_shortlist_is_told(terminology: Terminology) -> None:
+    fibrosis = concept(terminology, "Glimmer fibrosis")
+    both = (Coder("one", says({"names": []})), Coder("other", says({"names": []})))
+    found = keyed(
+        both,
+        terminology,
+        [Hidden("zzz", fibrosis)],
+        [],
+        Likeness(terminology),
+        told,
+    )
+    assert found.unlisted == (("zzz", terminology.name(fibrosis), ()),)
+    assert found.listed == 0
 
 
 def test_coders_that_pick_apart_decide_where_one_names_the_target(
@@ -132,7 +180,8 @@ def test_coders_that_pick_apart_decide_where_one_names_the_target(
             coders, terminology, unknown, listings, 9, Likeness(terminology), told
         )
         assert found.drawn == found.unknown == 1
-        return found.same, found.one, found.deciding
+        assert found.by_pattern == 0
+        return found.by_concept, found.one, found.deciding
 
     assert agreed(picks(fibrosis, fibrosis), picks(fibrosis)) == (1, 0, 0)
     assert agreed(picks(fibrosis, fibrosis), picks("Malaria")) == (0, 1, 1)

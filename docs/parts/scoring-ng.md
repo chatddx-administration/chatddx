@@ -110,9 +110,18 @@ diagnosis, so human judgement goes where it doesn't grow with them. On trial, in
 alone, and keeps nothing:
 
 - **The key**: synonyms of ICD-11's, hidden from the search, whose concepts it says itself, so that nobody has to. They
-  are tidier than what models write, hence the sample people check.
-- **The texts**: some of what isn't known, drawn at random: how often the two agree, and how often it decides whether an
-  answer names its target when they don't.
+  are tidier than what models write, hence the sample people check. They are drawn from around the cases' targets, where
+  a near miss costs, and not from what the answers name, so those both get wrong are printed.
+- **The texts**: some of what isn't known, drawn at random: how often the two agree, how often it decides whether an
+  answer names its target when they don't, and, where they agree, how often the target's pattern says otherwise.
+
+Kompismoln's gpt-oss-20b and medgemma-2-26b, January 2027:
+
+- Of 200 synonyms, then drawn from what the answers name, 189 had the right concept on the shortlist, and the two
+  picked the same for 136: 116 right, 9 broader, narrower or among others, 11 wrong.
+- Of 300 texts of 4116, they picked the same, or none, for 161, and in 97 one's pick was a kind of the other's. Where
+  they differed it decided for 11, so for some 150 of all, between 85 and 265, against the 444 that a queue would hold.
+- Not known: how often they agree on what is wrong where it decides.
 
 The texts are sensitive, and sent only where both endpoints are cleared for the sources of every case they are listed
 for (`src/chatddx/terminologies/asking.py:cleared`).

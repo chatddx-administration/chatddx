@@ -1,9 +1,12 @@
 import random
 import threading
 from collections import Counter
-from collections.abc import Callable, Mapping, Sequence
+from collections.abc import Callable, Iterable, Mapping, Sequence
 from concurrent.futures import Future, ThreadPoolExecutor, as_completed
 from dataclasses import dataclass, replace
+from typing import NamedTuple
+
+from chatddx.scorers.patterns import Pattern
 
 from .coding import Ask, picked, rewritten, shortlist
 from .counting import Listing, Targets
@@ -23,10 +26,21 @@ class Coder:
     capacity: int = 1
 
 
+class Mistake(NamedTuple):
+    """A synonym, what it is, and what both coders picked, by name."""
+
+    text: str
+    concept: str
+    picked: tuple[str, ...]
+
+
 @dataclass(frozen=True)
 class Key:
     """How the coders did on synonyms hidden from the terminology, whose concepts it
-    says: `near` is a broader or narrower concept, or the right one among others."""
+    says: `near` is a broader or narrower concept, or the right one among others. Where
+    both picked the same, `credited` counts those that would name a target the synonym
+    doesn't, and `missed` those that wouldn't name one it does. None of it is of the
+    answers, so nor are `mistaken`, what both got wrong, and `unlisted`."""
 
     synonyms: int
     listed: int
@@ -37,13 +51,19 @@ class Key:
     agreed: int
     agreed_right: int
     agreed_near: int
+    credited: int
+    missed: int
+    mistaken: tuple[Mistake, ...]
+    unlisted: tuple[Mistake, ...]
 
 
 @dataclass(frozen=True)
 class Agreement:
     """How the coders did on the answers' texts that the terminology doesn't know, of
     which `drawn` were put to them. `deciding` counts the texts they code differently
-    where that decides whether an answer names its target."""
+    where that decides whether an answer names its target. Of those they code the same,
+    `by_pattern` counts the ones that a target's pattern matches and the concept isn't of,
+    and `by_concept` the other way around."""
 
     unknown: int
     drawn: int
@@ -54,6 +74,8 @@ class Agreement:
     apart: int
     unread: int
     deciding: int
+    by_pattern: int
+    by_concept: int
 
 
 @dataclass(frozen=True)
@@ -74,23 +96,23 @@ def texts(terminology: Terminology, listings: Sequence[Listing]) -> dict[str, st
 
 
 def hidden(
-    terminology: Terminology, listings: Sequence[Listing], count: int
+    terminology: Terminology, targets: Iterable[frozenset[str]], count: int
 ) -> tuple[tuple[Hidden, ...], Terminology]:
-    """Synonyms drawn at random, one a concept, those of the concepts that the listings
-    are known to name before any other's; and the terminology without them, nor any term
-    of the concept that holds all their words. Reads every term."""
-    known = {
-        concept
-        for listing in listings
-        for text in listing.texts
-        if len(named := terminology.named(text)) == 1
-        for concept in named
-    }
+    """Synonyms drawn at random, one a concept, those of the targets and what shares a
+    parent with them, kinds included, before any other's; and the terminology without
+    them, nor any term of the concept that holds all their words. Reads every term."""
+    parents = {
+        parent
+        for target in targets
+        for concept in target
+        for parent in terminology.concepts[concept]
+    } - {terminology.root}
+    near = {c for c in terminology.concepts if terminology.ancestors(c) & parents}
     by_concept: dict[str, list[Term]] = {}
     for term in terminology.terms:
         by_concept.setdefault(term.concept, []).append(term)
     draw = random.Random(_DRAW)
-    first, rest = sorted(known), sorted(by_concept.keys() - known)
+    first, rest = sorted(near), sorted(by_concept.keys() - near)
     draw.shuffle(first)
     draw.shuffle(rest)
     chosen: list[Hidden] = []
@@ -124,6 +146,7 @@ def keyed(
     coders: tuple[Coder, Coder],
     terminology: Terminology,
     synonyms: Sequence[Hidden],
+    targets: Sequence[frozenset[str]],
     likeness: Likeness,
     told: Callable[[int, int], None],
 ) -> Key:
@@ -136,30 +159,44 @@ def keyed(
     near: Counter[str] = Counter()
     none: Counter[str] = Counter()
     unread: Counter[str] = Counter()
-    agreed = agreed_right = agreed_near = 0
+    agreed = agreed_right = agreed_near = credited = missed = 0
+    mistaken: list[Mistake] = []
+    unlisted: list[Mistake] = []
+
+    def mistake(synonym: Hidden, pick: frozenset[str]) -> Mistake:
+        names = tuple(sorted(map(terminology.name, pick)))
+        return Mistake(synonym.text, terminology.name(synonym.concept), names)
+
     for n, synonym in enumerate(synonyms):
+        truth = frozenset((synonym.concept,))
         for coder in coders:
             pick = picks[coder.name][n]
             if pick is None:
                 unread[coder.name] += 1
             elif not pick:
                 none[coder.name] += 1
-            elif pick == frozenset((synonym.concept,)):
+            elif pick == truth:
                 right[coder.name] += 1
-            elif _kin(terminology, pick, frozenset((synonym.concept,))):
+            elif _kin(terminology, pick, truth):
                 near[coder.name] += 1
         one, other = (picks[c.name][n] for c in coders)
         if one and one == other:
             agreed += 1
-            if one == frozenset((synonym.concept,)):
+            if one == truth:
                 agreed_right += 1
-            elif _kin(terminology, one, frozenset((synonym.concept,))):
+            elif _kin(terminology, one, truth):
                 agreed_near += 1
+            else:
+                mistaken.append(mistake(synonym, one))
+            is_ = [_names(terminology, truth, t) for t in targets]
+            said = [_names(terminology, one, t) for t in targets]
+            credited += any(s and not i for i, s in zip(is_, said, strict=True))
+            missed += any(i and not s for i, s in zip(is_, said, strict=True))
+        if synonym.concept not in lists[n]:
+            unlisted.append(mistake(synonym, frozenset()))
     return Key(
         synonyms=len(synonyms),
-        listed=sum(
-            s.concept in among for s, among in zip(synonyms, lists, strict=True)
-        ),
+        listed=len(synonyms) - len(unlisted),
         right=dict(right),
         near=dict(near),
         none=dict(none),
@@ -167,6 +204,10 @@ def keyed(
         agreed=agreed,
         agreed_right=agreed_right,
         agreed_near=agreed_near,
+        credited=credited,
+        missed=missed,
+        mistaken=tuple(mistaken),
+        unlisted=tuple(unlisted),
     )
 
 
@@ -195,16 +236,26 @@ def agreement(
         if one is None or other is None:
             found["unread"] += 1
             continue
+        wanted = sorted(patterns[text])
         if one == other:
             found["same" if one else "none"] += 1
+            by = [
+                (
+                    Pattern(p).find(unknown[text]) is not None,
+                    _names(terminology, one, targets.of(p)),
+                )
+                for p in wanted
+            ]
+            found["by_pattern"] += any(pattern and not named for pattern, named in by)
+            found["by_concept"] += any(named and not pattern for pattern, named in by)
             continue
         if not one or not other:
             found["one"] += 1
         else:
             found["kin" if _kin(terminology, one, other) else "apart"] += 1
-        wanted = [targets.of(p) for p in sorted(patterns[text])]
         found["deciding"] += any(
-            _names(terminology, one, t) != _names(terminology, other, t) for t in wanted
+            _names(terminology, one, t) != _names(terminology, other, t)
+            for t in map(targets.of, wanted)
         )
     return Agreement(
         unknown=len(words),
@@ -216,6 +267,8 @@ def agreement(
         apart=found["apart"],
         unread=found["unread"],
         deciding=found["deciding"],
+        by_pattern=found["by_pattern"],
+        by_concept=found["by_concept"],
     )
 
 
