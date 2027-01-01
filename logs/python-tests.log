@@ -1,4 +1,4 @@
-2027-01-01T21:18:30Z d29179c ./dev/check.sh python-tests
+2027-01-01T22:14:05Z c1f5c39 ./dev/check.sh python-tests
 • python-tests
 ============================= test session starts ==============================
 platform linux -- Python 3.13.18, pytest-9.1.1, pluggy-1.6.0
@@ -7,19 +7,19 @@ configfile: pyproject.toml
 testpaths: dev/src, src
 plugins: xdist-3.8.0, anyio-4.15.1
 created: 4/4 workers
-4 workers [1341 items]
+4 workers [1343 items]
 
 ........................................................................ [  5%]
 ........................................................................ [ 10%]
 ........................................................................ [ 16%]
 ........................................................................ [ 21%]
 ........................................................................ [ 26%]
-.................................................sssssssssssssssssssssss [ 32%]
-sssssssssss............................................................. [ 37%]
+...............................................sssssssssssssssssssssssss [ 32%]
+sssssssss............................................................... [ 37%]
 ........................................................................ [ 42%]
 ........................................................................ [ 48%]
 ........................................................................ [ 53%]
-........................................................................ [ 59%]
+........................................................................ [ 58%]
 ........................................................................ [ 64%]
 ........................................................................ [ 69%]
 ........................................................................ [ 75%]
@@ -27,17 +27,21 @@ sssssssssss............................................................. [ 37%]
 ........................................................................ [ 85%]
 ........................................................................ [ 91%]
 ........................................................................ [ 96%]
-.............................................                            [100%]
+...............................................                          [100%]
 ================================= slow budget ==================================
-510.7 s in 1307 tests; slow from 0.391 s on
-the quick run takes 69.0 s of it, 14%
-set up once for many tests: tmp_path_factory 0.0 s, cheap_hashing 0.0 s, shipped_test_tools 0.0 s, unsynced_commits 0.0 s, copies 0.0 s, migrated 1.3 s, curated 5.3 s, plan 1.5 s, loaded 1.7 s, described 2.4 s, ran 4.8 s, sampled 6.4 s, parsed 0.9 s, each 0.2 s, pytestconfig 0.0 s
-waited for, made ahead: db 2.4 s
-mark slow: dev/src/chatddx_dev/index/test/test_frontend.py::test_a_component_s_facts_are_its_script_s_and_its_markup_s_at_their_own_lines (1.589 s)
-mark slow: dev/src/chatddx_dev/index/test/test_frontend.py::test_a_component_s_surface_is_its_props_named_after_its_file (1.256 s)
-mark slow: dev/src/chatddx_dev/index/test/test_frontend.py::test_a_module_s_facts_are_its_top_level_names_its_class_s_members_and_comments (1.399 s)
-mark slow: dev/src/chatddx_dev/index/test/test_frontend.py::test_a_module_s_surface_is_what_it_exports_its_class_s_public_members_among_it (1.504 s)
-mark slow: src/chatddx/terminologies/test/test_icd11.py::test_the_release_chatddx_ships_with_is_as_the_importer_writes_it (1.822 s)
-mark slow: src/chatddx/terminologies/test/test_trial.py::test_the_command_tries_two_endpoints_and_prints_counts_alone[ran] (20.586 s)
-unmark: src/chatddx/runner/test/test_run.py::test_rounds_run_on_the_workers_above_concurrency_1 (0.109 s)
-================= 1307 passed, 34 skipped in 171.76s (0:02:51) =================
+532.3 s in 1309 tests; slow from 0.413 s on
+the quick run takes 82.4 s of it, 15%
+set up once for many tests: tmp_path_factory 0.0 s, cheap_hashing 0.0 s, shipped_test_tools 0.0 s, unsynced_commits 0.0 s, copies 0.0 s, migrated 1.1 s, curated 6.3 s, plan 1.9 s, loaded 1.6 s, described 1.8 s, ran 5.2 s, sampled 7.7 s, pytestconfig 0.0 s, parsed 0.8 s, each 0.2 s
+waited for, made ahead: db 3.6 s
+mark slow: dev/src/chatddx_dev/index/test/test_frontend.py::test_a_component_s_facts_are_its_script_s_and_its_markup_s_at_their_own_lines (1.440 s)
+mark slow: dev/src/chatddx_dev/index/test/test_frontend.py::test_a_component_s_surface_is_its_props_named_after_its_file (1.615 s)
+mark slow: dev/src/chatddx_dev/index/test/test_frontend.py::test_a_module_s_facts_are_its_top_level_names_its_class_s_members_and_comments (1.840 s)
+mark slow: src/chatddx/terminologies/test/test_icd11.py::test_the_release_chatddx_ships_with_is_as_the_importer_writes_it (1.927 s)
+mark slow: src/chatddx/terminologies/test/test_trial.py::test_the_check_asks_a_person_and_ends_in_counts[ran] (9.269 s)
+mark slow: src/chatddx/terminologies/test/test_trial.py::test_the_command_tries_two_endpoints_and_prints_counts_alone[ran] (20.954 s)
+unmark: src/chatddx/api/test/test_people.py::test_a_cookie_s_unsafe_requests_must_come_from_this_site (0.114 s)
+unmark: src/chatddx/bench/test/test_proposing.py::test_a_configuration_is_updated_from_its_origin_with_its_own_change_on_top (0.108 s)
+unmark: src/chatddx/bench/test/test_seen.py::test_a_run_s_scores_are_read_the_latest_every_one_or_one_by_id (0.116 s)
+unmark: src/chatddx/bench/test/test_writes.py::test_a_person_writes_expectations_and_hears_what_the_lints_say (0.101 s)
+unmark: src/chatddx/runner/test/test_run.py::test_rounds_run_on_the_workers_above_concurrency_1 (0.099 s)
+================= 1309 passed, 34 skipped in 175.38s (0:02:55) =================
