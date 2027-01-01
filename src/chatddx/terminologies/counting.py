@@ -169,7 +169,7 @@ def counted(
     and holds the terminology's likeness in memory; `told` is given how many are done, of
     how many, after each."""
     likeness = Likeness(terminology)
-    targets = _Targets(terminology, likeness)
+    targets = Targets(terminology, likeness)
     runs = list(dict.fromkeys(listing.run for listing in listings))
     later = set(runs[(len(runs) + 1) // 2 :])
     concepts: dict[str, frozenset[str]] = {}
@@ -266,7 +266,7 @@ _BY_RANK = frozenset(("naming the diagnosis",))
 
 # Scope: a stand-in for the concept a target will hold, till it does: what the pattern's
 # alternatives are looked up as, or else what the likest of them is most like.
-class _Targets:
+class Targets:
     def __init__(self, terminology: Terminology, likeness: Likeness) -> None:
         self._terminology: Terminology = terminology
         self._likeness: Likeness = likeness

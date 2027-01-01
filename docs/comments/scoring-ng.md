@@ -13,11 +13,27 @@ Written by `chatddx-dev index` from the comments in `[parts.scoring-ng]`'s code 
 - A comment in or above no name is under its file alone, and comments on lines one after another are one.
 - A stamp pending is a git conflict, from `<<<<<<< signed` to `=======` as last stamped and on to the `>>>>>>>` closing it as written now, till it is stamped.
 
+<<<<<<< signed
 ## `src/chatddx/terminologies/counting.py:_Targets`
+=======
+## `src/chatddx/terminologies/asking.py:asking.ask`
+>>>>>>> @stamp
 
 ```
+<<<<<<< signed
 # Scope: a stand-in for the concept a target will hold, till it does: what the pattern's
 # alternatives are looked up as, or else what the likest of them is most like.
+=======
+# Policy: an engine's message may quote the text, so only the status is
+# told.
+```
+
+## `src/chatddx/terminologies/coding.py:_REWRITE`
+
+```
+# Policy: whoever codes a text is given the text alone, not its case, its target or the
+# model that wrote it, so that it can't be coded to fit.
+>>>>>>> @stamp
 ```
 
 ## `src/chatddx/terminologies/counting.py:FIELDS`
@@ -25,6 +41,16 @@ Written by `chatddx-dev index` from the comments in `[parts.scoring-ng]`'s code 
 ```
 # Scope: the fields of a case's expectation that name a diagnosis, by the metrics that
 # read a list of them: one that reads prose would have its diagnoses found in it first.
+<<<<<<< signed
+=======
+```
+
+## `src/chatddx/terminologies/counting.py:Targets`
+
+```
+# Scope: a stand-in for the concept a target will hold, till it does: what the pattern's
+# alternatives are looked up as, or else what the likest of them is most like.
+>>>>>>> @stamp
 ```
 
 ## `src/chatddx/terminologies/fake_icd11.py:FOUNDATION`
@@ -111,6 +137,16 @@ Written by `chatddx-dev index` from the comments in `[parts.scoring-ng]`'s code 
 # term is then as like the text as it would be were all of them weighed.
 ```
 
+<<<<<<< signed
+=======
+## `src/chatddx/terminologies/likeness.py:Likeness.proposed`
+
+```
+# Dependency: the terms are in the order of their words, so that those as like
+# the text are too.
+```
+
+>>>>>>> @stamp
 ## `src/chatddx/terminologies/snomed.py:_rows`
 
 ```

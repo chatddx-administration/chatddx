@@ -85,8 +85,38 @@ Takes:
 - **Never rewritten**: a resolution is kept with who made it and when. A later one counts instead, and both are shown
   where they differ.
 - **By source**: a resolution names a source's concept. One the next release has retired is queued again.
+<<<<<<< signed
 - **An LLM later, if at all**: were the queue too long, a model could pick among the proposed, once held against what
   people have resolved. It would be a judge, pinned and cleared as one.
+=======
+
+### On trial: models pick, people check
+
+Decided: a queue that grows with the answers has the patterns' flaw, as models keep finding new ways to write a
+diagnosis, so human judgement goes where it doesn't grow with them. On trial, in place of a person in the fourth step:
+
+1. Each of two models rewrites the text as ICD-11 would say it, since likeness can't read "SCAD".
+2. Likeness proposes some twenty concepts for the text and both rewrites, the same for both models.
+3. Each model picks among them, or none, held to the list by the engine, so neither can make one up. Where they pick
+   the same, the text is that.
+
+- They are given the text alone, and say what it names, not whether it is right. Each is shown the list in an order of
+  its own, so that they don't agree on a place in it.
+- The same two code every model's answers, so that none gains by being good at coding its own.
+- People set each case's target, and check a sample of the picks, some hundred, whenever a model, a prompt or the
+  release changes. What the two disagree on is a range, which nobody has to resolve.
+
+`chatddx try-coding <endpoint> <endpoint>` (`src/chatddx/terminologies/trial.py`) tells whether it holds, in counts
+alone, and keeps nothing:
+
+- **The key**: synonyms of ICD-11's, hidden from the search, whose concepts it says itself, so that nobody has to. They
+  are tidier than what models write, hence the sample people check.
+- **The texts**: some of what isn't known, drawn at random: how often the two agree, and how often it decides whether an
+  answer names its target when they don't.
+
+The texts are sensitive, and sent only where both endpoints are cleared for the sources of every case they are listed
+for (`src/chatddx/terminologies/asking.py:cleared`).
+>>>>>>> @stamp
 
 **What isn't known is the queue's length.** It is counted before anything more is built on it: `chatddx count-lookups`
 (`src/chatddx/terminologies/counting.py:counted`) reads the stored answers of every scored run and prints how many

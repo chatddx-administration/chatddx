@@ -1,3 +1,4 @@
+import heapq
 import math
 from array import array
 from collections import Counter, defaultdict
@@ -52,6 +53,9 @@ class Likeness:
             word: self._length(Counter(_sequences(word))) for word in self._using
         }
         self._shared: dict[str, dict[str, float]] = {}
+        self._split: list[tuple[str, ...]] = [
+            tuple(words.split()) for words, _ in self._terms
+        ]
 
     def proposed(self, text: str, limit: int = 5) -> list[Proposal]:
         """The concepts most like the text, the most like first, each by its term most
@@ -63,17 +67,28 @@ class Likeness:
         for word in sorted(asked.split()):
             for other, weight in self._sharing(word).items():
                 by_word[other] += weight
+        weighed = by_word.get
+        split, lengths = self._split, self._lengths
+        # Dependency: the terms are in the order of their words, so that those as like
+        # the text are too.
+        ranked = [
+            (
+                -round(
+                    sum([weighed(w, 0.0) for w in split[at]]) / (length * lengths[at]),
+                    _DIGITS,
+                ),
+                at,
+            )
+            for at in self._found(asked.split())
+        ]
+        heapq.heapify(ranked)
         found: dict[str, Proposal] = {}
-        for at in self._found(asked.split()):
+        while ranked and len(found) < limit:
+            likeness, at = heapq.heappop(ranked)
             words, concepts = self._terms[at]
-            weight = sum(by_word.get(word, 0.0) for word in words.split())
-            likeness = round(weight / (length * self._lengths[at]), _DIGITS)
-            for concept in concepts:
-                held = found.get(concept)
-                if held is None or (-likeness, words) < (-held.likeness, held.words):
-                    found[concept] = Proposal(concept, likeness, words)
-        ranked = sorted(found.values(), key=lambda p: (-p.likeness, p.words, p.concept))
-        return ranked[:limit]
+            for concept in sorted(concepts - found.keys()):
+                found[concept] = Proposal(concept, -likeness, words)
+        return list(found.values())[:limit]
 
     # Policy: a term is found by a word that is like one of the text's, and that not many
     # terms have, unless the text has no such word, as "acute infection" may not. Every

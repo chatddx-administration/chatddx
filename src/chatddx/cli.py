@@ -34,10 +34,10 @@ from chatddx.curation import (
     wipe,
 )
 from chatddx.curation.export import FORMAT, Holding
-from chatddx.factors.base import resolve
+from chatddx.factors.base import Fingerprint, canonical_bytes, resolve
 from chatddx.factors.request import Skeleton
 from chatddx.factors.trial import Trial
-from chatddx.facts import BUNDLED, Facts
+from chatddx.facts import BUNDLED, LEVELS, Facts
 from chatddx.fake_vllm.script import Script
 from chatddx.fake_vllm.served import RELEASES
 from chatddx.fake_vllm.server import run, run_all
@@ -73,7 +73,11 @@ from chatddx.store.migrate import TOP_TIER, migrate, pending
 from chatddx.store.people import People
 from chatddx.store.store import Connection, Store
 from chatddx.terminologies import BUNDLED as TERMINOLOGY, Terminology, icd11, snomed
-from chatddx.terminologies.counting import counted, stored
+from chatddx.terminologies.asking import Failing, asking, cleared
+from chatddx.terminologies.coding import PROMPTS
+from chatddx.terminologies.counting import Listing, counted, stored
+from chatddx.terminologies.likeness import Likeness
+from chatddx.terminologies.trial import Coder, agreement, hidden, keyed, texts
 from chatddx.worker import Worker
 
 
@@ -466,11 +470,108 @@ def _why(why: Mapping[tuple[End, Held], int]) -> None:
 
 
 def _looked_up(done: int, of: int) -> None:
-    if done % 100 == 0 or done == of:
+    _progress("[count] looked up", done, of)
+
+
+def _progress(what: str, done: int, of: int) -> None:
+    if done % 100 == 0 or done == of or (done < 100 and done % 10 == 0):
         end = "\n" if done == of else ""
-        print(
-            f"\r[count] looked up {done} of {of}", end=end, file=sys.stderr, flush=True
+        print(f"\r{what} {done} of {of}", end=end, file=sys.stderr, flush=True)
+
+
+def _try_coding(args: argparse.Namespace) -> None:
+    one, other = args.endpoint
+    if one == other:
+        raise SystemExit("try-coding: give two endpoints, of different models")
+    world = _world("try-coding", args.world)
+    terminology = Terminology.load(TERMINOLOGY)
+    try:
+        with psycopg.connect(settings.database()) as conn:
+            _held("try-coding", world, conn)
+            store = Store(conn)
+            facts = Facts.load(BUNDLED, *world.facts)
+            listings = stored(store).listings
+            sendable = cleared(world.inventory, store.get, args.endpoint, listings)
+            coders = tuple(
+                Coder(
+                    name,
+                    asking(world.inventory, store.get, facts, name, args.reasoning),
+                    world.inventory.endpoint(name).capacity,
+                )
+                for name in args.endpoint
+            )
+        if len(sendable) < len(listings):
+            print(
+                f"[trial] {len(listings) - len(sendable)} of {len(listings)} lists of "
+                + "diagnoses left out: not both endpoints are cleared for their source"
+            )
+        _coding((coders[0], coders[1]), terminology, sendable, args)
+    except (Refused, Failing, ValueError) as e:
+        raise SystemExit(f"try-coding: {e}") from None
+    except KeyboardInterrupt:
+        raise SystemExit("try-coding: stopped; nothing is kept") from None
+
+
+def _coding(
+    coders: tuple[Coder, Coder],
+    terminology: Terminology,
+    listings: Sequence[Listing],
+    args: argparse.Namespace,
+) -> None:
+    prompts = Fingerprint.of(canonical_bytes(list(PROMPTS)))
+    print(
+        f"[trial] {coders[0].name} and {coders[1].name}, reasoning {args.reasoning}, "
+        + f"{terminology.source} {terminology.release}, prompts {prompts.hex[:12]}"
+    )
+    synonyms, without = hidden(terminology, listings, args.synonyms)
+    key = keyed(
+        coders,
+        terminology,
+        synonyms,
+        Likeness(without),
+        lambda done, of: _progress("[key] answered", done, of),
+    )
+    print(
+        f"[key] {key.synonyms} synonyms hidden, the right concept on the shortlist of "
+        + f"{key.listed}"
+    )
+    for coder in coders:
+        right, near, none, unread = (
+            n.get(coder.name, 0) for n in (key.right, key.near, key.none, key.unread)
         )
+        wrong = key.synonyms - right - near - none - unread
+        print(
+            f"[key]   {coder.name}: {right} right, {near} broader, narrower or among "
+            + f"others, {wrong} wrong, {none} none picked, {unread} don't read"
+        )
+    print(
+        f"[key]   both picked the same for {key.agreed}: {key.agreed_right} right, "
+        + f"{key.agreed_near} broader, narrower or among others, "
+        + f"{key.agreed - key.agreed_right - key.agreed_near} wrong"
+    )
+    found = agreement(
+        coders,
+        terminology,
+        texts(terminology, listings),
+        listings,
+        args.texts,
+        Likeness(terminology),
+        lambda done, of: _progress("[texts] answered", done, of),
+    )
+    print(
+        f"[texts] {found.drawn} drawn at random of {found.unknown} that {terminology.source} "
+        + "doesn't know"
+    )
+    print(f"[texts]   {found.same} both picked the same")
+    print(f"[texts]   {found.none} both picked none")
+    print(f"[texts]   {found.kin} one's pick is a kind of the other's")
+    print(f"[texts]   {found.one} only one picked any")
+    print(f"[texts]   {found.apart} picked apart")
+    print(f"[texts]   {found.unread} one of them doesn't read")
+    print(
+        f"[texts] {found.deciding} picked differently where it decides whether an answer "
+        + "names the diagnosis"
+    )
 
 
 def _repl(args: argparse.Namespace) -> None:
@@ -1050,6 +1151,35 @@ def main(argv: Sequence[str] | None = None) -> None:
         help="count answers in text too, each line taken for a diagnosis, prose included",
     )
     lookups.set_defaults(run=_count_lookups)
+
+    coding = commands.add_parser(
+        "try-coding",
+        help="try having two models say which ICD-11 concept each diagnosis in the "
+        + "stored answers is: on hidden synonyms, whose concepts are known, then on "
+        + "texts drawn from the answers, which are sensitive and sent to both endpoints, "
+        + "where they are cleared; prints counts alone, and keeps nothing",
+    )
+    _ = coding.add_argument(
+        "endpoint", nargs=2, help="an endpoint in the World's inventory"
+    )
+    _ = coding.add_argument(
+        "--synonyms", type=int, default=200, help="how many to hide (default: 200)"
+    )
+    _ = coding.add_argument(
+        "--texts", type=int, default=300, help="how many to draw (default: 300)"
+    )
+    _ = coding.add_argument(
+        "--reasoning",
+        choices=LEVELS,
+        default="off",
+        help="how much the models reason, or the nearest they can (default: off)",
+    )
+    _ = coding.add_argument(
+        "--world",
+        type=Path,
+        help="the World directory whose endpoints are asked (CHATDDX_WORLD)",
+    )
+    coding.set_defaults(run=_try_coding)
 
     unreads = commands.add_parser(
         "count-unread",

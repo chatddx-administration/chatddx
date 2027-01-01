@@ -92,6 +92,16 @@ table. A `[cleared]` entry for a source that isn't sensitive clears nothing and 
 - Judge calls record their endpoints, by judge, name and URL (`ScoreStarted.endpoints`,
   `src/chatddx/ledger/score.py:JudgeEndpoint`), as a run records its own (`RunStarted.endpoint`), so whether a judged
   scoring was cleared can be audited from the ledger as a run's can.
+<<<<<<< signed
+=======
+
+### Coding on trial
+
+`chatddx try-coding` sends diagnoses from stored answers, which are sensitive, to two endpoints, outside any run. It
+leaves out each that is listed for a case from a source either isn't cleared for
+(`src/chatddx/terminologies/asking.py:cleared`), and refuses an endpoint open to some people alone. Nothing records what
+it sent.
+>>>>>>> @stamp
 
 ### A request's sensitive content
 

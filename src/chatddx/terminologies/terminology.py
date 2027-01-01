@@ -140,6 +140,11 @@ class Terminology:
         several where the term is ambiguous. The first call reads every term."""
         return self.words.get(normalized(text), frozenset())
 
+    def name(self, code: str) -> str:
+        """What the release calls the concept, in English where it does; its code where
+        it calls it nothing. The first call reads every term."""
+        return self._names.get(code, code)
+
     def ancestors(self, code: str) -> frozenset[str]:
         """The concept, its parents, theirs and so on, the root included. Raises a
         KeyError for a code the release doesn't have."""
@@ -169,6 +174,12 @@ class Terminology:
         for words, concept in self._looked_up():
             found.setdefault(words, set()).add(concept)
         return {words: frozenset(concepts) for words, concepts in found.items()}
+
+    @cached_property
+    def _names(self) -> dict[str, str]:
+        called = [t for t in self.terms if t.use in ("name", "preferred") and t.text]
+        called.sort(key=lambda t: (t.language == "en", t.use == "preferred", t.text))
+        return {t.concept: t.text for t in called}
 
     def _looked_up(self) -> Iterator[tuple[str, str]]:
         for term in self.terms:
