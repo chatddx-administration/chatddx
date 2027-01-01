@@ -9,6 +9,7 @@ import threading
 import zipfile
 from collections import Counter
 from collections.abc import Callable, Mapping, Sequence
+from functools import partial
 from http.client import HTTPException
 from pathlib import Path
 from types import FrameType
@@ -59,6 +60,7 @@ from chatddx.repl.shell import Repl, console
 from chatddx.rig import rig
 from chatddx.runner import Online, Refused, outcome
 from chatddx.runner.unread import End, Held, unread
+from chatddx.scorers.patterns import Pattern
 from chatddx.scripted import (
     RUNS,
     composed as composed_scripted,
@@ -77,7 +79,7 @@ from chatddx.terminologies.asking import Failing, asking, cleared
 from chatddx.terminologies.coding import PROMPTS
 from chatddx.terminologies.counting import Listing, Targets, counted, stored
 from chatddx.terminologies.likeness import Likeness
-from chatddx.terminologies.trial import Coder, agreement, hidden, keyed, texts
+from chatddx.terminologies.trial import Card, Coder, agreement, hidden, keyed, texts
 from chatddx.worker import Worker
 
 
@@ -483,6 +485,13 @@ def _try_coding(args: argparse.Namespace) -> None:
     one, other = args.endpoint
     if one == other:
         raise SystemExit("try-coding: give two endpoints, of different models")
+    if len(args.reasoning) > 2:
+        raise SystemExit("try-coding: give --reasoning one level, or one an endpoint")
+    if args.check and not args.texts:
+        raise SystemExit("try-coding: --check is of texts, and --texts 0 draws none")
+    if args.check and not sys.stdin.isatty():
+        raise SystemExit("try-coding: --check asks a person, so run it at a terminal")
+    efforts = dict(zip((one, other), args.reasoning * 2, strict=False))
     world = _world("try-coding", args.world)
     terminology = Terminology.load(TERMINOLOGY)
     try:
@@ -495,7 +504,7 @@ def _try_coding(args: argparse.Namespace) -> None:
             coders = tuple(
                 Coder(
                     name,
-                    asking(world.inventory, store.get, facts, name, args.reasoning),
+                    asking(world.inventory, store.get, facts, name, efforts[name]),
                     world.inventory.endpoint(name).capacity,
                 )
                 for name in args.endpoint
@@ -520,22 +529,36 @@ def _coding(
 ) -> None:
     prompts = Fingerprint.of(canonical_bytes(list(PROMPTS)))
     print(
-        f"[trial] {coders[0].name} and {coders[1].name}, reasoning {args.reasoning}, "
+        f"[trial] {coders[0].name} and {coders[1].name}, reasoning "
+        + f"{' and '.join(args.reasoning)}, "
         + f"{terminology.source} {terminology.release}, prompts {prompts.hex[:12]}"
     )
     likeness = Likeness(terminology)
+    if args.synonyms:
+        _coding_key(coders, terminology, listings, likeness, args.synonyms)
+    if args.texts:
+        _coding_texts(coders, terminology, listings, likeness, args)
+
+
+def _coding_key(
+    coders: tuple[Coder, Coder],
+    terminology: Terminology,
+    listings: Sequence[Listing],
+    likeness: Likeness,
+    count: int,
+) -> None:
     wanted = Targets(terminology, likeness)
     targets = [
         wanted.of(p) for p in sorted({p for held in listings for p in held.patterns})
     ]
-    synonyms, without = hidden(terminology, targets, args.synonyms)
+    synonyms, without = hidden(terminology, targets, count)
     key = keyed(
         coders,
         terminology,
         synonyms,
         targets,
         Likeness(without),
-        lambda done, of: _progress("[key] answered", done, of),
+        partial(_answered, "[key]"),
     )
     print(
         f"[key] {key.synonyms} synonyms hidden, the right concept on the shortlist of "
@@ -566,8 +589,15 @@ def _coding(
         for text, concept, picks in mistakes:
             picked = f", both picked {'; '.join(picks)}" if picks else ""
             print(f"[key]   {what}: {text!r} is {concept}{picked}")
-    if not args.texts:
-        return
+
+
+def _coding_texts(
+    coders: tuple[Coder, Coder],
+    terminology: Terminology,
+    listings: Sequence[Listing],
+    likeness: Likeness,
+    args: argparse.Namespace,
+) -> None:
     found = agreement(
         coders,
         terminology,
@@ -575,7 +605,7 @@ def _coding(
         listings,
         args.texts,
         likeness,
-        lambda done, of: _progress("[texts] answered", done, of),
+        partial(_answered, "[texts]"),
     )
     print(
         f"[texts] {found.drawn} drawn at random of {found.unknown} that {terminology.source} "
@@ -596,6 +626,103 @@ def _coding(
         + f"match a target's pattern and aren't it by concept, {found.by_concept} the "
         + "other way around"
     )
+    if args.check:
+        _checked(coders, found.cards)
+
+
+def _answered(what: str, done: Mapping[str, int], of: int) -> None:
+    if (sofar := sum(done.values())) % 10 == 0 or sofar == of * len(done):
+        each = ", ".join(f"{name} {n}" for name, n in done.items())
+        end = "\n" if sofar == of * len(done) else ""
+        print(
+            f"\r{what} answered, of {of} each: {each}",
+            end=end,
+            file=sys.stderr,
+            flush=True,
+        )
+
+
+def _checked(coders: tuple[Coder, Coder], cards: Sequence[Card]) -> None:
+    print(
+        f"[check] {len(cards)} texts, which are sensitive: don't paste what follows "
+        + "till it says so. Say of each whether it names the diagnosis wanted, or a kind "
+        + "of it: y, n, u for unsure, q to stop."
+    )
+    answers: list[tuple[Card, bool]] = []
+    unsure = 0
+    for n, card in enumerate(cards, 1):
+        wanted = " or ".join(Pattern(card.pattern).alternatives())
+        said = _asked(
+            f"\n{n} of {len(cards)}\n  wanted:  {_plain(wanted)}\n"
+            + f"  written: {_plain(card.text)}\n  y/n/u/q? ",
+            "ynuq",
+        )
+        if said == "q":
+            break
+        if said == "u":
+            unsure += 1
+        else:
+            answers.append((card, said == "y"))
+    off: Counter[str] = Counter()
+    mistaken = [(c, yes) for c, yes in answers if c.named != (yes, yes)]
+    if mistaken:
+        print(
+            f"\n[check] now the {len(mistaken)} where a model was wrong by you: what is "
+            + "off? t the target it was looked up as, p what was picked, u unsure, q to "
+            + "stop."
+        )
+    for n, (card, yes) in enumerate(mistaken, 1):
+        picks = "".join(
+            f"  {coder.name} picked: {_plain('; '.join(picked)) or 'none'}\n"
+            for coder, picked in zip(coders, card.picked, strict=True)
+        )
+        said = _asked(
+            f"\n{n} of {len(mistaken)}\n  written: {_plain(card.text)}\n"
+            + f"  target:  {_plain('; '.join(card.target)) or 'none'}\n{picks}"
+            + f"  you said it {'names' if yes else 'does not name'} it\n  t/p/u/q? ",
+            "tpuq",
+        )
+        if said == "q":
+            break
+        off[said] += 1
+    print("\n[check] from here on it is counts alone, to paste:")
+    print(f"[check] {len(answers)} of {len(cards)} judged, {unsure} unsure")
+    for what, disputed in (("told apart", True), ("told alike", False)):
+        held = [(c, yes) for c, yes in answers if c.disputed == disputed]
+        right = [
+            ("the pattern", sum(c.found == yes for c, yes in held)),
+            *(
+                (coder.name, sum(c.named[i] == yes for c, yes in held))
+                for i, coder in enumerate(coders)
+            ),
+        ]
+        told = ", ".join(f"{who} right in {n}" for who, n in right)
+        print(f"[check]   {len(held)} {what}: {told}")
+    both = [(c, yes) for c, yes in answers if c.disputed and c.named[0] == c.named[1]]
+    print(
+        f"[check]   {len(both)} where both models stood against the pattern: the models "
+        + f"right in {sum(c.named[0] == yes for c, yes in both)}"
+    )
+    print(
+        f"[check]   where a model was wrong: the target off in {off['t']}, the pick in "
+        + f"{off['p']}, unsure {off['u']}"
+    )
+
+
+def _asked(question: str, among: str) -> str:
+    while True:
+        try:
+            said = input(question).strip().lower()
+        except EOFError:
+            return "q"
+        if len(said) == 1 and said in among:
+            return said
+        question = f"  one of {', '.join(among)}? "
+
+
+# Accommodating for a terminal, which would act on the control characters in a text.
+def _plain(text: str) -> str:
+    return "".join(c if c.isprintable() else " " for c in text)
 
 
 def _repl(args: argparse.Namespace) -> None:
@@ -1188,7 +1315,10 @@ def main(argv: Sequence[str] | None = None) -> None:
         "endpoint", nargs=2, help="an endpoint in the World's inventory"
     )
     _ = coding.add_argument(
-        "--synonyms", type=int, default=200, help="how many to hide (default: 200)"
+        "--synonyms",
+        type=int,
+        default=200,
+        help="how many to hide, 0 for the texts alone (default: 200)",
     )
     _ = coding.add_argument(
         "--texts",
@@ -1198,9 +1328,18 @@ def main(argv: Sequence[str] | None = None) -> None:
     )
     _ = coding.add_argument(
         "--reasoning",
+        nargs="+",
         choices=LEVELS,
-        default="off",
-        help="how much the models reason, or the nearest they can (default: off)",
+        default=["off"],
+        help="how much the models reason, or the nearest they can: one level, or one an "
+        + "endpoint (default: off)",
+    )
+    _ = coding.add_argument(
+        "--check",
+        action="store_true",
+        help="then ask you, at the terminal, whether some of the texts name their "
+        + "target, those that the models or the pattern tell apart above all; shows the "
+        + "texts, and ends in counts",
     )
     _ = coding.add_argument(
         "--world",

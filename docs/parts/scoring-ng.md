@@ -121,7 +121,14 @@ Kompismoln's gpt-oss-20b and medgemma-2-26b, January 2027:
   picked the same for 136: 116 right, 9 broader, narrower or among others, 11 wrong.
 - Of 300 texts of 4116, they picked the same, or none, for 161, and in 97 one's pick was a kind of the other's. Where
   they differed it decided for 11, so for some 150 of all, between 85 and 265, against the 444 that a queue would hold.
-- Not known: how often they agree on what is wrong where it decides.
+- Of 200 synonyms drawn around the targets, they picked the same for 132, of which 15 wrong, and 5 where it would change
+  what is credited. "Icke VT" was picked as ventricular tachycardia, so the prompts now say what a "not" does.
+- Of 153 texts they picked the same for, a target's pattern says otherwise of up to 19. Which is right isn't known.
+- Coded again, the same 300 texts got the same pick 147 times rather than 154. So a text is coded once and remembered.
+
+`--check` then asks a person, at the terminal, whether a text names the diagnosis wanted, of those that the models or the
+pattern tell apart and some twenty of the rest, without saying who said what. It tells who was right how often, and,
+where a model was wrong, whether its pick was off or the concept the target was looked up as.
 
 The texts are sensitive, and sent only where both endpoints are cleared for the sources of every case they are listed
 for (`src/chatddx/terminologies/asking.py:cleared`).

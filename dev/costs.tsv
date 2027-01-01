@@ -4404,3 +4404,5 @@
 2027-01-01T21:19:14Z	container	44.9	0	0	d29179c	./dev/check.sh python-lint
 2027-01-01T21:21:22Z	container	171.8	0	0	d29179c	pytest -n 4
 2027-01-01T21:21:22Z	container	172.7	0	0	d29179c	./dev/check.sh python-tests
+2027-01-01T22:12:19Z	container	0.4	2	0	c1f5c39	pytest src/chatddx/terminologies/test/test_trial.py
+2027-01-01T22:12:59Z	container	29.4	0	0	c1f5c39	pytest src/chatddx/terminologies/test/test_trial.py

@@ -24,7 +24,9 @@ the ICD-11 would use, in English.
 
 - Spell out abbreviations, and leave out what isn't part of the diagnosis, such as how \
 sure the writer is, or reasons for it.
-- Keep what makes it more specific, such as its cause, site or course.
+- Keep what makes it more specific, such as its cause, site or course, or that it is \
+malignant.
+- Keep a "not" or a "without" with what it denies: "not VT" isn't ventricular tachycardia.
 - Give one name, or one for each where it names several diagnoses.
 - Give no names where it names no diagnosis.
 
@@ -40,7 +42,8 @@ which entity the text names.
 never one that says more than the text does.
 - Pick several only where the text names several diagnoses, one for each.
 - Pick "none" where no entity on the list means the same or is a broader form of it, or \
-where the text names no diagnosis.
+where the text names no diagnosis. One that is only alike, or of another site, doesn't.
+- Never pick what the text denies.
 
 Answer with a JSON object and nothing else, such as {"picks": ["3"]} or \
 {"picks": ["none"]}.

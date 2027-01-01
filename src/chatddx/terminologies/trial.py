@@ -1,5 +1,4 @@
 import random
-import threading
 from collections import Counter
 from collections.abc import Callable, Iterable, Mapping, Sequence
 from concurrent.futures import Future, ThreadPoolExecutor, as_completed
@@ -14,6 +13,10 @@ from .likeness import Likeness
 from .terminology import Term, Terminology, normalized
 
 _DRAW = 1
+ALIKE = 20
+type Told = Callable[[Mapping[str, int], int], None]
+"""Given how many questions each coder has answered, by its name, of how many."""
+
 _MARKS = frozenset(("nos", "uns", "unspecified", "possible", "translation"))
 
 
@@ -58,12 +61,32 @@ class Key:
 
 
 @dataclass(frozen=True)
+class Card:
+    """A text and a target it was held against, by its pattern, which finds it or not;
+    and what each coder picked, whether that names the target, and what the target was
+    looked up as. The text is sensitive."""
+
+    text: str
+    pattern: str
+    found: bool
+    named: tuple[bool, bool]
+    picked: tuple[tuple[str, ...], tuple[str, ...]]
+    target: tuple[str, ...]
+
+    @property
+    def disputed(self) -> bool:
+        return len({self.found, *self.named}) > 1
+
+
+@dataclass(frozen=True)
 class Agreement:
     """How the coders did on the answers' texts that the terminology doesn't know, of
     which `drawn` were put to them. `deciding` counts the texts they code differently
     where that decides whether an answer names its target. Of those they code the same,
     `by_pattern` counts the ones that a target's pattern matches and the concept isn't of,
-    and `by_concept` the other way around."""
+    and `by_concept` the other way around. `cards` are for a person to say which is right,
+    in a random order: one of each text they or a pattern tell apart, and up to `ALIKE` of
+    the rest, half of them said to name the target and half, most related to it, not."""
 
     unknown: int
     drawn: int
@@ -76,6 +99,7 @@ class Agreement:
     deciding: int
     by_pattern: int
     by_concept: int
+    cards: tuple[Card, ...]
 
 
 @dataclass(frozen=True)
@@ -148,7 +172,7 @@ def keyed(
     synonyms: Sequence[Hidden],
     targets: Sequence[frozenset[str]],
     likeness: Likeness,
-    told: Callable[[int, int], None],
+    told: Told,
 ) -> Key:
     """Puts each synonym to each coder, twice, with concepts proposed by the likeness,
     which is to be of the terminology without the synonyms."""
@@ -218,7 +242,7 @@ def agreement(
     listings: Sequence[Listing],
     count: int,
     likeness: Likeness,
-    told: Callable[[int, int], None],
+    told: Told,
 ) -> Agreement:
     """Draws `count` of the texts at random and puts each to each coder, twice. The texts
     are sensitive, and the coders are sent them."""
@@ -231,32 +255,33 @@ def agreement(
             patterns.setdefault(normalized(text), set()).update(listing.patterns)
     targets = Targets(terminology, likeness)
     found: Counter[str] = Counter()
+    disputed: list[Card] = []
+    alike: list[tuple[float, Card]] = []
     for n, text in enumerate(drawn):
         one, other = (picks[c.name][n] for c in coders)
         if one is None or other is None:
             found["unread"] += 1
             continue
         wanted = sorted(patterns[text])
+        cards = [
+            _card(terminology, unknown[text], p, targets.of(p), (one, other))
+            for p in wanted
+        ]
+        if apart := [c for c in cards if c.disputed]:
+            disputed.append(apart[0])
+        elif cards:
+            related = [_related(terminology, one, targets.of(c.pattern)) for c in cards]
+            alike.append(max(zip(related, cards, strict=True), key=lambda r: r[0]))
         if one == other:
             found["same" if one else "none"] += 1
-            by = [
-                (
-                    Pattern(p).find(unknown[text]) is not None,
-                    _names(terminology, one, targets.of(p)),
-                )
-                for p in wanted
-            ]
-            found["by_pattern"] += any(pattern and not named for pattern, named in by)
-            found["by_concept"] += any(named and not pattern for pattern, named in by)
+            found["by_pattern"] += any(c.found and not c.named[0] for c in cards)
+            found["by_concept"] += any(c.named[0] and not c.found for c in cards)
             continue
         if not one or not other:
             found["one"] += 1
         else:
             found["kin" if _kin(terminology, one, other) else "apart"] += 1
-        found["deciding"] += any(
-            _names(terminology, one, t) != _names(terminology, other, t)
-            for t in map(targets.of, wanted)
-        )
+        found["deciding"] += any(c.named[0] != c.named[1] for c in cards)
     return Agreement(
         unknown=len(words),
         drawn=len(drawn),
@@ -269,7 +294,53 @@ def agreement(
         deciding=found["deciding"],
         by_pattern=found["by_pattern"],
         by_concept=found["by_concept"],
+        cards=_dealt(disputed, alike),
     )
+
+
+def _card(
+    terminology: Terminology,
+    text: str,
+    pattern: str,
+    target: frozenset[str],
+    picks: tuple[frozenset[str], frozenset[str]],
+) -> Card:
+    one, other = picks
+
+    def names(concepts: frozenset[str]) -> tuple[str, ...]:
+        return tuple(sorted(map(terminology.name, concepts)))
+
+    return Card(
+        text,
+        pattern,
+        Pattern(pattern).find(text) is not None,
+        (_names(terminology, one, target), _names(terminology, other, target)),
+        (names(one), names(other)),
+        names(target),
+    )
+
+
+def _related(
+    terminology: Terminology, picks: frozenset[str], target: frozenset[str]
+) -> float:
+    return max(
+        (terminology.relatedness(t, p) for t in target for p in picks), default=0
+    )
+
+
+def _dealt(
+    disputed: Sequence[Card], alike: Sequence[tuple[float, Card]]
+) -> tuple[Card, ...]:
+    draw = random.Random(_DRAW)
+    naming = [c for _, c in alike if c.found]
+    others = sorted((a for a in alike if not a[1].found), key=lambda a: -a[0])
+    dealt = [
+        *disputed,
+        *draw.sample(naming, min(ALIKE // 2, len(naming))),
+        *(c for _, c in others[: ALIKE // 2]),
+    ]
+    draw.shuffle(dealt)
+    return tuple(dealt)
 
 
 def _names(
@@ -289,20 +360,16 @@ def coded(
     terminology: Terminology,
     asked: Sequence[str],
     likeness: Likeness,
-    told: Callable[[int, int], None],
+    told: Told,
 ) -> tuple[list[tuple[str, ...]], dict[str, list[frozenset[str] | None]]]:
     """Each text's shortlist, from it and what every coder rewrites it as, and what each
-    coder picks from it. `told` is given how many questions are answered, of how many.
+    coder picks from it. `told` is told of each answer.
     Raises what a coder's asking raises, once no question is under way."""
-    guard = threading.Lock()
-    done = 0
-    of = 2 * len(coders) * len(asked)
+    done: Counter[str] = Counter({c.name: 0 for c in coders})
 
-    def answered() -> None:
-        nonlocal done
-        with guard:
-            done += 1
-            told(done, of)
+    def answered(coder: str) -> None:
+        done[coder] += 1
+        told(done, 2 * len(asked))
 
     names = _each(coders, len(asked), lambda c, n: rewritten(c.ask, asked[n]), answered)
     lists = [
@@ -324,7 +391,7 @@ def _each[T](
     coders: Sequence[Coder],
     count: int,
     question: Callable[[Coder, int], T],
-    answered: Callable[[], None],
+    answered: Callable[[str], None],
 ) -> dict[str, list[T]]:
     pools = {c.name: ThreadPoolExecutor(c.capacity, "chatddx-coder") for c in coders}
     try:
@@ -332,9 +399,10 @@ def _each[T](
             c.name: [pools[c.name].submit(question, c, n) for n in range(count)]
             for c in coders
         }
-        for future in as_completed([f for fs in asked.values() for f in fs]):
+        whose = {f: name for name, futures in asked.items() for f in futures}
+        for future in as_completed(whose):
             _ = future.result()
-            answered()
+            answered(whose[future])
         return {name: [f.result() for f in futures] for name, futures in asked.items()}
     finally:
         for pool in pools.values():

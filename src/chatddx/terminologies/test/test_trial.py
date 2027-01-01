@@ -1,6 +1,7 @@
 import json
 import re
 import sys
+from collections.abc import Mapping
 from pathlib import Path
 from uuid import UUID
 
@@ -18,6 +19,7 @@ from chatddx.terminologies.coding import Ask, picked, rewritten, shortlist
 from chatddx.terminologies.counting import Listing, stored
 from chatddx.terminologies.likeness import Likeness
 from chatddx.terminologies.trial import (
+    ALIKE,
     Coder,
     Hidden,
     Key,
@@ -51,7 +53,7 @@ def picks(wanted: str, rewrite: str = "") -> Ask:
     return ask
 
 
-def told(_done: int, _of: int) -> None:
+def told(_done: Mapping[str, int], _of: int) -> None:
     pass
 
 
@@ -188,6 +190,29 @@ def test_coders_that_pick_apart_decide_where_one_names_the_target(
     assert agreed(picks(fever, fever), picks("Malaria")) == (0, 1, 0)
 
 
+def test_a_person_is_dealt_what_is_disputed_and_some_of_the_rest(
+    terminology: Terminology,
+) -> None:
+    fibrosis = terminology.name(concept(terminology, "Glimmer fibrosis"))
+    rest = [f"fibrosis nr {n}" for n in range(ALIKE)]
+    listings = [listing("glimmer fibrosiss", *rest)]
+    both = (Coder("one", picks(fibrosis, fibrosis)), Coder("other", picks(fibrosis)))
+    found = agreement(
+        both,
+        terminology,
+        texts(terminology, listings),
+        listings,
+        99,
+        Likeness(terminology),
+        told,
+    )
+    (disputed,) = (c for c in found.cards if c.disputed)
+    assert disputed.text == "glimmer fibrosiss"
+    assert (disputed.found, disputed.named) == (False, (True, True))
+    assert disputed.picked == ((fibrosis,), (fibrosis,))
+    assert len(found.cards) == 1 + ALIKE // 2
+
+
 @pytest.mark.parametrize("template", ["ran"], indirect=True)
 def test_a_text_is_sent_only_where_every_endpoint_is_cleared(
     conn: Connection, tmp_path: Path
@@ -244,3 +269,40 @@ def test_the_command_tries_two_endpoints_and_prints_counts_alone(
     assert "don't read" in said
     written = {t for held in stored(store).listings for t in held.texts}
     assert not any(text in said for text in written)
+
+
+@pytest.mark.parametrize("template", ["ran"], indirect=True)
+def test_the_check_asks_a_person_and_ends_in_counts(
+    conn: Connection,
+    db: str,
+    tmp_path: Path,
+    monkeypatch: pytest.MonkeyPatch,
+    capsys: pytest.CaptureFixture[str],
+) -> None:
+    store = Store(conn)
+    path = freed(tmp_path)
+    world = World.load(path).inventory
+    monkeypatch.setenv("DB_NAME", db)
+    asked = ["try-coding", QWEN, GPT_OSS, "--world", str(path), "--synonyms", "0"]
+    monkeypatch.setattr(sys, "argv", ["chatddx", *asked, "--check"])
+    with pytest.raises(SystemExit, match="at a terminal"):
+        main()
+
+    questions: list[str] = []
+
+    def says(question: str) -> str:
+        questions.append(question)
+        return "?" if len(questions) == 1 else "y" if "y/n" in questions[-1] else "u"
+
+    monkeypatch.setattr(sys.stdin, "isatty", lambda: True)
+    monkeypatch.setattr("builtins.input", says)
+    with faked(world, store.get, QWEN), faked(world, store.get, GPT_OSS):
+        main()
+    said = capsys.readouterr().out
+    assert "[key]" not in said
+    shown, counts = said.split("counts alone, to paste:")
+    assert "0 synonyms" not in shown
+    assert "judged" in counts
+    written = {t for held in stored(store).listings for t in held.texts}
+    assert any(text in question for text in written for question in questions)
+    assert not any(text in counts for text in written)

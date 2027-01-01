@@ -100,7 +100,7 @@ table. A `[cleared]` entry for a source that isn't sensitive clears nothing and 
 `chatddx try-coding` sends diagnoses from stored answers, which are sensitive, to two endpoints, outside any run. It
 leaves out each that is listed for a case from a source either isn't cleared for
 (`src/chatddx/terminologies/asking.py:cleared`), and refuses an endpoint open to some people alone. Nothing records what
-it sent.
+it sent. With `--check` it shows some of them at the terminal it runs in.
 >>>>>>> @stamp
 
 ### A request's sensitive content
