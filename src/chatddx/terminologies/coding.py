@@ -27,7 +27,8 @@ sure the writer is, or reasons for it.
 - Keep what makes it more specific, such as its cause, site or course, or that it is \
 malignant.
 - Keep a "not" or a "without" with what it denies: "not VT" isn't ventricular tachycardia.
-- Give one name, or one for each where it names several diagnoses.
+- Give one name, or one for each where it names several diagnoses, or a cause and what it \
+leads to, such as a tumour and the obstruction it causes.
 - Give no names where it names no diagnosis.
 
 Answer with a JSON object and nothing else, such as {"names": ["Myocardial infarction"]}.
@@ -40,7 +41,9 @@ which entity the text names.
 
 - Pick the one that means the same. Where none does, pick the closest that is broader: \
 never one that says more than the text does.
-- Pick several only where the text names several diagnoses, one for each.
+- Pick several only where the text names several diagnoses, or a cause and what it leads \
+to: one for each.
+- How sure the writer is doesn't matter, unless they rule it out.
 - Pick "none" where no entity on the list means the same or is a broader form of it, or \
 where the text names no diagnosis. One that is only alike, or of another site, doesn't.
 - Never pick what the text denies.

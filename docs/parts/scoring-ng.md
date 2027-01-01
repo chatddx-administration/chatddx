@@ -10,6 +10,18 @@ is the agent's recommendation and still open.
 - **Decided: the final diagnosis is written as a diagnosis**, picked from a database, rather than as a pattern. It goes
   for a case's `diagnosis` and, a take, its `dont_miss`. `disposition` and `warning` keep their patterns: "admit" and
   "hypoxia" aren't diagnoses.
+<<<<<<< signed
+=======
+- **Decided: `diagnosis` is what the patient turned out to have**, the final diagnosis. What is reasonable to conclude
+  from the data available is another question, and gets a field of its own.
+  - Take: `working_diagnosis`, a list, as several may be reasonable, and a view of its own, never one value with the
+    final: one tells whether the model found what it was, the other whether it reasoned well on what it had.
+  - Take: what today's `diagnosis` holds is sorted between the two by a doctor as it is carried over. `dutch-09` takes
+    obstructive jaundice, and not cholangiocarcinoma, which the patient turned out to have.
+- **Decided: a text that names a cause and what it leads to names both**, so "cholangiocarcinoma causing obstructive
+  jaundice" is either.
+  - Take: how sure the writer is doesn't matter unless they rule it out, as the rank in the list says it.
+>>>>>>> @stamp
 - **Decided: a diagnosis's text is looked up by likeness, and a person resolves what is ambiguous** in a queue, rather
   than by patterns or a list of aliases someone keeps. Languages are no concern of it: every term is in one pool.
 - **Decided: SNOMED CT first, then ICD-10 and ICD-11** (see "Sources").

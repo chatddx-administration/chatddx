@@ -646,7 +646,9 @@ def _checked(coders: tuple[Coder, Coder], cards: Sequence[Card]) -> None:
     print(
         f"[check] {len(cards)} texts, which are sensitive: don't paste what follows "
         + "till it says so. Say of each whether it names the diagnosis wanted, or a kind "
-        + "of it: y, n, u for unsure, q to stop."
+        + "of it: y, n, u for unsure, q to stop. Naming it along with its cause, or what "
+        + "it leads to, is naming it, and how sure the writer is doesn't matter, unless "
+        + "they rule it out. What the case calls for doesn't either."
     )
     answers: list[tuple[Card, bool]] = []
     unsure = 0
